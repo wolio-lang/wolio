@@ -89,8 +89,10 @@ To systematically eliminate **Context Window Amnesia** and prevent AI "script ak
 In multi-session agent environments (e.g. Session 4, Session 10), the agent is instructed
 to ingest `.wolio/context-spine.json` instead of reading 50,000 lines of function bodies.
 The agent possesses 100% global architectural awareness of available types and helper
-operations. Creation of duplicate types, duplicate domain utilities, or unmapped orphan
-files is strictly prohibited and rejected by Tier 0 compiler validation (`WOLIO-MODULE-001`).
+operations. Unmapped Wolio source files fail Tier 0 validation (WOLIO-MODULE-001). Exact
+nominal identity collisions use WOLIO-TYPE-002 per MUTATION_SCHEMA_V1; distinct
+domain wrappers sharing a representation are valid. The compiler does not infer
+semantic equivalence of arbitrary helper implementations from structural similarity.
 
 ## 4. Mechanical Auto-Prune Pass
 

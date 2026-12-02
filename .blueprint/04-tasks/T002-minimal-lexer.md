@@ -23,8 +23,12 @@ keywords with deterministic zero-based UTF-8 byte spans and structured errors.
 
 ## Self-contained implementation context
 - **Punctuation & operators:** `;`, `,`, `:`, `::`, `.`, `(`, `)`, `{`, `}`, `[`, `]`, `->`, `=>`, `=`, `==`, `!=`, `<`, `<=`, `>`, `>=`, `+`, `-`, `*`, `/`, `%`, `!`, `&&`, `||`.
-- **V1 active keywords (22):** `module`, `import`, `pub`, `type`, `record`, `enum`, `operation`, `requires`, `ensures`, `effects`, `dependencies`, `errors`, `intent`, `implementation`, `test`, `for`, `let`, `if`, `else`, `match`, `true`, `false`.
-- **V2 & V3 forward-reserved keywords (24):** `in`, `with`, `bound`, `invariant`, `predicate`, `List`, `Map`, `Set`, `Decimal`, `UInt`, `Bytes`, `format`, `secret`, `Secret`, `resource`, `transaction`, `modifies`, `old`, `property`, `std`, `with_mock`, `where`, `fn`, `foreign`. (Tokenize as reserved keywords so parser/binder rejects their use as identifiers in V1 with `WOLIO-SYNTAX-001`.)
+- **V1 active keywords (23):** `module`, `import`, `pub`, `type`, `record`, `enum`, `operation`, `where`, `requires`, `ensures`, `effects`, `dependencies`, `errors`, `intent`, `implementation`, `test`, `for`, `let`, `if`, `else`, `match`, `true`, `false`.
+- **V2 & V3 forward-reserved keywords (38):**
+  - V2 (14): `stream`, `Stream`, `NonEmptyList`, `Page`, `Pair`, `predicate`, `List`, `Map`, `Set`, `Decimal`, `UInt`, `Bytes`, `format`, `fn`.
+  - V3 (21): `secret`, `Secret`, `resource`, `transaction`, `modifies`, `old`, `property`, `std`, `actor`, `receive`, `spawn`, `send`, `ask`, `supervise`, `wit`, `wasi`, `schema`, `sandbox`, `with`, `foreign`, `with_mock`.
+  - Retired (3): `in`, `bound`, `invariant`.
+  (Tokenize as reserved keywords so parser/binder rejects their use as identifiers in V1 with `WOLIO-SYNTAX-001`.)
 - **Literals:**
   - `integer`: ASCII `[0-9]+` (no `_` separators; `-` is a separate unary operator token).
   - `string`: `"..."` with JSON escapes (`\"`, `\\`, `\/`, `\b`, `\f`, `\n`, `\r`, `\t`, `\uXXXX` including valid UTF-16 surrogate pairs decoded to one Unicode scalar; unescaped `U+0000`..`U+001F` and unpaired surrogates fail with `WOLIO-SYNTAX-001`).
@@ -62,3 +66,9 @@ Evidence: `.execution/reports/T002.md`
 ## Dependencies and open items
 - Depends on: T001; blocks: T003.
 - Open: none.
+
+Additional future builtin names reserved against redeclaration from V1 (14):
+`RoundingMode`, `Resource`, `Actor`, `ActorRef`, `Reply`, `ActorError`, `RestartStrategy`, `WitError`, `UInt8`, `UInt16`, `UInt32`, `Int8`, `Int16`, `Int32`. Higher-version use is WOLIO-FEATURE-001; redeclaration
+is WOLIO-RESOLVE-001. Retired in/bound/invariant remain reserved without loop
+grammar. The canonical inventory is CORE_V1; active uses in grammar reference
+positions do not permit binding these names.

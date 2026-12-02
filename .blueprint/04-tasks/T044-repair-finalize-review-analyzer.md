@@ -69,7 +69,8 @@ Out of scope (owner):
 
 ## Normative requirements
 - `WOLIO-ANALYZER-001`, `002`, `004` are `error` diagnostics blocking `verify`, `apply`, and `finalize`; `WOLIO-ANALYZER-003` triggers deterministic Mechanical Auto-Pruning; `WOLIO-ANALYZER-005` is a `warning` diagnostic that does not fail `verify` or raise approval tier (DIAGNOSTIC_SPEC, APPROVAL_MATRIX_V1, ADR-010).
-- `WOLIO-LINT-001`..`006` are enforced blocking `verify` with zero in-source suppression (any bypass attempt triggers `WOLIO-ANALYZER-001`).
+- Unresolved `WOLIO-LINT-001`..`006` are enforced blocking `verify`; safely auto-pruned
+  imports/dependencies/private bindings produce informational evidence instead with zero in-source suppression (any bypass attempt triggers `WOLIO-ANALYZER-001`).
 - Compiler exports `.wolio/context-spine.json` on compilation and updates it deterministically; file size strictly conforms to the ≤ 2,000 token budget (LOCAL_PROTOCOL_V1, MUTATION_SCHEMA_V1).
 - `finalize` binds complete technical evidence to the published snapshot; any failed, missing, `not_run`, or required `unknown` obligation blocks `apply` and `finalize` without recording successful evidence (LOCAL_PROTOCOL_V1, APPROVAL_MATRIX_V1, EVIDENCE_MODEL).
 - `POST_REVIEW` records allow local build/test/finalize while `pending`, but block release artifacts and baseline acceptance until an owner records `accepted`. Agents cannot resolve their own review (`pending -> accepted` or `rejected`). `pending -> rejected` requires a fresh repair or revert plan against the current snapshot and never silently rolls back later work (LOCAL_PROTOCOL_V1, APPROVAL_MATRIX_V1).
@@ -111,3 +112,9 @@ Evidence: `.execution/reports/T044.md` with AGENT repair/finalize/review/spine/a
 ## Dependencies and open items
 - Depends on: T043; blocks: T060, T070.
 - Open: none.
+
+Context Spine nominal identity includes the declaration sym_ ID and normalized
+refinement. Distinct CustomerId/OrderId wrappers over the same base are valid;
+only exact identity/provenance collisions trigger WOLIO-TYPE-002. Module orphan
+checks apply to discovered Wolio source, with the manifest as authority (T020).
+Auto-prune must preserve effects, faults, Result handling and public signatures.

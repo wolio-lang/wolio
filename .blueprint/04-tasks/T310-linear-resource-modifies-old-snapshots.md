@@ -15,7 +15,7 @@
 ## Objective
 Implement linear non-aliasing `resource <Type>` parameters, resolve resource
 instantiation deadlocks via explicit scope-bound acquisition (`Resource::acquire::<T>`)
-and test mocks (`Resource::mock::<T>`), enforce explicit `modifies [handle, ...]`
+and schema/sandbox adapter acquisition, enforce explicit `modifies [handle, ...]`
 contract frame clauses (`WOLIO-RESOURCE-001`, Taxonomy `W09`), and capture pre-state
 `old(expr)` snapshots in `ensures` postconditions.
 
@@ -32,7 +32,7 @@ contract frame clauses (`WOLIO-RESOURCE-001`, Taxonomy `W09`), and capture pre-s
   - Resource declaration: `pub resource DbHandle;` (declares a nominal linear resource handle type backed by a key-value/table state store in `wolio-runtime`).
 - **Scope-bound lexical acquisition (deadlock resolution):**
   - **Production acquisition:** `Resource::acquire::<T>(config)` can be called only in package `main` or authorized capability adapter operations. Raw value or literal instantiation of resources is forbidden.
-  - **Test mock handle:** `Resource::mock::<T>()` can be called only within an enclosing `with_mock` block in `test` and `property` declarations.
+  - **Test handle:** Resource::acquire uses the registered schema adapter in unit mode or real sandbox adapter in integration mode; no hand-authored mock handle exists.
 - **Linear non-aliasing and `modifies` rules (`crates/wolio-semantic::types`, `crates/wolio-semantic::effects` — `WOLIO-RESOURCE-001`):**
   1. **No aliasing in calls (`WOLIO-RESOURCE-001`):** Passing the same `resource` binding in two or more argument positions of a single operation or predicate call (e.g., `Sync(db, db)`) fails statically with `WOLIO-RESOURCE-001`.
   2. **No aliased rebinding (`WOLIO-RESOURCE-001`):** `let db2 = db;` to create a second live alias in the same scope fails with `WOLIO-RESOURCE-001`. Moving a resource invalidates the previous identifier.
@@ -40,18 +40,18 @@ contract frame clauses (`WOLIO-RESOURCE-001`, Taxonomy `W09`), and capture pre-s
   4. **Mandatory `modifies [handle]` frame (`WOLIO-RESOURCE-001`):**
      - Every identifier in `modifies [h1, ...]` must be a `resource` parameter of that operation (`WOLIO-RESOURCE-001` otherwise).
      - Any operation that calls a mutating primitive on `handle` (e.g., `Resource::set(db, key, val)`) or passes `handle` to a callee operation whose `modifies` clause includes that parameter position **must** declare `handle` in its own `modifies [...]` clause and declare effect `Db::Tx` (or resource mutation effect); omitting `modifies [handle];` fails with `WOLIO-RESOURCE-001`.
-     - Conversely, declaring `modifies [handle];` when the implementation never mutates `handle` (directly or transitively) fails with `WOLIO-ANALYZER-003` (unused frame padding).
+     - Conversely, declaring `modifies [handle];` when the implementation never mutates `handle` (directly or transitively) is mechanically pruned only when semantic equivalence is established; otherwise report the unresolved analysis without guessing.
 - **`old(expr)` rules and runtime evaluation (`crates/wolio-semantic::contracts`, `crates/wolio-runtime`):**
-  - `old(expr)` is permitted **only** inside `ensures` clauses (`WOLIO-CONTRACT-001` if used in `requires`, `bound`, `invariant`, `predicate`, or implementation bodies).
+  - `old(expr)` is permitted **only** inside `ensures` clauses (`WOLIO-CONTRACT-001` if used in `requires`, `predicate`, or implementation bodies).
   - `expr` inside `old(expr)` must be a pure expression/predicate referencing at least one `resource` parameter declared in `modifies [...]`, must not reference `result`, and must not contain nested `old(...)` (`WOLIO-CONTRACT-001`).
-  - At runtime, after `requires` succeeds and **before** the operation body executes, `wolio-runtime` evaluates each `old(expr)` expression against the entry state of the `resource` handle and stores the resulting value in an entry snapshot map keyed by AST node ID; when `ensures` runs after the body completes, `old(expr)` reads the captured entry value.
+  - In adversarial fuzz mode only, after `requires` succeeds and **before** the operation body executes, `wolio-runtime` evaluates each `old(expr)` expression against the entry state of the `resource` handle and stores the resulting value in an entry snapshot map keyed by AST node ID; when `ensures` runs after the body completes, `old(expr)` reads the captured entry value.
 
 ## Scope
 In scope:
 - Parsing and AST nodes for `resource` type declarations, `resource` parameters, `modifies [...]` contract clauses, and `old(expr)`.
 - Static linear non-aliasing checks and transitive `modifies [...]` frame verification emitting `WOLIO-RESOURCE-001`.
 - Entry snapshot evaluation of `old(expr)` in `wolio-contracts` and `wolio-runtime`.
--Including `modifies [...]` in semantic contract hashes and `wolio impact` (`HUMAN_REQUIRED` when changing `modifies` on a public/existing operation).
+- Including `modifies [...]` in semantic contract hashes and `wolio impact` (HUMAN_REQUIRED only for a breaking external public schema change or capability/quota escalation).
 
 Out of scope (owner):
 - `transaction (handle) { ... }` atomic rollback execution on `Result::Err` or fault (T311).
@@ -59,7 +59,7 @@ Out of scope (owner):
 ## Normative requirements
 - Passing the same `resource` handle twice in one call (`f(db, db)`), aliasing it in a local `let`, or storing it in a composite type is rejected statically with `WOLIO-RESOURCE-001` (CORE_V3, EVIDENCE_MODEL, AI_BUG_TAXONOMY `W09`).
 - Operations mutating a `resource` handle directly or transitively must declare `modifies [handle];` (`WOLIO-RESOURCE-001` if omitted) and `effects [Db::Tx]` (`WOLIO-EFFECT-001` if omitted) (CORE_V3, V3-TASKS).
-- `old(expr)` in `ensures` is evaluated once at operation entry before the body executes and binds the pre-state value for postcondition evaluation (CORE_V3, V3-TASKS).
+- `old(expr)` in `ensures` is evaluated in fuzz mode once at operation entry before the body executes and binds the pre-state value for postcondition evaluation (CORE_V3, V3-TASKS).
 
 ## Acceptance criteria
 Positive and boundary:

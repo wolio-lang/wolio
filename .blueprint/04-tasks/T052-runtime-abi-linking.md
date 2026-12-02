@@ -43,11 +43,10 @@ Out of scope (owner):
 - Recursive structural equality works across scalars, nominals, records and
   enums; `console::print(String) -> Unit` is the sole host adapter (CORE_V1,
   DELIVERY_POLICY).
-- Contract guards (`requires`, `ensures`) and arithmetic fault handlers remain
-  active in native binaries, aborting on failure with the exact diagnostic code
-  (`WOLIO-CONTRACT-002`, `003`, `004`, `WOLIO-RUNTIME-001`), clause identity,
-  operation, caller and source span, without dumping runtime argument values
-  (CONTRACT_DESIGN, EVIDENCE_MODEL, DELIVERY_POLICY).
+- Native smart constructors preserve Result<R, RefinementError>; arithmetic faults
+  use WOLIO-RUNTIME-001. Fuzz-only optional-clause instrumentation uses
+  WOLIO-CONTRACT-002/003/004 with clause/caller spans. Production builds do not
+  execute optional clauses (CONTRACT_DESIGN, EVIDENCE_MODEL, DELIVERY_POLICY).
 
 ## Acceptance criteria
 Positive and boundary:
@@ -56,7 +55,7 @@ Positive and boundary:
 - [ ] `console::print` output and `Unit`/`Int` entrypoint return values match interpreter semantics
 
 Rejection and failure:
-- [ ] Native `requires`, `ensures` and predicate-overflow failures abort with `WOLIO-CONTRACT-002`/`003`/`004` and identify the exact clause and caller
+- [ ] Native fuzz-mode requires, ensures and predicate-overflow failures abort with `WOLIO-CONTRACT-002`/`003`/`004` and identify the exact clause and caller
 - [ ] Reference-count lifecycle tests show no use-after-free or leak on normal return or early contract/arithmetic abort
 
 Completion:
@@ -77,3 +76,8 @@ Evidence: `.execution/reports/T052.md` with ABI documentation path and NATIVE co
 - Execution prerequisites: pinned LLVM and Linux x86_64 linker toolchain.
 - Open: none.
 
+
+Execution-mode rule: production run/test/build retain arithmetic and nominal
+refinement boundary checks. Optional requires/ensures are executed only by the
+adversarial verification harness; any contract-guard IR or parity case above is
+scoped to that harness, never production native instrumentation.

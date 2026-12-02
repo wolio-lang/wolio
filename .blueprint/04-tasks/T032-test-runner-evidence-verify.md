@@ -14,7 +14,7 @@
 
 ## Objective
 Discover and execute Wolio `test` declarations deterministically with contract
-guards enabled, aggregate obligation evidence bound to the snapshot, and expose
+refinement checks enabled, aggregate obligation evidence bound to the snapshot, and expose
 `wolio test` and `wolio verify`.
 
 ## Authority
@@ -28,7 +28,7 @@ In scope:
   declarations in `test` and `verify` modes.
 - Deterministic test execution order, per-test captured console output, and
   guard/fault reporting.
-- Obligation evidence records (`static`, `runtime_guard`, `test`, `review`;
+- Obligation evidence records (`static`, `runtime_guard`, `test`, `property_fuzz`, `review`;
   `pass`, `fail`, `not_run`, `unknown`) bound to snapshot/declaration hashes.
 - `wolio test` and `wolio verify` CLI commands in human and `--json` modes.
 - Automated scalar boundary and property fuzzing mode (`wolio verify --fuzz`) to
@@ -45,7 +45,7 @@ Out of scope (owner):
 - `test` executes in deterministic module/name order with isolated captured
   `console::print` output (CORE_V1, INTERFACE_CONTRACTS).
 - Each obligation records `id`, `symbol`, `clause`, `source_hash`,
-  `tool_version`, `method` (`static`, `runtime_guard`, `test`, `review`),
+  `tool_version`, `method` (`static`, `runtime_guard`, `test`, `property_fuzz`, `review`),
   `status` (`pass`, `fail`, `not_run`, `unknown`) and related diagnostic/test
   IDs (EVIDENCE_MODEL).
 - An installed runtime guard is reported with method `runtime_guard`, never as
@@ -56,10 +56,12 @@ Out of scope (owner):
   to exact source, manifest, lockfile, compiler and policy hashes. Any changed
   input or delete/recreate incarnation invalidates prior evidence
   (CONTRACT_DESIGN, SEMANTIC_MODEL, EVIDENCE_MODEL).
-- `wolio verify --fuzz` exercises contract-guarded operations against scalar
-  boundary values (`Int::MIN`, `Int::MAX`, `-1`, `0`, `1`, inequality bounds) and
-  seeded deterministic fuzz samples satisfying `requires`; postcondition breaches
-  or runtime faults fail with `WOLIO-VERIFY-002` (DIAGNOSTIC_SPEC).
+- `wolio verify --fuzz` exercises operations against scalar and nominal-refinement
+  boundary values (`Int::MIN`, `Int::MAX`, `-1`, `0`, `1`, refinement thresholds,
+  inequality bounds) and seeded deterministic PRNG fuzz samples satisfying
+  parameter refinement types and optional `requires`, verifying optional `ensures`
+  and Critic-synthesized adversarial properties; falsifications fail with
+  `WOLIO-VERIFY-002` (or `WOLIO-CONTRACT-003`) (ADR-010, CONTRACT_DESIGN, DIAGNOSTIC_SPEC).
 
 ## Acceptance criteria
 Positive and boundary:

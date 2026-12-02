@@ -43,8 +43,8 @@ Out of scope (owner):
 - Failed builds never produce an executable or reuse stale success evidence;
   `POST_REVIEW` changes that are still `pending` or `rejected` cannot produce a
   release artifact (DELIVERY_POLICY, APPROVAL_MATRIX_V1).
-- LLVM optimization passes must preserve all arithmetic faults and contract
-  guards in release builds; interpreter and native execution must agree on
+- LLVM optimization passes must preserve all arithmetic/refinement checks in release builds
+  and optional clause checks in fuzz-mode builds; interpreter and native execution must agree on
   program output, return values, exit codes, fault categories and violated
   contract clause identities across the entire conformance corpus (CORE_V1,
   CONTRACT_DESIGN, DELIVERY_POLICY, DELIVERY_PLAN).
@@ -56,7 +56,7 @@ Positive and boundary:
 
 Rejection and failure:
 - [ ] Projects failing static checks, missing a public entrypoint or failing IR verification fail `wolio build` before linking
-- [ ] Release optimization never removes or reorders observable `WOLIO-RUNTIME-001` or `WOLIO-CONTRACT-002`/`003`/`004` guards
+- [ ] Release optimization never removes or reorders observable arithmetic/refinement checks; fuzz-mode optional clauses retain WOLIO-CONTRACT-002/003/004 behavior
 
 Completion:
 - [ ] All M05 DELIVERY_PLAN and ACCEPTANCE_MATRIX `NATIVE` gates pass
@@ -80,3 +80,8 @@ Evidence: `.execution/reports/T053.md` with differential parity matrix and binar
 - Execution prerequisites: pinned LLVM and Linux x86_64 linker toolchain.
 - Open: none.
 
+
+Execution-mode rule: production run/test/build retain arithmetic and nominal
+refinement boundary checks. Optional requires/ensures are executed only by the
+adversarial verification harness; any contract-guard IR or parity case above is
+scoped to that harness, never production native instrumentation.

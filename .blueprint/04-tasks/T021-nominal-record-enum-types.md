@@ -13,32 +13,49 @@
 | Report | `.execution/reports/T021.md` |
 
 ## Objective
-Statically type every non-generic CORE_V1 expression and declaration —
-nominal, record, enum, operators, lets, blocks, branches and operation calls —
-rejecting mismatches with structured diagnostics.
+Statically type every non-generic `CORE_V1` expression and declaration —
+nominal types, First-Class Nominal Refinement Types, records, closed enums,
+operators, lets, blocks, branches and operation calls — rejecting mismatches
+with structured diagnostics.
 
 ## Authority
-- Normative: [CORE_V1.md](../02-specifications/language/CORE_V1.md) (types and values, Zero-Unsafe Invariant), [DIAGNOSTIC_SPEC.md](../02-specifications/verification/DIAGNOSTIC_SPEC.md) (Tier 1 `TYPE_RESOLUTION` and Tier 5 `WOLIO-LINT-006`), [SEMANTIC_MODEL.md](../02-specifications/SEMANTIC_MODEL.md) (interned types), [EVIDENCE_MODEL.md](../02-specifications/verification/EVIDENCE_MODEL.md) (code registry)
+- Normative: [CORE_V1.md](../02-specifications/language/CORE_V1.md) (types, nominal refinements, values, Zero-Unsafe Invariant), [CONTRACT_DESIGN.md](../02-specifications/CONTRACT_DESIGN.md), [DIAGNOSTIC_SPEC.md](../02-specifications/verification/DIAGNOSTIC_SPEC.md) (Tier 1 `TYPE_RESOLUTION` and Tier 5 `WOLIO-LINT-006`), [SEMANTIC_MODEL.md](../02-specifications/SEMANTIC_MODEL.md) (interned types), [EVIDENCE_MODEL.md](../02-specifications/verification/EVIDENCE_MODEL.md) (code registry)
+- Decision: [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md)
 - Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `SEM`, [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
 - Implementation layout: [IMPLEMENTATION_SPECIFICATION_V1.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md)
 
 ## Scope
-In scope: builtin `Bool`, `Int`, `String`, `Unit`; nominal declarations,
-construction and `.value`; records; enums and their constructors; operator,
-let, block, if-branch and call typing; recursive value-type rejection.
+In scope: builtin `Bool`, `Int`, `String`, `Unit`; First-Class Nominal
+Refinement builtins (`PositiveInt`, `NonNegativeInt`, `NonEmptyString`,
+`SanitizedString`, `RefinementError`); unrefined nominal declarations and user
+refinement declarations (`type Name = Base where (v) => expr;`); `R::try_from`
+smart constructors and static constant checking on `R(const_expr)`; `.value`
+extraction; records; closed enums and their constructors; operator, let, block,
+if-branch and call typing; recursive value-type rejection.
 
 Out of scope (owner):
 - `Option`/`Result`, other builtin generics, `unit()`, match and Result-handling
   obligations (T022); persistent identity hashing (T023); entry signature
-  checks at run (T024); contract predicate typing (T030); error/effect sets (T031).
+  checks at run (T024); optional `requires`/`ensures` and Adversarial Property
+  Fuzzing (T030, T032); error/effect sets (T031).
 
 ## Normative requirements
-- `type CustomerId = Int;` creates a nominal type, not an alias; `CustomerId(1)`
-  constructs; `.value` extracts the representation; distinct nominal types do
-  not coerce. Recursive value-type declarations are rejected (CORE_V1).
+- `type CustomerId = Int;` creates an unrefined nominal type, not an alias;
+  `CustomerId(1)` constructs it; `.value` extracts the representation; distinct
+  nominal types do not coerce. Recursive value-type declarations are rejected
+  (CORE_V1).
+- First-Class Nominal Refinement Types (`PositiveInt`, `NonNegativeInt`,
+  `NonEmptyString`, `SanitizedString`, and `type Name = Base where (v) => expr;`)
+  enforce pure `Bool` constraints without `operation` calls (`WOLIO-CONTRACT-001`):
+  - `R::try_from(base_val) -> Result<R, RefinementError>` is the total runtime
+    boundary constructor (checking wrapped base refinements transitively).
+  - Direct `R(const_expr)` is permitted only on compile-time constant
+    expressions statically proven to satisfy the refinement; falsifiable constants
+    (e.g., `PositiveInt(0)`) and unvalidated runtime expressions passed to `R(...)`
+    fail static type checking with `WOLIO-TYPE-001` (CORE_V1, CONTRACT_DESIGN).
 - Records require exactly their declared named fields; declaration order does
-  not affect construction. Enum variants have zero or one payload;
-  constructors are `E::V` and `E::V(x)` (CORE_V1).
+  not affect construction. Enum variants have zero or one payload and are strictly
+  closed algebraic sums; constructors are `E::V` and `E::V(x)` (CORE_V1).
 - `+ - * / %` and ordering accept Int; equality accepts identical types
   recursively, including records/enums; logical operators accept Bool. No
   implicit conversions, truthiness, null, float or string concatenation (CORE_V1).
@@ -54,13 +71,15 @@ Out of scope (owner):
 
 ## Acceptance criteria
 Positive and boundary:
-- [ ] Nominal construction and `.value` extraction type-check
+- [ ] Nominal construction, `.value` extraction, and `PositiveInt`/`NonNegativeInt`/`NonEmptyString`/`SanitizedString` constant construction type-check
+- [ ] User `type Name = Base where (v) => expr;` and `R::try_from(...) -> Result<R, RefinementError>` type-check and validate constants statically
 - [ ] Records construct with fields in any order; field access types correctly
 - [ ] Enum constructors with zero and one payload type-check
 - [ ] Recursive structural equality on records/enums type-checks
 
 Rejection and failure:
-- [ ] Nominal mismatch, including two nominals over the same representation
+- [ ] Nominal mismatch, including two nominals over the same representation or refinement base
+- [ ] Invalid constant refinement (`PositiveInt(0)`, `NonEmptyString("")`) or direct non-constant `R(expr)` without `try_from` fails with `WOLIO-TYPE-001`
 - [ ] Missing, extra or duplicate record fields
 - [ ] Bad call arity and argument types
 - [ ] Recursive value-type declarations
@@ -85,3 +104,9 @@ Evidence: `.execution/reports/T021.md` with the SEM fixture list.
 - Depends on: T020; blocks: T022.
 - Open: none.
 
+
+Checked-constructor detail: try_from accepts the immediate declared base type;
+false or faulting constraints return RefinementError::ConstraintViolated.
+Malformed constraints fail static checking (WOLIO-CONTRACT-001); invalid direct
+constant construction fails WOLIO-TYPE-001. Distinct nominal wrappers with equal
+base representations/refinement bounds remain distinct valid domain identities.

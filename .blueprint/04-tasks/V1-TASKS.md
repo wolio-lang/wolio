@@ -1,7 +1,7 @@
 `.blueprint/04-tasks/V1-TASKS.md`
 # V1 Task Contracts (`M01`–`M07`: `T001`–`T074`)
 
-Normative overview and quick-reference index for [BASELINE-V1.md](../BASELINE-V1.md),
+Non-normative overview and quick-reference index for [BASELINE-V1.md](../BASELINE-V1.md),
 [CORE_V1.md](../02-specifications/language/CORE_V1.md), and
 [IMPLEMENTATION_SPECIFICATION_V1.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md).
 Every V1 task (`T001`–`T074`) has its own complete, standalone self-contained
@@ -36,7 +36,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
 - **Bounded areas:** lexer crate (`crates/wolio-lexer`), shared diagnostic values
 - **Acceptance families:** `FRONT` (lexical cases)
 - **Self-contained contract:**
-  - Tokenize complete `CORE_V1` lexical vocabulary and reserve all V1 (22), V2, and V3 (24 forward-reserved) keywords with deterministic zero-based UTF-8 byte spans.
+  - Tokenize complete `CORE_V1` lexical vocabulary and reserve all V1 (23 active), V1 builtins (18), and V2/V3/retired (38 forward-reserved plus 14 future builtin names) keywords with deterministic zero-based UTF-8 byte spans.
   - Parse integers and JSON-escaped strings; reject invalid UTF-8, unescaped control chars, and reserved keywords used as identifiers with `WOLIO-SYNTAX-001`.
 
 ### T003: Implement parser and AST for CORE_V1 grammar
@@ -44,7 +44,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
 - **Bounded areas:** parser and AST crates (`crates/wolio-parser`, `crates/wolio-ast`)
 - **Acceptance families:** `FRONT` (grammar cases)
 - **Self-contained contract:**
-  - Parse all `CORE_V1` token streams into a deterministic, spanned AST.
+  - Parse all `CORE_V1` token streams (including nominal `where` refinements and optional `requires`/`ensures` clauses) into a deterministic, spanned AST.
   - Enforce explicit precedence and reject chained comparisons (`a == b == c`, `a < b < c`), out-of-range integer literals, and missing parentheses on `if`/`match` conditions with `WOLIO-SYNTAX-001`.
 
 ### T004: Add deterministic diagnostics and CLI `init`/`check`
@@ -67,13 +67,13 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Resolve every name to exactly one declaration or binding; enforce module uniqueness, qualified import rules, and lexical scope.
   - Detect and reject import cycles and recursive operation call cycles with `WOLIO-RESOLVE-001`. Enforce 1-to-1 `operation` to `implementation` pairing in the same module.
 
-### T021: Check nominal, record and enum types
+### T021: Check nominal, refinement, record and enum types
 - **Depends on:** `T020` | **Blocks:** `T022`
 - **Bounded areas:** `crates/wolio-semantic` (types submodule), semantic support
 - **Acceptance families:** `SEM` (constructors, types)
 - **Self-contained contract:**
-  - Statically type non-generic `CORE_V1` declarations: nominal types (`CustomerId(1)`, `.value`), records, enums (`E::V`, `E::V(x)`), operators, lets, blocks, and branches.
-  - Reject recursive value types and non-`Unit` statement expression discards (`WOLIO-TYPE-001` / `WOLIO-LINT-006`).
+  - Statically type `CORE_V1` declarations: nominal types (`CustomerId(1)`, `.value`), First-Class Nominal Refinement Types (`PositiveInt`, `NonNegativeInt`, `NonEmptyString`, `SanitizedString`, `RefinementError`, `type Name = Base where (v) => expr;`, `R::try_from`, static constant validation), records, closed enums (`E::V`, `E::V(x)`), operators, lets, blocks, and branches.
+  - Reject recursive value types, invalid constant refinements, and non-`Unit` statement expression discards (`WOLIO-TYPE-001` / `WOLIO-LINT-006`).
 
 ### T022: Type builtin generics, exhaustive match and Result handling
 - **Depends on:** `T021` | **Blocks:** `T023`
@@ -96,20 +96,20 @@ These tasks become eligible upon owner baseline acceptance recorded in
 - **Acceptance families:** `RUN`; completes M02
 - **Bounded areas:** runtime/interpreter (`crates/wolio-runtime`), CLI (`crates/wolio-cli`)
 - **Self-contained contract:**
-  - Execute checked `CORE_V1` programs from the manifest entrypoint with checked 64-bit integer arithmetic (overflow faults with `WOLIO-RUNTIME-001`).
-  - Support `console::print` as sole host adapter; reject operations with `requires`/`ensures` at M02 with `WOLIO-FEATURE-001`.
+  - Execute checked `CORE_V1` programs (including `R::try_from` nominal refinements) from the manifest entrypoint with checked 64-bit integer arithmetic (overflow faults with `WOLIO-RUNTIME-001`).
+  - Support `console::print` as sole host adapter; leave optional requires/ensures as not_run in ordinary execution.
 
 ---
 
 ## M03 — Trial (`T030`–`T034`)
 
-### T030: Check contract predicates and enforce runtime guards
+### T030: Enforce nominal refinement boundaries and optional contract evaluation
 - **Depends on:** `T024` | **Blocks:** `T031`
 - **Bounded areas:** `crates/wolio-semantic` (contracts submodule), runtime (`crates/wolio-runtime`)
 - **Acceptance families:** `CONTRACT`
 - **Self-contained contract:**
-  - Statically validate `requires` and `ensures` predicates (type `Bool`, operation parameter/`result` access).
-  - Evaluate predicates in source order as runtime guards around every operation call, raising structured contract violation diagnostics on failure.
+  - Validate nominal refinement `where` purity and optional `requires`/`ensures` predicates (type `Bool`, rejecting tautological `ensures true` via `WOLIO-LINT-003`).
+  - Enforce refinement boundaries and optional contract evaluation across calls and Adversarial Property Fuzzing without treating agent-authored boolean predicates as self-referential proofs.
 
 ### T031: Enforce declared errors, transitive effects and operation dependencies
 - **Depends on:** `T030` | **Blocks:** `T032`
@@ -124,7 +124,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
 - **Bounded areas:** verification (`crates/wolio-verify`), CLI (`crates/wolio-cli`)
 - **Acceptance families:** `EVID`
 - **Self-contained contract:**
-  - Discover and execute `test` declarations deterministically with contract guards active.
+  - Discover and execute `test` declarations deterministically with nominal refinement checks active.
   - Implement obligation evidence records bound to snapshot/declaration hashes; expose `wolio test` and `wolio verify` (including `--fuzz` scalar boundary mode).
 
 ### T033: Implement `inspect`, `impact` and contract compatibility analysis
@@ -196,7 +196,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
 - **Bounded areas:** IR (`crates/wolio-ir`)
 - **Acceptance families:** `NATIVE` (invalid IR and verified boundary)
 - **Self-contained contract:**
-  - Lower checked semantic expressions into typed SSA-like IR with explicit basic blocks, calls, variant tags, and arithmetic/contract guards.
+  - Lower checked semantic expressions into typed SSA-like IR with explicit basic blocks, calls, variant tags, and arithmetic/refinement checks and fuzz-only optional clause checks.
   - Implement structural IR verifier that validates types, control-flow edges, and guard invariants, emitting the opaque `VerifiedWolioIr` token.
 
 ### T051: Pin LLVM toolchain and lower `VerifiedWolioIr` arithmetic and branches

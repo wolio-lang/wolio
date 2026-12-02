@@ -16,6 +16,14 @@ Audit of Revision 1.3 identified four structural issues before freezing the blue
 
 ## Decision
 
+**Amendment 2026-12-02:** Historical language decisions below are superseded
+where specified by ADR-010 and CORE_V1/V2/V3: refinement boundaries plus fuzz-only
+optional clauses, finite streams, WASI/WIT, actors, schema-bound test environments.
+Old loops, C-glue FFI and manual mocks are not executable roadmap requirements.
+Canonical reservation/diagnostic tables and individual amended tasks control
+these details. No baseline acceptance or implementation is asserted.
+
+
 1. **Purge Superseded Historical Files:** Remove all 46 superseded draft files and empty directories from `.blueprint/`. Every file remaining in `.blueprint/` is active and authoritative for its designated version (`V1`, `V2`, or `V3`).
 2. **Forward-Reserve V2 and V3 Keywords in V1:** The V1 lexer (`CORE_V1.md`, `INTERFACE_CONTRACTS.md`, `T002`) reserves all V2 (`in`, `with`, `bound`, `invariant`, `predicate`, `List`, `Map`, `Decimal`, `UInt`, `Bytes`, `format`) and V3 (`secret`, `Secret`, `resource`, `transaction`, `modifies`, `old`, `property`, `std`) identifiers as reserved keywords. Using a V2/V3 keyword as an identifier in V1 fails lexing/parsing (`WOLIO-SYNTAX-001`); using a V2/V3 language construct under `[language] version = "1"` fails with `WOLIO-FEATURE-001`.
 3. **Resolve All V1 Task Ambiguities:**

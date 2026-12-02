@@ -12,7 +12,7 @@ Revision 1.5 freeze candidate; zero conflicting historical documents remain.
 5. [V3 baseline (`M12`–`M15`: `std::*`, WASI FFI, actors, ephemeral sandboxes)](BASELINE-V3.md)
 6. [Whole-project coverage](00-product/PROJECT_COVERAGE.md)
 7. [Delivery plan](06-project-management/DELIVERY_PLAN.md)
-8. [Task index (`T001`–`T074`, `T201`–`T216`, `T301`–`T319`)](04-tasks/task-index.md)
+8. [Task index (`T001`–`T074`, `T201`–`T216`, `T301`–`T320`)](04-tasks/task-index.md)
 9. [Acceptance matrix](05-quality/ACCEPTANCE_MATRIX.md)
 10. [Ubuntu and agent quickstart](07-ai-context/GETTING_STARTED.md)
 
@@ -26,7 +26,7 @@ the normative reference below if an implementation detail needs deeper context:
 | Area | Normative specification |
 |---|---|
 | V1 Lexer, parser, types, runtime | [02-specifications/language/CORE_V1.md](02-specifications/language/CORE_V1.md) + [02-specifications/INTERFACE_CONTRACTS.md](02-specifications/INTERFACE_CONTRACTS.md) |
-| V2 Bounded loops, collections, `Decimal`, `predicate`, `[architecture]` | [02-specifications/language/CORE_V2.md](02-specifications/language/CORE_V2.md) + [BASELINE-V2.md](BASELINE-V2.md) |
+| V2 Finite streams, collections, `Decimal`, `predicate`, `[architecture]` | [02-specifications/language/CORE_V2.md](02-specifications/language/CORE_V2.md) + [BASELINE-V2.md](BASELINE-V2.md) |
 | V3 Standard library `std::*`, `Secret<T>`, mocks, `transaction`, `property` fuzzing | [02-specifications/language/CORE_V3.md](02-specifications/language/CORE_V3.md) + [BASELINE-V3.md](BASELINE-V3.md) |
 | Contracts, errors, effects, dependencies | [02-specifications/CONTRACT_DESIGN.md](02-specifications/CONTRACT_DESIGN.md) |
 | Graph, `sym_` identity, impact, provenance | [02-specifications/SEMANTIC_MODEL.md](02-specifications/SEMANTIC_MODEL.md) |

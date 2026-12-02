@@ -39,7 +39,7 @@ In scope:
 - Clean-environment installation test running both V1 (`version = "1"`) and V2 (`version = "2"`) end-to-end sample workflows.
 
 Out of scope (owner):
-- V3 (`M12`–`M15`, `T301`–`T319`) features (`std::*`, `Secret<T>`, capability I/O, FFI, transactions, property fuzzing).
+- V3 (`M12`–`M15`, `T301`–`T320`) features (`std::*`, `Secret<T>`, capability I/O, FFI, transactions, property fuzzing).
 
 ## Normative requirements
 - Release artifacts require a Linux x86_64 `.tar.gz`, SHA-256 checksums, exact pinned toolchain/lock metadata, license, and release notes (DELIVERY_POLICY, RELEASE_CRITERIA).
@@ -56,7 +56,7 @@ Rejection and failure:
 - [ ] Any `pending` or `rejected` `POST_REVIEW` record blocks release packaging
 
 Completion:
-- [ ] All M08–M11 gates in `DELIVERY_PLAN` and `ACCEPTANCE_MATRIX` (`V2-REGRESSION`, `V2-LOOP`, `V2-DATA`, `V2-PRED`, `V2-ARCH`, `V2-AGENT`, `V2-NATIVE`, `V2-BENCH`) pass
+- [ ] All M08–M11 gates in `DELIVERY_PLAN` and `ACCEPTANCE_MATRIX` (`V2-REGRESSION`, `V2-STREAM`, `V2-DATA`, `V2-PRED`, `V2-ARCH`, `V2-AGENT`, `V2-NATIVE`, `V2-BENCH`) pass
 - [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes
 - [ ] Report written in `.execution/reports/T216.md`
 

@@ -1,5 +1,5 @@
 `.blueprint/04-tasks/T313-agent-protocol-v3-mutations.md`
-# T313: Upgrade Agent Protocol to v3 (`property`, `resource`, `with_mock`, `Secret` rules)
+# T313: Upgrade Agent Protocol to v3 (WIT, actors, schema environments and properties)
 
 | Field | Value |
 |---|---|
@@ -13,75 +13,57 @@
 | Report | `.execution/reports/T313.md` |
 
 ## Objective
-Upgrade `crates/wolio-agent` to support `protocol_version: 3` (`wolio.mutation.v3`)
-with typed AST mutation payloads for `property`, `resource`, `modifies`, `old`,
-`transaction`, `with_mock`, `foreign` declarations (`foreign type`, `foreign operation`),
-and fixed-width integers, enforce `HUMAN_REQUIRED` approval on any `modifies` frame,
-`Secret<T>` sink, `[foreign]`, or `[capabilities]` change, and require
-`wolio verify --fuzz` to pass before `apply` and `finalize`.
+
+Support protocol_version 3 and wolio.mutation.v3 for the complete revised V3
+language, preserving transactional planning, MCTS rollback, approvals, and CAS.
 
 ## Authority
-- Normative: [CORE_V3.md](../02-specifications/language/CORE_V3.md), [LOCAL_PROTOCOL_V1.md](../02-specifications/protocol/LOCAL_PROTOCOL_V1.md), [MUTATION_SCHEMA_V1.md](../02-specifications/protocol/MUTATION_SCHEMA_V1.md), [APPROVAL_MATRIX_V1.md](../02-specifications/protocol/APPROVAL_MATRIX_V1.md), [EXTENSION_BOUNDARIES.md](../02-specifications/EXTENSION_BOUNDARIES.md)
-- Implementation layout: [IMPLEMENTATION_SPECIFICATION_V3.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md) (Section 1 & Section 2: `wolio-agent`)
-- Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `V3-FUZZ` and `AGENT`, M15 row of [DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md), [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
+
+- [CORE_V3.md](../02-specifications/language/CORE_V3.md)
+- [MUTATION_SCHEMA_V1.md](../02-specifications/protocol/MUTATION_SCHEMA_V1.md)
+- [LOCAL_PROTOCOL_V1.md](../02-specifications/protocol/LOCAL_PROTOCOL_V1.md)
+- [APPROVAL_MATRIX_V1.md](../02-specifications/protocol/APPROVAL_MATRIX_V1.md)
+- [IMPLEMENTATION_SPECIFICATION_V3.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md)
+- [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md)
 
 ## Self-contained implementation context
-- **Protocol version negotiation (`crates/wolio-agent`):**
-  - Supports `protocol_version: 1` (`"wolio.mutation.v1"`), `protocol_version: 2` (`"wolio.mutation.v2"`), and `protocol_version: 3` (`"wolio.mutation.v3"`).
-  - Plan hash under v3: `SHA-256(length_prefix("wolio.mutation.v3") || length_prefix(base_snapshot) || length_prefix(canonical_json(params)))`.
-- **New V3 AST payload schemas in `protocol_version: 3`:**
-  1. Declaration kind `"resource"`: `{ "kind": "resource", "name": identifier, "public": boolean }`.
-  2. Declaration kind `"property"`: `{ "kind": "property", "name": identifier, "target_operation": identifier, "parameters": [{ "name", "type" }], "where": expr | null, "lets": [{ "name", "value" }], "body": expr }`.
-  3. Declaration kind `"foreign_type"`: `{ "kind": "foreign_type", "name": identifier, "library": string, "public": boolean }`.
-  4. Declaration kind `"foreign_op"`: `{ "kind": "foreign_op", "name": identifier, "library": string, "parameters": [...], "return_type": type, "requires": expr | null, "ensures": expr | null, "effects": [...], "errors": [...] }`.
-  5. Parameter mode `"resource"`: `{ "name": identifier, "type": type, "mode": "value" | "resource" }` (defaults to `"value"`).
-  6. Operation contract field `"modifies"`: `[identifier, ...]`.
-  7. Expression kind `"old"`: `{ "kind": "old", "expr": expr }`.
-  8. Expression kind `"transaction"`: `{ "kind": "transaction", "handle": identifier, "lets": [{ "name", "value" }], "body": expr }`.
-  9. Expression kind `"with_mock"`: `{ "kind": "with_mock", "handlers": [{ "target": qualified_ident, "parameters": [...], "return_type": type, "lets": [...], "body": expr }], "lets": [...], "body": expr }`.
-- **V3 Approval Tier & Verification Gate rules (`APPROVAL_MATRIX_V1.md` + `V3-TASKS.md`):**
-  - Any mutation that adds, removes, or modifies a `modifies [...]` clause, adds `Secret::Use` or changes a `Secret<T>` parameter/sink, weakens or deletes an existing `property` declaration, or alters `[capabilities]` or `[foreign]` is classified as `HUMAN_REQUIRED`.
-  - Adding a new `property` declaration or strengthening a private implementation inside an existing `transaction` frame without changing contracts/effects is classified as `AUTO` (or `POST_REVIEW` if adding new tests/mocks).
-  - For all `[language] version = "3"` workspaces, `plan`, `apply`, and `finalize` automatically run `wolio verify --fuzz`; any `WOLIO-FUZZ-001` counterexample blocks `apply` and `finalize` and returns the shrunk counterexample in the structured diagnostic repair response.
-  - All `.wolio-log/` request/response/journal files redact any `Secret<T>` test values as `"<REDACTED:Secret>"`.
 
-## Scope
-In scope:
-- `protocol_version: 3` envelope, `"wolio.mutation.v3"` plan hash domain, and V3 AST JSON deserialization/rendering in `wolio-agent`.
-- `HUMAN_REQUIRED` tier enforcement on `modifies`, `Secret<T>` sinks, `property` weakening/deletion, and `[capabilities]`.
-- Mandatory `wolio verify --fuzz` execution during `wolio-agent` `plan`/`apply`/`finalize` for V3 workspaces.
+- Extend existing protocol envelopes with version 3; retain version 1/2 isolation.
+  Hash plans using length-prefixed wolio.mutation.v3, base_snapshot and canonical
+  JSON params. AST payloads and canonical `code: string` parse to the same plan;
+  raw text/regex patches remain forbidden.
+- Resource declarations carry name/public; parameters carry value/resource mode;
+  operation clauses include modifies. Old/transaction nodes carry expression or
+  handle/block. Property nodes carry target, parameters, optional where, TestEnv
+  and body. TestEnv is absent, schema(id) or sandbox(profile).
+- WitImport nodes carry alias/component ID and resource/operation projections.
+  Actor nodes carry name/public/parameters/state_type/clauses/init/message_type/
+  receive bindings/handler. Supervise nodes carry strategy/restart count/window/
+  body; spawn/send/ask carry the corresponding CORE_V3 argument expressions.
+  No foreign_type, foreign_op or with_mock mutation nodes are valid.
+- Typed payload validation must match parser-produced AST exactly, including
+  source spans, nominal refinements, WIT ownership, Reply linearity and fixed widths.
+  Existing wolio-agent dependencies remain parser/semantic/verify/diagnostics.
+- Internal frame, actor, property and WIT binding edits within the envelope are
+  AUTO, nonbreaking exported additions POST_REVIEW. HUMAN_REQUIRED is limited
+  to external grant escalation, external public schema breakage and quota increases.
+  No approval can waive a failed language or evidence check.
+- Run global regression plus adversarial fuzzing on the staged candidate before
+  apply/finalize; run required integration profiles before finalization. Missing
+  required evidence blocks, and failed branches roll back without changing live
+  sources. Record Critic provenance; implementation authors cannot certify their
+  own oracle or erase required verification obligations.
+- Export actor/WIT/refinement graph changes to the snapshot-bound Context Spine;
+  reject stale plans and redact Secret values from logs and counterexamples.
 
-Out of scope (owner):
-- V3 Native LLVM, `wolio fmt`, and `wolio lsp` parity (T314); full W01–W16 benchmark and V3 release (T315).
+## Acceptance and verification
 
-## Normative requirements
-- `protocol_version: 3` requires structured AST objects for all V3 constructs (`property`, `resource`, `modifies`, `old`, `transaction`, `with_mock`) and rejects raw source strings or text diffs (MUTATION_SCHEMA_V1, V3-TASKS).
-- Modifying `modifies` frames, `Secret<T>` sinks, `[capabilities]`, or weakening/removing a `property` requires `HUMAN_REQUIRED` approval (`WOLIO-SCOPE-001` if attempted without valid human approval token) (APPROVAL_MATRIX_V1, V3-TASKS).
-- In V3 projects, `apply` and `finalize` require `wolio verify --fuzz` to pass with zero `WOLIO-FUZZ-001` counterexamples (V3-TASKS).
+- [ ] Both AST and code payloads produce identical semantic plans for every V3 construct.
+- [ ] Version 1/2 reject V3 payloads before staging; legacy C-FFI/mock nodes reject.
+- [ ] Internal changes remain AUTO; each of the three escalation triggers requires a valid bound approval.
+- [ ] Failing fuzz/regression/integration evidence prevents finalization and branches roll back.
+- [ ] Stale snapshot, secret redaction and actor/WIT spine updates are covered.
 
-## Acceptance criteria
-Positive and boundary:
-- [ ] `protocol_version: 3` plans can add `property` declarations, `with_mock` tests, `resource` parameters, `modifies` clauses, `old(...)` postconditions, and `transaction (db) { ... }` bodies
-- [ ] When an AI agent submits a hardcoded implementation in `protocol_version: 3`, `plan`/`apply` rejects it with `WOLIO-FUZZ-001` and returns the shrunk counterexample so the agent can repair the algorithm in the next turn
-- [ ] Backward compatibility for `protocol_version: 1` and `2` envelopes is preserved
-
-Rejection and failure:
-- [ ] Attempting to change `modifies [...]`, add `Secret::Use`, or delete/weaken a `property` without a `HUMAN_REQUIRED` approval token fails with `WOLIO-SCOPE-001`
-- [ ] Sending V3 AST payloads under `protocol_version: 1` or `2` fails schema validation before staging
-
-Completion:
-- [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes
-- [ ] Report written in `.execution/reports/T313.md`
-
-## Verification
-```bash
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-```
-Evidence: `.execution/reports/T313.md` with Agent Protocol v3 mutation, tier escalation, and fuzz-repair loop fixtures.
-
-## Dependencies and open items
-- Depends on: T312; blocks: T314.
-- Open: none.
-
+Run common fmt/clippy/test gates from EXECUTION_CONTRACTS during implementation.
+Store actual results in `.execution/reports/T313.md`. T314 consumes these schemas;
+this task does not reimplement the runtime or imply baseline acceptance.

@@ -14,10 +14,13 @@ length-prefixed encoding in INTERFACE_CONTRACTS. Fields, in order, are domain
 `wolio.symbol.v1`, package identity, module identifier, declaration kind, and
 symbol path. Module and symbol names are exact case-sensitive CORE_V1 identifiers;
 no filesystem path, signature, source bytes or package version enters this hash.
-Kinds are `nominal`, `record`, `enum`, `operation`, `implementation`, and `test`.
-Symbol path is the declared name; an implementation uses its operation name and
-its distinct kind. Fields/variants use their parent node plus field/variant name
-when addressed; local bindings are snapshot-local, not persistent declarations.
+V1 kinds are `nominal`, `record`, `enum`, `operation`, `implementation`, and `test`
+(V2 adds `predicate`; V3 adds `resource`, `wit_import`, `wit_op`, `actor`, and
+`property`). Symbol path is the declared name; an implementation uses its operation
+name and its distinct kind. Nominal refinement constraints (`where ...`) form part of
+the nominal type's normalized semantic definition and Context Spine digest.
+Fields/variants use their parent node plus field/variant name when addressed; local
+bindings and stream lambda parameters are snapshot-local, not persistent declarations.
 
 Package identity is `git:` plus the canonical repository identity when
 `module.path` exists, otherwise `local:` plus the manifest package name. Local
@@ -45,10 +48,13 @@ index. Changes produce new clause identities, retaining old/new links in diffs.
 
 Types are interned semantic nodes, not text aliases. Builtin type applications
 include their arguments in identity; nominal identity uses declaration ID.
-In accordance with [ADR-009](../01-architecture/decisions/ADR-009-unconventional-paradigm-unification.md),
-Wolio eliminates shared-memory concurrency, threads, and async/await across all versions.
-Operations declaring dependencies form a deterministic Directed Acyclic Graph (DAG) for
-compiler-managed dataflow parallelism, with immutable sequential evaluation in V1.
+In accordance with [ADR-009](../01-architecture/decisions/ADR-009-unconventional-paradigm-unification.md)
+and [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md),
+Wolio eliminates shared-memory concurrency, raw threads, mutexes, and `async`/`await`
+across all versions. Pure operations declaring dependencies remain immutable and
+sequential in V1–V2 (with compiler-vectorized `Stream<T>` pipelines in V2), while
+V3 introduces **Process-Isolated Actors & Supervision Trees** communicating strictly
+through sequential bounded mailboxes and immutable typed messages.
 
 ## Determinism and provenance
 
@@ -58,3 +64,12 @@ policy; generated cache files are excluded. Hash algorithm is SHA-256.
 Change provenance stores intent, actor, base/result hashes, approved diff,
 affected IDs, and evidence references. Value provenance is an extension,
 distinct from change provenance. Human intent is not treated as a proven fact.
+
+## V3 graph extensions
+
+WIT member symbol paths are Alias::Member within their containing module; nested
+resources use kind resource. Actor init/handler bodies belong to their actor ID.
+Track typed `sends_to`, `supervises`, `imports_component` and `uses_schema` edges
+alongside ordinary calls/imports. Message cycles are legal; call/import cycles
+remain rejected. Public compatibility includes message/state/refinement/WIT
+schemas. Supervision scheduling is runtime evidence, not static DAG execution.

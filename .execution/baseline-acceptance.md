@@ -2,17 +2,11 @@
 
 Revision 1.5, 2026-11-14: **READY FOR OWNER REVIEW — NOT YET FROZEN**.
 
-Revision 1.5 addresses industrial vibe-coding and systems architecture critiques:
-forward-reserves all systems keywords in V1 (23 keywords), enables canonical Wolio
-source payloads in the Agent Protocol to eliminate the JSON-AST paradox, introduces
-early scalar boundary/property fuzzing (`wolio verify --fuzz`), rescopes V1 M06 to
-a 10-task contract benchmark (200 runs), consolidates crates to 14 by unifying
-`crates/wolio-semantic`, pins native codegen to verified textual LLVM IR (`.ll`) +
-`clang`, standardizes conformance fixture headers, completes V2 systems capabilities
-(turbofish, checked bitwise, exact decimal with rounding, 960-run benchmark), completes
-V3 systems capabilities (capability-gated C FFI, fixed-width integers UInt8..UInt32/Int8..Int32,
-linear resource acquisition deadlock resolution, and tasks T316–T319), and eliminates
-task dual-source hazards.
+The pending revision now includes ADR-010 Sessions 1–3: autonomy protocols,
+nominal refinements, optional fuzz-only contracts, finite streams, WASI/WIT and
+actor supervision (T320). See reports/PREP-0005.md for the documentation amendment
+and its checks. Sessions 4/5 and owner review remain pending; this edit does not
+record a freeze, acceptance decision or implementation evidence.
 
 Acceptance record to complete after owner review:
 

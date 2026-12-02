@@ -13,7 +13,7 @@
 | Report | `.execution/reports/T301.md` |
 
 ## Objective
-Audit every compiler, bounded-loop verifier, collection, `Decimal`, `predicate`,
+Audit every compiler, Functional Stream verifier, collection, `Decimal`, `predicate`,
 `[architecture]`, Agent Protocol v2, formatter, LSP, and native LLVM parity
 defect discovered during V2 (`M09`–`M11`, including the `T215` 24-task
 algorithmic benchmark), encode each defect as a permanent reproducible
@@ -34,22 +34,22 @@ before any V3 feature work begins.
 - **Bug report record layout:**
   - `.execution/reports/BUG-nnnn.md` recording: defect ID, originating V2 task or benchmark trial (`T204`–`T216`), affected crate(s), root-cause analysis, reproduction fixture path, fix summary, and verification status (`RESOLVED`).
 - **Differential parity requirement:**
-  - Every `BUG-nnnn` fixture that reaches runtime execution must produce identical stdout, exit code, arithmetic fault (`WOLIO-RUNTIME-001`), and contract/loop violation code (`WOLIO-CONTRACT-002`..`006`) in both `wolio run` (interpreter) and `wolio build` (native LLVM binary).
+  - Every `BUG-nnnn` fixture that reaches runtime execution must produce identical stdout, exit code, arithmetic fault (`WOLIO-RUNTIME-001`), and contract violation code (`WOLIO-CONTRACT-002`..`004`) in both `wolio run` (interpreter) and `wolio build` (native LLVM binary).
 
 ## Scope
 In scope:
 - Complete triage of all V2 execution reports (`.execution/reports/T201.md`..`T216.md`), blocker logs, and `T215` V2 benchmark transcripts.
 - Authoring `.execution/reports/BUG-nnnn.md` records and `tests/conformance/regressions/BUG-nnnn/` failing-then-passing conformance fixtures.
-- Fixing all cataloged V2 defects across `crates/wolio-*` without weakening any V1 or V2 contract, loop guard, `[architecture]` rule, or analyzer check.
+- Fixing all cataloged V2 defects across `crates/wolio-*` without weakening any V1 or V2 contract, stream verifier, `[architecture]` rule, or analyzer check.
 
 Out of scope (owner):
 - Copy-on-Write (CoW) reference-counting optimization for `List<T>` and `Map<K, V>` (T302).
 - `[language] version = "3"` manifest gating and large-workspace LSP profiling (T303).
-- Any V3 `std::*`, `Secret<T>`, capability I/O, `resource`/`transaction`, FFI, or `property` fuzzing features (T304–T319).
+- Any V3 `std::*`, `Secret<T>`, capability I/O, `resource`/`transaction`, WASI FFI, Actor concurrency, or `property` fuzzing features (T304–T320).
 
 ## Normative requirements
 - `M12` is a mandatory stabilization gate before `M13`: no V3 standard library or language construct may be implemented until all open V2 P0/P1 defects are reproduced in `tests/conformance/regressions/BUG-nnnn/` and fixed (BASELINE-V3, DELIVERY_POLICY, EXTENSION_BOUNDARIES).
-- Every bug fix must preserve 100% of existing V1 (`FRONT`..`TOOL`) and V2 (`V2-REGRESSION`, `V2-LOOP`, `V2-DATA`, `V2-PRED`, `V2-ARCH`, `V2-AGENT`, `V2-NATIVE`) conformance suites (DELIVERY_POLICY, ACCEPTANCE_MATRIX).
+- Every bug fix must preserve 100% of existing V1 (`FRONT`..`TOOL`) and V2 (`V2-REGRESSION`, `V2-STREAM`, `V2-DATA`, `V2-PRED`, `V2-ARCH`, `V2-AGENT`, `V2-NATIVE`) conformance suites (DELIVERY_POLICY, ACCEPTANCE_MATRIX).
 - Interpreter (`wolio-runtime`) and native LLVM (`wolio-codegen`) backends must agree 100% across all `BUG-*` fixtures (DELIVERY_POLICY).
 
 ## Acceptance criteria
@@ -61,7 +61,7 @@ Positive and boundary:
 Rejection and failure:
 - [ ] Zero open P0 or P1 defects from V1 or V2 remain unresolved
 - [ ] Regression runner rejects any `BUG-nnnn` fixture missing `expected.json` or deterministic assertions
-- [ ] No V1 or V2 contract guard, loop verifier rule, or anti-workaround analyzer check (`WOLIO-ANALYZER-001`..`005`) is weakened
+- [ ] No V1 or V2 contract guard, stream verifier rule, or anti-workaround analyzer check (`WOLIO-ANALYZER-001`..`005`) is weakened
 
 Completion:
 - [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes

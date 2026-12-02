@@ -43,7 +43,7 @@ for `format(template: String, args...) -> String`, completing M09.
 In scope:
 - Compile-time template parsing, placeholder counting, and scalar argument type checking in `wolio-types`.
 - Pure runtime evaluation of `format(...)` in `wolio-runtime` and contract predicates (`wolio-contracts`).
-- Completing all M09 (`V2-LOOP` and `V2-DATA`) conformance suites.
+- Completing all M09 (`V2-STREAM` and `V2-DATA`) conformance suites.
 
 Out of scope (owner):
 - `WOLIO-ANALYZER-004` constant-folding over `format(...)` (T212); LLVM native lowering of `format(...)` (T213); V3 `Secret<T>` rejection (`WOLIO-SECURITY-001`, T306).
@@ -65,7 +65,7 @@ Rejection and failure:
 - [ ] Passing a raw nominal type (`format("{}", user_id)` instead of `user_id.value`), record, enum, `Bytes`, `List`, or `Map` fails with `WOLIO-TYPE-001`
 
 Completion:
-- [ ] All M09 `DELIVERY_PLAN` and `ACCEPTANCE_MATRIX` (`V2-LOOP` and `V2-DATA`) gates pass
+- [ ] All M09 `DELIVERY_PLAN` and `ACCEPTANCE_MATRIX` (`V2-STREAM` and `V2-DATA`) gates pass
 - [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes
 - [ ] Report written in `.execution/reports/T208.md`
 

@@ -16,10 +16,13 @@
 Extend `crates/wolio-agent` to support `protocol_version: 2` (`wolio.mutation.v2`),
 adding multi-module plan operations (`create_module`, `delete_module`,
 `add_import`, `remove_import`) and typed AST payloads for all `CORE_V2`
-constructs while preserving backward-compatible `protocol_version: 1` handling.
+constructs (`Stream` combinators, `fn` lambdas, `NonEmptyList`, `predicate`,
+`List`/`Map`/`Set`/`Decimal`/`UInt`/`Bytes`/`format`) while preserving
+backward-compatible `protocol_version: 1` handling and `ADR-010` risk tiers.
 
 ## Authority
 - Normative: [CORE_V2.md](../02-specifications/language/CORE_V2.md) (Section 6: V2 agent mutations), [LOCAL_PROTOCOL_V1.md](../02-specifications/protocol/LOCAL_PROTOCOL_V1.md), [MUTATION_SCHEMA_V1.md](../02-specifications/protocol/MUTATION_SCHEMA_V1.md), [APPROVAL_MATRIX_V1.md](../02-specifications/protocol/APPROVAL_MATRIX_V1.md)
+- Decision: [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md)
 - Implementation layout: [IMPLEMENTATION_SPECIFICATION_V2.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md)
 - Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `V2-AGENT`, [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
 
@@ -36,37 +39,39 @@ constructs while preserving backward-compatible `protocol_version: 1` handling.
   4. `remove_import`: `target: "mod_<module_name>"`, `expected_old_hash: "<sha256>"`, `payload: { "module": identifier, "import": identifier }`.
 - **New V2 AST payload objects in `protocol_version: 2`:**
   - Declaration kind `"predicate"`: `{ "kind": "predicate", "name": identifier, "public": boolean, "parameters": [{ "name", "type" }], "body": expr }`.
-  - Expression kind `"for"`: `{ "kind": "for", "item": identifier, "source": iter_source, "acc": identifier, "acc_type": type, "init": expr, "bound": expr, "invariant": expr, "lets": [{ "name", "value" }], "body": expr }` where `iter_source` is `{ "kind": "collection", "value": expr }` or `{ "kind": "range", "start": expr, "end": expr }`.
+  - Expression kind `"lambda"`: `{ "kind": "lambda", "parameters": [{ "name", "type?" }], "return_type"?: type, "body": expr }`.
+  - Expression kind `"method_call"`: `{ "kind": "method_call", "receiver": expr, "method": identifier, "turbofish"?: [type, ...], "args": [expr, ...] }`.
   - Expression kind `"format"`: `{ "kind": "format", "template": string, "args": [expr, ...] }`.
 - **Approval tier assignment (`APPROVAL_MATRIX_V1.md` + `CORE_V2.md`):**
-  - `create_module` (with private declarations only) and `add_import` / `remove_import` that satisfy `[architecture]` policy: `POST_REVIEW`.
-  - `delete_module`, creating/deleting a module with `pub` declarations, or any `predicate` change affecting a `pub` contract or non-identical predicate: `HUMAN_REQUIRED`.
+  - `create_module` with private declarations and `add_import`/`remove_import` satisfying `[architecture]` and `[capabilities]`: `AUTO`.
+  - Non-breaking `create_module` with additive `pub` exports or permitted public module reorganization: `POST_REVIEW`.
+  - `delete_module` removing `pub` declarations, breaking `pub` schema/predicate changes, external capability or quota escalations: `HUMAN_REQUIRED`.
   - Any `add_import` violating `[architecture]` fails verification with `WOLIO-ARCH-001` and cannot be applied regardless of tier.
 
 ## Scope
 In scope:
-- `protocol_version: 2` envelope, `"wolio.mutation.v2"` canonical plan hashing, and V2 AST JSON deserialization/rendering in `wolio-agent`.
-- `create_module`, `delete_module`, `add_import`, and `remove_import` staging, CAS journal recovery (including newly created/deleted module files), and tier classification.
+- `protocol_version: 2` envelope, `"wolio.mutation.v2"` canonical plan hashing, and V2 AST JSON deserialization/rendering (plus canonical `code: string` parsing) in `wolio-agent`.
+- `create_module`, `delete_module`, `add_import`, and `remove_import` staging, CAS journal recovery (including newly created/deleted module files), Context Spine updates, and tier classification.
 - Maintaining 100% compatibility for `protocol_version: 1` requests.
 
 Out of scope (owner):
-- V2 anti-workaround analyzer checks on loops and constant folding (T212).
+- V2 anti-workaround analyzer checks on predicates and constant folding (T212).
 
 ## Normative requirements
-- `protocol_version: 2` adds `create_module`, `delete_module`, `add_import`, and `remove_import`, and encodes `for`, `predicate`, `format`, and V2 types either as structured AST objects or as canonical Wolio code snippet strings (`code: string`) parsed server-side into verified AST diffs—never arbitrary unstructured file patches or regex edits (CORE_V2, MUTATION_SCHEMA_V1).
+- `protocol_version: 2` adds `create_module`, `delete_module`, `add_import`, and `remove_import`, and encodes `Stream` combinators, `fn` lambdas, `predicate`, `format`, and V2 types either as structured AST objects or as canonical Wolio code snippet strings (`code: string`) parsed server-side into verified AST diffs—never arbitrary unstructured file patches or regex edits (CORE_V2, MUTATION_SCHEMA_V1).
 - Scope validation checks `scope.paths` and `scope.symbols` before and after staging; path traversal (`..`), paths outside `src/`/`tests/`, and symlink escapes fail with `WOLIO-SCOPE-001` (LOCAL_PROTOCOL_V1).
 - Crash recovery journal in `.wolio-log/` atomically rolls back or completes file creation/deletion for `create_module` and `delete_module` (LOCAL_PROTOCOL_V1).
 
 ## Acceptance criteria
 Positive and boundary:
-- [ ] `protocol_version: 2` plans can create a new module, add an allowed import, declare a `predicate` and bounded `for` loop operation, verify, apply, and finalize
-- [ ] `create_module` with private symbols and allowed `add_import` classify as `POST_REVIEW`; public module exports or `delete_module` classify as `HUMAN_REQUIRED`
+- [ ] `protocol_version: 2` plans can create a new module, add an allowed import, declare a `predicate` and `Stream` pipeline operation, verify, apply, and finalize
+- [ ] Private `create_module` and allowed `add_import` classify as `AUTO`; additive public exports classify as `POST_REVIEW`; breaking external public deletions or capability/quota increases classify as `HUMAN_REQUIRED`
 - [ ] Crash recovery during `create_module` / `delete_module` restores the workspace cleanly without orphaned files
 
 Rejection and failure:
 - [ ] `add_import` violating `wolio.toml` `[architecture]` fails plan verification with `WOLIO-ARCH-001`
 - [ ] `create_module` outside `scope.paths` or with `..` path traversal fails with `WOLIO-SCOPE-001`
-- [ ] Sending V2 operations (`create_module`, `for` AST) under `protocol_version: 1` fails schema validation before staging
+- [ ] Sending V2 operations (`create_module`, `lambda` / `method_call` AST) under `protocol_version: 1` fails schema validation before staging
 
 Completion:
 - [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes
@@ -83,4 +88,3 @@ Evidence: `.execution/reports/T211.md` with `V2-AGENT` multi-module mutation, ti
 ## Dependencies and open items
 - Depends on: T210; blocks: T212.
 - Open: none.
-

@@ -15,8 +15,9 @@
 ## Objective
 Update the canonical source formatter (`wolio fmt`) and Language Server Protocol
 server (`wolio lsp`) to support all `CORE_V2` declarations, expressions, and
-types with comment preservation, `sym_` ID invariance, and incremental editor
-navigation.
+types—including Functional Stream Combinators, pure `fn` lambdas, `NonEmptyList<T>`,
+and `predicate` declarations—with comment preservation, `sym_` ID invariance, and
+incremental editor navigation.
 
 ## Authority
 - Normative: [DELIVERY_POLICY.md](../03-implementation/DELIVERY_POLICY.md) (Section 4: Formatter and LSP), [CORE_V2.md](../02-specifications/language/CORE_V2.md), [INTERFACE_CONTRACTS.md](../02-specifications/INTERFACE_CONTRACTS.md)
@@ -31,26 +32,23 @@ navigation.
         lo >= 0 && lo <= hi
     }
     ```
-  - Bounded `for` expression (4-space indentation, LF line endings, `bound` then `invariant` on dedicated lines):
+  - Functional `Stream` combinator pipelines and pure `fn` lambdas (4-space indentation, LF line endings):
     ```wol
-    let total = for (item in items with acc: Int = 0) {
-        bound List::len(items) <= 1000;
-        invariant acc >= 0;
-        let next = acc + item;
-        next
-    };
+    let total = Stream::from_list(items)
+        .filter(fn(item) => item >= 0)
+        .fold(0, fn(acc, item) => acc + item);
     ```
-  - Preserve `//` comments attached to `predicate`, `bound`, `invariant`, and loop body statements; verify that formatting preserves every `sym_` declaration ID (including `kind = "predicate"`) and normalized contract/loop clause hash.
-  - Format turbofish constructor calls canonically without spaces inside `::<...>` (e.g. `List::empty::<Int>()`, `Map::empty::<String, Int>()`).
+  - Preserve `//` comments attached to `predicate`, stream combinator chains, and lambda bodies; verify that formatting preserves every `sym_` declaration ID (including `kind = "predicate"`) and normalized refinement/contract clause hash.
+  - Format turbofish constructor calls canonically without spaces inside `::<...>` (e.g., `List::empty::<Int>()`, `Map::empty::<String, Int>()`, `Set::empty::<Int>()`).
 - **LSP V2 capabilities (`crates/wolio-lsp`):**
-  - Diagnostics: publish real-time `WOLIO-CONTRACT-005`/`006` static checks, `WOLIO-ARCH-001` import diagnostics, and V2 analyzer diagnostics on unsaved in-memory document overlays.
-  - Hover: display `predicate` signatures, `List<T>` / `Map<K, V>` / `Decimal` / `UInt` / `Bytes` inferred types, bitwise functions, and loop `item`/`acc` binding types.
-  - Go-to-definition & Find-references: resolve `predicate` calls inside `requires`, `ensures`, `bound`, `invariant`, and other `predicate`s, as well as local references to loop `item` and `acc`.
-  - Workspace rename (`textDocument/rename`): safely rename `predicate` declarations (updating all callers across modules and contracts) and loop `item`/`acc` variables with document version checking.
+  - Diagnostics: publish real-time `WOLIO-ARCH-001` import diagnostics and V2 analyzer diagnostics on unsaved in-memory document overlays.
+  - Hover: display `predicate` signatures, `Stream<T>` / `NonEmptyList<T>` / `Page<T>` / `Pair<A, B>` / `List<T>` / `Map<K, V>` / `Set<T>` / `Decimal` / `UInt` / `Bytes` inferred types, bitwise functions, and lambda parameter types.
+  - Go-to-definition & Find-references: resolve `predicate` calls inside nominal refinement `where` clauses, `Stream` combinators, optional `requires`/`ensures`, and other `predicate`s, as well as local references to lambda parameters.
+  - Workspace rename (`textDocument/rename`): safely rename `predicate` declarations (updating all callers across modules, refinements, and streams) and lambda parameters with document version checking.
 
 ## Scope
 In scope:
-- Canonical formatting of `predicate`, `for..in..with..bound..invariant`, `start..end`, `format(...)`, and V2 type applications in `wolio-format`.
+- Canonical formatting of `predicate`, `Stream` combinator pipelines, `fn(...)` lambdas, `NonEmptyList`, `format(...)`, and V2 type applications in `wolio-format`.
 - Hover, go-to-definition, find-references, diagnostics, and version-checked rename for V2 constructs in `wolio-lsp`.
 
 Out of scope (owner):
@@ -63,8 +61,8 @@ Out of scope (owner):
 ## Acceptance criteria
 Positive and boundary:
 - [ ] `wolio fmt` formats all `CORE_V2` fixtures canonically, preserves `//` comments, passes `wolio fmt --check` on the second run, and preserves all `sym_` IDs
-- [ ] `wolio lsp` returns accurate hover types, definitions, and references for `predicate` symbols, loop `item`/`acc` bindings, and `List`/`Map`/`Decimal` expressions
-- [ ] Workspace rename of a `pub predicate` updates all module imports and `requires`/`ensures`/`bound`/`invariant` call sites atomically
+- [ ] `wolio lsp` returns accurate hover types, definitions, and references for `predicate` symbols, `Stream` combinators, lambda bindings, and `List`/`NonEmptyList`/`Map`/`Set`/`Decimal` expressions
+- [ ] Workspace rename of a `pub predicate` updates all module imports, nominal `where` refinements, and stream/contract call sites atomically
 
 Rejection and failure:
 - [ ] `wolio fmt --check` exits non-zero (`1`) on unformatted V2 source without modifying files on disk
@@ -85,4 +83,3 @@ Evidence: `.execution/reports/T214.md` with V2 formatter idempotence and LSP pro
 ## Dependencies and open items
 - Depends on: T213; blocks: T215.
 - Open: none.
-

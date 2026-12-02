@@ -23,13 +23,13 @@ Execute checked `CORE_V1` programs from the manifest entrypoint with checked
 
 ## Self-contained implementation context
 - **Crate:** `crates/wolio-runtime` (depends on `wolio-ast`, `wolio-semantic`, `wolio-diagnostics`; never depends on LLVM or `wolio-codegen`).
-- **M02 vs M03 clause staging rule (`ADR-008`, `CORE_V1.md`):**
-  - Declarative `effects [...]`, `dependencies [...]`, `errors [...]`, and `intent "..."` clauses are parsed and **permitted** in M02 programs (so operations calling `console::print` can declare `effects [Console::Write]; dependencies [console::print];`), while static verification of those sets is reported `not_run` until `T031`.
-  - Any operation containing `requires` or `ensures` predicate clauses fails `wolio run` at M02 with `WOLIO-FEATURE-001` (exit `1`) until `T030` implements runtime predicate guards.
+- **M02 vs M03 clause staging rule (`ADR-008`, `ADR-010`, `CORE_V1.md`):**
+  - First-Class Nominal Refinement Types (`PositiveInt`, `NonNegativeInt`, `NonEmptyString`, `SanitizedString`, `type Name = Base where ...;`, and `R::try_from`) plus declarative `effects [...]`, `dependencies [...]`, `errors [...]`, and `intent "..."` clauses are parsed, type-checked, and **permitted** in M02 programs (`R::try_from` executes its refinement predicate deterministically at runtime; static set verification of `effects`/`dependencies`/`errors` is reported `not_run` until `T031`).
+  - Optional requires/ensures remain not_run in ordinary execution; T030 adds well-formedness and fuzz-only evaluation.
 - **`wolio run --json` envelope:** Includes `"output": "<captured_console_stdout>"` and `"result": { "value": 42 }` (or `"value": null` for `Unit`).
 
 ## Scope
-In scope: sequential evaluation of typed semantic expressions, checked `Int` arithmetic, immutable values, `console::print`, entrypoint selection, `run` human/JSON output and exit status, and `WOLIO-FEATURE-001` rejection of `requires`/`ensures` clauses at M02.
+In scope: sequential evaluation of typed semantic expressions, checked `Int` arithmetic, immutable values, `console::print`, entrypoint selection, `run` human/JSON output and exit status, and not_run evidence for optional clauses.
 
 Out of scope (owner):
 - Contract predicate evaluation and guards (T030); static `errors`/`effects`/`dependencies` set checks (T031); `test` (T032); native execution and `build` (T050–T053).
@@ -44,7 +44,7 @@ Out of scope (owner):
 - `console::print(String) -> Unit` is the sole host adapter; no clock, randomness, environment, or network (CORE_V1, DELIVERY_POLICY).
 - Entry `main() -> Unit` or `main() -> Int` is selected by `[entrypoint]`, must be public; libraries may omit it, but `run` requires it (CORE_V1, INTERFACE_CONTRACTS).
 - Human `run` prints console output then the `Int` result and newline; JSON adds `output` and `result.value` (integer, or `null` for `Unit`); exit status follows `EVIDENCE_MODEL` (`0` on normal return, `1` on fault/rejection, `2` on missing entrypoint/config), never the returned `Int` (INTERFACE_CONTRACTS).
-- Operations with `requires` or `ensures` clauses produce `WOLIO-FEATURE-001` at M02 instead of executing unchecked (CORE_V1, ADR-008).
+- Optional clauses do not execute in run; nominal refinement checks remain active (CORE_V1, ADR-010).
 
 ## Acceptance criteria
 Positive and boundary:
@@ -56,7 +56,7 @@ Positive and boundary:
 Rejection and failure:
 - [ ] Overflow, divide by zero, and `MIN / -1` fault with `WOLIO-RUNTIME-001`
 - [ ] Missing or non-public entrypoint fails explicitly
-- [ ] Programs containing `requires` or `ensures` fail `wolio run` at M02 with `WOLIO-FEATURE-001`
+- [ ] Programs containing optional clauses run with refinement checks; optional-clause evidence remains not_run
 
 Completion:
 - [ ] All M02 DELIVERY_PLAN checks pass: pure examples execute, bad types/cycles rejected, cache deletion reproduces the graph, boundary arithmetic faults

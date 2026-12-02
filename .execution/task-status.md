@@ -5,7 +5,8 @@
 | PREP-0001 blueprint revision 1.1 | DONE | reports/PREP-0001.md; documentation only |
 | PREP-0002 coverage and OpenCode preparation | DONE | reports/PREP-0002.md; runtime discovery requires restart |
 | PREP-0003 revision 1.4 cleanup and V1/V2/V3 alignment | DONE | reports/PREP-0003.md; documentation only |
-| T001 | BLOCKED | owner acceptance of the revision 1.4 baseline |
+| PREP-0005 ADR-010 Session 3 language amendment | DONE | reports/PREP-0005.md; documentation checks only |
+| T001 | BLOCKED | owner acceptance of the amended revision 1.5 baseline |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |
 | T004 | PLANNED | T003 |
@@ -64,10 +65,15 @@
 | T309 | PLANNED | T308 |
 | T310 | PLANNED | T309 |
 | T311 | PLANNED | T310 |
-| T312 | PLANNED | T311 |
+| T312 | PLANNED | T320 (M14 completion) |
 | T313 | PLANNED | T312 |
 | T314 | PLANNED | T313 |
 | T315 | PLANNED | T314 |
+| T316 | PLANNED | T311 |
+| T317 | PLANNED | T316 |
+| T318 | PLANNED | T317 |
+| T319 | PLANNED | T318 |
+| T320 | PLANNED | T319 |
 
-Each allocated V1 (`T001`–`T074`), V2 (`T201`–`T216`), and V3 (`T301`–`T315`)
+Each allocated V1 (`T001`–`T074`), V2 (`T201`–`T216`), and V3 (`T301`–`T320`)
 task ID has one row mirroring `.blueprint/04-tasks/task-index.md`.

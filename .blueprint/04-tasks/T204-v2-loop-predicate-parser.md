@@ -1,5 +1,5 @@
 `.blueprint/04-tasks/T204-v2-loop-predicate-parser.md`
-# T204: Parse `CORE_V2` bounded `for` loops, range expressions and `predicate` declarations
+# T204: Parse `CORE_V2` Functional Stream Combinators, pure `fn` lambdas, `NonEmptyList`, and `predicate` declarations
 
 | Field | Value |
 |---|---|
@@ -7,26 +7,29 @@
 | Priority | `P0` |
 | Depends on | T203 |
 | Blocks | T205, T206, T209 |
-| Acceptance families | V2-LOOP (syntax cases) |
+| Acceptance families | V2-STREAM (syntax cases) |
 | Bounded areas | `crates/wolio-lexer`, `crates/wolio-ast`, `crates/wolio-parser` |
 | Execution status | `.execution/task-status.md` (sole source) |
 | Report | `.execution/reports/T204.md` |
 
 ## Objective
 Extend the lexer, AST, and parser to support all `CORE_V2.md` syntax extensions—
-total bounded `for (item in source with acc: Type = init) { bound ...; invariant ...; ... }`
-loops, `start..end` range expressions, `predicate` declarations, and `format(...)`
-expressions—while rejecting them with `WOLIO-FEATURE-001` when `[language] version = "1"`.
+`predicate` declarations, inline pure `fn` lambda expressions, fluent postfix
+`Stream<T>` combinator chains, turbofish generic calls (`path::<TArgs>(...)`),
+`NonEmptyList<T>`, `Page<T>`, `Pair<A, B>`, and `format(...)`—while rejecting V2
+constructs with `WOLIO-FEATURE-001` when `[language] version = "1"` and rejecting
+obsolete pre-ADR-010 `bound`/`invariant` loop syntax with `WOLIO-SYNTAX-001`.
 
 ## Authority
 - Normative: [CORE_V2.md](../02-specifications/language/CORE_V2.md) (Section 2: Grammar extensions over CORE_V1), [CORE_V1.md](../02-specifications/language/CORE_V1.md), [INTERFACE_CONTRACTS.md](../02-specifications/INTERFACE_CONTRACTS.md)
+- Decision: [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md) (Pillar 4)
 - Implementation layout: [IMPLEMENTATION_SPECIFICATION_V2.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md)
-- Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `V2-LOOP`, [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
+- Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `V2-STREAM`, [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
 
 ## Self-contained implementation context
-- **Lexer addition (`crates/wolio-lexer`):**
-  - Add `TokenKind::DotDot` (`..`) for range expressions (`start..end`). Single `.` remains `TokenKind::Dot` (field access).
-  - V2 keywords (`for`, `in`, `with`, `bound`, `invariant`, `predicate`, `List`, `Map`, `Decimal`, `UInt`, `Bytes`, `format`) and all 23 V1+V2+V3 reserved keywords (including `with_mock`, `where`, `fn`, `foreign`) are already tokenized by `T002`.
+- **Lexer promotion (`crates/wolio-lexer`):**
+  - V2 tokens promoted from Set 3 to active V2 terminals: `stream`, `Stream`, `NonEmptyList`, `Page`, `Pair`, `predicate`, `List`, `Map`, `Set`, `Decimal`, `UInt`, `Bytes`, `format`, `fn` (already tokenized by `T002`).
+  - V3 forward-reserved keywords (`secret`, `Secret`, `resource`, `transaction`, `modifies`, `old`, `property`, `std`, `actor`, `receive`, `spawn`, `send`, `ask`, `supervise`, `wit`, `wasi`, `schema`, `sandbox`, `with`, `foreign`, `with_mock`) remain reserved and fail with `WOLIO-SYNTAX-001` if used as identifiers in V2.
 - **AST additions (`crates/wolio-ast`):**
   ```rust
   pub struct PredicateDecl {
@@ -38,69 +41,65 @@ expressions—while rejecting them with `WOLIO-FEATURE-001` when `[language] ver
       pub body: Expr,
   }
 
-  pub enum IterSource {
-      Collection(Box<Expr>),
-      Range { start: Box<Expr>, end: Box<Expr>, span: Span },
+  pub struct LambdaParam {
+      pub span: Span,
+      pub name: Spanned<String>,
+      pub ty: Option<TypeAst>,
   }
 
-  pub struct ForExpr {
+  pub struct LambdaExpr {
       pub span: Span,
-      pub item_binding: Spanned<String>,
-      pub source: IterSource,
-      pub acc_binding: Spanned<String>,
-      pub acc_type: TypeAst,
-      pub acc_init: Box<Expr>,
-      pub bound_expr: Box<Expr>,
-      pub invariant_expr: Box<Expr>,
-      pub lets: Vec<LetStmt>,
+      pub params: Vec<LambdaParam>,
+      pub return_type: Option<TypeAst>,
       pub body: Box<Expr>,
   }
 
-  // Expr::Call extended to support turbofish type arguments:
-  // pub struct CallExpr {
-  //     pub callee: Box<Expr>,
-  //     pub turbofish: Option<Vec<TypeAst>>,
-  //     pub args: Vec<Expr>,
-  //     pub span: Span,
-  // }
+  pub struct MethodCallExpr {
+      pub span: Span,
+      pub receiver: Box<Expr>,
+      pub method: Spanned<String>,
+      pub turbofish: Option<Vec<TypeAst>>,
+      pub args: Vec<Expr>,
+  }
   ```
 - **Grammar rules (`CORE_V2.md`):**
   - `predicate = "predicate", ident, "(", [ fields ], ")", "->", "Bool", "{", expr, "}" ;`
-  - `for_expr = "for", "(", ident, "in", iter_source, "with", ident, ":", type, "=", expr, ")", "{", "bound", expr, ";", "invariant", expr, ";", { "let", ident, "=", expr, ";" }, expr, "}" ;`
-  - `iter_source = expr | expr, "..", expr ;`
-  - `call_expr = path, [ "::", "<", type_args, ">" ], "(", [ args ], ")" ;`
-  - Omitting `bound expr;` or `invariant expr;`, or placing them in reverse order, fails parsing with `WOLIO-SYNTAX-001`.
-  - Generic call expressions MUST use turbofish `path::<TArgs>(...)` when explicit type arguments are passed (e.g. `List::empty::<Int>()`), eliminating Pratt parser ambiguity with the `<` comparison operator.
-  - Using `predicate`, `for`, `..`, `format(...)`, or V2 type names (`UInt`, `Decimal`, `Bytes`, `List`, `Map`) under `LanguageVersion::V1` emits `WOLIO-FEATURE-001`. Still-reserved V3 keywords (`secret`, `Secret`, `resource`, `transaction`, `modifies`, `old`, `property`, `std`, `with_mock`, `where`, `fn`, `foreign`) continue to fail with `WOLIO-SYNTAX-001` if used as identifiers in V2.
+  - `unary = [ "!" | "-" ], primary, { postfix } ;`
+  - `postfix = ".", ident, [ [ "::", "<", type_args, ">" ], "(", [ args ], ")" ] ;`
+  - `lambda_expr = "fn", "(", [ lambda_params ], ")", [ "->", type ], ( block | "=>", expr ) ;`
+  - `call_expr = name, [ "::", "<", type_args, ">" ], "(", [ args ], ")" ;`
+  - Legacy `for (...) { bound ...; invariant ...; ... }` loop syntax is removed and rejected with `WOLIO-SYNTAX-001`.
+  - Generic call expressions MUST use turbofish `path::<TArgs>(...)` when explicit type arguments are passed (e.g., `List::empty::<Int>()`), eliminating Pratt parser ambiguity with the `<` comparison operator.
+  - Using `predicate`, `fn`, `Stream`, `NonEmptyList`, `format(...)`, or V2 type names under `LanguageVersion::V1` emits `WOLIO-FEATURE-001`.
 
 ## Scope
 In scope:
-- `..` range token in `wolio-lexer`.
-- Spanned AST nodes for `PredicateDecl`, `ForExpr`, `IterSource`, and `format(...)`, plus turbofish type argument vectors in `CallExpr` in `wolio-ast`.
-- Recursive-descent/Pratt parsing of `predicate`, `for_expr`, `iter_source`, turbofish constructor calls (`List::empty::<T>()`, `Map::empty::<K, V>()`), and V2 builtin type applications in `wolio-parser`.
+- Spanned AST nodes for `PredicateDecl`, `LambdaExpr`, `MethodCallExpr` (stream combinators), `Expr::Format`, and turbofish type argument vectors in `CallExpr` in `wolio-ast`.
+- Recursive-descent/Pratt parsing of `predicate`, `fn(...)` lambdas, postfix `Stream` combinators, turbofish constructor calls (`List::empty::<T>()`, `Map::empty::<K, V>()`, `Set::empty::<T>()`, `Stream::empty::<T>()`), and V2 builtin type applications in `wolio-parser`.
 - Version-gate checks emitting `WOLIO-FEATURE-001` when V2 syntax is parsed under `[language] version = "1"`.
 
 Out of scope (owner):
-- Type checking and runtime evaluation of `UInt`/`Bytes`/`Decimal` (T205), `for` loops (T206), `List`/`Map` (T207), `format` (T208), and `predicate` declarations (T209).
+- Type checking and runtime evaluation of `UInt`/`Bytes`/`Decimal` (T205), `Stream` combinators (T206), `List`/`NonEmptyList`/`Map`/`Set` (T207), `format` (T208), and `predicate` declarations (T209).
 
 ## Normative requirements
-- `for_expr` requires both `bound <expr>;` and `invariant <expr>;` in that exact order at the top of the loop block; omitting either or adding `break`/`continue`/`while` fails with `WOLIO-SYNTAX-001` (CORE_V2).
+- `lambda_expr` accepts either shorthand `fn(x) => expr` or explicit `fn(x: T) -> U { ... }`, capturing outer bindings strictly by value (CORE_V2).
+- Postfix `.method(...)` chaining parses cleanly without breaking unary `-x.value` precedence (`-(x.value)`), and is type-restricted in `T206` solely to `Stream<T>` combinators (CORE_V2).
 - `predicate` declaration header requires explicit `-> Bool` return type annotation (`WOLIO-SYNTAX-001` if omitted) and a single expression body `{ expr }` (CORE_V2).
-- Turbofish syntax `path::<TArgs>(...)` is required for explicit generic type parameters in expression positions; parsing `name < a > (...)` as a generic call without turbofish is forbidden to prevent Pratt grammar collision with comparison operator `<` (CORE_V2).
-- Under `[language] version = "1"`, V2 keywords used as identifiers fail with `WOLIO-SYNTAX-001`, and valid V2 constructs (`predicate`, `for (...)`) fail with `WOLIO-FEATURE-001` (CORE_V1, CORE_V2, ADR-008).
-- V3 keywords (`secret`, `Secret`, `resource`, `transaction`, `modifies`, `old`, `property`, `std`, `with_mock`, `where`, `fn`, `foreign`) remain reserved in V2 and fail with `WOLIO-SYNTAX-001` when used as identifiers (CORE_V2, BASELINE-V2).
+- Legacy `for..bound..invariant` loops, `while`, `break`, and `continue` fail parsing with `WOLIO-SYNTAX-001` (CORE_V2, ADR-010).
+- Turbofish syntax `path::<TArgs>(...)` is required for explicit generic type parameters in expression positions; parsing `name < a > (...)` as a generic call without turbofish is forbidden (CORE_V2).
+- Under `[language] version = "1"`, V2 keywords used as identifiers fail with `WOLIO-SYNTAX-001`, and valid V2 constructs fail with `WOLIO-FEATURE-001` (CORE_V1, CORE_V2).
 
 ## Acceptance criteria
 Positive and boundary:
-- [ ] Valid `for (item in items with acc: Int = 0) { bound ...; invariant ...; ... }` over both collection expressions and `start..end` ranges parses into `Expr::For` with exact byte spans
-- [ ] Valid `pub predicate Name(a: Int, b: Int) -> Bool { ... }` parses into `Declaration::Predicate`
-- [ ] `List::empty::<Int>()`, `Map::empty::<String, Int>()`, `Decimal`, `UInt`, `Bytes`, and `format("...", ...)` parse deterministically under `LanguageVersion::V2`
-- [ ] Expression `a < b` unambiguously parses as a binary comparison, not a generic call
+- [ ] Valid `Stream::from_list(items).filter(fn(x) => x > 0).map(fn(x) => x * 2).fold(0, fn(acc, x) => acc + x)` and `chunk`/`paginate` chains parse into AST nodes with exact byte spans
+- [ ] Valid `pub predicate Name(a: Int) -> Bool { ... }` and `type Port = Int where Name;` parse deterministically under `LanguageVersion::V2`
+- [ ] `List::empty::<Int>()`, `Map::empty::<String, Int>()`, `Set::empty::<Int>()`, `NonEmptyList<Int>`, `Decimal`, `UInt`, `Bytes`, and `format("...", ...)` parse deterministically under `LanguageVersion::V2`
+- [ ] Expression `a < b` unambiguously parses as a binary comparison, and `-x.value` preserves unary-after-field binding order
 
 Rejection and failure:
-- [ ] `for` loop missing `bound`, missing `invariant`, missing `with acc: Type = init`, or reversing `bound`/`invariant` order fails with `WOLIO-SYNTAX-001`
+- [ ] Legacy `for (item in xs with acc: Int = 0) { bound ...; invariant ...; }` or `while`/`break` fails with `WOLIO-SYNTAX-001`
 - [ ] `predicate` missing `-> Bool` or attempting a `requires`/`ensures` contract block fails with `WOLIO-SYNTAX-001`
-- [ ] Valid V2 `for` or `predicate` syntax in a `[language] version = "1"` project fails with `WOLIO-FEATURE-001`
+- [ ] Valid V2 `Stream`, `fn`, or `predicate` syntax in a `[language] version = "1"` project fails with `WOLIO-FEATURE-001`
 - [ ] V3 reserved keywords used as identifiers in V2 fail with `WOLIO-SYNTAX-001`
 
 Completion:
@@ -114,9 +113,7 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
-Evidence: `.execution/reports/T204.md` with V2 syntax fixture list.
+Evidence: `.execution/reports/T204.md` with `V2-STREAM` syntax fixture list.
 
 ## Dependencies and open items
 - Depends on: T203; blocks: T205, T206, T209.
-- Open: none.
-

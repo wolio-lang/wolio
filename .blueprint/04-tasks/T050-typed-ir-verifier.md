@@ -14,7 +14,7 @@
 
 ## Objective
 Lower checked Wolio semantics into a typed SSA-like intermediate representation
-with explicit arithmetic and contract guards, enforced by a structural verifier
+with explicit arithmetic/refinement checks and fuzz-only optional clause checks, enforced by a structural verifier
 that alone constructs `VerifiedWolioIr`.
 
 ## Authority
@@ -26,8 +26,8 @@ that alone constructs `VerifiedWolioIr`.
 ## Scope
 In scope:
 - Typed SSA-like IR data structures covering blocks, branches, calls,
-  constructors, tags, checked arithmetic guards and `requires`/`ensures`
-  contract guards.
+  constructors, tags, checked arithmetic guards, nominal refinement checks
+  (`try_from`), and optional fuzz-only requires/ensures checks.
 - Lowering from the checked M03 semantic representation into Wolio IR.
 - Structural IR verifier validating types, control-flow edges, terminators and
   guard invariants, returning the opaque `VerifiedWolioIr` token bound to the
@@ -40,7 +40,7 @@ Out of scope (owner):
 ## Normative requirements
 - M05 lowers checked semantics into typed SSA-like IR with explicit basic
   blocks, branches, calls, constructors, variant tags, arithmetic fault guards
-  and contract `requires`/`ensures` guards (DELIVERY_POLICY).
+  and fuzz-only requires/ensures checks (DELIVERY_POLICY).
 - The structural IR verifier rejects ill-typed values or edges, invalid tag/field
   accesses, missing or malformed block terminators, and missing arithmetic or
   contract guard instructions (DELIVERY_POLICY, ACCEPTANCE_MATRIX).
@@ -56,7 +56,7 @@ Out of scope (owner):
 ## Acceptance criteria
 Positive and boundary:
 - [ ] All valid M01–M03 conformance programs lower to Wolio IR and pass the verifier to produce `VerifiedWolioIr`
-- [ ] Arithmetic fault guards and source-ordered `requires`/`ensures` guards are explicit in IR
+- [ ] Arithmetic fault guards and source-ordered fuzz-only requires/ensures checks are explicit in IR
 - [ ] `VerifiedWolioIr` cannot be constructed outside the verifier module and binds to the snapshot hash
 
 Rejection and failure:
@@ -81,3 +81,8 @@ Evidence: `.execution/reports/T050.md` with valid/invalid IR verifier fixtures.
 - Depends on: T034; blocks: T051.
 - Open: none.
 
+
+Execution-mode rule: production run/test/build retain arithmetic and nominal
+refinement boundary checks. Optional requires/ensures are executed only by the
+adversarial verification harness; any contract-guard IR or parity case above is
+scoped to that harness, never production native instrumentation.

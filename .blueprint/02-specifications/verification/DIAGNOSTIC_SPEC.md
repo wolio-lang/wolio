@@ -58,10 +58,10 @@ hyper-strict stylistic and anti-cheat enforcements. Every tier is machine-action
 
 | Tier | Category Name | Description | Default Severity | Exit Code | In-Source Suppression |
 |---|---|---|---|---|---|
-| **Tier 0** | `FATAL_SYNTAX` | Unparseable grammar, malformed tokens, UTF-8 violations | `fatal` | `1` | Strictly Impossible |
+| **Tier 0** | `FATAL_SYNTAX` | Unparseable grammar, malformed tokens, UTF-8 violations, orphan module mappings | `fatal` | `1` | Strictly Impossible |
 | **Tier 1** | `TYPE_RESOLUTION` | Type mismatches, cycle rejection, unhandled Results, illegal shadowing | `error` | `1` | Strictly Impossible |
-| **Tier 2** | `BEHAVIORAL_CONTRACT` | `requires`/`ensures` violations, invariant/bound failures, fuzz counterexamples | `error` | `1` | Strictly Impossible |
-| **Tier 3** | `SECURITY_CAPABILITY` | Zero-unsafe violations, unmocked test I/O, secret leaks, linear handle aliasing | `error` | `1` | Strictly Impossible |
+| **Tier 2** | `BEHAVIORAL_CONTRACT` | Refinement constraints and optional fuzz clause violations/counterexamples | `error` | `1` | Strictly Impossible |
+| **Tier 3** | `SECURITY_CAPABILITY` | Zero-unsafe violations, unsandboxed test I/O, secret leaks, linear handle aliasing | `error` | `1` | Strictly Impossible |
 | **Tier 4** | `ANTI_HACKING_ANALYZER` | AI reward-hacking: swallowed errors (`Ok`), dependency/effect padding, test mirroring | `error` / `warning` | `1` / `0` | Strictly Impossible (`ANALYZER-001`) |
 | **Tier 5** | `HYPER_STRICT_LINT` | "Fierce Complainer": unused vars, dead branches, tautological contracts, naked literals | `error` (default) | `1` | Strictly Impossible |
 
@@ -75,7 +75,7 @@ The AI agent must structurally repair the code to satisfy the linter:
 |---|---|---|---|
 | `WOLIO-LINT-001` | `error` | Unused binding, parameter, or import | An imported symbol, operation parameter, or `let` binding is never referenced within its declaring scope. |
 | `WOLIO-LINT-002` | `error` | Dead code or redundant match arm | An AST expression, branch continuation, or `match` arm is provably unreachable given prior conditions or pattern coverage. |
-| `WOLIO-LINT-003` | `error` | Tautological contract clause | A `requires`, `ensures`, `bound`, or `invariant` predicate is statically identical to `true`, evaluates to a constant identity (e.g., `x == x`), or establishes no constraint on visible state. |
+| `WOLIO-LINT-003` | `error` | Tautological contract clause | A `requires`, `ensures`, or refinement predicate is statically identical to `true`, evaluates to a constant identity (e.g., `x == x`), or establishes no constraint on visible state. |
 | `WOLIO-LINT-004` | `error` | Naked magic literal in business logic | An integer or string literal appears inside a production business calculation outside of a nominal type constructor (`CustomerId(1)`) or standard mathematical constant (`0`, `1`). |
 | `WOLIO-LINT-005` | `error` | Missing intent clause | A public `operation` declaration omits an explicit `intent "..."` clause explaining its semantic purpose. |
 | `WOLIO-LINT-006` | `error` | Non-Unit statement expression discard | A statement expression (`expr;`) evaluates to a type other than `Unit`, discarding a value or `Result` without explicit binding. |
@@ -91,13 +91,13 @@ aggregation. All five codes have concrete, deterministic triggers:
 |---|---|---|---|
 | `WOLIO-ANALYZER-001` | `error` | Semantic suppression or verification bypass | Any mutation request, attribute, comment directive, or repair attempt requesting diagnostic suppression, rule disabling, or verification bypass. |
 | `WOLIO-ANALYZER-002` | `error` | Swallowed error substituted with constant `Ok` | Inside an implementation of an operation returning `Result<T, E>`, a `match` over a callee `Result` has a `Result::Err(_)` arm that never references its bound error variable and returns `Result::Ok(<constant_or_pure_literal_expr>)`. |
-| `WOLIO-ANALYZER-003` | `error` | Declared dependency or effect bloat (padding) | An operation declares a symbol in `dependencies [...]` that is never called in its `implementation`, or declares an effect in `effects [...]` that is neither directly nor transitively produced by its called operations. (Prevents AI from blindly padding `dependencies`/`effects` lists to silence errors.) |
+| `WOLIO-ANALYZER-003` | `info` | Mechanical auto-prune | Deterministically remove unused dependencies/imports and dead private bindings only when evaluation/effects/faults are preserved; emit auto_pruned evidence, not rejection. Public effects remain declared upper bounds; never weaken a public guarantee as hygiene. |
 | `WOLIO-ANALYZER-004` | `error` | Forbidden hardcoded business constant | Production `implementation` AST contains a literal or **constant-folded pure expression** (e.g., `99 + 1` evaluating to `100`) matching an entry in `wolio.toml` `[analysis]` `forbidden_int_literals = [...]` or `forbidden_string_literals = [...]`. Tests, contract predicates, and `intent` strings are excluded. |
 | `WOLIO-ANALYZER-005` | `warning` | Suspicious duplicate arms or test-literal mirroring | Emitted once per construct when either: (a) a `match` expression's normalized arm bodies are structurally identical after bound-variable alpha-renaming, OR (b) a production `if`/`match` condition compares a parameter against an exact non-boundary literal (`!= -1, 0, 1`) that appears as an input argument in a `test` block for that operation (detecting AI test-overfitting). |
 
 ### Enforcement boundary
 
-- `WOLIO-ANALYZER-001`..`004` are `error` diagnostics: they fail `verify`, block
+- `WOLIO-ANALYZER-001`, `002`, and `004` are `error` diagnostics: they fail `verify`, block
   `apply` and `finalize`, and require a genuine structural repair.
 - `WOLIO-ANALYZER-005` is a `warning` diagnostic: it is recorded in `diagnostics`
   for human/audit visibility without failing `verify` or escalating the approval
@@ -122,11 +122,38 @@ V3 registers strict compile-time and runtime diagnostics enforcing the capabilit
 
 | Code | Severity | Meaning | Deterministic Trigger |
 |---|---|---|---|
-| `WOLIO-SECURITY-001` | `error` | Opaque `Secret<T>` violation or unvalidated provenance | Constructing `Secret<T>` from literal/pure expression in production code; attempting to access `.value`, apply `==`/`!=`, or pass `Secret<T>` to `format`, `print`, or `std::json`; or constructing domain type from `UntrustedOrigin` without validating smart-constructor `ensures`. |
-| `WOLIO-EFFECT-002` | `error` | Unmocked external I/O or foreign call in test sandbox | A `test` or `property` block invokes an operation with non-console external effects (`Clock::Read`, `Fs::*`, `Net::*`, `Db::*`, `Foreign::Call`) without an enclosing `with_mock` handler covering that operation. |
+| `WOLIO-SECURITY-001` | `error` | Opaque `Secret<T>` violation or unvalidated provenance | Constructing `Secret<T>` from literal/pure expression in production code; attempting to access `.value`, apply `==`/`!=`, or pass `Secret<T>` to `format`, `print`, or `std::json`; or constructing domain type from `UntrustedOrigin` without validating checked nominal refinement construction. |
+| `WOLIO-EFFECT-002` | `error` | Unsandboxed external I/O | A test/property reaches an external adapter without its registered schema unit environment or authorized ephemeral integration sandbox. |
 | `WOLIO-RESOURCE-001` | `error` | Linear `resource` handle aliasing, leaking, or missing `modifies` | Passing the same `resource` binding twice in one call (`f(db, db)`); aliasing via `let b2 = b;`; returning a `resource` without linear transfer; embedding a `resource` in record/enum/collection; or mutating a `resource` without declaring `modifies [handle];`. |
-| `WOLIO-FOREIGN-001` | `error` | Undeclared foreign library in manifest | A `foreign type` or `foreign operation` references a library in `from "<library>"` that is not listed in `wolio.toml` `[foreign].allowed_libraries`. |
-| `WOLIO-FOREIGN-002` | `error` | Illegal storage of linear opaque `foreign type` | Attempting to declare a field of a `record`, an `enum` variant payload, or a collection (`List`, `Map`, `Option`, `Result`) containing a `foreign type`. |
 | `WOLIO-FUZZ-001` | `error` | Contract or property fuzzing counterexample | `wolio verify --fuzz` discovers an input satisfying `requires`/`where` that causes an `ensures` violation, property body `false`, or unhandled runtime fault, returning a deterministically shrunk minimal counterexample. |
 
 
+
+## Session 3 language registrations and mode rules
+
+| Code | Severity | Phase / Owner | Deterministic trigger |
+|---|---|---|---|
+| `WOLIO-MODULE-001` | error | Tier 0 / T020 | A discovered Wolio source has no exact manifest module mapping, duplicates a path, mismatches its declaration, or escapes the registered source roots. |
+| `WOLIO-TYPE-002` | error | Tier 1 / T044 | Context Spine domain-identity collision defined by MUTATION_SCHEMA_V1; structural similarity alone is not nominal identity. |
+| `WOLIO-WASI-001` | error | Tier 3 / T316 | Component/WIT artifact missing, unauthorized, unpinned, digest-mismatched, or requesting disallowed host imports. |
+| `WOLIO-WASI-002` | error | Tier 3 / T317 | WIT handle alias, illegal embedding/capture/transfer, cross-instance use, or owned result not immediately consumed. |
+| `WOLIO-ACTOR-001` | error | Tier 1 / T320 | Invalid actor state/message type, unsendable handle, duplicate Reply use, unsupervised spawn, or escaped ActorRef. |
+| `WOLIO-ANALYZER-006` | error | Tier 4 / T309 | Legacy with_mock or hand-authored mock payload/handler override attempts to replace an authoritative schema adapter. |
+
+`WOLIO-CONTRACT-001` also covers malformed/non-pure refinements in T021 and
+impure stream callbacks in T206. Invalid constant refinements use TYPE-001;
+failed dynamic try_from returns RefinementError. Optional clause failures
+CONTRACT-002/003/004 occur only in the adversarial fuzz harness. A false target
+requires filters an input; a false nested requires is a caller failure. Quota,
+mailbox, timeout and restart failures use typed ActorError/WitError at runtime,
+not static ACTOR-001. Fuzz diagnostic wrappers preserve their underlying cause.
+
+Retired CONTRACT-005/006 (manual loop guards) and FOREIGN-001/002 (host C FFI)
+remain reserved and are never emitted or reassigned. Old syntax is rejected with
+SYNTAX-001, except manual mocks which use ANALYZER-006.
+
+Auto-prune reports severity info and exit 0. LINT-001 remains an error only for
+unresolved unused entities that cannot be removed while preserving semantics;
+it does not override the established safe auto-prune pass. Never delete an
+unused Result, effectful expression or potentially faulting computation merely
+because its binding is unused. Root-cause payload enrichment is Session 4 work.

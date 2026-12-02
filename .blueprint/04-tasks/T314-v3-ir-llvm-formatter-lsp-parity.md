@@ -14,7 +14,7 @@
 
 ## Objective
 Lower all `CORE_V3` constructs (`std::*`, `Secret<T>`, `resource`, `modifies`,
-`old(expr)` snapshots, `transaction` rollback regions, `foreign` types and operations,
+`old(expr)` snapshots, `transaction` rollback regions, WIT components and actors,
 and fixed-width integers `UInt8`..`UInt32`, `Int8`..`Int32`) to `VerifiedWolioIr`
 and native textual LLVM IR codegen (`.ll`) with 100% differential parity against
 the interpreter, and complete canonical `wolio fmt` and `wolio lsp` support for
@@ -27,19 +27,19 @@ all V3 syntax.
 
 ## Self-contained implementation context
 - **Typed IR & `VerifiedWolioIr` verifier extensions (`crates/wolio-ir`):**
-  - Add `IrType::SecretPtr`, `IrType::ResourcePtr(TypeId)`, `IrType::ForeignPtr(TypeId)`, and fixed-width integer types (`IrType::UInt8`, `UInt16`, `UInt32`, `Int8`, `Int16`, `Int32`).
-  - Add `IrInst::CaptureOld { slot: u32, expr_fn: IrFuncId, args: Vec<IrValue> }` emitted in the operation entry block immediately after `requires` guards and before any body instructions, and `IrInst::ReadOld { slot: u32 }` permitted only inside `ensures` guard blocks.
+  - Add `IrType::SecretPtr`, `IrType::ResourcePtr(TypeId)`, `IrType::WitResourcePtr`, `IrType::ActorRefPtr`, `IrType::ReplyPtr`, and fixed-width integer types (`IrType::UInt8`, `UInt16`, `UInt32`, `Int8`, `Int16`, `Int32`).
+  - Add `IrInst::CaptureOld { slot: u32, expr_fn: IrFuncId, args: Vec<IrValue> }` emitted in the operation entry block in fuzz mode after optional requires filters and before any body instructions, and `IrInst::ReadOld { slot: u32 }` permitted only inside `ensures` guard blocks.
   - Add structured `TransactionRegion { handle: IrValue, begin_block, body_block, commit_block, rollback_block, merge_block }`:
     - `wolio_ir::verify_ir` verifies that every `Result::Err` edge and every fault unwind edge inside a `TransactionRegion` routes through `rollback_block` (`wolio_rt_tx_rollback`) before reaching `ensures` evaluation or exiting the operation, and every `Result::Ok` edge routes through `commit_block` (`wolio_rt_tx_commit`).
 - **Native LLVM Codegen & Runtime ABI (`crates/wolio-codegen`, `crates/wolio-runtime`):**
   - Lower fixed-width integer types natively to LLVM `i8`, `i16`, `i32` with checked arithmetic intrinsics.
-  - Emit textual LLVM IR (`.ll`) declaring extern C symbols for foreign operations with contract assertions and auto-drop destructors for foreign types, linking via pinned `clang`.
+  - Consume T319 WASI and T320 actor IR/ABI; emit textual LLVM IR linked to the pinned Wolio/WASI runtime, never arbitrary native component libraries.
   - Link all `wolio_rt_std_*`, `wolio_rt_secret_*`, and `wolio_rt_tx_*` C ABI symbols into native builds (`wolio build`).
-  - Keep all `requires`, `ensures` (including `old(...)`), `bound`, `invariant`, and transaction rollback guards active in release-optimized builds.
+  - Retain arithmetic/refinement checks and transaction rollback in production. Optional requires/ensures/old instrumentation runs only in fuzz mode; no loop guard syntax exists.
 - **Canonical Formatter (`crates/wolio-format`):**
-  - Format `import std::<module>;`, `pub resource <Name>;`, `foreign type <Name> from "<lib>";`, `foreign operation <Name>(...) from "<lib>" { ... }`, fixed-width integers, `modifies [h1, h2];`, `old(expr)`, `transaction (handle) { ... }`, `with_mock { ... } in { ... }`, and `property <name> for <op>(...) { where ...; ... }` with 4-space indentation, LF newlines, `//` comment preservation, and post-format `sym_` ID invariance check.
+  - Format all CORE_V3 syntax: std imports, WIT projections, actor/receive/supervise/spawn/send/ask, resources, fixed widths, modifies/old/transaction, schema/sandbox tests and properties; preserve comments, 4-space LF style and sym_ IDs.
 - **Language Server (`crates/wolio-lsp`):**
-  - Hover, go-to-definition, find-references, real-time diagnostics (`WOLIO-SECURITY-001`, `WOLIO-EFFECT-002`, `WOLIO-RESOURCE-001`, `WOLIO-FOREIGN-001`, `WOLIO-FOREIGN-002`), and version-checked rename for `std::*` imports/calls, `foreign` types and operations, fixed-width integers, `property` declarations, `resource` parameters, `modifies` references, `old(...)`, and `with_mock` handlers.
+  - Hover, go-to-definition, find-references, real-time diagnostics (`WOLIO-SECURITY-001`, `WOLIO-EFFECT-002`, `WOLIO-RESOURCE-001`, `WOLIO-WASI-001`, `WOLIO-WASI-002`, `WOLIO-ACTOR-001`), and version-checked rename for `std::*` imports/calls, WIT components and actors, fixed-width integers, `property` declarations, `resource` parameters, `modifies` references, `old(...)`, and schema/sandbox environments.
 
 ## Scope
 In scope:
@@ -59,7 +59,7 @@ Out of scope (owner):
 Positive and boundary:
 - [ ] All valid `V3-STD`, `V3-SECRET`, `V3-IO`, and `V3-TX` programs compile via `wolio build` and produce identical outputs, rollbacks, and diagnostics to `wolio run`
 - [ ] `wolio fmt` formats all `CORE_V3` constructs idempotently while preserving `//` comments and `sym_` IDs
-- [ ] `wolio lsp` resolves hover, definition, references, and workspace rename across `property`, `resource`, `modifies`, `old(...)`, `with_mock`, and `std::*` symbols
+- [ ] `wolio lsp` resolves hover, definition, references, and workspace rename across `property`, `resource`, `modifies`, `old(...)`, schema/sandbox, and `std::*` symbols
 
 Rejection and failure:
 - [ ] Hand-crafted or mutated IR with an unguarded `TransactionRegion` exit or `ReadOld` in body blocks is rejected by `wolio_ir::verify_ir`

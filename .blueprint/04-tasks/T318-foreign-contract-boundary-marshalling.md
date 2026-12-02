@@ -1,5 +1,4 @@
-`.blueprint/04-tasks/T318-foreign-contract-boundary-marshalling.md`
-# T318: Enforce contract boundaries and error code marshalling on `foreign operation`s
+# T318: Execute sandboxed WASI components with checked Canonical ABI boundaries
 
 | Field | Value |
 |---|---|
@@ -7,96 +6,83 @@
 | Priority | `P0` |
 | Depends on | T317 |
 | Blocks | T319 |
-| Acceptance families | V3-FFI (contract boundaries and error marshalling) |
-| Bounded areas | `crates/wolio-semantic` (submodules `contracts`, `effects`), `crates/wolio-runtime` |
+| Acceptance families | V3-FFI |
+| Bounded areas | `crates/wolio-semantic`, `crates/wolio-runtime`, `crates/wolio-verify` |
 | Execution status | `.execution/task-status.md` (sole source) |
 | Report | `.execution/reports/T318.md` |
 
 ## Objective
-Implement contract boundary enforcement and automatic C glue wrapper generation
-for `foreign operation`s, evaluating `requires` preconditions before crossing the
-C ABI boundary, marshalling C integer return codes and `errno` into structured
-`Result<T, ForeignError>`, and evaluating `ensures` postconditions upon return,
-ensuring AI vibe coders never interact with raw pointers or unchecked C errors.
+
+Execute sandboxed WASI components with checked Canonical ABI boundaries, following the Session 3 ADR-010 language amendment.
+Existing task IDs and filenames remain stable for navigation; their former
+C-glue/mock implementation instructions are replaced by this contract.
 
 ## Authority
-- Normative: [CORE_V3.md](../02-specifications/language/CORE_V3.md) (Section 7: Foreign Function Interface), [CONTRACT_DESIGN.md](../02-specifications/CONTRACT_DESIGN.md), [EVIDENCE_MODEL.md](../02-specifications/verification/EVIDENCE_MODEL.md)
-- Implementation layout: [IMPLEMENTATION_SPECIFICATION_V3.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md) (Section 3.7: Foreign Function Interface & C glue generation)
-- Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `V3-FFI`, M14 row of [DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md), [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
 
-## Self-contained implementation context
-- **Precondition evaluation before C boundary crossing (`crates/wolio-semantic::contracts`):**
-  - When a `foreign operation` is called:
-    1. The runtime evaluates `requires` precondition clauses in Wolio before any foreign code executes.
-    2. If `requires` evaluates to `false`, execution immediately faults with `WOLIO-CONTRACT-002` (precondition violation); foreign C symbols are never invoked with invalid arguments.
-    3. If an arithmetic overflow occurs during precondition evaluation, execution faults with `WOLIO-CONTRACT-004`.
-- **C Return Code and Status Marshalling (`crates/wolio-runtime`):**
-  - Standard foreign error enum:
-    ```wol
-    pub enum ForeignError {
-        NullPointer,
-        IoFailure,
-        InvalidResponse,
-        BufferTooSmall,
-        PermissionDenied,
-        Custom(Int)
-    }
-    ```
-  - Return types of foreign operations must be `Result<T, ForeignError>` or `Result<Unit, ForeignError>`.
-  - Compiler generates C glue translation:
-    - Status return codes: C return `< 0` or non-zero status integer maps to `Result::Err(ForeignError::...)` based on standard mapping or errno inspection.
-    - Pointer returns: C `NULL` pointer for operations returning non-optional handles maps to `Result::Err(ForeignError::NullPointer)`.
-    - Success: return value is wrapped in `Result::Ok(val)` where `val` is translated into native Wolio types (fixed-width integers, boolean, or opaque foreign handle).
-- **Postcondition evaluation after C return (`crates/wolio-semantic::contracts`):**
-  - After foreign C code completes and return values are marshalled into `result: Result<T, ForeignError>`:
-    1. The runtime evaluates `ensures` postcondition clauses over `result`.
-    2. If `ensures` evaluates to `false`, execution immediately faults with `WOLIO-CONTRACT-003` (postcondition violation).
-    3. This ensures that buggy or misbehaving C libraries cannot corrupt Wolio state or violate domain invariants undetected.
-- **Zero raw pointer exposure:**
-  - Neither AI coding agents nor human programmers can write raw pointer types (`*mut T`, `*const T`), dereference pointers, or construct `unsafe` blocks.
-  - All FFI interactions are 100% typed, memory-safe, and contract-verified.
+- [CORE_V3.md](../02-specifications/language/CORE_V3.md)
+- [CONTRACT_DESIGN.md](../02-specifications/CONTRACT_DESIGN.md)
+- [INTERFACE_CONTRACTS.md](../02-specifications/INTERFACE_CONTRACTS.md)
+- [IMPLEMENTATION_SPECIFICATION_V3.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md)
+- [DIAGNOSTIC_SPEC.md](../02-specifications/verification/DIAGNOSTIC_SPEC.md)
+- [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md)
+- [EXECUTION_CONTRACTS.md](EXECUTION_CONTRACTS.md)
 
-## Scope
-In scope:
-- Contract boundary wrapper generation in `wolio-semantic::contracts`.
-- Pre-checking `requires` before C invocation and post-checking `ensures` after C return.
-- `ForeignError` enum definition and return code marshalling in `wolio-runtime`.
-- Runtime contract guard integration for foreign calls.
+## Self-contained implementation context and normative scope
 
-Out of scope (owner):
-- Manifest validation and foreign syntax parsing (T316).
-- Foreign type storage checking and fixed-width integer types (T317).
-- Native LLVM IR lowering, linking, and test mocking (T319).
+- Instantiate only digest-verified components in a pinned Component Model runtime.
+  Host imports default to deny; exposed adapters intersect the component request
+  with manifest network/filesystem/effect limits. No host pointers or native dlopen.
+- Marshal CORE_V3 §11 types using WIT Canonical ABI; validate nominal refinements
+  on decode before exposing values. Reject malformed UTF-8, invalid enum tags,
+  length/range violations or bad refinements as `WitError::DecodeError`.
+- Imported operations return an outer `Result<T, WitError>`, with any component
+  business Result nested in T. The complete closed error enum is Trap, DecodeError,
+  FuelExhausted, MemoryLimit; errors lists include all four. Never forge success.
+- Traps, memory limit and fuel exhaustion end the invocation safely and return the
+  corresponding error. Isolation prevents host corruption; it does not prove
+  component business correctness. Record runtime version and resource limits.
+- T317 supplies resource ownership/drop rules; runtime dispatch enforces instance
+  identity and exactly-once cleanup on success, error, trap and unwind.
+- Refinements are always checked. Optional requires/ensures run only inside the
+  adversarial fuzz harness, with independent oracle provenance.
+- Stage 1 may use schema adapters or real deterministic embedded WASI with no host
+  OS access. Stage 2 routes authorized imports into T309 ephemeral services only.
 
-## Normative requirements
-- Any foreign operation call whose arguments violate its `requires` clause must fault with `WOLIO-CONTRACT-002` without calling the foreign C symbol (CORE_V3, CONTRACT_DESIGN).
-- Any foreign operation return that violates its `ensures` clause must fault with `WOLIO-CONTRACT-003` (CORE_V3, CONTRACT_DESIGN).
-- Foreign operations must return `Result<T, ForeignError>` to enforce exhaustive error handling (`WOLIO-ERROR-001`, CORE_V3).
+Use the existing 14-crate dependency graph: diagnostics is a leaf; AST depends
+on diagnostics; lexer/parser depend on AST/diagnostics; semantic owns resolver,
+types, graph, contracts, effects, analyzer; runtime depends on AST/semantic/
+diagnostics; verify consumes semantic/runtime; IR consumes semantic; codegen
+consumes IR/runtime; agent consumes parser/semantic/verify. No LLVM dependency
+outside codegen and no new crate cycle. Scope is limited to the listed areas;
+other tasks consume these results instead of implementing a second model.
 
 ## Acceptance criteria
+
 Positive and boundary:
-- [ ] Calling a foreign operation with valid arguments executing a compliant C function returns `Result::Ok(val)` satisfying `ensures`
-- [ ] C function returning negative status code correctly marshals to `Result::Err(ForeignError::...)` and satisfies error-branch `ensures`
-- [ ] Fixed-width integer arguments (`UInt8`, `UInt16`, etc.) pass directly to C functions matching standard C integer ABI sizes
+- [ ] Typed component success and nested business errors survive round trip.
+- [ ] Refinement decode validation and cleanup work on every exit path.
 
 Rejection and failure:
-- [ ] Calling a foreign operation with arguments violating `requires` faults with `WOLIO-CONTRACT-002` and does not invoke C glue
-- [ ] A C function returning a value that violates `ensures` faults with `WOLIO-CONTRACT-003`
-- [ ] Declaring a foreign operation returning bare `T` instead of `Result<T, ForeignError>` fails type checking with `WOLIO-TYPE-001`
+- [ ] Trap/fuel/memory failure returns the matching WitError without host termination.
+- [ ] Unauthorized host import fails closed.
+- [ ] Bad WIT payload produces DecodeError, never nominal construction bypass.
 
 Completion:
-- [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes
-- [ ] Report written in `.execution/reports/T318.md`
+- [ ] Common gates pass and conformance evidence is recorded in the report.
+- [ ] Version 1/2 execution remains unchanged; V3 syntax uses the version gate.
 
 ## Verification
+
 ```bash
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
-Evidence: `.execution/reports/T318.md` with `V3-FFI` contract pre/post guard and error code marshalling fixtures.
+
+These are future implementation checks, not checks executed during blueprint
+preparation. Record actual fixture inputs, exits, and failures under the report
+contract; missing runtimes/services are blocked evidence, never a simulated pass.
 
 ## Dependencies and open items
-- Depends on: T317; blocks: T319.
-- Open: none.
 
+Depends on: T317; blocks: T319. No owner baseline acceptance is implied.

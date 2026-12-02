@@ -9,9 +9,9 @@ a pre-implementation freeze candidate across the three-generation roadmap
 
 In Revision 1.5, all 46 superseded historical draft files (`LANGUAGE_SPEC.md`,
 `SCOPE.md`, `WTP_SPEC.md`, historical crate sketches, and `M00-*` drafts) have
-been removed from `.blueprint/`. Every file remaining in `.blueprint/` is active,
-normative for its version (unless explicitly marked non-normative overview), and
-non-contradictory.
+been removed from `.blueprint/`. Every file remaining in `.blueprint/` is active for its version, except
+explicitly non-normative overviews and superseded historical decision sections.
+Those historical sections do not define executable task requirements.
 
 ## 2. Binding reading order
 
@@ -20,7 +20,7 @@ non-contradictory.
    - [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md): Vibe-Native Zero-Code Inspection Architecture (7 pillars, Context Spine, and anti-pathology mechanics).
    - [BASELINE-V1.md](BASELINE-V1.md): V1 scope (`M01`–`M07`, `T001`–`T074`)
    - [BASELINE-V2.md](BASELINE-V2.md): V2 scope (`M08`–`M11`, `T201`–`T216`)
-   - [BASELINE-V3.md](BASELINE-V3.md): V3 scope (`M12`–`M15`, `T301`–`T319`)
+   - [BASELINE-V3.md](BASELINE-V3.md): V3 scope (`M12`–`M15`, `T301`–`T320`)
    - [00-product/PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md): complete V1/V2/V3 capability matrix.
 2. **Normative Language, Protocol & Verification Specifications:**
    - V1 Language: [02-specifications/language/CORE_V1.md](02-specifications/language/CORE_V1.md)
@@ -42,7 +42,7 @@ non-contradictory.
    - [06-project-management/DELIVERY_PLAN.md](06-project-management/DELIVERY_PLAN.md), [06-project-management/POST_V1_PLAN.md](06-project-management/POST_V1_PLAN.md), [06-project-management/AI_BUG_TAXONOMY.md](06-project-management/AI_BUG_TAXONOMY.md)
    - [04-tasks/EXECUTION_CONTRACTS.md](04-tasks/EXECUTION_CONTRACTS.md), [04-tasks/task-index.md](04-tasks/task-index.md)
 4. **Self-Contained Task Contracts (`04-tasks/`):**
-   - Every V1 task (`T001`–`T074`), every V2 task (`T201`–`T216`), and every V3 task (`T301`–`T319`) has its own standalone, self-contained task file (`Tnnn-*.md`) embedding its required crate boundaries, rules, and diagnostic codes.
+   - Every V1 task (`T001`–`T074`), every V2 task (`T201`–`T216`), and every V3 task (`T301`–`T320`) has its own standalone, self-contained task file (`Tnnn-*.md`) embedding its required crate boundaries, rules, and diagnostic codes.
 5. **Informational & Navigation Registers (Non-normative Overviews):**
    - [README.md](README.md): Repository landing page and fast context.
    - [MAP.md](MAP.md): High-level directory and task navigation map.
@@ -62,3 +62,17 @@ the exact conflict under `.execution/blockers/`, and resolve it by amendment; do
 not choose whichever is convenient. Execution facts are authoritative only in
 `.execution/`; document statuses never claim code exists. Owner baseline
 acceptance is recorded in `.execution/baseline-acceptance.md` before `T001`.
+
+## 4. ADR-010 Session 3 language amendment (2026-12-02)
+
+CORE_V1/CONTRACT_DESIGN define first-class refinements and fuzz-only optional
+clauses; CORE_V2 defines finite pure streams; CORE_V3 defines WASI/WIT and actors.
+Affected baselines, task contracts, diagnostic registrations and delivery indexes
+are synchronized as part of this language amendment. T320 is allocated to actor
+runtime/supervision in M14 and gates T312. Legacy task filenames are retained.
+
+Historical decision sections explicitly marked superseded describe earlier
+choices only; they do not restore loops, runtime optional guards, C-glue imports
+or handwritten mocks. Session 4's fuller root-cause diagnostic/evidence design
+and Session 5's final cross-session governance review remain separate preparation
+work. No owner freeze or implementation execution follows from this amendment.

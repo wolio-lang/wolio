@@ -20,6 +20,8 @@ name = "example"
 version = "0.1.0"
 [language]
 version = "1"
+[modules]
+main = "src/main.wol"
 [entrypoint]
 module = "main"
 operation = "main"
@@ -30,11 +32,16 @@ for `CORE_V2.md`, `"3"` for `CORE_V3.md`). Libraries may omit `[entrypoint]`;
 `run` and `build` require it. Entry operations must be public for package
 invocation. `init <directory>` creates this manifest, a valid `src/main.wol`
 returning `Unit`, and refuses to overwrite existing files. No implicit directory
-traversal outside the chosen target. In V2, `[architecture]` configures module
-allow/deny policies (`WOLIO-ARCH-001`). In V3, `[capabilities]` configures authorized
-effects, and `[foreign]` configures `allowed_libraries = ["..."]` for capability-gated
-FFI (`WOLIO-FOREIGN-001`); edits to `[capabilities]` or `[foreign]` require `HUMAN_REQUIRED`
-approval.
+traversal outside the chosen target. Every `.wol` file must belong to a Nominal
+Domain Module registered in `wolio.toml` (`WOLIO-MODULE-001`). In V1–V3,
+`[capabilities]` defines Macro-Capability Envelopes (`network`, `filesystem`,
+`resources`, `allowed_effects`). In V2, `[architecture]` configures module
+allow/deny policies (`WOLIO-ARCH-001`). In V3, `[capabilities.wasi]` registers
+pinned WASI components (`WOLIO-WASI-001`), `[schemas]` binds authoritative
+OpenAPI/JSON Schema/Protobuf/WIT definitions for Stage 1 fuzzing, and `[sandbox]`
+configures Ephemeral Container Live Sandboxes for Stage 2 integration tests;
+external capability escalations in `[capabilities]` or `[capabilities.wasi]`
+require `HUMAN_REQUIRED` approval (`APPROVAL_MATRIX_V1.md`).
 
 ## CLI and output
 
@@ -52,10 +59,12 @@ Command availability in V1:
 Unsupported commands or features for the current milestone/language version
 produce a usage error (exit 2) or `WOLIO-FEATURE-001` diagnostic (exit 1), never
 a successful no-op. `M01` `check` reports unimplemented semantic obligations as
-`not_run`. At `M02`, `effects`, `dependencies`, `errors`, and `intent` clauses are
-parsed and permitted in source (with static set verification reported `not_run`
-until `M03`); only `requires` and `ensures` predicate clauses fail `wolio run` at
-`M02` with `WOLIO-FEATURE-001`.
+`not_run`. At `M02`, First-Class Nominal Refinement Types (`PositiveInt`,
+`NonNegativeInt`, `NonEmptyString`, `SanitizedString`, `type Name = Base where ...;`)
+and declarative `effects`, `dependencies`, `errors`, and `intent` clauses are
+parsed, type-checked, and permitted in source (with static set verification
+reported `not_run` until `T031`); optional requires/ensures remain not_run in ordinary execution. T030 supplies
+fuzz-only clause evaluation; refinement boundaries are always enforced.
 
 JSON command envelopes follow [EVIDENCE_MODEL.md](verification/EVIDENCE_MODEL.md):
 `schema_version: 1`, `command`, `status` (`"success"` or `"failure"`),
@@ -107,17 +116,20 @@ removal/addition without inventing that link.
 
 ## Lexical, reserved-keyword, and binding clarifications
 
-1. **V1 active keywords (reserved in every position, `WOLIO-SYNTAX-001` if used as identifier):**
-   `module`, `import`, `pub`, `type`, `record`, `enum`, `operation`, `requires`,
-   `ensures`, `effects`, `dependencies`, `errors`, `intent`, `implementation`,
-   `test`, `for`, `let`, `if`, `else`, `match`, `true`, `false`.
-2. **V2 & V3 forward-reserved keywords (reserved in V1 lexer to prevent cross-version collision; `WOLIO-SYNTAX-001` if used as identifier):**
-   `in`, `with`, `bound`, `invariant`, `predicate`, `List`, `Map`, `Set`, `Decimal`,
-   `UInt`, `Bytes`, `format`, `secret`, `Secret`, `resource`, `transaction`,
-   `modifies`, `old`, `property`, `std`, `with_mock`, `where`, `fn`, `foreign`.
-3. **Reserved builtin names and bindings (`WOLIO-RESOLVE-001` if redeclared or shadowed):**
+1. **V1 active keywords (23, reserved in every position, `WOLIO-SYNTAX-001` if used as identifier):**
+   `module`, `import`, `pub`, `type`, `record`, `enum`, `operation`, `where`,
+   `requires`, `ensures`, `effects`, `dependencies`, `errors`, `intent`,
+   `implementation`, `test`, `for`, `let`, `if`, `else`, `match`, `true`, `false`.
+2. **V2 & V3 forward-reserved keywords (38, reserved in V1 lexer to prevent cross-version collision; `WOLIO-SYNTAX-001` if used as identifier):**
+   `stream`, `Stream`, `NonEmptyList`, `Page`, `Pair`, `predicate`, `List`, `Map`,
+   `Set`, `Decimal`, `UInt`, `Bytes`, `format`, `fn`, `secret`, `Secret`, `resource`,
+   `transaction`, `modifies`, `old`, `property`, `std`, `actor`, `receive`, `spawn`,
+   `send`, `ask`, `supervise`, `wit`, `wasi`, `schema`, `sandbox`, `with`,
+   `foreign`, `with_mock`, `in`, `bound`, `invariant`.
+3. **Reserved builtin names and bindings (18, `WOLIO-RESOLVE-001` if redeclared or shadowed):**
    `Bool`, `Int`, `String`, `Unit`, `Option`, `Result`, `None`, `Some`, `Ok`,
-   `Err`, `unit`, `console`, `result`.
+   `Err`, `unit`, `console`, `result`, `PositiveInt`, `NonNegativeInt`,
+   `NonEmptyString`, `SanitizedString`, `RefinementError`.
 4. Parameters, `let` bindings, and pattern payloads may not shadow visible
    bindings (`WOLIO-RESOLVE-001`); duplicate fields, variants, modules, and
    declarations fail (`WOLIO-RESOLVE-001`).
@@ -162,3 +174,47 @@ invoking the pinned `clang` toolchain (linking with `libwolio_runtime.a` produce
 by `wolio-runtime`). `wolio-codegen` does not depend on C++ FFI bindings such as
 `llvm-sys` or `inkwell`, ensuring hermetic, reproducible builds across developer
 environments and automated AI sessions.
+
+## Session 3 manifest and language inputs
+
+`[modules]` maps exact module names to normalized project-relative `.wol` paths.
+Every discovered source/test module must have exactly one entry and match its
+module declaration; unmapped/duplicate paths or escapes fail WOLIO-MODULE-001.
+Standalone frontend checks remain diagnostic-only and do not create executable
+orphan modules. Non-Wolio documentation/build tooling is not a language module.
+
+A V3 `[capabilities.wasi].allowed_components` entry requires `id`, `path`,
+`wit_path`, `sha256`, `wit_sha256`, positive `max_memory_mb` and `fuel_limit`.
+Digests are `sha256:` plus 64 lowercase hex digits; paths stay within the project
+or locked dependency cache. Component identity and both artifact digests enter
+wolio.lock and the source snapshot; absent/offline/mismatched artifacts fail
+before instantiation (WOLIO-WASI-001). Component quotas may not exceed the parent
+resource envelope. No fetch or grant is inferred from a source import.
+
+`[schemas]` maps each schema ID to `{format, path, sha256, operations}` where
+format is openapi/json-schema/protobuf/sql-ddl/wit and operations is a list of
+qualified adapter operations. `with schema("id")` resolves this ID, not arbitrary
+code or a mutable URL. `[sandbox]` maps profiles to `{schemas, services}`; each
+service specifies a digest-pinned image, schema IDs, readiness deadline and
+sandbox-local endpoints. Missing, conflicting or unpinned configuration is a
+configuration error (exit 2). Generated adapters/containers may use no ambient
+credentials and no network/filesystem authority beyond the manifest envelope.
+Schema, component, profile and tool/runtime hashes bind verification evidence.
+
+`verify --integration` enables configured ephemeral integration profiles; `test`
+and default verify use hermetic unit environments, reporting integration as
+not_run until executed. Default V3 verify enables adversarial fuzzing. Required
+missing stage evidence blocks finalization. Stage algorithms and richer diagnostic
+metadata are developed in the subsequent verification amendment.
+
+V3 actor resource quotas `max_actors` and `max_mailbox_depth` are positive integers
+in `[capabilities.resources]`. Spawn rejects missing quotas. Message/state schemas,
+WIT members and refinement constraints are included in semantic identity/impact
+and Context Spine export. Retired in/bound/invariant tokens and additional future
+builtin names are reserved as specified by CORE_V1's lexical clarifications.
+
+Additional future builtin names reserved against redeclaration from V1 (14):
+`RoundingMode`, `Resource`, `Actor`, `ActorRef`, `Reply`, `ActorError`, `RestartStrategy`, `WitError`, `UInt8`, `UInt16`, `UInt32`, `Int8`, `Int16`, `Int32`. Higher-version use is WOLIO-FEATURE-001; redeclaration
+is WOLIO-RESOLVE-001. Retired in/bound/invariant remain reserved without loop
+grammar. The canonical inventory is CORE_V1; active uses in grammar reference
+positions do not permit binding these names.

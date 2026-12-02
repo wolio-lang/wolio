@@ -139,14 +139,15 @@ Types:
 ```text
 name        {kind: "name", path: [identifier, ...]}
 application {kind: "application", path: [identifier, ...], args: [type, ...]}
-refinement  {kind: "refinement", base: type, predicate: [identifier, ...]}
+// Refinements are nominal declaration constraints, not anonymous structural types.
 ```
 
 ## 6. Complete Declaration Shapes
 
 ```text
 create payload = {module: identifier, declaration: declaration_shape | {code: string}}
-nominal declaration = {kind: "nominal", name: identifier, public: boolean, type: type}
+nominal declaration = {kind: "nominal", name: identifier, public: boolean, type: type,
+                       refinement: null | {parameter: identifier, body: expr} | {predicate: path}}
 record declaration = {kind: "record", name: identifier, public: boolean, fields: [{name, type}]}
 enum declaration = {kind: "enum", name: identifier, public: boolean, variants: [{name, type?}]}
 operation declaration = {kind: "operation", name: identifier, public: boolean,
@@ -231,10 +232,16 @@ multi-session agents global architectural visibility within a ≤ 2,000 token bu
 ### Multi-Session Constraint
 Agents are required to read `.wolio/context-spine.json` upon initialization of any session.
 The compiler enforces:
-1. **Zero Duplicate Types:** Declaring a type whose normalized structure duplicates an
-   existing type in the Context Spine triggers `WOLIO-TYPE-002` (Duplicate Domain Type).
-2. **Zero Orphan Scripts:** Every file must belong to a module listed in `modules`. Unmapped
-   files trigger `WOLIO-MODULE-001`.
+1. **Zero Duplicate Domain Identity:** Reintroducing an existing resolved nominal
+   identity through a mutation/provenance alias triggers `WOLIO-TYPE-002`. Structural
+   equality of base representations is not domain identity: distinct `OrderId` and
+   `CustomerId` wrappers, including identical refinement bounds, remain valid and
+   non-coercible. Detect exact identities mechanically; report suspected semantic
+   helper duplication for analysis rather than claiming to prove intent equality.
+2. **Zero Orphan Sources:** Every discovered `.wol` source must belong to its exact
+   manifest module mapping. Unmapped sources trigger `WOLIO-MODULE-001`; documentation
+   and host build tooling are not Wolio source modules. The spine reflects this
+   mapping and never supplies source authority in place of the manifest.
 
 ## 8. Mechanical Auto-Prune Schema
 
@@ -262,3 +269,14 @@ Plans are rejected before staging with structured diagnostics on:
 4. Attempted escalation of external capabilities or breaking public API schema without
    valid `HUMAN_REQUIRED` owner approval tokens.
 5. In-source suppression directives or zero-unsafe invariant violations (`WOLIO-ANALYZER-001`).
+
+## Session 3 refinement payload clarification
+
+A nominal `type` field is its immediate base type. `refinement: null` means an
+ordinary nominal wrapper, `{parameter, body}` is the V1 inline pure constraint,
+and `{predicate: path}` is accepted only in language version 2 or later. Omission
+normalizes to null. Anonymous refinement type applications are not source syntax.
+Canonical code and typed payloads must yield the same declaration hash, including
+the normalized constraint. An empty requires/ensures array represents omission;
+those clauses run only in the adversarial fuzz harness. Never turn constructor
+checks into optional operation clauses during mutation or auto-pruning.

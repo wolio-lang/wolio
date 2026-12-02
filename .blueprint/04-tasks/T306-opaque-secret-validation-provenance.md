@@ -33,7 +33,7 @@ Taxonomy `W11`).
   3. **Authorized `Secret::Use` sinks:** Only operations declaring `effects [Secret::Use]` (such as `std::crypto::hmac_sha256`) may consume a `Secret<T>` parameter.
 - **External input validation provenance (`WOLIO-SECURITY-001`):**
   - Values extracted from external untrusted sources (`std::json::parse`, `std::fs::read_text`, `std::net::http_send`) are tagged with `Provenance::Untrusted` in `wolio-semantic::effects`.
-  - Wrapping an `Untrusted` value in a domain nominal constructor `DomainType(raw)` inside an operation is rejected with `WOLIO-SECURITY-001` unless that operation's `ensures` clause establishes a validating `predicate` over the returned `DomainType` (e.g., `ensures match (result) { Result::Ok(id) => ValidAccountId(id), Result::Err(_) => true };`).
+  - Wrapping Untrusted data directly in a domain nominal constructor fails WOLIO-SECURITY-001. It must pass R::try_from or an operation returning a checked refined value; optional ensures cannot discharge provenance.
 - **Runtime and diagnostic redaction (`crates/wolio-runtime`, `crates/wolio-diagnostics`):**
   - `Value::SecretString` and `Value::SecretBytes` render as `"<REDACTED:Secret>"` in `Debug`, `Display`, diagnostic violation snapshots, and `.wolio-log/` records, and overwrite their buffer bytes with `0u8` on `Drop`.
 
@@ -49,19 +49,19 @@ Out of scope (owner):
 
 ## Normative requirements
 - Constructing `Secret<T>` from a literal in production code, extracting `.value`, comparing with `==`/`!=`, or passing `Secret<T>` (directly or nested inside a composite type) to `console::print`, `format(...)`, or `std::json` fails at compile time with `WOLIO-SECURITY-001` (CORE_V3, EVIDENCE_MODEL, V3-TASKS).
-- External input values from `std::json` (and in T308 `std::fs`/`std::net`) cannot construct domain nominal types unless guarded by a smart constructor operation whose `ensures` verifies a `predicate` over the constructed value (`WOLIO-SECURITY-001`) (CORE_V3, AI_BUG_TAXONOMY `W11`).
+- External inputs from JSON, filesystem, network and WIT require checked refinement construction before trusted domain use (WOLIO-SECURITY-001).
 - No `Secret<T>` plaintext may ever appear in compiler diagnostics, contract failure messages, or `.wolio-log/` files (EVIDENCE_MODEL, V3-TASKS).
 
 ## Acceptance criteria
 Positive and boundary:
 - [ ] `Secret<String>` and `Secret<Bytes>` pass through authorized `effects [Secret::Use]` operations and `Secret::for_test(...)` in `test` blocks without exposing plaintext
-- [ ] External strings parsed via `std::json::parse` pass provenance validation when converted through a smart constructor operation whose `ensures` checks a `predicate`
+- [ ] External strings parsed via `std::json::parse` pass provenance validation when converted through a smart constructor operation returning a checked refinement
 - [ ] Runtime contract failure on an operation taking `Secret<String>` prints `"<REDACTED:Secret>"` in the diagnostic payload and never leaks the secret characters
 
 Rejection and failure:
 - [ ] Literal `Secret("api_key")` or `Secret::for_test("...")` in a production `operation` fails with `WOLIO-SECURITY-001`
 - [ ] `secret.value`, `secret == other`, `console::print(secret)`, `format("{}", secret)`, or `std::json::stringify` on a value containing `Secret<T>` fails with `WOLIO-SECURITY-001`
-- [ ] Constructing a nominal `AccountId(raw_json_str)` directly from `std::json::parse` output without a validating `predicate` in `ensures` fails with `WOLIO-SECURITY-001`
+- [ ] Constructing a nominal `AccountId(raw_json_str)` directly from `std::json::parse` output without checked refinement construction fails with `WOLIO-SECURITY-001`
 - [ ] `Secret<Int>` or `Secret<Record>` fails with `WOLIO-TYPE-001`
 
 Completion:

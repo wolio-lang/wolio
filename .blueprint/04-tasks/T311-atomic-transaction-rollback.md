@@ -44,7 +44,7 @@ and error-branch `ensures` postcondition verification (Taxonomy `W10`).
   2. The runtime evaluates `lets` and `body`:
      - If `body` evaluates to `Result::Ok(val)`: the runtime pops and commits the savepoint (`tx_commit(handle)`) and yields `Result::Ok(val)`.
      - If `body` evaluates to `Result::Err(err)`: the runtime atomically restores `handle`'s state to the entry savepoint (`tx_rollback(handle)`) and yields `Result::Err(err)`.
-     - If `body` aborts with a runtime arithmetic fault (`WOLIO-RUNTIME-001`) or callee contract fault (`WOLIO-CONTRACT-002`..`006`), the runtime restores `handle`'s state to the entry savepoint (`tx_rollback(handle)`) before propagating the fault.
+     - If `body` aborts with a runtime arithmetic fault (`WOLIO-RUNTIME-001`) or callee contract fault (`WOLIO-CONTRACT-002`..`004` in fuzz mode), the runtime restores `handle`'s state to the entry savepoint (`tx_rollback(handle)`) before propagating the fault.
   3. Because rollback occurs inside the `transaction` expression before the enclosing operation returns `Result::Err(err)`, the enclosing operation's `ensures` postcondition (e.g., `Result::Err(_) => AccountBalance(db, from) == old(AccountBalance(db, from))`) observes the rolled-back resource state and verifies that zero partial mutations escaped.
 
 ## Scope
@@ -59,7 +59,7 @@ Out of scope (owner):
 ## Normative requirements
 - `transaction (handle) { ... }` requires `handle` to be a `resource` parameter in `modifies [handle]` and its body to return `Result<T, E>` (CORE_V3, IMPLEMENTATION_SPECIFICATION_V3).
 - Whenever a `transaction` block returns `Result::Err(...)` or faults after partially mutating `handle`, the runtime must roll `handle` back to its pre-transaction snapshot before evaluating outer `ensures` postconditions (CORE_V3, V3-TASKS, AI_BUG_TAXONOMY `W10`).
-- If an AI agent mutates `handle` across multiple steps *without* wrapping them in `transaction (handle) { ... }` and an later step returns `Result::Err(...)`, the error-branch `ensures` postcondition (`Balance(db, x) == old(Balance(db, x))`) fails at runtime with `WOLIO-CONTRACT-003` (CORE_V3, AI_BUG_TAXONOMY `W10`).
+- If an AI agent mutates `handle` across multiple steps *without* wrapping them in `transaction (handle) { ... }` and an later step returns `Result::Err(...)`, the error-branch `ensures` postcondition (`Balance(db, x) == old(Balance(db, x))`) fails during adversarial fuzzing with `WOLIO-CONTRACT-003` (CORE_V3, AI_BUG_TAXONOMY `W10`).
 
 ## Acceptance criteria
 Positive and boundary:
@@ -90,3 +90,6 @@ Evidence: `.execution/reports/T311.md` with `V3-TX` fault-injected transaction r
 - Open: none.
 
 
+
+Optional ensures checks and old snapshots in this task run only in adversarial
+fuzz mode. Production rollback on Err/fault does not depend on those clauses.

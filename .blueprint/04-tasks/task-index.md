@@ -94,13 +94,13 @@ Milestone summary: [V2-TASKS.md](V2-TASKS.md). Individual task contract files be
 | T202 | [T202-v1-defect-remediation.md](T202-v1-defect-remediation.md) | T201 | V2-REGRESSION, all V1 families |
 | T203 | [T203-language-version-isolation-gate.md](T203-language-version-isolation-gate.md) | T202 | V2-REGRESSION; all M08 |
 
-### M09 — Total Bounded Loops, Immutable Collections & Exact Decimal (entry: M08)
+### M09 — Finite Functional Streams, Immutable Collections & Exact Decimal (entry: M08)
 
 | ID | Task file | Depends on | Acceptance |
 |---|---|---|---|
-| T204 | [T204-v2-loop-predicate-parser.md](T204-v2-loop-predicate-parser.md) | T203 | V2-LOOP syntax |
+| T204 | [T204-v2-loop-predicate-parser.md](T204-v2-loop-predicate-parser.md) | T203 | V2-STREAM syntax |
 | T205 | [T205-uint-bytes-decimal-scalars.md](T205-uint-bytes-decimal-scalars.md) | T204 | V2-DATA scalars, exact math, bitwise (`UInt`, `Bytes`, `Decimal`, bitwise) |
-| T206 | [T206-bounded-for-loop-guards.md](T206-bounded-for-loop-guards.md) | T205 | V2-LOOP (`WOLIO-CONTRACT-005`/`006`) |
+| T206 | [T206-bounded-for-loop-guards.md](T206-bounded-for-loop-guards.md) | T205 | V2-STREAM |
 | T207 | [T207-immutable-list-canonical-map.md](T207-immutable-list-canonical-map.md) | T206 | V2-DATA collections (`List<T>`, `Map<K,V>`, `Set<T>`) |
 | T208 | [T208-deterministic-typechecked-format.md](T208-deterministic-typechecked-format.md) | T207 | V2-DATA `format`; all M09 |
 
@@ -145,24 +145,25 @@ Milestone summary: [V3-TASKS.md](V3-TASKS.md). Individual task contract files be
 | T306 | [T306-opaque-secret-validation-provenance.md](T306-opaque-secret-validation-provenance.md) | T305 | V3-SECRET (`WOLIO-SECURITY-001`) |
 | T307 | [T307-std-crypto-module.md](T307-std-crypto-module.md) | T306 | V3-STD, V3-SECRET (`std::crypto`); all M13 |
 
-### M14 — Capability-Gated I/O, Deterministic Test Mocks, Transactions & FFI (entry: M13)
+### M14 — Capability I/O, Schema Sandboxes, Transactions, WASI & Actors (entry: M13)
 
 | ID | Task file | Depends on | Acceptance |
 |---|---|---|---|
 | T308 | [T308-capability-gated-time-fs-net.md](T308-capability-gated-time-fs-net.md) | T307 | V3-IO (`std::time`, `std::fs`, `std::net`, `[capabilities]`) |
-| T309 | [T309-hermetic-test-with-mock-sandbox.md](T309-hermetic-test-with-mock-sandbox.md) | T308 | V3-IO (`with_mock`, `WOLIO-EFFECT-002`) |
+| T309 | [T309-hermetic-test-with-mock-sandbox.md](T309-hermetic-test-with-mock-sandbox.md) | T308 | V3-IO (schema/sandbox, WOLIO-EFFECT-002) |
 | T310 | [T310-linear-resource-modifies-old-snapshots.md](T310-linear-resource-modifies-old-snapshots.md) | T309 | V3-TX (`resource` acquisition, `modifies`, `old(...)`, `WOLIO-RESOURCE-001`) |
 | T311 | [T311-atomic-transaction-rollback.md](T311-atomic-transaction-rollback.md) | T310 | V3-TX (`transaction` rollback) |
-| T316 | [T316-foreign-declarations-manifest-validation.md](T316-foreign-declarations-manifest-validation.md) | T311 | V3-FFI (`foreign` syntax & manifest validation `WOLIO-FOREIGN-001`) |
-| T317 | [T317-foreign-type-check-fixed-width-integers.md](T317-foreign-type-check-fixed-width-integers.md) | T316 | V3-FFI, V3-DATA (`foreign type` storage `WOLIO-FOREIGN-002` & `UInt8`..`Int32`) |
-| T318 | [T318-foreign-contract-boundary-marshalling.md](T318-foreign-contract-boundary-marshalling.md) | T317 | V3-FFI (foreign contract boundary & error marshalling) |
-| T319 | [T319-foreign-llvm-lowering-with-mock.md](T319-foreign-llvm-lowering-with-mock.md) | T318 | V3-FFI, NATIVE (foreign LLVM lowering & `with_mock` sandbox); all M14 |
+| T316 | [T316-foreign-declarations-manifest-validation.md](T316-foreign-declarations-manifest-validation.md) | T311 | V3-FFI (WIT imports, WOLIO-WASI-001) |
+| T317 | [T317-foreign-type-check-fixed-width-integers.md](T317-foreign-type-check-fixed-width-integers.md) | T316 | V3-FFI, V3-DATA (WIT ownership, WOLIO-WASI-002, UInt8..Int32) |
+| T318 | [T318-foreign-contract-boundary-marshalling.md](T318-foreign-contract-boundary-marshalling.md) | T317 | V3-FFI (WASI sandbox and Canonical ABI) |
+| T319 | [T319-foreign-llvm-lowering-with-mock.md](T319-foreign-llvm-lowering-with-mock.md) | T318 | V3-FFI, NATIVE (WASI LLVM/runtime parity) |
+| T320 | [T320-actor-runtime-supervision.md](T320-actor-runtime-supervision.md) | T319 | V3-ACTOR, NATIVE; all M14 |
 
 ### M15 — Contract Property Fuzzing, Agent Protocol v3 & Industrial Release (entry: M14)
 
 | ID | Task file | Depends on | Acceptance |
 |---|---|---|---|
-| T312 | [T312-property-fuzz-shrinking-verifier.md](T312-property-fuzz-shrinking-verifier.md) | T319 | V3-FUZZ (`property`, `wolio verify --fuzz`, `WOLIO-FUZZ-001`) |
+| T312 | [T312-property-fuzz-shrinking-verifier.md](T312-property-fuzz-shrinking-verifier.md) | T320 | V3-FUZZ (`property`, `wolio verify --fuzz`, `WOLIO-FUZZ-001`) |
 | T313 | [T313-agent-protocol-v3-mutations.md](T313-agent-protocol-v3-mutations.md) | T312 | V3-FUZZ, AGENT (`protocol_version: 3`) |
 | T314 | [T314-v3-ir-llvm-formatter-lsp-parity.md](T314-v3-ir-llvm-formatter-lsp-parity.md) | T313 | V3-RELEASE, NATIVE, TOOL |
 | T315 | [T315-v3-industrial-benchmark-release.md](T315-v3-industrial-benchmark-release.md) | T314 | V3-RELEASE, BENCH (W01–W16); all M15 |

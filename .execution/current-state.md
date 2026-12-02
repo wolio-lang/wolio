@@ -1,5 +1,25 @@
 # Current state
 
+2026-12-02: documentation preparation only. ADR-010 Session 3 resumes the existing
+42-file uncommitted language amendment and synchronizes refinement/fuzz semantics,
+finite streams, WASI/WIT, actor supervision, task ownership and navigation.
+The report is [PREP-0005](reports/PREP-0005.md); task status is exclusively in
+[task-status.md](task-status.md).
+
+Owner baseline acceptance remains pending. There is no Cargo workspace, compiler,
+interpreter, executable conformance suite or measured benchmark. Documentation
+checks do not constitute compiler/runtime validation. No T001 execution follows.
+
+Next preparation: Session 4's fuller root-cause diagnostics/evidence design, then
+Session 5's final cross-session baseline review. The owner may accept a reviewed
+baseline only through baseline-acceptance.md after that review.
+
+## Prior preparation snapshot (historical, 2026-11-14)
+
+The record below predates ADR-010 and is retained as preparation history. Its
+keyword counts, C-FFI/loop/mock descriptions and proposed next step are superseded
+by the current language amendment; it is not current execution authority.
+
 2026-11-14: design and preparation only. Revision 1.5 is a freeze candidate.
 No Cargo workspace, compiler, interpreter, executable conformance suite, or
 benchmark result exists yet.

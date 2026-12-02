@@ -24,6 +24,14 @@ Wolio explicitly rejects copying conventional language idioms. This ADR codifies
 
 ## Decision
 
+**Amendment 2026-12-02:** Historical language decisions below are superseded
+where specified by ADR-010 and CORE_V1/V2/V3: refinement boundaries plus fuzz-only
+optional clauses, finite streams, WASI/WIT, actors, schema-bound test environments.
+Old loops, C-glue FFI and manual mocks are not executable roadmap requirements.
+Canonical reservation/diagnostic tables and individual amended tasks control
+these details. No baseline acceptance or implementation is asserted.
+
+
 Wolio establishes four foundational architectural pillars that replace conventional programming models across V1, V2, and V3:
 
 ### 1. Zero-Coloring Deterministic Dataflow Parallelism (Replacing Threads & Async/Await)

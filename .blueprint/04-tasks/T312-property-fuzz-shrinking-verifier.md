@@ -5,7 +5,7 @@
 |---|---|
 | Milestone | `M15` |
 | Priority | `P0` |
-| Depends on | T319 (M14 completion) |
+| Depends on | T320 (M14 completion) |
 | Blocks | T313 |
 | Acceptance families | V3-FUZZ (`property`, `wolio verify --fuzz`, and `WOLIO-FUZZ-001`) |
 | Bounded areas | `crates/wolio-ast`, `crates/wolio-parser`, `crates/wolio-semantic` (submodules `resolver`, `graph`, `contracts`, `analyzer`), `crates/wolio-verify`, `crates/wolio-cli` |
@@ -27,7 +27,7 @@ automatically defeated with minimal counterexamples (Taxonomy `W05`).
 ## Self-contained implementation context
 - **Grammar and AST (`crates/wolio-ast`, `crates/wolio-parser`):**
   ```text
-  property_decl = "property", ident, "for", ident, "(", [ fields ], ")", "{", [ "where", expr, ";" ], { let_stmt }, expr, "}" ;
+  property_decl = "property", ident, "for", name, "(", [ fields ], ")", [ "with", test_env ], "{", [ "where", expr, ";" ], { let_stmt }, expr, "}" ;
   ```
   ```rust
   pub struct PropertyDecl {
@@ -44,14 +44,14 @@ automatically defeated with minimal counterexamples (Taxonomy `W05`).
   - `property` declarations receive deterministic `sym_` IDs with `kind = "property"` under hash domain `"wolio.symbol.v1"`.
   - `target_op` must resolve to a visible `operation`, and `params` must match `target_op`'s parameter count and types (`WOLIO-TYPE-001`).
   - `where_clause` (if present) must be a pure `Bool` expression (same purity rules as `requires`: no `operation` calls, `WOLIO-CONTRACT-001`).
-  - `body` must have type `Bool`, must call `target_op`, and if `target_op` has non-console effects (`Clock`, `Fs`, `Net`, `Db`), the call must be wrapped in `with_mock { ... } in { ... }` (`WOLIO-EFFECT-002`).
+  - `body` must have type `Bool`, must call `target_op`, and if `target_op` has non-console effects (`Clock`, `Fs`, `Net`, `Db`), the declaration must select a registered schema or sandbox environment (`WOLIO-EFFECT-002`).
   - Analyzer check (`WOLIO-ANALYZER-001`): rejects any `property` whose `where` clause is literal/constant `false`, whose `body` is literal/constant `true`, or whose `body` ignores any declared parameter.
 - **Deterministic Generator & Value-Tree Shrinker (`crates/wolio-verify`):**
   - Default seed: `0x574F4C494F33_u64` (`"WOLIO3"`), combined with the first 8 bytes of `target_op`'s `sym_` hash via SplitMix64.
   - Default sample count: `256` valid inputs per `property` (and per `operation` with `requires`/`ensures` when `wolio verify --fuzz` runs).
   - **Phase 1 (Boundary extraction):** Extracts comparison constants `C` from `requires` and `where` ASTs (`x >= C`, `x <= C`, `x == C`, `List::len(xs) <= C`) and tests combinations of `{C - 1, C, C + 1, 0, 1, -1, i64::MIN, i64::MAX}`.
-  - **Phase 2 (PRNG synthesis):** Generates `Int`, `UInt`, `Decimal`, `Bool`, `String`, `Bytes`, nominal wrappers, records, enums, `List<T>`, and `Map<K, V>` values satisfying both `target_op`'s `requires` and the `property`'s `where` clause. If `< 16` valid inputs are found within `4096` attempts, emits `WOLIO-CONTRACT-001` (vacuously restrictive precondition).
-  - **Phase 3 (Deterministic shrinking on failure):** If any generated input violates `target_op`'s `ensures` (`WOLIO-CONTRACT-003`), causes the `property` body to return `false`, or triggers an arithmetic fault (`WOLIO-RUNTIME-001` / `WOLIO-CONTRACT-004`), the shrinker binary-searches integers/decimals toward `0` (or the lower `where`/`requires` bound) and removes list/map/string elements while maintaining `requires && where == true` to find the canonical minimal counterexample.
+  - **Phase 2 (PRNG synthesis):** Generates `Int`, `UInt`, `Decimal`, `Bool`, `String`, `Bytes`, nominal wrappers, records, enums, `List<T>`, and `Map<K, V>` values satisfying parameter refinements and both `target_op`'s `requires` and the `property`'s `where` clause. Bound candidate generation to 4096 attempts. If required samples cannot be obtained, report unknown and block the evidence gate; complete enumeration of a smaller finite domain is permitted and recorded. Sampling failure does not prove unsatisfiability.
+  - **Phase 3 (Deterministic shrinking on failure):** If any generated input violates `target_op`'s `ensures` (`WOLIO-CONTRACT-003`), causes the `property` body to return `false`, or triggers an arithmetic fault (`WOLIO-RUNTIME-001` / `WOLIO-CONTRACT-004`), the shrinker binary-searches integers/decimals toward `0` (or the lower `where`/`requires` bound) and removes list/map/string elements while maintaining parameter refinements and `requires && where == true` to find the canonical minimal counterexample.
   - Emits `WOLIO-FUZZ-001` (`severity: "error"`, `category: "fuzz"`) with `violation: { "seed": "0x574F4C494F33", "property": ..., "target_operation": ..., "counterexample": { "<param>": "<value>", ... }, "shrunk_steps": k }` and records a `property_fuzz` obligation status (`pass` or `fail`) in the `verify` evidence output.
 
 ## Scope
@@ -70,7 +70,7 @@ Out of scope (owner):
 
 ## Acceptance criteria
 Positive and boundary:
-- [ ] Valid `property` declarations over pure and `with_mock`-wrapped operations execute 256 deterministic generated inputs and record `method: "property_fuzz", status: "pass"`
+- [ ] Valid `property` declarations over pure and schema-bound or sandbox-isolated operations execute 256 deterministic generated inputs and record `method: "property_fuzz", status: "pass"`
 - [ ] Re-running `wolio verify --fuzz` produces identical generated sequences and identical shrunk counterexamples across runs
 - [ ] Boundary extractor automatically tests `requires`/`where` threshold edges (`lo`, `lo + 1`, `hi - 1`, `hi`)
 
@@ -92,6 +92,12 @@ cargo test --workspace
 Evidence: `.execution/reports/T312.md` with `V3-FUZZ` hardcoded-branch defeat fixtures and shrinking counterexample transcripts.
 
 ## Dependencies and open items
-- Depends on: T319; blocks: T313.
+- Depends on: T320; blocks: T313.
 - Open: none.
 
+
+PropertyDecl also stores TestEnv (schema/sandbox or absent). The independent Critic
+authors properties from schema/intent; record oracle provenance and input hashes.
+Default V3 verify enables fuzzing; optional clauses execute only in that harness.
+Shrinking reports a locally minimal counterexample under the documented shrink
+order, not a proof of global minimality.

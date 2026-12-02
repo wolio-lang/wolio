@@ -96,3 +96,9 @@ Evidence: `.execution/reports/T041.md` with typed payload round-trip, rejection 
 - Depends on: T040; blocks: T042.
 - Open: none.
 
+
+Session 3 AST parity: nominal declarations store an optional refinement constraint
+(parameter/body in V1, named predicate in V2). Preserve the immediate base type,
+constraint hash and nominal identity across AST/code payloads. Empty optional
+requires/ensures arrays mean absent fuzz-only clauses. Test same-representation
+distinct domain wrappers as valid and colliding resolved identities as invalid.

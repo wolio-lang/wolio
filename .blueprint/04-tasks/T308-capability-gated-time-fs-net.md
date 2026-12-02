@@ -26,12 +26,12 @@ in `wolio.toml` (`WOLIO-EFFECT-001` and `HUMAN_REQUIRED` approval tier).
 - **`wolio.toml` `[capabilities]` policy (`crates/wolio-semantic::graph`, `crates/wolio-semantic::effects`):**
   ```toml
   [capabilities]
-  allowed_effects = ["Console::Write", "Clock::Read", "Fs::Read", "Fs::Write", "Net::Http", "Foreign::Call"]
+  allowed_effects = ["Console::Write", "Clock::Read", "Fs::Read", "Fs::Write", "Net::Http", "Wasi::Call"]
   ```
-  - Recognized effect identifiers in V3: `"Console::Write"`, `"Clock::Read"`, `"Fs::Read"`, `"Fs::Write"`, `"Net::Http"`, `"Db::Query"`, `"Db::Tx"`, `"Secret::Use"`, `"Foreign::Call"`.
+  - Recognized effect identifiers in V3: `"Console::Write"`, `"Clock::Read"`, `"Fs::Read"`, `"Fs::Write"`, `"Net::Http"`, `"Db::Query"`, `"Db::Tx"`, `"Secret::Use"`, `"Wasi::Call"`.
   - If `[capabilities]` is omitted in `wolio.toml`, `allowed_effects` defaults to `["Console::Write"]` (preserving 100% compatibility with V1/V2 console programs).
   - If any operation in the workspace declares an effect in `effects [...]` that is not present in `[capabilities].allowed_effects`, `wolio check` fails with `WOLIO-EFFECT-001` (`violation: { "observed": "<Effect>", "allowed_capabilities": [...] }`).
-  - Normalized `[capabilities].allowed_effects` is hashed into the project policy snapshot hash (`wolio-semantic`), and any addition to `[capabilities]` requires `HUMAN_REQUIRED` approval.
+  - Normalized `[capabilities].allowed_effects` is hashed into the project policy snapshot hash (`wolio-semantic`), and external grant or quota increases to `[capabilities]` require `HUMAN_REQUIRED` approval.
 - **`std::time` types and operations:**
   - `type Timestamp = Int;` (UTC Unix epoch milliseconds), `type Duration = Int;` (milliseconds).
   - `std::time::now() -> Timestamp` (`effects [Clock::Read]`).
@@ -54,11 +54,11 @@ In scope:
 - Propagating `Provenance::Untrusted` on `std::fs::read_text` and `std::net::http_send` outputs.
 
 Out of scope (owner):
-- Mandatory `with_mock` test sandbox (`WOLIO-EFFECT-002`, T309); linear `resource` and `transaction` blocks (T310, T311).
+- Schema-bound unit and ephemeral integration sandbox (`WOLIO-EFFECT-002`, T309); linear `resource` and `transaction` blocks (T310, T311).
 
 ## Normative requirements
 - Every external effect (`Clock::Read`, `Fs::Read`, `Fs::Write`, `Net::Http`, `Db::Query`, `Db::Tx`, `Secret::Use`) must be both declared in the calling operation's `effects [...]` (propagating transitively) and authorized in `wolio.toml` `[capabilities]` (`WOLIO-EFFECT-001` if missing from either) (CORE_V3, V3-TASKS).
-- Modifying `[capabilities]` in `wolio.toml` alters the project policy snapshot hash and requires `HUMAN_REQUIRED` approval (CORE_V3, APPROVAL_MATRIX_V1).
+- Modifying `[capabilities]` in `wolio.toml` alters the project policy snapshot hash ; only external grant/quota increases or public schema breakage require `HUMAN_REQUIRED` (CORE_V3, APPROVAL_MATRIX_V1).
 - Strings returned from `std::fs::read_text` and `std::net::http_send` are untrusted external inputs and subject to `T306` validation provenance (`WOLIO-SECURITY-001`) before constructing validated domain nominal types (CORE_V3).
 
 ## Acceptance criteria
@@ -70,7 +70,7 @@ Positive and boundary:
 Rejection and failure:
 - [ ] Calling `std::time::now`, `std::fs::*`, or `std::net::*` without declaring the effect in `effects [...]` fails with `WOLIO-EFFECT-001`
 - [ ] Declaring `effects [Fs::Write]` or `effects [Net::Http]` when omitted from `wolio.toml` `[capabilities]` fails with `WOLIO-EFFECT-001`
-- [ ] Passing unvalidated `std::fs::read_text` or `std::net::http_send` output directly into a domain nominal constructor without a validating `predicate` in `ensures` fails with `WOLIO-SECURITY-001`
+- [ ] Passing unvalidated `std::fs::read_text` or `std::net::http_send` output directly into a domain nominal constructor without checked refinement construction fails with `WOLIO-SECURITY-001`
 
 Completion:
 - [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes

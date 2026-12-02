@@ -15,9 +15,9 @@
 ## Objective
 Freeze and execute the 24-task × 10-seed paired comparative V2 benchmark across
 Wolio V2 (`[language] version = "2"`), Go, Rust, and TypeScript, measuring AI
-defect prevention on bounded iteration (`W07`), exact `Decimal` financial rules
-and reusable predicates (`W08`), and multi-module `[architecture]` boundaries
-(`W04`).
+defect prevention on finite iteration via Functional Stream Combinators (`W07`),
+exact `Decimal` financial rules and reusable predicates (`W08`), and multi-module
+`[architecture]` boundaries (`W04`).
 
 ## Authority
 - Normative: [DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md) (Section 2 & Section 4: Benchmark protocol), [BASELINE-V2.md](../BASELINE-V2.md), [AI_BUG_TAXONOMY.md](../06-project-management/AI_BUG_TAXONOMY.md) (`W01`–`W08`, `W12`, `W14`, `W15`)
@@ -26,8 +26,8 @@ and reusable predicates (`W08`), and multi-module `[architecture]` boundaries
 ## Self-contained implementation context
 - **Corpus structure (`benchmarks/v2/`):**
   - 24 tasks divided across four 6-task strata:
-    1. **Stratum A (6 tasks — Bounded Iteration & Accumulators, `W07`):** Aggregation, filtering, windowing, and range folding where off-by-one or infinite loop bugs commonly occur.
-    2. **Stratum B (6 tasks — Immutable Collections `List<T>` & `Map<K, V>` with Turbofish, `W06`/`W07`):** Canonical-order key aggregation, deduplication, lookup joins, and inventory reconciliation.
+    1. **Stratum A (6 tasks — Functional Stream Combinators & Pagination, `W07`):** Aggregation, filtering, chunking, pagination, and range folding via `Stream` combinators where off-by-one or infinite loop bugs commonly occur.
+    2. **Stratum B (6 tasks — Immutable Collections `List<T>`, `NonEmptyList<T>`, `Map<K, V>`, & `Set<T>` with Turbofish, `W06`/`W07`):** Canonical-order key aggregation, deduplication, lookup joins, and inventory reconciliation.
     3. **Stratum C (6 tasks — Exact Financial `Decimal` with Explicit `RoundingMode` & Reusable `predicate`s, `W08`):** Multi-tier tax, fee splitting, invoice reconciliation, and basis-point rounding where IEEE-754 float drift or silent truncation fails hidden tests.
     4. **Stratum D (6 tasks — Multi-Module Architecture & Agent Protocol v2, `W04`/`W12`/`W15`):** Adding domain/application modules and imports under `[architecture]` `allow_imports`/`deny_imports` rules via `protocol_version: 2`.
 - **Execution & statistical protocol (`DELIVERY_PLAN.md`):**

@@ -22,6 +22,7 @@ identifiers.
 - Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `FRONT`, [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
 
 ## Self-contained implementation context
+- **Nominal refinement grammar (`CORE_V1`):** `nominal = "type", ident, "=", type, [ "where", refinement_constraint ], ";" ;` where `refinement_constraint = "(", ident, ")", "=>", expr | name ;`. Parse optional `where` refinements on `type` declarations and optional `requires`/`ensures` clauses on `operation` declarations.
 - **Block grammar change:** A block now allows zero or more `statement` entries
   before its final expression: `block = "{", { statement }, expr, "}"` where
   `statement = "let" ident "=" expr ";" | expr ";"`. The parser must accept

@@ -7,22 +7,24 @@
 | Priority | `P0` |
 | Depends on | T206 |
 | Blocks | T208 |
-| Acceptance families | V2-DATA (collections) and V2-LOOP (collection iteration) |
+| Acceptance families | V2-DATA (collections) and V2-STREAM (collection streams) |
 | Bounded areas | `crates/wolio-semantic` (submodules `resolver`, `types`), `crates/wolio-runtime` |
 | Execution status | `.execution/task-status.md` (sole source) |
 | Report | `.execution/reports/T207.md` |
 
 ## Objective
 Implement type checking and deterministic value-semantic runtime operations for
-immutable `List<T>`, canonical-order `Map<K, V>`, and canonical `Set<T>`, including
-turbofish constructor syntax (`List::empty::<T>()`, `Map::empty::<K, V>()`, `Set::empty::<T>()`)
-and bounded `for` loop iteration over `List<T>`, `Set<T>`, and `Map::keys(...)`.
+immutable `List<T>`, First-Class Nominal Refinement `NonEmptyList<T>`, canonical-order
+`Map<K, V>`, and canonical `Set<T>`, including turbofish constructor syntax
+(`List::empty::<T>()`, `Map::empty::<K, V>()`, `Set::empty::<T>()`) and finite
+stream adapters (`Stream::from_list`, `Stream::from_non_empty`, `Stream::from_set`,
+`Stream::from_map`).
 
 ## Authority
-- Normative: [CORE_V2.md](../02-specifications/language/CORE_V2.md) (Section 3: Builtin types and deterministic operations; Section 4: Total bounded loop semantics)
-- Decision: [ADR-009](../01-architecture/decisions/ADR-009-unconventional-paradigm-unification.md) (Pillar 2: Canonical Relational-Algebraic Value Collections)
-- Implementation layout: [IMPLEMENTATION_SPECIFICATION_V2.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md) (Section 3.3: Value-semantic immutable collections)
-- Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `V2-DATA` and `V2-LOOP`, [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
+- Normative: [CORE_V2.md](../02-specifications/language/CORE_V2.md) (Section 3: Builtin types and deterministic operations; Section 4: Functional Stream Combinators)
+- Decision: [ADR-009](../01-architecture/decisions/ADR-009-unconventional-paradigm-unification.md) (Pillar 2), [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md) (Pillars 1 & 4)
+- Implementation layout: [IMPLEMENTATION_SPECIFICATION_V2.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md) (Section 3.3)
+- Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `V2-DATA` and `V2-STREAM`, [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
 
 ## Self-contained implementation context
 - **Builtin generic types (`crates/wolio-semantic::types`):**
@@ -31,6 +33,13 @@ and bounded `for` loop iteration over `List<T>`, `Set<T>`, and `Map::keys(...)`.
     - `List::push::<T>(list: List<T>, item: T) -> List<T>`
     - `List::len::<T>(list: List<T>) -> Int`
     - `List::get::<T>(list: List<T>, index: Int) -> Option<T>` (returns `Option::None` if `index < 0` or `index >= len`; never panics or faults)
+  - `NonEmptyList<T>`: First-Class Nominal Refinement Type guaranteeing `List::len(xs) >= 1`.
+    - `NonEmptyList::try_from::<T>(list: List<T>) -> Result<NonEmptyList<T>, RefinementError>`
+    - `NonEmptyList::singleton::<T>(item: T) -> NonEmptyList<T>`
+    - `NonEmptyList::push::<T>(list: NonEmptyList<T>, item: T) -> NonEmptyList<T>`
+    - `NonEmptyList::head::<T>(list: NonEmptyList<T>) -> T` (total; never returns `Option`)
+    - `NonEmptyList::tail::<T>(list: NonEmptyList<T>) -> List<T>`
+    - `NonEmptyList::to_list::<T>(list: NonEmptyList<T>) -> List<T>` (or `.value`)
   - `Map<K, V>`: `V` may be any valid V2 value type; **`K` must be `Int`, `UInt`, `String`, `Bool`, or a `nominal` type wrapping one of those four primitives**. Any other key type (`Decimal`, `Bytes`, `Record`, `Enum`, `List`, `Map`, `Set`, `Option`, `Result`, `Unit`) fails type checking with `WOLIO-TYPE-001`.
     - `Map::empty::<K, V>() -> Map<K, V>` (or `Map::empty()` with type inference)
     - `Map::insert::<K, V>(map: Map<K, V>, key: K, value: V) -> Map<K, V>`
@@ -45,6 +54,7 @@ and bounded `for` loop iteration over `List<T>`, `Set<T>`, and `Map::keys(...)`.
     - `Set::remove::<T>(set: Set<T>, item: T) -> Set<T>`
     - `Set::len::<T>(set: Set<T>) -> Int`
     - `Set::items::<T>(set: Set<T>) -> List<T>` (returns items in ascending canonical order)
+  - Stream adapters: `Stream::from_list::<T>`, `Stream::from_non_empty::<T>`, `Stream::from_set::<T>`, and `Stream::from_map::<K, V>` yielding deterministic canonical order for `Set`/`Map`.
   - Explicit generic calls in expressions require turbofish `::<...>` syntax, preventing syntactic collision with the `<` comparison operator.
 - **Canonical ordering & value equality (`crates/wolio-runtime`):**
   - `Map<K, V>` stores entries in a deterministic `BTreeMap<MapKey, Value>` ordered by `MapKey`:
@@ -54,36 +64,38 @@ and bounded `for` loop iteration over `List<T>`, `Set<T>`, and `Map::keys(...)`.
     - `String`: UTF-8 byte lexicographical order
     - Nominal wrapper over primitive: ordered by underlying primitive value.
   - `Set<T>` stores entries in a deterministic `BTreeSet<MapKey>` ordered identically by `MapKey`.
-  - Structural equality `==` and `!=` on `List<T>`, `Map<K, V>`, and `Set<T>` are permitted when element/value types support equality.
-  - Calling `List::push`, `Map::insert`, `Map::remove`, `Set::insert`, or `Set::remove` returns a new collection while leaving all existing bindings to the previous collection unchanged.
+  - Structural equality `==` and `!=` on `List<T>`, `NonEmptyList<T>`, `Map<K, V>`, and `Set<T>` are permitted when element/value types support equality.
+  - Calling `List::push`, `NonEmptyList::push`, `Map::insert`, `Map::remove`, `Set::insert`, or `Set::remove` returns a new collection while leaving all existing bindings to the previous collection unchanged.
 
 ## Scope
 In scope:
-- Type application and builtin method checking for `List<T>`, `Map<K, V>`, and `Set<T>` in `wolio-types`.
-- Immutable runtime evaluation of `List`, `Map`, and `Set` operations and `for (item in iter_expr with acc: A = init)` iteration in `wolio-runtime`.
-- Usage of `List::len`, `List::get`, `Map::len`, `Map::get`, `Map::keys`, `Set::len`, `Set::contains`, and `Set::items` inside contract predicates (`requires`, `ensures`, `bound`, `invariant`).
+- Type application and builtin method checking for `List<T>`, `NonEmptyList<T>`, `Map<K, V>`, and `Set<T>` in `wolio-semantic::types`.
+- Immutable runtime evaluation of `List`, `NonEmptyList`, `Map`, `Set`, and `Stream::from_*` adapters in `wolio-runtime`.
+- Usage of `List::len`, `List::get`, `NonEmptyList::head`/`tail`, `Map::len`, `Map::get`, `Map::keys`, `Set::len`, `Set::contains`, and `Set::items` inside pure `predicate`s, nominal refinements, and optional `requires`/`ensures`.
 
 Out of scope (owner):
 - `format(...)` (T208); `predicate` declarations (T209); native LLVM runtime ABI for collections (T213); copy-on-write refcount optimization (V3 `T302`).
 
 ## Normative requirements
-- `List<T>`, `Map<K, V>`, and `Set<T>` are pure, immutable, value-semantic collections: `List::push`, `Map::insert`, `Map::remove`, `Set::insert`, and `Set::remove` never mutate existing bindings (CORE_V2, ADR-009).
-- `Map<K, V>` keys `K` and `Set<T>` elements `T` are restricted to `Int`, `UInt`, `String`, `Bool`, or nominal types over them (`WOLIO-TYPE-001` otherwise), and `Map::keys` / `Set::items` always returns items in deterministic canonical order independent of insertion order (CORE_V2, IMPLEMENTATION_SPECIFICATION_V2, ADR-009).
+- `List<T>`, `NonEmptyList<T>`, `Map<K, V>`, and `Set<T>` are pure, immutable, value-semantic collections: mutation helpers return new values without mutating existing aliases (CORE_V2, ADR-009).
+- `NonEmptyList::try_from` returns `Result::Err(RefinementError::ConstraintViolated(...))` on empty lists and guarantees `head` is total without `Option` (CORE_V2, ADR-010).
+- `Map<K, V>` keys `K` and `Set<T>` elements `T` are restricted to `Int`, `UInt`, `String`, `Bool`, or nominal types over them (`WOLIO-TYPE-001` otherwise), and `Map::keys` / `Set::items` / `Stream::from_set` / `Stream::from_map` always yield items in deterministic canonical order (CORE_V2, ADR-009).
 - `List::get(list, idx)` returns `Option::None` for negative or out-of-bounds indices and `Option::Some(elem)` for `0 <= idx < List::len(list)` (CORE_V2).
-- `for (item in iter_expr with acc: A = init)` evaluates `iter_expr` once and iterates elements under the `T206` `bound` and `invariant` rules (CORE_V2).
 
 ## Acceptance criteria
 Positive and boundary:
 - [ ] `List::empty`, `List::push`, `List::len`, and `List::get` preserve immutability of prior bindings and handle negative/out-of-bounds indices via `Option::None`
+- [ ] `NonEmptyList::try_from`, `singleton`, `push`, `head`, `tail`, and `to_list` enforce `len >= 1`
 - [ ] `Map::empty`, `Map::insert`, `Map::get`, `Map::remove`, `Map::len`, and `Map::keys` work with primitive and nominal key types (`type OrderId = String;`)
 - [ ] `Set::empty`, `Set::insert`, `Set::contains`, `Set::remove`, `Set::len`, and `Set::items` work with primitive and nominal element types
-- [ ] Two maps/sets populated with the same entries in different insertion orders are `==` and yield identical `Map::keys` / `Set::items` lists
-- [ ] Bounded `for` loops iterate over `List<T>`, `Set<T>`, and `Map::keys(map)` and verify `bound`/`invariant` clauses referencing `List::len` / `Map::len` / `Set::len`
+- [ ] Two maps/sets populated with the same entries in different insertion orders are `==` and yield identical `Stream::from_map` / `Stream::from_set` order
+- [ ] `Stream::from_list`, `Stream::from_non_empty`, `Stream::from_set`, and `Stream::from_map` compose seamlessly with `map`/`filter`/`fold`/`chunk`/`paginate`
 
 Rejection and failure:
+- [ ] `NonEmptyList::try_from(List::empty::<Int>())` returns `Result::Err(RefinementError::ConstraintViolated(...))`
 - [ ] `Map<K, V>` or `Set<T>` with an invalid key/element type (`Map<Decimal, Int>`, `Set<Decimal>`, `Set<List<Int>>`, record, or enum) fails with `WOLIO-TYPE-001`
-- [ ] Arity or type argument mismatches on `List::*`, `Map::*`, or `Set::*` calls fail with `WOLIO-TYPE-001`
-- [ ] Using `List<T>`, `Map<K, V>`, or `Set<T>` under `[language] version = "1"` fails with `WOLIO-FEATURE-001`
+- [ ] Arity or type argument mismatches on `List::*`, `NonEmptyList::*`, `Map::*`, or `Set::*` calls fail with `WOLIO-TYPE-001`
+- [ ] Using `List<T>`, `NonEmptyList<T>`, `Map<K, V>`, or `Set<T>` under `[language] version = "1"` fails with `WOLIO-FEATURE-001`
 
 Completion:
 - [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes
@@ -95,7 +107,7 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
-Evidence: `.execution/reports/T207.md` with `V2-DATA` collection and `V2-LOOP` list-iteration conformance fixtures.
+Evidence: `.execution/reports/T207.md` with `V2-DATA` collection and `V2-STREAM` collection-stream conformance fixtures.
 
 ## Dependencies and open items
 - Depends on: T206; blocks: T208.

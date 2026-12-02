@@ -24,10 +24,12 @@ results, completing the M03 trial stop point.
 
 ## Scope
 In scope:
-- Three runnable examples: bounded discount calculation, nominal-ID lookup
-  returning typed errors, and a multi-operation order total.
+- Three runnable examples: bounded discount calculation (using First-Class Nominal
+  Refinement Types `type DiscountPct = Int where ...;` / `NonNegativeInt`),
+  nominal-ID lookup returning typed errors, and a multi-operation order total.
 - Fixture demonstrating a wrong implementation that passes type checking but
-  fails `ensures`, plus three sequential change cycles with `impact`/`verify`.
+  fails Adversarial Property Fuzzing / `ensures`, plus three sequential change cycles
+  with `impact`/`verify`.
 - Fresh-user installation and usage documentation covering `init`, `check`,
   `run`, `test`, `inspect`, `impact` and `verify` without LLVM or agent
   orchestration, stating actual V1 limitations.
@@ -63,7 +65,7 @@ Positive and boundary:
 - [ ] Six-task × three-run pilot harness records prompts, tool/model versions, hashes and raw outcomes
 
 Rejection and failure:
-- [ ] Wrong implementation fixture passes `check` (types) and fails `ensures` (`WOLIO-CONTRACT-003`) at runtime/test
+- [ ] Wrong implementation fixture passes `check` (types) and fails `ensures` (`WOLIO-CONTRACT-003`) under adversarial fuzzing
 - [ ] Unsuccessful pilot runs, timeouts and limitations are retained and documented without omission
 
 Completion:

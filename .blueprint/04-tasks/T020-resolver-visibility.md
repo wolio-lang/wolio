@@ -74,3 +74,12 @@ Evidence: `.execution/reports/T020.md` with the SEM fixture list.
 ## Dependencies and open items
 - Depends on: T004; blocks: T021.
 - Open: none.
+
+## Session 3 module registration amendment
+
+T020 validates `[modules]` exact name-to-project-relative-source mappings from
+INTERFACE_CONTRACTS before symbol resolution. Reject unmapped .wol files, duplicate
+paths, mismatched declarations and symlink/traversal escapes with WOLIO-MODULE-001
+(Tier 0). Includes test modules only for test/verify; standalone frontend checks
+remain diagnostic-only. Positive fixture: registered renamed module with updated
+manifest. Negative fixtures: orphan source, duplicate mapping, wrong name, escape.

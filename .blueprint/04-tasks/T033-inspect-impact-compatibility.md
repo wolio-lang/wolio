@@ -51,12 +51,13 @@ Out of scope (owner):
   never infers lineage from similarity; changing package identity (`local:` to
   `git:`) changes all declaration IDs and requires an explicit impact report
   (SEMANTIC_MODEL, INTERFACE_CONTRACTS).
-- Compatibility compares signatures, normalized predicates and
-  error/effect/dependency sets: removed public symbols, changed nominal types or
-  arity, added errors/effects/dependencies, and removed error variants from a
-  public enum are breaking. V1 proves predicate compatibility only when
-  normalized predicates are identical; any other predicate edit is classified
-  `unknown`, never automatically compatible (CONTRACT_DESIGN).
+- Compatibility compares signatures, nominal/refinement bounds, optional normalized
+  predicates, and `error`/`effect`/`dependency` sets, aligned with
+  `APPROVAL_MATRIX_V1.md` and `CONTRACT_DESIGN.md`:
+  - Internal private mutations within `[capabilities]` classify as compatible / `AUTO` for internal evolution.
+  - Non-breaking additive `pub` additions classify as `POST_REVIEW`.
+  - Removed `pub` symbols, changed nominal/refinement types or arity on `pub` operations, weakened `pub` refinement bounds or `ensures`, added external capability escalations, and removed `pub enum` error variants classify as breaking (`HUMAN_REQUIRED`).
+  - Non-identical optional `requires`/`ensures` predicate edits on `pub` operations classify implication as `unknown`, requiring `HUMAN_REQUIRED` if weakening public guarantees (CONTRACT_DESIGN, APPROVAL_MATRIX_V1).
 
 ## Acceptance criteria
 Positive and boundary:

@@ -37,18 +37,18 @@ clause hashes, snapshot hashes, and diagnostics, completing M08.
   - `[language] version = "2"` -> `LanguageVersion::V2`
   - `[language] version = "3"` (or any other value in V2 compiler) -> fails with `WOLIO-FEATURE-001` (exit code `1`).
 - **Diagnostic registry registration (`crates/wolio-diagnostics`):**
-  - Register V2 diagnostic codes in the central registry (`WOLIO-CONTRACT-005`, `WOLIO-CONTRACT-006`, `WOLIO-ARCH-001`) so code validation recognizes them in M09–M11.
+  - Register V2 diagnostic codes in the central registry (`WOLIO-ARCH-001`) so code validation recognizes them in M09–M11.
 - **Hash & identity stability guarantee:**
   - `sym_` hash domain remains `"wolio.symbol.v1"` across V1 and V2; upgrading a project from `version = "1"` to `version = "2"` without changing declarations preserves every `sym_` ID.
 
 ## Scope
 In scope:
 - Parsing and propagating `LanguageVersion::{V1, V2}` from `wolio.toml` (and standalone file default/flag) through `wolio-cli`, `wolio-parser`, `wolio-semantic` (including `types` submodule), and `wolio-verify`.
-- Registering V2 diagnostic code metadata (`WOLIO-CONTRACT-005`, `WOLIO-CONTRACT-006`, `WOLIO-ARCH-001`) in `wolio-diagnostics`.
+- Registering V2 diagnostic code metadata (`WOLIO-ARCH-001`) in `wolio-diagnostics`.
 - Conformance tests proving that `version = "1"` projects produce bit-for-bit identical `sym_` IDs, snapshot hashes, and diagnostics under the V2 compiler, and that `version = "3"` or unknown versions fail with `WOLIO-FEATURE-001`.
 
 Out of scope (owner):
-- Parsing V2 `for` loops and `predicate` declarations (T204).
+- Parsing V2 stream/lambda syntax and `predicate` declarations (T204).
 - Implementing V2 builtin scalar/collection types (T205, T207).
 
 ## Normative requirements

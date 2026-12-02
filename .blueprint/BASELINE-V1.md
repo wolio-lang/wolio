@@ -34,8 +34,8 @@ defects impossible to compile.
 | Profile | Delivery | Work units | Included | Exit evidence |
 |---|---|---|---|---|
 | Frontend | M01 | T001–T004 | init, lexer (with V1+V2+V3 reserved keywords), parser, AST, JSON diagnostics | valid/invalid grammar fixtures |
-| Executable core | M02 | T020–T024 | resolution, cycle rejection, nominal/record/enum types, Result/Option, exhaustive match, `sym_` IDs, interpreter, `run` | executable examples and negative type/cycle fixtures |
-| Trial | M03 | T030–T034 | `requires`/`ensures` guards, static error/effect/dependency sets, `test`/`verify`, `inspect`/`impact`, pilot benchmark | contract failures, three change cycles, raw pilot results |
+| Executable core | M02 | T020–T024 | resolution, cycle rejection, nominal/refinement/record/enum types, Result/Option, exhaustive match, `sym_` IDs, interpreter, `run` | executable examples and negative type/cycle fixtures |
+| Trial | M03 | T030–T034 | nominal refinements and optional fuzz clauses, static error/effect/dependency sets, `test`/`verify`, `inspect`/`impact`, pilot benchmark | contract failures, three change cycles, raw pilot results |
 | Agent | M04 | T040–T044 | local JSONL protocol, typed AST mutation plans, scope/approvals, CAS/journal recovery, `WOLIO-ANALYZER-001`..`005` | stale/rejected/accepted mutation and anti-workaround fixtures |
 | Native | M05 | T050–T053 | typed IR, `VerifiedWolioIr` verifier, LLVM lowering, C/runtime ABI, interpreter/native parity | interpreter/native differential corpus |
 | Evaluation | M06 | T060–T063 | 10-task contract-first benchmark across Wolio, Go, Rust, TypeScript (200 runs; 24-task algorithmic benchmark in V2 T215) | reproducible bootstrap report, including negative findings |
@@ -43,10 +43,10 @@ defects impossible to compile.
 
 `M03` is a legitimate standalone trial checkpoint. `M04` and `M05` independently
 depend on `M03`. `M06` requires `M04`. `M07` depends on `M04` and `M05`. Full V1
-ends at `M07`. Loops, collections (`List`, `Map`), `Decimal`, pure `predicate`
+ends at `M07`. Finite streams, collections (`List`, `Map`), `Decimal`, pure `predicate`
 helpers, and `[architecture]` module policies belong to [BASELINE-V2.md](BASELINE-V2.md);
-the standard library (`std::*`), capability-gated I/O mocks, `Secret<T>`,
-transactions, and contract fuzzing belong to [BASELINE-V3.md](BASELINE-V3.md).
+the standard library (`std::*`), schema-bound I/O verification, `Secret<T>`,
+transactions, WASI components, actors, and contract fuzzing belong to [BASELINE-V3.md](BASELINE-V3.md).
 
 ## Normative reading map
 
@@ -76,6 +76,14 @@ transactions, and contract fuzzing belong to [BASELINE-V3.md](BASELINE-V3.md).
   [ACCEPTANCE_MATRIX.md](05-quality/ACCEPTANCE_MATRIX.md).
 
 ## Revision 1.5 decisions
+
+**Amendment 2026-12-02:** Historical language decisions below are superseded
+where specified by ADR-010 and CORE_V1/V2/V3: refinement boundaries plus fuzz-only
+optional clauses, finite streams, WASI/WIT, actors, schema-bound test environments.
+Old loops, C-glue FFI and manual mocks are not executable roadmap requirements.
+Canonical reservation/diagnostic tables and individual amended tasks control
+these details. No baseline acceptance or implementation is asserted.
+
 
 Revision 1.5 incorporates critical architecture and vibe-coding optimizations
 to ensure Wolio serves as a robust systems language for large-scale enterprise

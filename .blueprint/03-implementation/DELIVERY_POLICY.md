@@ -14,15 +14,18 @@ before backend implementation.
 ## 2. Interpreter-first and verified native lowering
 
 Typed semantic expressions execute sequentially in `wolio-runtime` with checked
-arithmetic and contract guards. A host Rust panic is an internal compiler failure
+arithmetic and nominal refinement checks. A host Rust panic is an internal compiler failure
 (exit code `3`), never a language `Result`.
 
 `M05` lowers the same checked semantics into typed SSA-like IR with explicit
-blocks, branches, calls, constructors, tags, arithmetic guards, and contract
-guards. The IR verifier rejects ill-typed edges and missing terminators. Only the
+blocks, branches, calls, constructors, tags, arithmetic guards, nominal
+refinement boundary checks, and fuzz-only optional contract checks (plus V2 vectorized
+stream regions and V3 WASI component / Actor supervision regions). The IR
+verifier rejects ill-typed edges and missing terminators. Only the
 verifier may construct the opaque `VerifiedWolioIr` input accepted by codegen. It
 binds immutable IR to the snapshot and completed static checks; transformed IR
-must be reverified. Runtime guards remain mandatory in release builds. `run` and
+must be reverified. Runtime arithmetic and refinement guards remain mandatory in
+release builds. `run` and
 `test` use the interpreter by default; `build` explicitly invokes native codegen.
 `wolio-codegen` emits verified textual LLVM IR (`.ll`) and compiles to native
 binaries via the pinned `clang` toolchain (linking with `libwolio_runtime.a`),
@@ -75,3 +78,11 @@ all `sym_` declaration IDs and clause identities are unchanged after formatting.
 LSP (`wolio lsp`) supports `initialize`/`shutdown`, incremental document updates,
 diagnostics, hover, definition, references, and version-checked workspace rename
 using the shared semantic snapshot model without writing unsaved buffers to disk.
+
+## Session 3 execution-mode and lowering constraints
+
+Optional requires/ensures/old evaluation belongs only to adversarial fuzz mode;
+production/interpreter/native execution always retains nominal refinement and
+arithmetic checks. Stream callbacks are pure and acyclic; reject effectful calls
+with WOLIO-CONTRACT-001. SIMD/fusion is optional and must preserve source order,
+short-circuiting and first-fault behavior; scalar lowering is the fallback.
