@@ -89,3 +89,14 @@ Evidence: `.execution/reports/T004.md`
 ## Dependencies and open items
 - Depends on: T003; blocks: T020 and therefore M02.
 - Open: none.
+
+## Session 4 verification contract
+
+Implement additive root_cause transport without changing schema_version 1 or
+legacy reader behavior. Preserve UTF-8 spans, null pre-resolution targets,
+deterministic ordering and redaction. Later semantic/analyzer tasks produce the
+payload; this task owns serialization only. Validate unknown optional fields and
+fatal/error/warning/info output without treating warnings/info as failure.
+
+Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).

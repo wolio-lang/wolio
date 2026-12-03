@@ -1,6 +1,11 @@
 `.blueprint/04-tasks/T202-v1-defect-remediation.md`
 # T202: Fix all V1 compiler, protocol, runtime and native codegen defects
 
+This remediation task must replay the ADR-010 global regression gate for every
+repaired mutation branch and preserve the Context Spine and macro-capability
+envelope hashes. A local fixture passing without whole-project verification is
+insufficient evidence.
+
 | Field | Value |
 |---|---|
 | Milestone | `M08` |

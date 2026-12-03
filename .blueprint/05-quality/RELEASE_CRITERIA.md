@@ -22,3 +22,10 @@ Negative or inconclusive benchmark results do not prevent a technical release.
 Improvement claims require DELIVERY_PLAN's statistical and economic thresholds.
 Do not omit failures or extrapolate to stateful/concurrent applications unsupported
 by V1. Future extension gates are in POST_V1_PLAN, not this release checklist.
+
+Session 4 verification gate: applicable required obligations must all pass for
+the normalized source/provenance snapshot under
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md). Missing
+or unknown checks block the gate. V3 external I/O requires schema unit evidence
+and real local integration evidence with successful teardown. A warning or
+auto-prune notice alone does not fail verification.

@@ -20,7 +20,8 @@ hashes. Missing required evidence fails finalization. Unsupported checks are
 `not_run`, never silently `pass`. Changed inputs invalidate evidence.
 
 Diagnostics retain [DIAGNOSTIC_SPEC.md](DIAGNOSTIC_SPEC.md)'s shape, with
-optional `obligation`, `related`, `evidence`, and `snapshot` fields. Source
+optional `obligation`, `related`, `evidence`, `snapshot`, and `root_cause` fields.
+New emitters require root_cause for the codes specified in DIAGNOSTIC_SPEC §8. Source
 spans are zero-based UTF-8 byte offsets, `start` inclusive / `end` exclusive;
 paths are normalized relative to project root. `target` is `null` before
 identity assignment (`M01` and standalone file checks). Sort by
@@ -102,5 +103,115 @@ WASI records identify component/WIT/runtime digests and fuel/memory limits;
 actor records identify scheduling/restart traces and virtual clock configuration.
 All bind the same source/policy snapshot. Changed schema/component/runtime or
 schedule invalidates related evidence. No production secrets are recorded.
-The fuller Session 4 evidence amendment may add fields; these language obligations
-cannot be bypassed while that preparation remains outstanding.
+The following Session 4 rules define the required provenance and stage gates.
+
+## Session 4 additive registry and tier mapping
+
+| Code | Version | Tier / severity | Owner / meaning |
+|---|---|---|---|
+| `WOLIO-MODULE-002` | V1 | 0 / fatal | T020: parsed declaration or executable logic without a registered module/body owner |
+| `WOLIO-SPINE-001` | V1 | 1 / error | T044: missing, malformed or tampered consumed spine for the claimed snapshot |
+
+All codes use the following total mapping (retired codes have no tier/emitter):
+Tier 0: SYNTAX, MODULE; Tier 1: RESOLVE, TYPE, MATCH, ERROR, DEPENDENCY,
+FEATURE, STALE, SPINE, ARCH; Tier 2: CONTRACT, RUNTIME, VERIFY, FUZZ;
+Tier 3: EFFECT, SECURITY, RESOURCE, WASI, SCOPE, PACKAGE-INTEGRITY;
+Tier 4: ANALYZER; Tier 5: LINT. ACTOR-001 is Tier 1.
+SYNTAX/MODULE are fatal, ANALYZER-003 info, ANALYZER-005 warning; all other
+registered active codes are error. A tier describes the invariant, not an
+instruction to run dependent checks after a foundational failure. Unsupported
+checks remain not_run. Configuration errors exit 2; internal failures exit 3.
+
+## Schema authority and generated adapters (V3 / T309)
+
+`with_mock` and hand-authored adapter return tables/handlers are rejected by
+ANALYZER-006, including attempts hidden in fixtures or mutation payloads.
+Ordinary test inputs/assertions are allowed; substituting responses for external
+operations is exclusively the schema adapter's job. OpenAPI, JSON Schema and
+Protobuf are authoritative external interface inputs; SQL DDL and WIT are
+additional registered domain formats. The compiler must resolve `[schemas]` IDs
+and validate format/version, digest and the full transitive reference closure
+before generation. Pin imported descriptors, referenced schemas and generator
+versions; no mutable URL fetch during verification. Missing/conflicting schema
+configuration exits 2 and records not_run, never synthesized success.
+
+Policy/schema provenance is independent of the implementation author. The Critic
+records its identity/version, policy and schema hashes and property/oracle IDs;
+changing schema or oracle to fit a candidate invalidates prior evidence and must
+be evaluated as an explicit policy/API mutation under the approval matrix.
+Structural schema validity is not a behavioral oracle. Unknown schema constructs
+or missing behavioral expectations yield unknown/not_run for the affected
+obligation; no permissive fallback or implementation-derived expected values.
+
+## Two-stage verification lifecycle
+
+| Stage | Execution | Required evidence | Failure / absence |
+|---|---|---|---|
+| 1: Hermetic Schema Fuzzing | Offline seeded generation from pinned schemas; boundary, valid and tagged invalid cases through compiler-owned adapters | method property_fuzz; stage hermetic_schema; schema closure, generator/adapter versions, seed, case counts, oracle provenance, counterexample reference | Counterexamples fail; zero valid samples or missing oracle is unknown; unavailable adapter/schema is not_run |
+| 2: Ephemeral Container Live Sandbox | Local Testcontainers/Docker harness; real isolated database and HTTP service from digest-pinned images | method test (property_fuzz for explicit property runs); stage ephemeral_integration; profile/image/runtime hashes, readiness, actual requests/assertion IDs, exit and teardown records | Assertion or runtime failure is fail; unavailable Docker/image/service is not_run; ambiguous infrastructure outcome is unknown |
+
+`test` and ordinary `verify` execute Stage 1 environments; V3 verify enables
+adversarial fuzzing. `verify --integration` runs Stage 1 before Stage 2 and never
+substitutes unit-generated responses for real integration traffic. A failed Stage
+1 blocks Stage 2 for that obligation. At T309 source tests and schema generation
+exist; T312 adds full property declarations/shrinking. Unsupported property checks
+before T312 are not_run, never fabricated coverage.
+
+The required-obligation set is derived from policy and reachable external
+operations, not from whichever tests the agent happened to write. For every
+reachable external adapter, require Stage 1 and its corresponding Stage 2 profile;
+missing profile/test coverage blocks finalization. Pure operations need no service
+sandbox. Embedded WASI component isolation and actor trace evidence are additional
+obligations, not replacements for external database/HTTP coverage.
+
+Stage 2 lifecycle: validate envelope and cached image digests; create a run-specific
+network/temporary volumes and synthetic credentials; start services; wait for
+bounded readiness; apply pinned schema/migrations and generated seed data; execute
+real operations/assertions; capture redacted evidence; stop and delete only this
+run's services/network/volumes in a finally path, including timeout/cancellation.
+Record cleanup failure as fail and prevent finalization. Use bounded startup,
+execution and teardown deadlines within resource quotas. No production endpoints,
+ambient credentials, host filesystem escapes, privileged containers or arbitrary
+host networking. Container control belongs to the trusted harness, never guest
+code. Image preparation is explicit; verification cannot silently pull mutable tags.
+Timing and service responses may vary: record replay inputs/configuration and
+outcomes, without claiming bitwise deterministic live integration.
+
+## Evidence extension and gate aggregation
+
+Existing method/status enums are unchanged. Add `stage` (static, hermetic_schema,
+ephemeral_integration, wasi, actor, or null), `snapshot`, `provenance`, `coverage`,
+and `artifacts` to obligation records. Provenance contains the relevant source,
+manifest, lock, policy, schema-closure, oracle, generator, adapter, service image,
+profile and runtime digests plus tool versions and seed. Coverage records attempted,
+valid, rejected and completed cases. Artifacts are digest-addressed redacted traces
+and replay/counterexample references, not inline secrets. Unused fields are null,
+not invented hashes. Auto-prune records are informational transformation audit
+entries, not a new evidence status or proof method.
+
+| Required obligation result | Aggregate gate |
+|---|---|
+| All required records pass for the same normalized snapshot | pass |
+| Any required record fails (including cleanup) | fail |
+| None fail, at least one unknown | unknown; block finalization |
+| None fail/unknown, at least one not_run or missing | not_run; block finalization |
+
+Retain every child result; never collapse not_run/unknown into pass or average
+away failures. Non-applicable obligations are absent only with an explicit
+policy-derived reason in coverage. Default verify may report an incomplete gate
+and exit 1 when integration is required but not requested; this is not permission
+to silently launch containers. No new HUMAN_REQUIRED trigger is introduced.
+
+## Global regression gate (V1 T032 evidence; M04 T044 agent integration)
+
+For each candidate, calculate the changed declarations and full reverse transitive
+closure using both old and new graphs (including removed edges). Include nominal
+refinement, contract, module, effect/capability, schema and, in V3, actor/WIT edges.
+Run required checks/evidence for that closure; policy/manifest/global uncertainty
+invalidates the whole project. Unaffected evidence may be reused only with exact
+obligation/provenance hashes and a recorded unchanged dependency closure. The
+gate accounts for every project obligation, not merely local changed tests.
+Reject failing candidates with the original code plus root_cause path; rollback
+staged code, spine and evidence together. Missing evidence blocks publication;
+it does not assert a behavioral failure. Recompute after auto-prune. No repair
+branch publishes or finalizes until the global aggregate passes.

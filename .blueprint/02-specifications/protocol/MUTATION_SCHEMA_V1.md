@@ -280,3 +280,21 @@ Canonical code and typed payloads must yield the same declaration hash, includin
 the normalized constraint. An empty requires/ensures array represents omission;
 those clauses run only in the adversarial fuzz harness. Never turn constructor
 checks into optional operation clauses during mutation or auto-pruning.
+
+## Session 4 index integrity and normalized evidence binding
+
+Before consuming a claimed Context Spine, regenerate/compare its complete semantic
+content for the bound project snapshot. Missing/malformed/tampered content uses
+WOLIO-SPINE-001; an otherwise valid older snapshot uses WOLIO-STALE-001. Initial
+compiler generation is allowed without a previous index. MODULE-002 rejects parsed
+logic without a registered module/body owner; MODULE-001 retains source mapping.
+Both carry DIAGNOSTIC_SPEC root_cause payloads. TYPE-002 retains exact identity
+collision semantics; similarity alone is not proof of duplication.
+
+`auto_pruned` is a transformation audit list, not an evidence status. Safe removal
+preserves effects/faults/resources/Result handling and public effect upper bounds.
+Recompute diff, snapshot, impact, approvals and all dependent evidence after pruning;
+publish normalized source and spine atomically with existing journal/CAS semantics.
+The global gate in EVIDENCE_MODEL includes both old/new dependency closures and
+required Stage 1/Stage 2 records. No candidate may omit a failing downstream
+obligation or relabel missing integration as pass.

@@ -78,3 +78,18 @@ The test runner in `T004` parses these header directives deterministically.
 - V3-ACTOR (T320): sequential mailbox transitions, concurrent-sender trace replay,
   every restart strategy, pending-reply invalidation, timeout without cancellation,
   exhausted quotas, scope cleanup and no claims of rollback of external effects.
+
+## Session 4 diagnostic and sandbox gates
+
+| Family / owner | Additional required fixtures |
+|---|---|
+| FRONT / T004 | Additive root_cause serialization, null targets, stable spans/order and redaction |
+| SEM / T020 | MODULE-001 file mapping vs MODULE-002 unowned logic; legal callbacks/tooling excluded |
+| EVID / T032 | Aggregate fail/unknown/not_run; zero valid fuzz inputs; old/new downstream invalidation |
+| ANALYZER / T044 | ANALYZER-003 info/idempotence and unsafe removal prevented; 002 callee/error hints; 005 suspected hints with warning-only valid case and separately rejecting counterexample |
+| AGENT / T044 | SPINE-001 tamper/missing consumed index vs STALE-001 older snapshot; failing cross-module regression rolls back source/spine/evidence |
+| V3-IO / T309 | Pinned transitive schemas and generator provenance; real local database/HTTP; missing Docker; readiness timeout; cleanup after failure/cancellation; cleanup failure; missing stage blocks finalize |
+| V3-FUZZ / T312 | Independent Critic oracle, valid/invalid case accounting, reproducible shrinking, original-cause preservation |
+
+Required stages and status aggregation follow EVIDENCE_MODEL. A warning alone
+cannot reject code; a missing required check cannot be reported as pass.

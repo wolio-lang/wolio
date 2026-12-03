@@ -80,3 +80,14 @@ mode and expectations via standard comment directives:
 
 The test runner reads these headers to ensure reproducible, hermetic testing across
 all developer and AI coding environments.
+
+## Session 4 verification integration
+
+Use the canonical DIAGNOSTIC_SPEC root_cause payload and EVIDENCE_MODEL gate;
+do not implement a parallel diagnostic/evidence model. `wolio-semantic` owns orphan resolution, analyzer hints and safe
+normalization; `wolio-verify` owns evidence aggregation and affected-closure checks;
+`wolio-agent` binds normalized snapshots and rollback. T044 owns spine integrity.
+V2 extends these existing passes. V3 T309 adds pinned schema adapters and local
+Testcontainers/Docker lifecycle; T312 adds independent property generation and
+shrinking. Missing runtime/oracle/stage evidence never becomes pass. Detailed
+ownership and required fixtures are embedded in the amended individual tasks.

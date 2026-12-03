@@ -83,3 +83,15 @@ paths, mismatched declarations and symlink/traversal escapes with WOLIO-MODULE-0
 (Tier 0). Includes test modules only for test/verify; standalone frontend checks
 remain diagnostic-only. Positive fixture: registered renamed module with updated
 manifest. Negative fixtures: orphan source, duplicate mapping, wrong name, escape.
+
+## Session 4 verification contract
+
+Emit WOLIO-MODULE-001 (Tier 0 fatal) for source mapping failures and
+WOLIO-MODULE-002 (Tier 0 fatal) for parsed declarations/logic without a registered
+module/body owner. Include root_cause origin and module repair hints. Malformed
+syntax remains SYNTAX-001. Callbacks belong to their containing operation;
+host tooling is not Wolio source. Cover unmapped files, unowned parsed nodes,
+legal callbacks and normal unused private bindings separately.
+
+Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).

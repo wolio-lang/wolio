@@ -1,6 +1,10 @@
 `.blueprint/04-tasks/T206-bounded-for-loop-guards.md`
 # T206: Type-check and execute Functional Stream Combinators with termination-by-construction
 
+> **Active contract:** Functional Stream Combinators. The filename is retained as
+> a navigation key from the pre-ADR-010 bounded-loop draft; no bounded-loop or
+> loop-invariant verifier is implemented by this task.
+
 | Field | Value |
 |---|---|
 | Milestone | `M09` |

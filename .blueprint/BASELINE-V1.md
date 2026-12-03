@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V1.md`
 # Wolio V1 — Freeze Baseline
 
-**Status:** freeze candidate, 2026-11-14. Design revision: `1.5`.
+**Status:** freeze candidate, 2026-12-03. Design revision: `1.6`.
 
 Read [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md) for the complete active-document
 register and [PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md) for how V1
@@ -36,8 +36,8 @@ defects impossible to compile.
 | Frontend | M01 | T001–T004 | init, lexer (with V1+V2+V3 reserved keywords), parser, AST, JSON diagnostics | valid/invalid grammar fixtures |
 | Executable core | M02 | T020–T024 | resolution, cycle rejection, nominal/refinement/record/enum types, Result/Option, exhaustive match, `sym_` IDs, interpreter, `run` | executable examples and negative type/cycle fixtures |
 | Trial | M03 | T030–T034 | nominal refinements and optional fuzz clauses, static error/effect/dependency sets, `test`/`verify`, `inspect`/`impact`, pilot benchmark | contract failures, three change cycles, raw pilot results |
-| Agent | M04 | T040–T044 | local JSONL protocol, typed AST mutation plans, scope/approvals, CAS/journal recovery, `WOLIO-ANALYZER-001`..`005` | stale/rejected/accepted mutation and anti-workaround fixtures |
-| Native | M05 | T050–T053 | typed IR, `VerifiedWolioIr` verifier, LLVM lowering, C/runtime ABI, interpreter/native parity | interpreter/native differential corpus |
+| Agent | M04 | T040–T044 | local JSONL protocol, typed plans, Macro-Capability envelopes, Context Spine, orphan rejection, MCTS rollback, Mechanical Auto-Prune, global regression, `WOLIO-ANALYZER-001`..`005` | stale/rejected/accepted mutation, spine/orphan, root-cause, auto-prune, and global-regression fixtures |
+| Native | M05 | T050–T053 | typed IR, `VerifiedWolioIr` verifier, textual LLVM lowering, bounded internal runtime ABI, interpreter/native parity | interpreter/native differential corpus |
 | Evaluation | M06 | T060–T063 | 10-task contract-first benchmark across Wolio, Go, Rust, TypeScript (200 runs; 24-task algorithmic benchmark in V2 T215) | reproducible bootstrap report, including negative findings |
 | Toolchain | M07 | T070–T074 | Git packages, SHA-256 cache/offline lock, canonical formatter, LSP, Linux x86_64 archive | offline locked build, format idempotence, editor diagnostics |
 
@@ -123,3 +123,19 @@ and [ADR-007](01-architecture/decisions/ADR-007-deterministic-identity-and-gated
 Freeze fixes product behavior, feature boundaries, acceptance cases, and schema
 versions. An amendment after owner freeze requires an ADR containing old/new
 rules, rationale, compatibility, affected fixtures/tasks, and owner decision.
+
+## Session 5 reconciliation
+
+The active diagnostic/evidence rules are
+[DIAGNOSTIC_SPEC](02-specifications/verification/DIAGNOSTIC_SPEC.md) and
+[EVIDENCE_MODEL](02-specifications/verification/EVIDENCE_MODEL.md). V1 T020 owns
+MODULE-002 orphan logic; T044 owns SPINE-001 integrity, root-cause analyzer hints,
+safe informational auto-prune and global regression integration. V2 inherits
+these rules. V3 T309 owns authoritative schema adapters and real local sandbox
+lifecycle; T312 adds full property fuzzing. Missing required evidence blocks the
+gate. This reconciliation is documentation preparation only; no owner acceptance
+or implementation execution is asserted.
+
+Approval and mutation protocol work is allocated to T040–T044; there is no T045
+allocation in the task registry. Any T045 reference resolves to T042 (scope and
+approval tiers) or T044 (repair, finalize, and analyzer).

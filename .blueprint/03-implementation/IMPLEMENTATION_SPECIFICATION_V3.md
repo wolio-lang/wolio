@@ -96,3 +96,14 @@ production/interpreter/native execution always retains nominal refinement and
 arithmetic checks. Stream callbacks are pure and acyclic; reject effectful calls
 with WOLIO-CONTRACT-001. SIMD/fusion is optional and must preserve source order,
 short-circuiting and first-fault behavior; scalar lowering is the fallback.
+
+## Session 4 verification integration
+
+Use the canonical DIAGNOSTIC_SPEC root_cause payload and EVIDENCE_MODEL gate;
+do not implement a parallel diagnostic/evidence model. `wolio-semantic` owns orphan resolution, analyzer hints and safe
+normalization; `wolio-verify` owns evidence aggregation and affected-closure checks;
+`wolio-agent` binds normalized snapshots and rollback. T044 owns spine integrity.
+V2 extends these existing passes. V3 T309 adds pinned schema adapters and local
+Testcontainers/Docker lifecycle; T312 adds independent property generation and
+shrinking. Missing runtime/oracle/stage evidence never becomes pass. Detailed
+ownership and required fixtures are embedded in the amended individual tasks.

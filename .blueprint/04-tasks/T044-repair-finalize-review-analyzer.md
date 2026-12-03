@@ -118,3 +118,22 @@ refinement. Distinct CustomerId/OrderId wrappers over the same base are valid;
 only exact identity/provenance collisions trigger WOLIO-TYPE-002. Module orphan
 checks apply to discovered Wolio source, with the manifest as authority (T020).
 Auto-prune must preserve effects, faults, Result handling and public signatures.
+
+## Session 4 verification contract
+
+Implement DIAGNOSTIC_SPEC §§8–10 and EVIDENCE_MODEL global regression gates.
+ANALYZER-002 root_cause contains callee/Err/Ok sites and typed recovery hints;
+ANALYZER-005 contains matching test/production sites and suspected certainty.
+Warnings alone remain nonblocking; independent counterexamples reject with the
+version's fuzz code. Missing required oracle/evidence still blocks publication.
+SPINE-001 is Tier 1 error for consumed index integrity; stale snapshot remains
+STALE-001 and nominal identity collision remains TYPE-002. T020 owns MODULE-002.
+Normalize before evidence/approval hashes; stage and rollback source, spine and
+evidence atomically. Global closure includes removed edges and downstream tests.
+Required fixtures: deterministic root-cause paths/redaction; safe prune idempotence;
+unsafe binding retention (fault/effect/Result/resource); tampered vs stale spine;
+local fix breaking another module rejected before publication; failed branch leaves
+no candidate evidence current; warning-only valid case vs independent counterexample.
+
+Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).

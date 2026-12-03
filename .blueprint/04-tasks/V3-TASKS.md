@@ -27,13 +27,13 @@ Existing filenames remain stable under the ADR-010 Session 3 amendment.
 | ID | Task file | Depends on | Acceptance |
 |---|---|---|---|
 | T308 | [T308-capability-gated-time-fs-net.md](T308-capability-gated-time-fs-net.md) | T307 | V3-IO (`std::time`, `std::fs`, `std::net`, `[capabilities]`) |
-| T309 | [T309-hermetic-test-with-mock-sandbox.md](T309-hermetic-test-with-mock-sandbox.md) | T308 | V3-IO (schema/sandbox, WOLIO-EFFECT-002) |
+| T309 | [T309-hermetic-test-with-mock-sandbox.md](T309-hermetic-test-with-mock-sandbox.md) | T308 | V3-IO (schema-driven tests and ephemeral sandbox; legacy filename) |
 | T310 | [T310-linear-resource-modifies-old-snapshots.md](T310-linear-resource-modifies-old-snapshots.md) | T309 | V3-TX (`resource` acquisition, `modifies`, `old(...)`, `WOLIO-RESOURCE-001`) |
 | T311 | [T311-atomic-transaction-rollback.md](T311-atomic-transaction-rollback.md) | T310 | V3-TX (`transaction` rollback) |
 | T316 | [T316-foreign-declarations-manifest-validation.md](T316-foreign-declarations-manifest-validation.md) | T311 | V3-FFI (WIT imports, WOLIO-WASI-001) |
 | T317 | [T317-foreign-type-check-fixed-width-integers.md](T317-foreign-type-check-fixed-width-integers.md) | T316 | V3-FFI, V3-DATA (WIT ownership, WOLIO-WASI-002, UInt8..Int32) |
 | T318 | [T318-foreign-contract-boundary-marshalling.md](T318-foreign-contract-boundary-marshalling.md) | T317 | V3-FFI (WASI sandbox and Canonical ABI) |
-| T319 | [T319-foreign-llvm-lowering-with-mock.md](T319-foreign-llvm-lowering-with-mock.md) | T318 | V3-FFI, NATIVE (WASI LLVM/runtime parity) |
+| T319 | [T319-foreign-llvm-lowering-with-mock.md](T319-foreign-llvm-lowering-with-mock.md) | T318 | V3-FFI, NATIVE (WASI LLVM/runtime parity; legacy filename) |
 | T320 | [T320-actor-runtime-supervision.md](T320-actor-runtime-supervision.md) | T319 | V3-ACTOR, NATIVE; all M14 |
 
 ### M15 — Contract Property Fuzzing, Agent Protocol v3 & Industrial Release (entry: M14)

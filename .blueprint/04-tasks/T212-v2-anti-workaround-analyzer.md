@@ -76,3 +76,13 @@ Evidence: `.execution/reports/T212.md` with V2 analyzer fixtures and M10 milesto
 ## Dependencies and open items
 - Depends on: T211; blocks: T213 (and therefore M11).
 - Open: none.
+
+## Session 4 verification contract
+
+Preserve Session 4 root_cause fields when extending ANALYZER-005 to UInt/Decimal
+and streams. Heuristics remain warnings; independent reproduced property failures
+use VERIFY-002. Inherit safe-prune ordering, root-cause redaction and global closure
+checks from T044, without introducing a second analyzer or approval category.
+
+Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).

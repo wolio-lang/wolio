@@ -408,3 +408,12 @@ resource parameters only for these snapshot inspections in fuzz evaluation;
 resource capture by ordinary stream callbacks is still forbidden. T310 owns this
 restricted inspector interface. The transfer signature assumes its domain types
 and schema accessors are declared by its fixture project.
+
+## Session 4 verification authority
+
+Test environment syntax above resolves registered IDs. Schema provenance,
+transitive reference pinning, two-stage coverage and sandbox cleanup are defined
+by [EVIDENCE_MODEL](../verification/EVIDENCE_MODEL.md); root-cause payloads and
+ANALYZER-006 rejection are defined by [DIAGNOSTIC_SPEC](../verification/DIAGNOSTIC_SPEC.md).
+An unavailable required live service is not_run and blocks the gate. Handwritten
+external response substitutions cannot replace either stage.

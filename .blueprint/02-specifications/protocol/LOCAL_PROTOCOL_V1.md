@@ -171,7 +171,9 @@ deterministically from the AST diff according to `APPROVAL_MATRIX_V1.md`.
    changed concurrently, `apply` fails fast with `WOLIO-STALE-001`.
 4. If the plan is `HUMAN_REQUIRED`, verifies that an unexpired, unrevoked owner approval
    record exists, matches the plan hash, base snapshot, and capability delta, and consumes it.
-5. Commits changes atomically to the workspace and journal. Crash recovery can cleanly
+5. Requires the post-prune global evidence gate to pass for the staged candidate
+   (including explicitly executed integration when applicable), then commits changes
+   atomically to the workspace and journal. Crash recovery can cleanly
    complete or restore the entire mutation. External side effects are not rolled back by
    source rollback.
 
@@ -205,3 +207,15 @@ Conformant implementations of `LOCAL_PROTOCOL_V1` must verify:
    public additions, `HUMAN_REQUIRED` strictly for capability/schema/budget boundary breaches.
 7. Atomic CAS application, journal crash recovery, and duplicate replay handling.
 8. Blocking of release packaging when `POST_REVIEW` records are pending or rejected.
+
+## Session 4 diagnostic/evidence transport
+
+Plan/apply/repair/finalize preserve the additive `root_cause` object defined in
+DIAGNOSTIC_SPEC, including original failing diagnostic IDs and dependency paths.
+Candidate failures return through the existing MCTS rollback path; they do not
+create new approval tiers or reset the exploration budget. Global evidence binds
+the post-auto-prune snapshot and both old/new affected closures per EVIDENCE_MODEL.
+Apply publication and finalize require the complete applicable gate; missing
+integration evidence stays not_run until explicit `verify --integration` execution.
+Malformed/tampered consumed spines use WOLIO-SPINE-001; stale ones retain
+WOLIO-STALE-001. Rollback never leaves a candidate spine installed as current.

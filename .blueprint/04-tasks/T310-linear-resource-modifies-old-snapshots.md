@@ -18,6 +18,8 @@ instantiation deadlocks via explicit scope-bound acquisition (`Resource::acquire
 and schema/sandbox adapter acquisition, enforce explicit `modifies [handle, ...]`
 contract frame clauses (`WOLIO-RESOURCE-001`, Taxonomy `W09`), and capture pre-state
 `old(expr)` snapshots in `ensures` postconditions.
+Resource and transaction changes are subject to the global regression gate and
+must consume the Context Spine rather than introducing parallel helper state.
 
 ## Authority
 - Normative: [CORE_V3.md](../02-specifications/language/CORE_V3.md) (Section 5: Stateful resource handles, instantiation, and `transaction` blocks), [EVIDENCE_MODEL.md](../02-specifications/verification/EVIDENCE_MODEL.md), [AI_BUG_TAXONOMY.md](../06-project-management/AI_BUG_TAXONOMY.md) (`W09`)

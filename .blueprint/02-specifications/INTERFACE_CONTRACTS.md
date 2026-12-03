@@ -204,8 +204,8 @@ Schema, component, profile and tool/runtime hashes bind verification evidence.
 `verify --integration` enables configured ephemeral integration profiles; `test`
 and default verify use hermetic unit environments, reporting integration as
 not_run until executed. Default V3 verify enables adversarial fuzzing. Required
-missing stage evidence blocks finalization. Stage algorithms and richer diagnostic
-metadata are developed in the subsequent verification amendment.
+missing stage evidence blocks finalization. Stage algorithms, provenance and root-cause
+metadata are normative in verification/EVIDENCE_MODEL.md and DIAGNOSTIC_SPEC.md.
 
 V3 actor resource quotas `max_actors` and `max_mailbox_depth` are positive integers
 in `[capabilities.resources]`. Spawn rejects missing quotas. Message/state schemas,
@@ -218,3 +218,21 @@ Additional future builtin names reserved against redeclaration from V1 (14):
 is WOLIO-RESOLVE-001. Retired in/bound/invariant remain reserved without loop
 grammar. The canonical inventory is CORE_V1; active uses in grammar reference
 positions do not permit binding these names.
+
+## Session 4 verification configuration binding
+
+Schema `sha256` hashes the root file; lock metadata additionally pins the full
+resolved reference closure as sorted `{path, sha256}` entries and the format
+dialect/version. Paths resolve within the project or locked cache; conflicting
+IDs/digests and missing referenced artifacts are configuration errors (exit 2).
+Schema generator/adapter versions and closure digest enter evidence provenance.
+
+Each sandbox service requires `image` (digest-pinned OCI reference), `schemas`
+(registered IDs), `endpoints` (sandbox-local named ports), `readiness` (local
+HTTP/TCP probe), and positive `startup_timeout_ms`, `execution_timeout_ms`,
+`teardown_timeout_ms`. Profiles remain `{schemas, services}`; service IDs are
+unique within the profile. Limits must fit the macro resource envelope. Generated
+credentials and ephemeral port assignments are runtime bindings recorded only in
+redacted form, never literal production credentials in the manifest. Missing image
+or Docker runtime produces not_run evidence; invalid configuration exits 2.
+Explicit integration invocation does not authorize new external capabilities.

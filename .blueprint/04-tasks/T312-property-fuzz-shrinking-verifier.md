@@ -101,3 +101,16 @@ authors properties from schema/intent; record oracle provenance and input hashes
 Default V3 verify enables fuzzing; optional clauses execute only in that harness.
 Shrinking reports a locally minimal counterexample under the documented shrink
 order, not a proof of global minimality.
+
+## Session 4 verification contract
+
+Reuse T309 schema adapters/lifecycle and EVIDENCE_MODEL provenance. Record Critic
+identity, policy/schema/oracle hashes, generated/rejected/valid case counts, seeds,
+shrinking and replay references. Zero valid samples or missing independent oracle
+cannot pass. Shrinking preserves schema/refinement validity for valid-input cases;
+invalid-input cases remain explicitly tagged. FUZZ-001 preserves underlying cause
+and links any ANALYZER-005 suspicion. Integration property runs still call real
+services and record teardown; hermetic results cannot replace that evidence.
+
+Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).

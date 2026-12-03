@@ -12,3 +12,10 @@ failure/boundary cases. Deferred extensions are not hidden release blockers.
 For the trial: M01–M03, three examples and change cycles, fresh-user instructions,
 and pilot results. For V1: every M01–M07 gate, including expanded evaluation and
 toolchain distribution. Refer to RELEASE_CRITERIA and ACCEPTANCE_MATRIX.
+
+Session 4 verification gate: applicable required obligations must all pass for
+the normalized source/provenance snapshot under
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md). Missing
+or unknown checks block the gate. V3 external I/O requires schema unit evidence
+and real local integration evidence with successful teardown. A warning or
+auto-prune notice alone does not fail verification.

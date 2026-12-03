@@ -26,7 +26,7 @@ Milestone summary: [V1-TASKS.md](V1-TASKS.md). Individual task contract files be
 
 | ID | Task file | Depends on | Acceptance |
 |---|---|---|---|
-| T020 | [T020-resolver-visibility.md](T020-resolver-visibility.md) | T004 | SEM resolution/cycles (`WOLIO-RESOLVE-001`) |
+| T020 | [T020-resolver-visibility.md](T020-resolver-visibility.md) | T004 | SEM resolution/cycles; orphan mapping/logic (`WOLIO-MODULE-001`/`002`) |
 | T021 | [T021-nominal-record-enum-types.md](T021-nominal-record-enum-types.md) | T020 | SEM constructors/types |
 | T022 | [T022-generics-match-result.md](T022-generics-match-result.md) | T021 | SEM matches/Result |
 | T023 | [T023-semantic-identity-graph.md](T023-semantic-identity-graph.md) | T022 | ID |
@@ -50,7 +50,7 @@ Milestone summary: [V1-TASKS.md](V1-TASKS.md). Individual task contract files be
 | T041 | [T041-typed-plans-ast-diffs.md](T041-typed-plans-ast-diffs.md) | T040 | AGENT plan/raw-text/ID mapping |
 | T042 | [T042-scope-approval-tiers.md](T042-scope-approval-tiers.md) | T041 | AGENT deny/traversal/tier/expiry/revocation |
 | T043 | [T043-transactional-apply-recovery.md](T043-transactional-apply-recovery.md) | T042 | AGENT crash/concurrent edits |
-| T044 | [T044-repair-finalize-review-analyzer.md](T044-repair-finalize-review-analyzer.md) | T043 | AGENT repair/review/spine/auto-prune; ANALYZER; all M04 |
+| T044 | [T044-repair-finalize-review-analyzer.md](T044-repair-finalize-review-analyzer.md) | T043 | AGENT repair/review/spine integrity/auto-prune/global regression; ANALYZER root causes; all M04 |
 
 ### M05 — Native (entry: M03, independent of M04)
 
@@ -100,7 +100,7 @@ Milestone summary: [V2-TASKS.md](V2-TASKS.md). Individual task contract files be
 |---|---|---|---|
 | T204 | [T204-v2-loop-predicate-parser.md](T204-v2-loop-predicate-parser.md) | T203 | V2-STREAM syntax |
 | T205 | [T205-uint-bytes-decimal-scalars.md](T205-uint-bytes-decimal-scalars.md) | T204 | V2-DATA scalars, exact math, bitwise (`UInt`, `Bytes`, `Decimal`, bitwise) |
-| T206 | [T206-bounded-for-loop-guards.md](T206-bounded-for-loop-guards.md) | T205 | V2-STREAM |
+| T206 | [T206-bounded-for-loop-guards.md](T206-bounded-for-loop-guards.md) | T205 | V2-STREAM (Functional Stream Combinators; legacy filename) |
 | T207 | [T207-immutable-list-canonical-map.md](T207-immutable-list-canonical-map.md) | T206 | V2-DATA collections (`List<T>`, `Map<K,V>`, `Set<T>`) |
 | T208 | [T208-deterministic-typechecked-format.md](T208-deterministic-typechecked-format.md) | T207 | V2-DATA `format`; all M09 |
 
@@ -150,13 +150,13 @@ Milestone summary: [V3-TASKS.md](V3-TASKS.md). Individual task contract files be
 | ID | Task file | Depends on | Acceptance |
 |---|---|---|---|
 | T308 | [T308-capability-gated-time-fs-net.md](T308-capability-gated-time-fs-net.md) | T307 | V3-IO (`std::time`, `std::fs`, `std::net`, `[capabilities]`) |
-| T309 | [T309-hermetic-test-with-mock-sandbox.md](T309-hermetic-test-with-mock-sandbox.md) | T308 | V3-IO (schema/sandbox, WOLIO-EFFECT-002) |
+| T309 | [T309-hermetic-test-with-mock-sandbox.md](T309-hermetic-test-with-mock-sandbox.md) | T308 | V3-IO (schema-driven tests and ephemeral sandbox; legacy filename) |
 | T310 | [T310-linear-resource-modifies-old-snapshots.md](T310-linear-resource-modifies-old-snapshots.md) | T309 | V3-TX (`resource` acquisition, `modifies`, `old(...)`, `WOLIO-RESOURCE-001`) |
 | T311 | [T311-atomic-transaction-rollback.md](T311-atomic-transaction-rollback.md) | T310 | V3-TX (`transaction` rollback) |
 | T316 | [T316-foreign-declarations-manifest-validation.md](T316-foreign-declarations-manifest-validation.md) | T311 | V3-FFI (WIT imports, WOLIO-WASI-001) |
 | T317 | [T317-foreign-type-check-fixed-width-integers.md](T317-foreign-type-check-fixed-width-integers.md) | T316 | V3-FFI, V3-DATA (WIT ownership, WOLIO-WASI-002, UInt8..Int32) |
 | T318 | [T318-foreign-contract-boundary-marshalling.md](T318-foreign-contract-boundary-marshalling.md) | T317 | V3-FFI (WASI sandbox and Canonical ABI) |
-| T319 | [T319-foreign-llvm-lowering-with-mock.md](T319-foreign-llvm-lowering-with-mock.md) | T318 | V3-FFI, NATIVE (WASI LLVM/runtime parity) |
+| T319 | [T319-foreign-llvm-lowering-with-mock.md](T319-foreign-llvm-lowering-with-mock.md) | T318 | V3-FFI, NATIVE (WASI LLVM/runtime parity; legacy filename) |
 | T320 | [T320-actor-runtime-supervision.md](T320-actor-runtime-supervision.md) | T319 | V3-ACTOR, NATIVE; all M14 |
 
 ### M15 — Contract Property Fuzzing, Agent Protocol v3 & Industrial Release (entry: M14)

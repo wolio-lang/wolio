@@ -21,7 +21,7 @@ source (.wol) + wolio.toml ([language] version = "1" | "2", [architecture])
        ├── graph: computes sym_ IDs with kind "predicate", hashes [architecture] policy into snapshot hash, adds calls_predicate edges
        ├── contracts: validates predicate purity, allows predicate calls inside nominal refinement `where` clauses, Stream filters, and optional requires/ensures; rejects operation calls in predicates/refinements with WOLIO-CONTRACT-001
        ├── effects: enforces [architecture] allow_imports / deny_imports across direct and transitive module imports with WOLIO-ARCH-001; rejects effectful stream lambdas and tracks pure-call dependencies
-       └── analyzer: rejects vacuous predicates/refinements (`true`) with WOLIO-ANALYZER-001; folds Decimal/UInt/format constants for WOLIO-ANALYZER-004; detects UInt/Decimal test-literal mirroring (WOLIO-ANALYZER-005)
+       └── analyzer: rejects vacuous predicates/refinements (`true`) with WOLIO-LINT-003; folds Decimal/UInt/format constants for WOLIO-ANALYZER-004; detects UInt/Decimal test-literal mirroring (WOLIO-ANALYZER-005)
   -> wolio-verify (executes BUG-* regression suite, runs V2 stream/collection/predicate/architecture obligations and adversarial property fuzzing)
   -> wolio-runtime (evaluates UInt/Bytes/Decimal, explicit RoundingMode, bitwise ops, value-semantic List/NonEmptyList/Map/Set, Stream<T> combinators with fusion, format, and predicate calls)
   -> wolio-ir (lowers fused finite Stream pipelines to VectorizedStreamRegion loops, 128-bit Decimal ops, bitwise ops, and collection ABI calls in VerifiedWolioIr)
@@ -82,3 +82,14 @@ production/interpreter/native execution always retains nominal refinement and
 arithmetic checks. Stream callbacks are pure and acyclic; reject effectful calls
 with WOLIO-CONTRACT-001. SIMD/fusion is optional and must preserve source order,
 short-circuiting and first-fault behavior; scalar lowering is the fallback.
+
+## Session 4 verification integration
+
+Use the canonical DIAGNOSTIC_SPEC root_cause payload and EVIDENCE_MODEL gate;
+do not implement a parallel diagnostic/evidence model. `wolio-semantic` owns orphan resolution, analyzer hints and safe
+normalization; `wolio-verify` owns evidence aggregation and affected-closure checks;
+`wolio-agent` binds normalized snapshots and rollback. T044 owns spine integrity.
+V2 extends these existing passes. V3 T309 adds pinned schema adapters and local
+Testcontainers/Docker lifecycle; T312 adds independent property generation and
+shrinking. Missing runtime/oracle/stage evidence never becomes pass. Detailed
+ownership and required fixtures are embedded in the amended individual tasks.

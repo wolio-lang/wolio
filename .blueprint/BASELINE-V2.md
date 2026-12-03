@@ -1,14 +1,15 @@
 `.blueprint/BASELINE-V2.md`
 # Wolio V2 — Finite Streams, Collections, Pure Predicates, and Architecture Policy
 
-**Status:** planned post-V1 baseline, 2026-11-14. Design revision: `1.5` (`[language] version = "2"`).  
+**Status:** planned post-V1 baseline, 2026-12-03. Design revision: `1.6` (`[language] version = "2"`).
 **Entry prerequisite:** Complete V1 (`M01`–`M07`) acceptance, or owner decision to advance after `M03`/`M04` trial + V1 Bug-Fix Gate (`M08`).
 
 ## 1. Purpose of V2
 
-V1 proves the core thesis—nominal types, explicit `Result`/`Option`, nominal refinement boundaries and adversarial fuzz
-contracts, explicit `effects`/`dependencies`, and structured AST mutations—on an
-acyclic, loop-free language slice.
+V1 proves the core thesis—nominal types, explicit `Result`/`Option`, first-class
+refinement boundaries, adversarial property synthesis, explicit
+`effects`/`dependencies`, Macro-Capability envelopes, Context Spine integrity,
+and structured AST mutations—on an acyclic, loop-free language slice.
 
 V2 completes the **core systems & application programming language** so Wolio can
 express real industrial algorithms, low-level data manipulation, and multi-module
@@ -76,3 +77,16 @@ domain architectures without opening the door to AI workarounds:
 - Implementation architecture and crate extensions: [IMPLEMENTATION_SPECIFICATION_V2.md](03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md)
 - Standalone task contracts (`T201`–`T216`): [task-index.md](04-tasks/task-index.md) and [V2-TASKS.md](04-tasks/V2-TASKS.md)
 
+
+## Session 5 reconciliation
+
+The active diagnostic/evidence rules are
+[DIAGNOSTIC_SPEC](02-specifications/verification/DIAGNOSTIC_SPEC.md) and
+[EVIDENCE_MODEL](02-specifications/verification/EVIDENCE_MODEL.md). V1 T020 owns
+MODULE-002 orphan logic; T044 owns SPINE-001 integrity, root-cause analyzer hints,
+safe informational auto-prune and global regression integration. V2 inherits
+these rules. V3 T309 owns authoritative schema adapters and real local sandbox
+lifecycle; T312 adds full property fuzzing. Missing required evidence blocks the
+gate. T204/T206/T213 are the only V2 stream surface; no loop-invariant verifier
+is required or permitted. No owner acceptance or implementation execution is
+asserted.

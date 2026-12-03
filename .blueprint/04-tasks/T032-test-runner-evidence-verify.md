@@ -95,3 +95,15 @@ Evidence: `.execution/reports/T032.md` with the EVID fixture list.
 - Depends on: T031; blocks: T033.
 - Open: none.
 
+## Session 4 verification contract
+
+Implement EVIDENCE_MODEL aggregation with pass/fail/not_run/unknown preserved.
+Record source/provenance hashes and required-obligation coverage; never count
+missing oracle or zero valid samples as passing fuzz evidence. Provide old/new
+reverse-closure invalidation and original-code root_cause regression records for
+T044 to consume; unsupported V3 schema/container stages are not_run, not simulated.
+Verify a changed producer invalidates downstream evidence, and unrelated exact
+cached obligations are reusable only with recorded unchanged dependencies.
+
+Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).

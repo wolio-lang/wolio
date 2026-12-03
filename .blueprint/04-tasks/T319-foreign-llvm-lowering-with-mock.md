@@ -1,5 +1,8 @@
 # T319: Lower WASI calls and fixed-width integers to verified native IR
 
+> **Active contract:** WASI Component Model/WIT lowering and runtime parity. The
+> filename is retained as a navigation key from the superseded foreign/mock draft.
+
 | Field | Value |
 |---|---|
 | Milestone | `M14` |

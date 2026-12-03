@@ -32,7 +32,7 @@ these details. No baseline acceptance or implementation is asserted.
 4. **Harden V1 Anti-Workaround Analyzer (`WOLIO-ANALYZER-001`..`005`):**
    - `WOLIO-ANALYZER-001` (error): Rejects any mutation request or annotation attempting diagnostic suppression or verification bypass.
    - `WOLIO-ANALYZER-002` (error): Rejects suspicious error-swallowing substitution where an operation returning `Result` matches a callee `Result` and its `Result::Err(_)` arm discards the error payload to return a constant `Result::Ok(...)`.
-   - `WOLIO-ANALYZER-003` (error): Rejects declared bloat where an operation declares a symbol in `dependencies` or an effect in `effects` that is neither called nor transitively produced by its implementation body.
+   - `WOLIO-ANALYZER-003` (info): Compiler Auto-Fix Pass removes safely unused dependencies/imports/private bindings deterministically and records `auto_pruned`; public effect upper bounds and observable evaluation are preserved. It never rejects a plan merely for safe hygiene.
    - `WOLIO-ANALYZER-004` (error): Rejects configured `forbidden_int_literals` and `forbidden_string_literals` across both raw AST literals and **constant-folded pure expressions** (e.g., `99 + 1`) in production implementations.
    - `WOLIO-ANALYZER-005` (warning): Emits a warning on structurally identical normalized `match` arms OR **test-literal mirroring** (where a production `if`/`match` condition compares a parameter directly against an exact non-boundary literal input used in a `test` block for that operation).
 5. **Non-Colliding 3-Version Industrial Roadmap (`V1 -> V2 -> V3`):**
@@ -47,3 +47,19 @@ these details. No baseline acceptance or implementation is asserted.
 - Every V1 program (`[language] version = "1"`) is upward-compatible with V2 and V3 compilers without identifier collisions.
 - AI workarounds (constant-folding bypass, error-to-Ok swallowing, dependency padding, test-input hardcoding, and infinite loops) are blocked by construction across V1, V2, and V3.
 
+## Session 4 diagnostic and evidence amendment (2026-12-02)
+
+The active analyzer decision is DIAGNOSTIC_SPEC §§8–10: ANALYZER-002 errors
+include the discarded Err/callee contract and typed recovery hints; ANALYZER-005
+heuristics remain warnings with production/test locations and independent fuzz
+follow-up. A reproduced counterexample rejects via VERIFY-002/FUZZ-001, not an
+unsupported assertion that matching literals prove cheating. Orphan files use
+MODULE-001; unowned parsed logic uses MODULE-002; consumed index integrity uses
+SPINE-001; stale snapshots and exact identity collisions retain STALE-001/TYPE-002.
+
+EVIDENCE_MODEL defines schema-owned adapters, provenance and two required stages
+for external I/O: offline Hermetic Schema Fuzzing and real local Ephemeral Container
+Live Sandboxes. Handwritten mocks are rejected; missing services/oracles cannot
+pass. All mutations are gated by global affected-closure regression evidence and
+root-cause diagnostics. These rules replace the earlier fatal-bloat and manual
+mock decisions without adding internal HUMAN_REQUIRED approvals.

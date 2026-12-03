@@ -1,7 +1,7 @@
 `.blueprint/DOCUMENT_AUTHORITY.md`
-# Document authority — revision 1.5
+# Document authority — revision 1.6
 
-This register is the entry point for the entire Wolio blueprint. Revision 1.5 is
+This register is the entry point for the entire Wolio blueprint. Revision 1.6 is
 a pre-implementation freeze candidate across the three-generation roadmap
 (`V1 -> V2 -> V3`), not owner acceptance or shipped software.
 
@@ -51,9 +51,9 @@ Those historical sections do not define executable task requirements.
    - [CHANGELOG.md](CHANGELOG.md): Non-normative history of blueprint revisions.
    - [04-tasks/V1-TASKS.md](04-tasks/V1-TASKS.md), [04-tasks/V2-TASKS.md](04-tasks/V2-TASKS.md), and [04-tasks/V3-TASKS.md](04-tasks/V3-TASKS.md): Milestone task summary indexes (the respective `Tnnn-*.md` files are sole normative sources).
 
-## 3. Revision 1.5 governance
+## 3. Revision 1.6 governance
 
-Revision 1.5 incorporates [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md),
+Revision 1.6 incorporates [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md),
 [ADR-009](01-architecture/decisions/ADR-009-unconventional-paradigm-unification.md),
 [ADR-008](01-architecture/decisions/ADR-008-multi-version-anti-workaround-roadmap.md),
 and [ADR-007](01-architecture/decisions/ADR-007-deterministic-identity-and-gated-automation.md).
@@ -73,6 +73,28 @@ runtime/supervision in M14 and gates T312. Legacy task filenames are retained.
 
 Historical decision sections explicitly marked superseded describe earlier
 choices only; they do not restore loops, runtime optional guards, C-glue imports
-or handwritten mocks. Session 4's fuller root-cause diagnostic/evidence design
-and Session 5's final cross-session governance review remain separate preparation
-work. No owner freeze or implementation execution follows from this amendment.
+or handwritten mocks. Session 4's diagnostic/evidence amendment is defined below;
+Session 5's reconciliation is recorded in the synchronized baselines, task
+contracts, and execution rules. No owner freeze or implementation execution
+follows from this amendment.
+
+## 5. ADR-010 Session 4 verification amendment (2026-12-02)
+
+DIAGNOSTIC_SPEC owns root_cause fields, tiers, safe auto-fix ordering and new
+MODULE-002/SPINE-001 codes; EVIDENCE_MODEL owns their registry, provenance,
+required schema/integration stages and global regression aggregation. ADR-008,
+protocol transport, implementation boundaries, affected task contracts and quality
+gates are amended together. Historical reports/changelog entries remain historical.
+## 6. ADR-010 Session 5 reconciliation (2026-12-03)
+
+BASELINE-V1/V2/V3, EXECUTION_CONTRACTS, task-index, milestone summaries, and the
+affected standalone contracts are the synchronized execution surface for the
+seven ADR-010 pillars. V1 M04 owns macro-capability envelopes, Context Spine,
+MCTS rollback, auto-prune, orphan rejection, and global regression. V2 M09 owns
+stream combinators with termination-by-construction; no loop-bound or invariant
+verifier is a roadmap dependency. V3 M14 owns schema-driven testing, ephemeral
+sandboxes, WASI/WIT components, and actor supervision. Legacy filenames remain
+navigation keys where renaming would break links. This is documentation
+preparation only and does not imply owner baseline acceptance or implementation.
+The registry contains no T045; approval and mutation references resolve to T042
+and T044 as recorded in BASELINE-V1 and task-index.

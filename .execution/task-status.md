@@ -6,7 +6,9 @@
 | PREP-0002 coverage and OpenCode preparation | DONE | reports/PREP-0002.md; runtime discovery requires restart |
 | PREP-0003 revision 1.4 cleanup and V1/V2/V3 alignment | DONE | reports/PREP-0003.md; documentation only |
 | PREP-0005 ADR-010 Session 3 language amendment | DONE | reports/PREP-0005.md; documentation checks only |
-| T001 | BLOCKED | owner acceptance of the amended revision 1.5 baseline |
+| PREP-0006 ADR-010 Session 4 verification amendment | DONE | reports/PREP-0006.md; documentation checks only |
+| PREP-0007 ADR-010 Session 5 baseline and task reconciliation | DONE | reports/PREP-0007.md; documentation checks only |
+| T001 | BLOCKED | owner acceptance of the amended revision 1.6 baseline |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |
 | T004 | PLANNED | T003 |

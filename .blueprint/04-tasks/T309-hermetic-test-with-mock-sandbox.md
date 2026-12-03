@@ -1,5 +1,8 @@
 # T309: Implement schema-bound unit verification and ephemeral integration sandboxes
 
+> **Active contract:** Schema-driven hermetic testing and ephemeral live sandboxes.
+> The filename is retained as a navigation key; handwritten mocks are rejected.
+
 | Field | Value |
 |---|---|
 | Milestone | `M14` |
@@ -87,3 +90,28 @@ contract; missing runtimes/services are blocked evidence, never a simulated pass
 ## Dependencies and open items
 
 Depends on: T308; blocks: T310. No owner baseline acceptance is implied.
+
+## Session 4 verification contract
+
+Implement EVIDENCE_MODEL schema closure/provenance and both lifecycle stages.
+Unit response substitution is generated exclusively from pinned schemas, including
+referenced OpenAPI/JSON Schema files and imported Protobuf descriptors. Unsupported
+constraints/missing behavioral oracle are unknown/not_run, not permissive defaults.
+Normal test inputs/assertions remain legal; fabricated external response handlers
+or tables fail ANALYZER-006. Missing/conflicting manifest configuration exits 2.
+Use a local Testcontainers/Docker harness for real HTTP and database fixtures;
+require unique network/volumes, generated credentials/data, bounded readiness and
+run deadlines, and finally cleanup on success/failure/timeout/cancellation. No
+production endpoints or guest Docker control. Capture actual requests/assertions,
+image/runtime/profile hashes, readiness and cleanup outcomes. Cleanup failure fails
+the obligation; unavailable runtime/image yields not_run and blocks finalization.
+Derive required stages from reachable external operations and policy, not selected
+tests. Stage 1 failure blocks that obligation's Stage 2; pure code needs no sandbox.
+Required fixtures: schema hash/reference drift; same-seed offline cases; invalid
+case tagging; missing oracle/zero valid cases; handwritten override rejection;
+real pinned HTTP/database round-trip; missing Docker; readiness timeout; assertion
+failure with teardown; cleanup failure; omitted integration blocks finalization.
+T312 adds property syntax/shrinking and consumes these adapters, not duplicate mocks.
+
+Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).
