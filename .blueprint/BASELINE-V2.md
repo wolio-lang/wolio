@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V2.md`
 # Wolio V2 — Finite Streams, Collections, Pure Predicates, and Architecture Policy
 
-**Status:** planned post-V1 baseline, 2026-12-03. Design revision: `1.6` (`[language] version = "2"`).
+**Status:** planned post-V1 baseline, 2026-12-04. Design revision: `2.1` (`[language] version = "2"`).
 **Entry prerequisite:** Complete V1 (`M01`–`M07`) acceptance, or owner decision to advance after `M03`/`M04` trial + V1 Bug-Fix Gate (`M08`).
 
 ## 1. Purpose of V2
@@ -25,12 +25,16 @@ domain architectures without opening the door to AI workarounds:
    canonical-order `Map<K, V>`, and canonical `Set<T>` with unambiguous generic turbofish
    constructor syntax (`List::empty::<T>()`, `Map::empty::<K, V>()`, `Set::empty::<T>()`)
    or declaration-target type inference, resolving Pratt parser `<` comparison ambiguities.
-   Collections are pure, immutable, and content-addressed.
+   Collections are pure and immutable with deterministic value ordering; physical
+   layout and allocator strategy remain implementation details.
 4. **Exact Financial Decimal Arithmetic & Explicit Rounding:** Add 128-bit fixed-scale
    `Decimal` (scale `10^6`, zero IEEE-754 float drift). Standard `*` and `/` operators
    strictly trap on unrepresentable fractional remainders, while explicit financial
    builtins `Decimal::mul_round(a, b, RoundingMode)` and `Decimal::div_round(a, b, RoundingMode)`
    provide audited rounding modes (`HalfEven`, `HalfUp`, `Floor`, `Ceil`, `Truncate`).
+   `Decimal` is unitless: currency identity, domain scale, conversion rates, and
+   ledger balancing are explicit application/library or adapter obligations, not
+   implicit language semantics.
 5. **Checked Bitwise Operations for Systems Programming:** Add functional bitwise
    primitives for `Int` and `UInt`: `bit_and`, `bit_or`, `bit_xor`, `bit_shl`, `bit_shr`,
    `bit_not`. Shift amounts are strictly controlled (`0 <= n < 64`) with zero silent
@@ -42,11 +46,13 @@ domain architectures without opening the door to AI workarounds:
    agent protocol (`protocol_version: 2`) to create/delete modules and imports while
    statically enforcing module dependency allow/deny rules (`WOLIO-ARCH-001`) so AI
    can never import infrastructure from domain modules.
-8. **Consolidated 14-Crate Toolchain & Pure Rust Codegen:** Implement all V2 compiler
+8. **Consolidated 14-Crate Toolchain & Checked Backend Boundary:** Implement all V2 compiler
    middle-end extensions inside `crates/wolio-semantic` (submodules `resolver`, `types`,
-   `graph`, `contracts`, `effects`, `analyzer`), lower finite streams to verified IR
-   regions in `crates/wolio-ir`, and emit textual LLVM IR (`.ll`) compiled hermetically
-   via pinned `clang` in `crates/wolio-codegen`.
+   `graph`, `contracts`, `effects`, `analyzer`), preserve finite stream semantics in
+   checked IR regions in `crates/wolio-ir`, and use textual LLVM IR (`.ll`) as the
+   current backend representation compiled hermetically via pinned `clang` in
+   `crates/wolio-codegen`. LLVM is not the language semantic authority; MLIR is not
+   a dependency.
 9. **Full Algorithmic Comparative Benchmark Matrix (`T215`):** Execute a full 24-task
    × 10-seed × 4-language (960 runs) comparative evaluation across Wolio V2, Go, Rust,
    and TypeScript, evaluating streams, collections, Decimal, and architecture rules.
@@ -72,13 +78,32 @@ domain architectures without opening the door to AI workarounds:
 
 ## 4. Normative V2 documents
 
+V2 remains within the product and assurance boundary in
+[BASELINE-V1.md](BASELINE-V1.md): fintech is the immediate priority, userspace
+systems services are a future direction, kernel/driver/bare-metal support is not
+claimed, and AI application integration is distinct from tensor/GPU compilation.
+V2 inherits the scoped-obligation, protected policy/oracle, trusted-component,
+input-invalidation, and source/toolchain-release/deployment separation rules from
+V1.
+
 - Paradigm authority: [ADR-009](01-architecture/decisions/ADR-009-unconventional-paradigm-unification.md)
 - Language grammar and semantics: [CORE_V2.md](02-specifications/language/CORE_V2.md)
 - Implementation architecture and crate extensions: [IMPLEMENTATION_SPECIFICATION_V2.md](03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md)
 - Standalone task contracts (`T201`–`T216`): [task-index.md](04-tasks/task-index.md) and [V2-TASKS.md](04-tasks/V2-TASKS.md)
 
 
+## Session 4 systems and AI boundary
+
+[ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
+requires the semantic model and checked IR to remain independent of LLVM/MLIR.
+Stream order, effects, faults, refinements, short-circuiting and first-fault
+behavior remain obligations through lowering. Optional fusion/SIMD and scalar
+lowering are implementation strategies only when preservation evidence passes.
+Tensor/GPU semantics are not present in the V2 scalar IR.
+
 ## Session 5 reconciliation
+
+Context Spine schema version 2 and its atomic root/detail publication contract are inherited from the V1 baseline and `LOCAL_PROTOCOL_V1`/`MUTATION_SCHEMA_V1`; the previous one-file/2,000-token shape is superseded. Compatibility of language, JSONL protocol, spine schema, runtime ABI, and persisted data remains independent.
 
 The active diagnostic/evidence rules are
 [DIAGNOSTIC_SPEC](02-specifications/verification/DIAGNOSTIC_SPEC.md) and
@@ -90,3 +115,7 @@ lifecycle; T312 adds full property fuzzing. Missing required evidence blocks the
 gate. T204/T206/T213 are the only V2 stream surface; no loop-invariant verifier
 is required or permitted. No owner acceptance or implementation execution is
 asserted.
+
+The financial boundary in [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md)
+applies to V2 `Decimal`: no implicit currency, conversion, or rounding policy is
+introduced, and ledger invariants remain application/adapter obligations.

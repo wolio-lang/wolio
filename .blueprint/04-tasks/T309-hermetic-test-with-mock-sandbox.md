@@ -48,6 +48,9 @@ C-glue/mock implementation instructions are replaced by this contract.
   Reject legacy `with_mock` with `WOLIO-ANALYZER-006`.
 - Refinement checks run in both stages. Optional requires/ensures run only in
   adversarial fuzz mode; schema mocks never certify behavior of a live service.
+- Persisted fixtures and replay inputs must bind schema ID/version, canonical
+  encoding hash, and an explicit migration/replay rule. Stable field names alone
+  do not authorize replay; unsupported or missing versions are `unknown`/blocked.
 - T310 adds resource adapter acquisition and T318 adds real WASI component execution;
   this task owns test-environment isolation and lifecycle only.
 
@@ -115,3 +118,8 @@ T312 adds property syntax/shrinking and consumes these adapters, not duplicate m
 
 Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
 [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).
+
+Session 2 assurance boundary: policy/oracle provenance is owner-controlled and
+immutable for a candidate. Changing it, the schema closure, adapter, toolchain or
+input invalidates affected evidence; the agent cannot rewrite expectations to make
+a candidate pass. Schema validity is not business correctness.

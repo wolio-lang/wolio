@@ -51,8 +51,8 @@ Diagnostics are a primary machine interface for AI agents, not just human compil
 
 ## 3. The 6-Tier Machine-Enforced Diagnostic Hierarchy
 
-To serve industrial vibe coding where the machine enforces 100% correctness without
-human code inspection, all Wolio diagnostics are partitioned into a strict 6-tier
+To serve industrial vibe coding where routine generated-code inspection is not the
+intended workflow, all Wolio diagnostics are partitioned into a strict 6-tier
 hierarchy. Higher tiers represent foundational invariants; lower tiers represent
 hyper-strict stylistic and anti-cheat enforcements. Every tier is machine-actionable:
 

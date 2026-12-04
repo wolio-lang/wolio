@@ -55,8 +55,10 @@ Out of scope (owner):
 - Nodes and edges `imports`, `calls`, `depends_on`, `returns`, `uses_type`,
   `has_contract`, `has_effect`, `tests`; queries sort IDs and edges and carry the
   snapshot hash; snapshots hash sorted relative paths and bytes, manifest,
-  lockfile and policy with explicit absent markers; caches are excluded
-  (SEMANTIC_MODEL, INTERFACE_CONTRACTS).
+  lockfile and policy with explicit absent markers; caches and generated Context Spine
+  files are excluded. The Context Spine is a rebuildable schema-versioned projection
+  of this graph, not an additional identity registry or graph (SEMANTIC_MODEL,
+  INTERFACE_CONTRACTS).
 - Change provenance holds intent, actor, base/result hashes, approved diff,
   affected IDs and evidence references; rename/move links are explicit old/new
   pairs bound to base/result snapshots (SEMANTIC_MODEL, INTERFACE_CONTRACTS).
@@ -72,7 +74,7 @@ Positive and boundary:
 Rejection and failure:
 - [ ] Duplicate semantic keys and forced hash collisions are rejected
 - [ ] Rename is reported as removal plus addition; no implicit lineage transfer
-- [ ] Stale cache or graph data bound to another snapshot is never reused
+- [ ] Stale cache or graph data bound to another snapshot is never reused; a rebuilt Context Spine has the same detail hashes and generation identity for the same inputs
 
 Completion:
 - [ ] Common gates in EXECUTION_CONTRACTS pass

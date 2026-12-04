@@ -49,8 +49,8 @@ Out of scope (owner):
 
 ## Normative requirements
 - `M12` is a mandatory stabilization gate before `M13`: no V3 standard library or language construct may be implemented until all open V2 P0/P1 defects are reproduced in `tests/conformance/regressions/BUG-nnnn/` and fixed (BASELINE-V3, DELIVERY_POLICY, EXTENSION_BOUNDARIES).
-- Every bug fix must preserve 100% of existing V1 (`FRONT`..`TOOL`) and V2 (`V2-REGRESSION`, `V2-STREAM`, `V2-DATA`, `V2-PRED`, `V2-ARCH`, `V2-AGENT`, `V2-NATIVE`) conformance suites (DELIVERY_POLICY, ACCEPTANCE_MATRIX).
-- Interpreter (`wolio-runtime`) and native LLVM (`wolio-codegen`) backends must agree 100% across all `BUG-*` fixtures (DELIVERY_POLICY).
+- Every bug fix must preserve all recorded existing V1 (`FRONT`..`TOOL`) and V2 (`V2-REGRESSION`, `V2-STREAM`, `V2-DATA`, `V2-PRED`, `V2-ARCH`, `V2-AGENT`, `V2-NATIVE`) conformance suites (DELIVERY_POLICY, ACCEPTANCE_MATRIX).
+- Interpreter (`wolio-runtime`) and native LLVM (`wolio-codegen`) backends must agree across the recorded `BUG-*` fixtures (DELIVERY_POLICY).
 
 ## Acceptance criteria
 Positive and boundary:

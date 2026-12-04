@@ -38,7 +38,8 @@ C-glue/mock implementation instructions are replaced by this contract.
   interpreter and native share component loading, resource policy and WIT mapping.
 - Emit verified textual LLVM IR (.ll) and use pinned clang to link the Wolio runtime
   plus the pinned embedded WASI runtime. Component imports never become -l flags
-  or arbitrary extern C library declarations. The internal runtime C ABI remains.
+  or arbitrary extern C library declarations. Unsupported target capabilities fail
+  explicitly; codegen cannot silently reinterpret a WIT call or use a native fallback. The internal runtime C ABI remains.
 - Preserve refinement decode checks, typed WitError branches, integer arithmetic
   checks and resource cleanup. Production calls do not install optional clause
   guards; a separate verification execution mode runs adversarial clauses.

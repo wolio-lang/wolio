@@ -57,6 +57,8 @@ In scope:
 
 Out of scope (owner):
 - `transaction (handle) { ... }` atomic rollback execution on `Result::Err` or fault (T311).
+- Financial currency identity, ledger balancing, retry/deduplication policy, and
+  persisted schema migration/replay policy (ADR-012; application/adapter input).
 
 ## Normative requirements
 - Passing the same `resource` handle twice in one call (`f(db, db)`), aliasing it in a local `let`, or storing it in a composite type is rejected statically with `WOLIO-RESOURCE-001` (CORE_V3, EVIDENCE_MODEL, AI_BUG_TAXONOMY `W09`).
@@ -73,6 +75,9 @@ Rejection and failure:
 - [ ] Passing the same resource binding twice (`TransferBetween(db, db)`) or aliasing `let db2 = db;` fails with `WOLIO-RESOURCE-001`
 - [ ] Mutating a `resource` handle directly or via a helper operation without declaring `modifies [db];` fails with `WOLIO-RESOURCE-001`
 - [ ] Using `old(expr)` outside `ensures`, nesting `old(old(x))`, or referencing `result` inside `old(...)` fails with `WOLIO-CONTRACT-001`
+
+Financial note: `old(AccountBalance(...))` is evidence about the adapter snapshot;
+it does not by itself prove debit/credit balance or a successful external payment.
 
 Completion:
 - [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes

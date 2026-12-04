@@ -43,7 +43,7 @@ Out of scope (owner):
 - Failed builds never produce an executable or reuse stale success evidence;
   `POST_REVIEW` changes that are still `pending` or `rejected` cannot produce a
   release artifact (DELIVERY_POLICY, APPROVAL_MATRIX_V1).
-- LLVM optimization passes must preserve all arithmetic/refinement checks in release builds
+- The selected backend must preserve all arithmetic/refinement checks in release builds
   and optional clause checks in fuzz-mode builds; interpreter and native execution must agree on
   program output, return values, exit codes, fault categories and violated
   contract clause identities across the entire conformance corpus (CORE_V1,

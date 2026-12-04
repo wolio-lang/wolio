@@ -51,6 +51,10 @@ Out of scope (owner):
 - An installed runtime guard is reported with method `runtime_guard`, never as
   universal static proof; test success applies only to recorded test inputs;
   unsupported checks remain `not_run` (EVIDENCE_MODEL).
+- Required records identify obligation scope, enforcer, normalized snapshot,
+  dependency closure, policy/oracle, toolchain, adapter, and inputs. Optional
+  clauses remain `property_fuzz`; a required production invariant without an
+  enforcer is `unknown` and blocks its gate.
 - `verify` runs `check`, `test` and M03 evidence gates (including required tests
   for operations and reachable declared error/boundary paths), binding evidence
   to exact source, manifest, lockfile, compiler and policy hashes. Any changed
@@ -68,6 +72,7 @@ Positive and boundary:
 - [ ] `wolio test` and `wolio verify` execute tests in deterministic module/name order
 - [ ] Evidence distinguishes `static`, `runtime_guard`, `test` and `review` methods and `pass`/`fail`/`not_run`/`unknown` statuses
 - [ ] Evidence is bound to `(symbol, declaration_hash, snapshot_hash)` and tool version
+- [ ] Required records include enforcer, policy/oracle provenance, dependency closure, toolchain/adapter and input identities
 - [ ] `wolio verify --fuzz` passes for correct contract-bounded scalar operations
 
 Rejection and failure:
@@ -75,6 +80,8 @@ Rejection and failure:
 - [ ] Missing required boundary or reachable declared-error test coverage fails `verify`
 - [ ] False test results and runtime or contract faults inside tests fail with exit code 1 and structured diagnostics
 - [ ] Under `wolio verify --fuzz`, an operation violating `ensures` on boundary/fuzz inputs fails with `WOLIO-VERIFY-002`
+- [ ] Oracle/policy weakening cannot produce a pass; changed source/schema/toolchain/adapter/input invalidates affected evidence
+- [ ] A fuzz pass cannot satisfy an obligation whose production invariant lacks a production enforcer
 
 Completion:
 - [ ] Common gates in EXECUTION_CONTRACTS pass

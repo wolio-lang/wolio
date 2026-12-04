@@ -6,6 +6,69 @@
 
 ## Unreleased
 
+### Revision 2.1 — 2026-12-04 (Session 5 Context Spine and compatibility)
+
+- Adopted Context Spine schema version 2: a generated root index plus deterministic
+  per-module detail files with no fixed token budget.
+- Bound each generation to one project snapshot, schema version, generation ID, and
+  sorted detail hashes; excluded `generated_at` from semantic hashes.
+- Required staged atomic publication and explicit rejection of partial, mixed, missing,
+  malformed, tampered, stale, or unsupported generations. Generated context is
+  rebuildable technical navigation, not business metadata or evidence.
+- Kept language, JSONL protocol, spine schema, runtime ABI, and persisted-data schema
+  as separate compatibility axes; no automatic data migration or stable ABI promise.
+- Session 6 final audit clarified M14/M15 gate ownership: T311 accepts transaction
+  rollback in the interpreter and supporting adapters; T314 owns full CORE_V3
+  native differential parity after its M15 dependencies.
+
+## Revision 2.0 — 2026-12-03 (Session 4 systems and AI extension boundaries)
+
+- Added ADR-013 and synchronized semantic/backend boundaries: Wolio meaning and
+  checked IR are independent of LLVM/MLIR; unsupported targets fail explicitly;
+  stream effects, faults, refinements, order and observables survive lowering.
+- Separated value equality, canonical iteration/hash/serialization and determinism
+  from physical layout, allocator, CoW/refcounting and locality.
+- Required runtime/ABI/WASI adapters to state ownership, lifetime, release/drop,
+  error mapping, capabilities and quotas; bounded WIT isolation does not prove
+  business correctness or hard-real-time behavior.
+- Kept Float, Tensor, autodiff, GPU backend, MLIR dependency, raw pointer and
+  unsafe source out of V1–V3; defined workload-triggered future evaluation only.
+
+## Revision 1.9 — 2026-12-03 (Session 3 financial semantics and failure boundaries)
+
+- Added ADR-012 and synchronized the financial boundary across Decimal, contracts,
+  resource transactions, evidence, persisted replay, and actor recovery.
+- Kept Decimal unitless at fixed scale 6; currency identity, policy scale,
+  conversion provenance, rounding, ledger enforcement, retry identity, and schema
+  migration remain explicit application/adapter inputs.
+- Distinguished rejected, rolled-back, rollback-failed, committed, and
+  commit-unknown outcomes. Direct external effects are rejected inside a
+  transaction by default; no exactly-once or universal rollback claim was added.
+
+### Revision 1.8 — 2026-12-03 (Session 2 verification and release boundaries)
+
+- Added scoped assurance records: obligation, enforcer, method, provenance,
+  snapshot/input tuple, and explicit `pass`/`fail`/`not_run`/`unknown` handling.
+- Protected owner policy and verification oracles from implementation rewrites;
+  changed source, dependency, schema, adapter, toolchain, or input invalidates
+  dependent evidence.
+- Kept optional contract clauses as fuzz-only evidence and separated mutation
+  acceptance, Wolio toolchain release, and financial application deployment.
+- Recorded trusted compiler/verifier, runtime, adapter, backend, and policy/oracle
+  responsibilities; structural schema or IR validity is not business or semantic
+  preservation proof.
+
+### Revision 1.7 — 2026-12-03 (Session 1 foundation and product boundary)
+
+- Set banking and fintech as the immediate product priority and defined routine
+  generated-code review as outside the intended workflow.
+- Scoped assurance claims to named obligations, enforcement owners, methods, and
+  snapshot-bound evidence; removed the product promise of universal correctness.
+- Clarified that userspace services above an OS are a future systems direction,
+  while kernel/driver/bare-metal and tensor/GPU compilation are outside V1–V3.
+- Distinguished applications that call AI services from compilation of tensor/GPU
+  workloads. Recorded the decision in ADR-011; no language or task semantics changed.
+
 ### Revision 1.6 — 2026-12-03 (Session 5 reconciliation)
 
 - Reconciled BASELINE-V1/V2/V3, task-index, milestone summaries, and shared

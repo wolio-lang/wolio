@@ -44,6 +44,8 @@ Out of scope (owner):
   interpreter-only builds (DELIVERY_POLICY).
 - Codegen accepts only `VerifiedWolioIr`; it cannot accept raw AST or unverified
   IR, nor repair or reinterpret language semantics (DELIVERY_POLICY, ADR-007).
+  The LLVM target capability is explicit; unsupported targets or operations fail
+  before emission and no meaning-changing fallback is permitted.
 - Checked 64-bit signed `Int` arithmetic never wraps in any build mode:
   overflow, division by zero and `MIN / -1` trap to the runtime fault path
   (`WOLIO-RUNTIME-001`); division truncates toward zero; remainder takes the
@@ -67,7 +69,7 @@ Positive and boundary:
 Rejection and failure:
 - [ ] Codegen API cannot be invoked without `VerifiedWolioIr`
 - [ ] Overflow, divide by zero and `MIN / -1` trigger the fault path even with LLVM optimizations enabled
-- [ ] Unsupported target triples are rejected with a structured diagnostic
+- [ ] Unsupported target triples or IR capabilities are rejected with a structured diagnostic
 
 Completion:
 - [ ] Common gates in EXECUTION_CONTRACTS pass

@@ -44,6 +44,11 @@ Out of scope (owner):
 - No floating tool version is permitted in recorded release evidence; failed
   builds or `pending`/`rejected` `POST_REVIEW` records block release artifact
   publication (DELIVERY_POLICY, APPROVAL_MATRIX_V1).
+- Release evidence must match the complete source/dependency, manifest,
+  policy/oracle, adapter, toolchain/runtime/backend and input snapshot. A valid
+  schema, Critic result or structural IR check cannot replace required behavior
+  or parity evidence. Toolchain release does not authorize financial application
+  deployment (EVIDENCE_MODEL, RELEASE_CRITERIA).
 - Clean-machine binary installation on Linux x86_64 must verify SHA-256
   checksums, reject corrupt archives or mismatched checksums, and execute the
   documented sample workflow without requiring a repository source build
@@ -57,6 +62,7 @@ Positive and boundary:
 Rejection and failure:
 - [ ] Corrupt archive bytes or modified SHA-256 checksums are rejected by the installer/verification check
 - [ ] Missing owner license decision or any `pending`/`rejected` `POST_REVIEW` record blocks release packaging
+- [ ] Changed policy/oracle, dependency, adapter, toolchain, backend, or test input invalidates release evidence and blocks packaging until the gate is rerun
 
 Completion:
 - [ ] All M07 and full V1 gates in DELIVERY_PLAN, ACCEPTANCE_MATRIX and RELEASE_CRITERIA pass

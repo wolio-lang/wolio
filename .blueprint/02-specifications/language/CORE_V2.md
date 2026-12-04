@@ -28,7 +28,7 @@ manual loop proving with structural termination while keeping workarounds imposs
   `bound` or `invariant` clauses.
 - **Stream lowering:** The compiler may fuse stages and use SIMD when doing so
   preserves ordered results, checked arithmetic faults, and short-circuit behavior.
-  Scalar lowering is required where vectorization cannot preserve these semantics.
+  Scalar lowering is required where vectorization cannot preserve these semantics. The stream recipe remains the semantic source until the selected lowering accounts for these obligations.
 - **No mutable local variables:** Stream reductions (`fold`) advance state functionally
   via pure immutable accumulator lambdas (`fn(acc, item) => next_acc`).
 - **No binary floating-point:** Financial and fractional domain math uses exact
@@ -43,7 +43,7 @@ manual loop proving with structural termination while keeping workarounds imposs
   `Stream::empty::<T>()`) or target type inference, completely eliminating syntactic
   collisions with the `<` comparison operator.
 - **Canonical Content-Addressed Sets & Maps (ADR-009):** `Set<T>` and `Map<K, V>` are pure,
-  immutable value collections with deterministic total ordering and canonical layouts.
+  immutable value collections with deterministic total ordering and canonical iteration/hash/serialization rules. Physical layout and allocator are not language promises.
 - **First-Class `NonEmptyList<T>` & Reusable Pure `predicate`s:** Pure, total,
   effect-free `predicate` declarations can be used directly in V1 nominal refinement
   types (`type ValidOrder = Int where IsValidOrder;`), stream filters, and optional
@@ -116,7 +116,21 @@ V2 adds the following builtin types to V1's `Bool`, `Int`, `String`, `Unit`,
     - `Decimal::div_round(a: Decimal, b: Decimal, mode: RoundingMode) -> Decimal`
     (division by zero faults with `WOLIO-RUNTIME-001`; inexact remainders are resolved
     strictly according to `mode`).
-- **Checked bitwise operations (`Int` and `UInt`):**
+
+### Financial value boundary
+
+`Decimal` is a unitless signed value with fixed scale 6; it does not carry a
+currency, jurisdiction, minor-unit policy, exchange rate, or ledger meaning.
+Applications and libraries may define nominal wrappers/records containing a
+currency identifier and an explicit policy scale in `0..=6`, then call
+`mul_round`/`div_round` with the selected `RoundingMode`. There is no implicit
+conversion between currencies or between policy scales. A conversion must be an
+explicit operation with application/adapter supplied rate and provenance; no
+universal currency table is part of V2.
+
+### Checked bitwise operations (`Int` and `UInt`)
+
+Functional checked bitwise primitives for systems and bitfield calculations:
   Functional checked primitives for systems and bitfield calculations:
   - `bit_and(a: T, b: T) -> T`
   - `bit_or(a: T, b: T) -> T`
@@ -284,4 +298,4 @@ returns the zero-based slice `[index * size, (index + 1) * size)`, and sets
 are empty. Cardinalities, range distances, counts, and page arithmetic use checked
 wide intermediates; an unrepresentable public `Int` count faults with
 `WOLIO-RUNTIME-001`. Termination does not imply a small cost or exemption from
-manifest memory/time budgets. No optimization may alter the first observed fault.
+manifest memory/time budgets. No optimization may alter the first observed fault. Structural stream validation, interpreter/native differential evidence, and any semantic-preservation argument are separate checks; one does not stand in for another.

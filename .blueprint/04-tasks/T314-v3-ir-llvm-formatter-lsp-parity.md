@@ -16,7 +16,7 @@
 Lower all `CORE_V3` constructs (`std::*`, `Secret<T>`, `resource`, `modifies`,
 `old(expr)` snapshots, `transaction` rollback regions, WIT components and actors,
 and fixed-width integers `UInt8`..`UInt32`, `Int8`..`Int32`) to `VerifiedWolioIr`
-and native textual LLVM IR codegen (`.ll`) with 100% differential parity against
+and native textual LLVM IR codegen (`.ll`) with differential parity evidence against
 the interpreter, and complete canonical `wolio fmt` and `wolio lsp` support for
 all V3 syntax.
 
@@ -52,7 +52,7 @@ Out of scope (owner):
 
 ## Normative requirements
 - `VerifiedWolioIr` rejects any `ReadOld` instruction outside an `ensures` guard block or any `TransactionRegion` that can exit on `Err`/fault without executing `rollback_block` (DELIVERY_POLICY, IMPLEMENTATION_SPECIFICATION_V3).
-- Native binaries built via `wolio build` must match the interpreter 100% on stdout, return values, `Secret<T>` redaction, transaction rollback state, fault codes, and violated contract clause IDs across all V1, V2, and V3 conformance suites (DELIVERY_POLICY, ACCEPTANCE_MATRIX).
+- Native binaries built via `wolio build` must match the interpreter on the recorded snapshot for stdout, return values, `Secret<T>` redaction, transaction rollback state, fault codes, and violated contract clause IDs across all V1, V2, and V3 conformance suites (DELIVERY_POLICY, ACCEPTANCE_MATRIX).
 - `wolio fmt` must be idempotent, preserve comments, and preserve all `sym_` IDs (including `kind = "property"`) on V3 source files (DELIVERY_POLICY).
 
 ## Acceptance criteria

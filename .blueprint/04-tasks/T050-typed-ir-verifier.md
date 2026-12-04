@@ -52,6 +52,10 @@ Out of scope (owner):
 - The IR must never contain raw pointer operations, unsafe memory access, or
   unchecked type casts; the structural verifier rejects any such construct per
   the Zero-Unsafe Invariant (CORE_V1).
+- Structural validity is evidence for IR shape only. Compiler and backend
+  transformations must separately preserve observable faults, effects, refinement
+  checks and evaluation order; a valid `VerifiedWolioIr` is not proof of every
+  transformation. Evidence names the verifier, runtime and backend involved.
 
 ## Acceptance criteria
 Positive and boundary:
@@ -63,6 +67,7 @@ Rejection and failure:
 - [ ] Hand-crafted or mutated IR with ill-typed edges, mismatched branch types, bad tags or missing terminators is rejected by the verifier
 - [ ] IR missing required arithmetic or contract guard nodes is rejected
 - [ ] IR containing raw pointer operations, unsafe memory access, or unchecked casts is rejected (Zero-Unsafe Invariant)
+- [ ] Structural IR acceptance is not reported as semantic-preservation proof; required parity/equivalence evidence is recorded separately
 
 Completion:
 - [ ] Common gates in EXECUTION_CONTRACTS pass

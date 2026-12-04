@@ -16,7 +16,7 @@
 Enforce V1 anti-workaround analyzer rules (`WOLIO-ANALYZER-001`..`005`),
 integrate hyper-strict linter rules (`WOLIO-LINT-001`..`006`), implement the
 deterministic Mechanical Auto-Prune pass (auto-cleaning bloat without failing plans),
-generate the compact Context Spine (`.wolio/context-spine.json`),
+generate the schema-versioned Context Spine root and per-module details (no fixed token budget),
 implement `finalize` evidence binding, manage the `POST_REVIEW` owner
 disposition lifecycle, and implement MCTS search-tree exploration with
 transactional state rollback (replacing the legacy 3-attempt linear abort),
@@ -43,10 +43,12 @@ completing M04.
   - `WOLIO-LINT-004`: Naked magic literal in business logic (outside nominal constructors and `0`, `1`).
   - `WOLIO-LINT-005`: Missing `intent` clause on a public `operation`.
   - `WOLIO-LINT-006`: Non-`Unit` statement expression discard (also enforced as `WOLIO-TYPE-001` by T021).
-- **Context Spine Generator (`.wolio/context-spine.json`):**
-  Extracts and compacts global project nominal types, public operation signatures,
-  module graphs, and actor protocols into a high-density JSON file strictly budgeted
-  to ≤ 2,000 tokens for multi-session agent ingestion without context amnesia.
+- **Context Spine Generator (schema version 2):**
+  Projects the shared semantic graph into `.wolio/context-spine.json` plus deterministic
+  per-module detail files under `.wolio/context/modules/`. The root indexes module paths,
+  snapshot/generation identity and detail hashes; details retain all generated facts with
+  no fixed token budget. One complete generation is staged and published atomically;
+  partial/mixed/tampered output is rejected and stale output is not current.
 - **MCTS Search-Tree Exploration & State Rollback:**
   Explores candidate semantic mutations across an MCTS tree, staging branches in
   isolated scratch workspaces. When a candidate fails verification or breaks cross-module
@@ -59,7 +61,7 @@ completing M04.
 In scope:
 - Analyzer pass (`WOLIO-ANALYZER-001`..`005`) and Mechanical Auto-Prune pass integrated into `verify` and `agent` staging, including Zero-Unsafe Invariant enforcement (W16).
 - Hyper-strict linter pass (`WOLIO-LINT-001`..`006`) integrated into `verify`, with zero in-source suppression.
-- Context Spine generation at `.wolio/context-spine.json` (≤ 2,000 tokens) and query support via `inspect`.
+- Context Spine schema-version 2 generation and query support via `inspect`, including deterministic safe paths, per-module detail hashes, generation identity, and atomic publication/recovery.
 - `finalize` protocol method binding complete verification evidence to the published snapshot.
 - Owner review disposition (`pending -> accepted` / `pending -> rejected`), self-review prohibition, local pending-review query output, and release/baseline gating on pending or rejected reviews.
 - MCTS search-tree exploration and transactional state rollback on branch failure.
@@ -71,8 +73,11 @@ Out of scope (owner):
 - `WOLIO-ANALYZER-001`, `002`, `004` are `error` diagnostics blocking `verify`, `apply`, and `finalize`; `WOLIO-ANALYZER-003` triggers deterministic Mechanical Auto-Pruning; `WOLIO-ANALYZER-005` is a `warning` diagnostic that does not fail `verify` or raise approval tier (DIAGNOSTIC_SPEC, APPROVAL_MATRIX_V1, ADR-010).
 - Unresolved `WOLIO-LINT-001`..`006` are enforced blocking `verify`; safely auto-pruned
   imports/dependencies/private bindings produce informational evidence instead with zero in-source suppression (any bypass attempt triggers `WOLIO-ANALYZER-001`).
-- Compiler exports `.wolio/context-spine.json` on compilation and updates it deterministically; file size strictly conforms to the ≤ 2,000 token budget (LOCAL_PROTOCOL_V1, MUTATION_SCHEMA_V1).
+- Compiler exports the schema-versioned Context Spine root and complete per-module details after successful semantic analysis; no fixed size budget applies. Root/details share one snapshot and generation identity, and consumers reject unsupported, mixed, malformed, tampered, or stale generations (LOCAL_PROTOCOL_V1, MUTATION_SCHEMA_V1).
 - `finalize` binds complete technical evidence to the published snapshot; any failed, missing, `not_run`, or required `unknown` obligation blocks `apply` and `finalize` without recording successful evidence (LOCAL_PROTOCOL_V1, APPROVAL_MATRIX_V1, EVIDENCE_MODEL).
+- Evidence binding names obligation scope, enforcer, policy/oracle, toolchain,
+  adapter and inputs; structurally checked IR/schema or an independent Critic is
+  not universal correctness proof. Deployment authority remains outside `finalize`.
 - `POST_REVIEW` records allow local build/test/finalize while `pending`, but block release artifacts and baseline acceptance until an owner records `accepted`. Agents cannot resolve their own review (`pending -> accepted` or `rejected`). `pending -> rejected` requires a fresh repair or revert plan against the current snapshot and never silently rolls back later work (LOCAL_PROTOCOL_V1, APPROVAL_MATRIX_V1).
 - Repair executes via MCTS search-tree exploration and transactional state rollback; when candidate branches fail, state rolls back cleanly without leaving dirty files or git pollution; upon exploration budget exhaustion, a semantic root-cause diagnostic tree is emitted (LOCAL_PROTOCOL_V1, ADR-010).
 
@@ -81,7 +86,7 @@ Positive and boundary:
 - [ ] Unconfigured literals pass; literals in tests, contract predicates, and `intent` are excluded from `WOLIO-ANALYZER-004`
 - [ ] Structurally identical normalized `match` arms and test-literal mirroring emit one `WOLIO-ANALYZER-005` warning while allowing `verify`, `apply`, and `finalize` to succeed
 - [ ] Unused dependencies and unused imports are automatically pruned by the Mechanical Auto-Prune pass without failing the plan, reporting `auto_pruned` diagnostics
-- [ ] Compiler generates `.wolio/context-spine.json` containing types, public signatures, module graphs, and actor protocols within ≤ 2,000 tokens
+- [ ] Compiler generates a schema-versioned root and per-module detail files containing types, public signatures, module graphs, and actor/WASI facts; repeated generation from the same inputs yields identical detail hashes and generation identity
 - [ ] MCTS search tree stages candidate branches in isolated workspaces, rolls back cleanly on verification failure, and commits successfully when a valid branch is found
 - [ ] `AUTO` and `POST_REVIEW` plans finalize when all required gates pass; pending reviews are visible in local queries and allow local builds
 - [ ] Owner `accepted` disposition clears release/baseline gating for a `POST_REVIEW` record
@@ -93,6 +98,7 @@ Rejection and failure:
 - [ ] Configured `forbidden_int_literals` / `forbidden_string_literals` (both raw literals, negative literals, and constant-folded pure expressions like `99 + 1`) fail with `WOLIO-ANALYZER-004` and block `apply`
 - [ ] Dead code (`WOLIO-LINT-002`), tautological contracts (`WOLIO-LINT-003`), naked magic literals (`WOLIO-LINT-004`), missing `intent` (`WOLIO-LINT-005`), and non-`Unit` discard (`WOLIO-LINT-006`) all fail as `error` diagnostics blocking `verify`
 - [ ] Agent self-review is rejected; `pending` or `rejected` review records block release eligibility and baseline acceptance
+- [ ] `finalize` rejects stale evidence after any bound input changes and does not imply toolchain release or application deployment approval
 - [ ] Rejected review disposition requires a new plan against the current snapshot rather than silent rollback
 - [ ] Exhaustion of the MCTS exploration budget stops cleanly and reports a structured semantic root-cause diagnostic tree
 

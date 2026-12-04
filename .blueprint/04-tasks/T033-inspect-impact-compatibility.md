@@ -38,7 +38,9 @@ Out of scope (owner):
 
 ## Normative requirements
 - `inspect [symbol-id]` returns sorted nodes, sorted edges and the snapshot
-  hash; omitting `symbol-id` returns the whole package graph. `inspect
+  hash; omitting `symbol-id` returns the whole package graph. `inspect` with
+  `kind: "context_spine"` returns the schema-versioned root/detail generation and
+  rejects mixed, malformed, tampered, unsupported, or stale output. `inspect
   --register-ids` is not supported. Neither `inspect` nor `impact` writes to the
   project (SEMANTIC_MODEL, INTERFACE_CONTRACTS).
 - `impact --before <project-dir> --after <project-dir>` compares two explicit
@@ -58,6 +60,7 @@ Out of scope (owner):
   - Non-breaking additive `pub` additions classify as `POST_REVIEW`.
   - Removed `pub` symbols, changed nominal/refinement types or arity on `pub` operations, weakened `pub` refinement bounds or `ensures`, added external capability escalations, and removed `pub enum` error variants classify as breaking (`HUMAN_REQUIRED`).
   - Non-identical optional `requires`/`ensures` predicate edits on `pub` operations classify implication as `unknown`, requiring `HUMAN_REQUIRED` if weakening public guarantees (CONTRACT_DESIGN, APPROVAL_MATRIX_V1).
+- Compatibility reports keep language profile, JSONL protocol, Context Spine schema, runtime ABI, and persisted-data schema as separate axes; a change on one axis never silently reinterprets another.
 
 ## Acceptance criteria
 Positive and boundary:

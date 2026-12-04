@@ -63,36 +63,63 @@ or
 Unknown protocol versions or unknown methods fail immediately before any mutation or staging.
 Queries require the exact base snapshot they describe.
 
-## 3. The Context Spine Generator (`.wolio/context-spine.json`)
+## 3. The Context Spine Generator (technical schema V2)
 
-To systematically eliminate **Context Window Amnesia** and prevent AI "script akal-akalan"
-(orphan scripts, duplicate types, monkey patching) across multi-session workflows:
+The Context Spine is a compiler/toolchain output derived from the shared semantic model. It
+provides technical navigation for agents and tools; it is not a business brief, a user/AI
+maintained summary, or an authoritative source of program meaning.
 
-### Specification and Generation
-- The Wolio compiler automatically extracts, compacts, and maintains a deterministic,
-  high-density architectural index at `.wolio/context-spine.json`.
-- **Target Budget:** Compact summary strictly budgeted to ≤ 2,000 tokens (canonical JSON format).
-- **Triggers:** Automatically refreshed on every successful compilation, verification,
-  `apply`, or via the query `method: "inspect", params: { "kind": "context_spine" }`.
+### Files, identity, and contents
+- The published root index is `.wolio/context-spine.json`. Module details are published
+  below `.wolio/context/modules/` using the deterministic safe path mapping defined in
+  `MUTATION_SCHEMA_V1.md`. The root index contains `schema_version: 2`, the project
+  package identity, `project_snapshot`, one `generation_id`, `generated_at` (RFC3339 UTC),
+  and a sorted module table.
+- Each module entry records its package/module identity, normalized source path, detail path,
+  `detail_hash`, and the index facts needed for navigation (public symbol IDs, direct
+  module dependencies, and declared test references). The detail file contains the complete
+  generated technical facts for that module: declarations, normalized refinements, public and
+  private signatures, effects/errors/dependencies, typed graph edges, tests, architecture
+  policy facts, and V3 actor/WASI/schema facts when present. The index does not copy every
+  signature or edge; detail files do not omit facts to meet a token budget.
+- All paths are project-relative, use `/`, remain below `.wolio/context/`, and are generated
+  from package/module identity rather than user-entered filenames. A mapping collision or
+  unsafe path is a generation error. The detail filename is exactly
+  `m-` plus lowercase SHA-256 hex of `length_prefix("wolio.context.module.v2") ||
+  length_prefix(package_id) || length_prefix(module_id)` plus `.json`; it is therefore
+  collision-resistant, path-safe, and independent of source location.
+- `generation_id` is derived from the snapshot, spine schema, and sorted detail hashes.
+  `generated_at` records wall-clock generation time but is metadata excluded from semantic
+  snapshot and content hashes, so regeneration compares the same technical content even when
+  timestamps differ. Each `detail_hash` covers only the canonical module-facts payload and
+  excludes the schema/snapshot/generation envelope, preventing a hash cycle. Generated
+  context is excluded from the source snapshot and never hashes itself or any derived file.
 
-### Semantic Contents of the Context Spine
-1. **Nominal Domain Types & Refinements:** All closed nominal sum types, enum variants,
-   record definitions, and nominal refinement types (e.g., `PositiveInt`, `NonEmptyList<T>`).
-2. **Public Operations & Signatures:** Full exported function signatures, return types,
-   declared effect sets, error sets, and capability requirements.
-3. **Module Dependency Graph & Architecture Rules:** Complete directed module graph,
-   architectural layer boundaries (`[architecture]`), and permitted import edges.
-4. **Actor State-Machine Protocols:** Actor message envelope types, sequential mailbox
-   contracts, and supervision tree hierarchies (`OneForOne`, `AllForOne`).
+### Generation and publication
+- Generate only after the shared semantic analysis for the requested command succeeds. The
+  compiler, CLI, LSP, and agent consume the same semantic graph; no parallel context graph,
+  vector store, or LLM summary is created.
+- A generation writes a staging directory, validates every detail hash and the root index, then
+  publishes the root and detail set under one journal/CAS transaction. Readers require one
+  `generation_id`, schema version, and `project_snapshot` across all files. A crash or partial
+  write leaves the previous complete generation active; a mixed, missing, malformed, or hash
+  mismatched set is rejected and never treated as current.
+- If source or manifest analysis is invalid, no new generation is published. The last complete
+  generation remains rebuildable historical output bound to its old snapshot and is stale for
+  the current workspace. Missing output is rebuilt from a valid source; malformed/tampered
+  consumed output uses `WOLIO-SPINE-001`, while an otherwise valid older snapshot uses
+  `WOLIO-STALE-001`.
+- Successful `check`, `verify`, `apply`, `build`, and explicit Context Spine inspection may
+  request generation; generation failure fails that publication/query and does not silently
+  expose a partial or stale pass.
 
-### Multi-Session Invariant
-In multi-session agent environments (e.g. Session 4, Session 10), the agent is instructed
-to ingest `.wolio/context-spine.json` instead of reading 50,000 lines of function bodies.
-The agent possesses 100% global architectural awareness of available types and helper
-operations. Unmapped Wolio source files fail Tier 0 validation (WOLIO-MODULE-001). Exact
-nominal identity collisions use WOLIO-TYPE-002 per MUTATION_SCHEMA_V1; distinct
-domain wrappers sharing a representation are valid. The compiler does not infer
-semantic equivalence of arbitrary helper implementations from structural similarity.
+### Consumption boundary
+The index is a navigation aid. A client may load the index and only the relevant detail files;
+no client is required or forced to read every file. Context consumption does not guarantee that
+an AI understands all architecture, business policy, or behavior, and the presence of a
+declaration, test reference, or contract in generated context does not mean its check ran or
+passed. Evidence remains separately bound to declaration hashes, inputs, policy/oracle, toolchain,
+adapter, and snapshot.
 
 ## 4. Mechanical Auto-Prune Pass
 
@@ -187,6 +214,16 @@ deterministically from the AST diff according to `APPROVAL_MATRIX_V1.md`.
   review ledger record. Release packaging (`wolio release`) remains gated until an owner
   records `accepted`.
 
+Before `apply` or `finalize`, evidence is bound to the applicable source/dependency,
+manifest/lockfile, policy/oracle, schema/adapter, toolchain/runtime/backend, and
+input tuple. Any changed member yields stale or invalid evidence; it is not reused
+as a pass. The service preserves the owning policy/oracle and rejects mutations
+that weaken or replace it. Static, runtime-guard, test, and property-fuzz results
+remain separate. Optional fuzz-only clauses are not automatically installed as
+production guards, and a valid schema or Critic result does not certify business
+behavior. Mutation acceptance is distinct from toolchain release and financial
+application deployment; the protocol cannot grant deployment authorization.
+
 ## 8. Idempotency, Journaling, and Replay
 
 - Every request is logged in an append-only JSONL journal under `.wolio-log/`.
@@ -200,7 +237,7 @@ deterministically from the AST diff according to `APPROVAL_MATRIX_V1.md`.
 Conformant implementations of `LOCAL_PROTOCOL_V1` must verify:
 1. Valid AST mutations via tagged JSON or canonical Wolio `code: string`.
 2. Rejection of raw text patches, regex edits, and out-of-scope path modifications.
-3. Automatic generation and query retrieval of `.wolio/context-spine.json` (≤ 2,000 tokens).
+3. Automatic generation and query retrieval of the schema-versioned root index plus per-module detail files; no fixed token budget applies.
 4. Deterministic Mechanical Auto-Prune pass clearing unused dependencies/imports without failure.
 5. MCTS search-tree exploration with clean transactional state rollback on branch failure.
 6. Correct risk tier computation: `AUTO` for internal evolutions, `POST_REVIEW` for non-breaking

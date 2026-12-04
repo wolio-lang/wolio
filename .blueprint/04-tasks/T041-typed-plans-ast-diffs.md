@@ -67,6 +67,7 @@ Out of scope (owner):
   together, update resolved references across the plan, and return explicit
   old/new `sym_` identity pairs bound to base/result snapshots
   (LOCAL_PROTOCOL_V1, MUTATION_SCHEMA_V1, SEMANTIC_MODEL).
+- Plan and diff hashes exclude generated Context Spine files. If the semantic graph changes, the plan stages a rebuilt schema-versioned root/detail generation; generated output is never accepted as mutation input or evidence by itself.
 
 ## Acceptance criteria
 Positive and boundary:

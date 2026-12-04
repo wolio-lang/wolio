@@ -69,6 +69,10 @@ Out of scope (owner):
   `WOLIO-STALE-001`; missing, unauthorized, expired, revoked or reused approvals
   fail with `WOLIO-SCOPE-001` (LOCAL_PROTOCOL_V1, APPROVAL_MATRIX_V1,
   EVIDENCE_MODEL).
+- Owner policy, schema expectations, and verification oracles are protected
+  inputs. Candidate implementation mutations cannot edit, weaken, replace, or
+  hide them to obtain a pass. A separately authorized change changes its hash and
+  invalidates dependent evidence and approvals.
 
 ## Acceptance criteria
 Positive and boundary:
@@ -82,6 +86,7 @@ Rejection and failure:
 - [ ] Agent attempts to supply or downgrade approval tier, or write approval records, are rejected
 - [ ] External capability escalation, breaking public API changes, or public contract weakening without owner approval fail with `WOLIO-SCOPE-001`
 - [ ] Deleting required test evidence is rejected at every tier
+- [ ] Weakening or substituting a business oracle/policy is rejected or treated as a separately authorized input mutation with invalidation
 - [ ] Expired (> 24h), revoked, reused or hash/snapshot-mismatched approvals are rejected (`WOLIO-SCOPE-001` / `WOLIO-STALE-001`)
 
 Completion:

@@ -10,6 +10,29 @@ executions pass. Test success applies only to recorded inputs. Review cannot
 replace a failed language check. Reports preserve this distinction in JSON and
 human output.
 
+## Assurance record contract (Session 2 amendment)
+
+Every required record also identifies obligation scope, enforcer, normalized
+project snapshot, dependency closure, policy/oracle identity, toolchain, adapter,
+and input set. The owner policy/oracle is a protected input, not an implementation
+artifact. An agent cannot rewrite or weaken it to make a candidate pass; a change
+creates a new input and invalidates affected records. Critic evidence covers only
+its stated property and provenance. Structural schema validity is not a behavioral
+business oracle.
+
+Trusted components are explicit: compiler and semantic verifier for static
+obligations; runtime for mandatory guards and execution faults; schema/WASI/
+database/network adapters for their declared boundary; backend/code generator for
+the verified representation and observable behavior; and the owner-controlled
+policy/oracle source for business expectations. An IR shape check alone does not
+prove that compiler or backend transformations preserve behavior.
+
+Acceptance is keyed to the full applicable tuple `(source, dependency closure,
+manifest, lockfile, policy/oracle, schema/adapter, toolchain/runtime/backend,
+test/fuzz inputs, normalized snapshot)`. Any changed, missing, stale, or unknown
+member invalidates dependent evidence; old evidence is never a pass for a new
+tuple. A declaration or test existing in source does not show that its check ran.
+
 `check` runs syntax, resolution, types, contract well-formedness, errors,
 effects, and dependencies. `test` runs source tests with arithmetic/refinement boundary checks enabled.
 Optional requires/ensures run only in adversarial fuzz mode; ordinary tests do
@@ -28,6 +51,30 @@ identity assignment (`M01` and standalone file checks). Sort by
 `(path, start, code, target)`. Version 1 readers ignore unknown optional fields;
 changed field meaning requires a major schema revision. No source secrets or
 full runtime values may appear in diagnostics.
+
+## Financial obligation evidence (Session 3 amendment)
+
+Financial records add a scoped `financial` object when applicable. It names the
+currency/policy identity, policy scale and rounding mode, conversion-rate
+provenance, ledger invariant, production enforcer, transaction adapter scope, and
+operation identity/retention rule. A per-value refinement or property-fuzz result
+cannot stand in for a cross-record ledger enforcer. Missing enforcer, policy,
+conversion provenance, or required valid cases is `unknown` and blocks the gate.
+
+Transaction adapters classify each attempt as exactly one of
+`rejected_before_commit`, `rolled_back`, `rollback_failed`, `committed`, or
+`commit_unknown`. A client timeout after a commit attempt records
+`commit_unknown` until reconciliation evidence resolves the durable state; it is
+not converted to a payment failure. Rollback failure is `fail` or `unknown`
+according to whether the adapter established the resulting state, never `pass`.
+Retries bind to the operation identity, namespace, retention interval, and the
+same source/dependency/policy/adapter tuple. Actor restart and crash recovery
+records do not claim cancellation or exactly-once external effects.
+
+Persisted-data evidence records schema ID/version, canonical encoding hash, and
+the declared migration/replay rule. A stable field name without those bindings is
+insufficient for replay compatibility; language, protocol, runtime ABI, and
+persisted-data versions remain separate compatibility scopes.
 
 ## Diagnostic code registry (V1 active + V2/V3 reserved)
 
@@ -215,3 +262,14 @@ Reject failing candidates with the original code plus root_cause path; rollback
 staged code, spine and evidence together. Missing evidence blocks publication;
 it does not assert a behavioral failure. Recompute after auto-prune. No repair
 branch publishes or finalizes until the global aggregate passes.
+
+
+## Generated Context Spine evidence boundary (Session 5)
+
+Context Spine generation may be recorded as a technical artifact result with
+`schema_version`, `project_snapshot`, `generation_id`, sorted detail hashes, compiler/tool
+version, and status. It is not an assurance record for a contract, test, policy, or business
+behavior. The existence of a declaration, test, or contract in generated context never
+substitutes for its static, runtime_guard, test, property_fuzz, or integration evidence.
+A changed source, manifest, dependency, policy, toolchain, schema, adapter, or spine schema
+invalidates dependent evidence; a generated file timestamp alone does not.

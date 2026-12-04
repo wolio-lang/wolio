@@ -29,3 +29,18 @@ the normalized source/provenance snapshot under
 or unknown checks block the gate. V3 external I/O requires schema unit evidence
 and real local integration evidence with successful teardown. A warning or
 auto-prune notice alone does not fail verification.
+
+## Separate acceptance and release decisions (Session 2 amendment)
+
+Mutation acceptance proves only that the candidate satisfies its scoped obligations
+and evidence gate. Toolchain release additionally requires the recorded compiler,
+runtime, backend, manifest/lockfile, adapters, policy/oracle inputs, reproducible
+artifacts, and review dispositions to match the release snapshot. Deployment of a
+banking or fintech application is a separate owner/operator decision covering its
+environment, business policy, credentials, data, and operational controls; a
+compiler check, `finalize`, or `wolio release` result never grants permission.
+
+Required release evidence names its enforcer and scope. Missing, stale, failed,
+`not_run`, or `unknown` records block release. A schema-valid adapter, passing
+Critic, or structurally verified IR is insufficient where a production invariant,
+policy/oracle, integration, or backend-parity obligation is required.

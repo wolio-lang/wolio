@@ -19,8 +19,7 @@ arithmetic and nominal refinement checks. A host Rust panic is an internal compi
 
 `M05` lowers the same checked semantics into typed SSA-like IR with explicit
 blocks, branches, calls, constructors, tags, arithmetic guards, nominal
-refinement boundary checks, and fuzz-only optional contract checks (plus V2 vectorized
-stream regions and V3 WASI component / Actor supervision regions). The IR
+refinement boundary checks, and fuzz-only optional contract checks (plus V2 structured finite-stream regions and V3 WASI component / Actor supervision regions). The IR
 verifier rejects ill-typed edges and missing terminators. Only the
 verifier may construct the opaque `VerifiedWolioIr` input accepted by codegen. It
 binds immutable IR to the snapshot and completed static checks; transformed IR
@@ -30,8 +29,13 @@ release builds. `run` and
 `wolio-codegen` emits verified textual LLVM IR (`.ll`) and compiles to native
 binaries via the pinned `clang` toolchain (linking with `libwolio_runtime.a`),
 ensuring hermetic reproducibility without Cargo `llvm-sys` FFI build failures.
-LLVM optimization must preserve faults and guards; differential fixtures
-comparing interpreter and native execution are the release gate. Immutable heap
+LLVM/clang is a backend target, not the language semantic authority. Backend target
+capabilities and unsupported features are explicit; no meaning-changing fallback is
+allowed. Every transform must preserve effects, faults, refinement checks, evaluation
+order, and observable behavior. Structural IR validation, differential/equivalence
+fixtures, and semantic-preservation proofs are separate evidence methods. Differential
+fixtures comparing interpreter and native execution are the release gate for the
+selected target. Immutable heap
 values use reference counting initially (with copy-on-write optimization for
 `List`/`Map` in V3 `M12`); no pointer identity is exposed.
 
@@ -72,6 +76,13 @@ Release artifacts: Linux x86_64 `.tar.gz`, SHA-256 checksums, exact toolchain/lo
 metadata, license, and release notes. `install --locked --offline` never resolves
 new versions or accesses the network.
 
+Toolchain release evidence is bound to the source/dependency, manifest/lockfile,
+policy/oracle, adapter, compiler/runtime/backend and input snapshot. A changed
+member invalidates dependent evidence. Releasing the Wolio toolchain is separate
+from accepting a source mutation and from deploying a banking or fintech
+application; deployment remains an owner/operator decision outside compiler and
+release checks.
+
 Formatter (`wolio fmt`) parses and prints canonical syntax, preserves `//`
 comments, uses four-space indentation and LF, is idempotent, and verifies that
 all `sym_` declaration IDs and clause identities are unchanged after formatting.
@@ -86,3 +97,30 @@ production/interpreter/native execution always retains nominal refinement and
 arithmetic checks. Stream callbacks are pure and acyclic; reject effectful calls
 with WOLIO-CONTRACT-001. SIMD/fusion is optional and must preserve source order,
 short-circuiting and first-fault behavior; scalar lowering is the fallback.
+
+
+## 5. Compatibility axes and generated context (Session 5)
+
+Language profile version, JSONL protocol/mutation schema version, Context Spine schema
+version, runtime ABI version, and persisted-data schema/encoding version are independent.
+A toolchain upgrade must select the declared language profile and reject unsupported
+constructs; it must not silently reinterpret an older protocol, spine, ABI, or persisted
+record. Runtime/ABI compatibility is target and adapter scoped; no stable ABI promise is
+made by the language baseline. Persisted replay requires an explicit schema/encoding and
+migration or replay rule; automatic data migration is not provided.
+
+The Context Spine schema version 2 is generated from the shared semantic model as a root
+index plus per-module details. The complete set is bound to one source snapshot and
+generation ID, is excluded from its own hash, and is published atomically. A missing,
+malformed, mixed, tampered, stale, or unsupported generation is rejected or marked stale
+according to the protocol; it never becomes successful evidence by existence alone.
+
+## 6. Systems and AI extension boundary
+
+The semantic model remains independent of LLVM and MLIR. Structured operations such
+as finite streams retain their source order, effect/fault/refinement obligations,
+and first-fault behavior until lowering accounts for them. Runtime/ABI adapters must
+state ownership, lifetime, release/drop, errors, target capability, and quotas;
+cleanup or quota failures are observable evidence. Current WASI/WIT interop does not
+provide native OS or GPU access. A future tensor/numeric path requires a concrete
+workload, target, representation, conversions, determinism, and acceptance owner.

@@ -49,6 +49,11 @@ IEEE-754 floating-point representations.
     - `bit_shr(a: T, n: Int) -> T` (arithmetic shift for `Int`, logical shift for `UInt`)
     - Shift amounts `n` must satisfy `0 <= n < 64`. Shift amounts `< 0` or `>= 64` fault immediately with `WOLIO-RUNTIME-001` (or `WOLIO-CONTRACT-004`).
 - **Nominal wrapping:** `pub type Money = Decimal;`, `pub type Count = UInt;`, `pub type Payload = Bytes;` work identically to V1 nominal types (`Money(d)` and `m.value`).
+  The alias `Money = Decimal` remains a nominal scalar alias and does not itself
+  identify a currency. A financial wrapper must carry currency/policy data
+  outside this scalar task; no implicit currency conversion or ledger invariant is
+  implemented by T205. Explicit `mul_round`/`div_round` mode selection is the only
+  rounding behavior owned here.
 
 ## Scope
 In scope:

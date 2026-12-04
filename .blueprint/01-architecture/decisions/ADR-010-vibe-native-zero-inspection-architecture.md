@@ -3,6 +3,16 @@
 **Status:** Accepted as authoritative architectural baseline  
 **Date:** 2026-11-16
 
+> **Scope clarification (2026-12-03):** The routine workflow target is retained,
+> but the assurance and systems claims below are bounded by
+> [ADR-011](ADR-011-product-scope-and-assurance-boundaries.md). The compiler,
+> runtime, adapters, and evidence model enforce named obligations; they do not
+> establish universal correctness, complete AI understanding, or support for
+> kernel, driver, bare-metal, or tensor/GPU compilation. The earlier Context
+> The Context Spine publication contract is defined by the Session 5 amendment below.
+> PREP-0009 supplied the owner direction; this ADR and the linked protocol/schema are
+> normative after the amendment.
+
 ## Context
 
 Wolio was conceived as a programming language for **Industrial Vibe Coding**—a software engineering paradigm where human engineers specify intent and architecture, while autonomous AI agents generate, mutate, and maintain implementation code without human inspection of routine code lines.
@@ -48,7 +58,7 @@ Wolio codifies the **Vibe-Native Zero-Code Inspection Architecture** through **S
 │                  │                                   │                   │
 │                  ▼                                   ▼                   │
 │   ┌──────────────────────────────────────────────────────────────────┐   │
-│   │ Context Spine (.wolio/context-spine.json ~2k tokens global sync) │   │
+│   │ Context Spine (generated root index + per-module details) │   │
 │   └──────────────────────────────────────────────────────────────────┘   │
 └────────────────────────────────────┬─────────────────────────────────────┘
                                      │
@@ -96,15 +106,15 @@ Wolio codifies the **Vibe-Native Zero-Code Inspection Architecture** through **S
 - **MCTS Exploration & Branch Rollbacks:** Agent repair utilizes a Monte Carlo Tree Search (MCTS) exploration tree over semantic AST mutation candidates. Failed mutation branches are rolled back cleanly to prior valid checkpoints without polluting git history or intermediate files.
 - **Mechanical Auto-Prune Pass:** Trivial compiler diagnostics (such as unused dependencies, redundant imports, or dead private bindings—formerly fatal under `WOLIO-ANALYZER-003`) are resolved automatically and deterministically by compiler AST rewrite passes, without rejecting mutation plans or wasting LLM inference cycles.
 
-#### Pillar 4: Structural Termination & Vectorized Streams (Replacing `for..in` Bound/Invariant)
+#### Pillar 4: Structural Termination & Representation-Preserving Streams (Replacing `for..in` Bound/Invariant)
 - **Elimination of Manual Loop Invariants:** Agents are no longer required to formulate explicit loop bounds (`bound expr`) and inductive loop invariants (`invariant expr`) for standard collections.
 - **Functional Stream Combinators:** Iteration is expressed exclusively through composable stream combinators (`map`, `filter`, `fold`, `chunk`, `paginate`, `zip`, `take`, `flatMap`) over finite sequences.
-- **Termination-by-Construction:** Every stream pipeline operating on a finite collection guarantees termination by structural construction. The compiler lowers stream combinators directly to vectorized SIMD loops in LLVM IR with zero recursion hazards.
+- **Termination-by-Construction:** Every stream pipeline operating on a finite collection guarantees termination by structural construction. A backend may fuse or vectorize a checked stream region only when it preserves order, effects, faults, refinements, short-circuiting, and first-fault behavior; scalar lowering remains valid.
 
 #### Pillar 5: Sandboxed WASI Component Model FFI (Replacing Zero-Unsafe C-Glue)
 - **WebAssembly Component Model (WIT):** Foreign library interop is standardized on the WebAssembly System Interface (WASI) Component Model using WebAssembly Interface Types (WIT).
-- **Hermetic Memory Isolation:** External libraries (Rust, C/C++, Go) compile to WASI components and execute within capability-sandboxed linear memory instances. Host address spaces and raw pointers are completely inaccessible.
-- **Zero Raw Pointer Hazards:** Host memory corruption, buffer overflows, and unsafe pointer aliasing from external C libraries are eliminated at the hardware/Wasm sandbox boundary.
+- **Hermetic Memory Isolation:** External libraries (Rust, C/C++, Go) compile to WASI components and execute within capability-sandboxed linear memory instances. The defined WIT boundary does not expose host pointers to components.
+- **Bounded WIT memory and handle checks reduce host-memory exposure; they do not prove component business correctness or eliminate every resource/denial-of-service risk.
 
 #### Pillar 6: Schema-Driven Fuzzing & Ephemeral Integration Sandboxes (Replacing Manual `with_mock`)
 - **Elimination of Hallucinated Mocks:** Agents are strictly forbidden from hand-authoring arbitrary mock objects or synthetic data tables (`with_mock`) inside test blocks.
@@ -125,13 +135,17 @@ To systematically prevent the multi-session "script akal-akalan" breakdown in la
 
 #### 1. Semantic Context Digest (`.wolio/context-spine.json`)
 - **The Context Amnesia Remedy:** In projects with 50,000+ lines of code, AI agents cannot ingest the complete source tree. 
-- **The Context Spine:** The Wolio compiler automatically generates and maintains a compact, deterministic index (`.wolio/context-spine.json`) consuming ≤ 2,000 tokens.
+- **The Context Spine:** The Wolio compiler automatically generates and maintains a deterministic root index (`.wolio/context-spine.json`) plus per-module detail files under `.wolio/context/modules/`. There is no fixed token budget; clients load only the index and details they need.
 - **Spine Contents:**
   - All nominal domain types, refinement constraints, and variant schemas.
   - Complete public operation signatures, effects, and capability requirements.
   - Directed module dependency graph and architecture boundary rules.
   - Actor state-machine message protocols and supervision hierarchies.
-- **Inference Guarantee:** An agent in Session 10 ingests only the 2,000-token Context Spine to obtain 100% architectural awareness of the global system without reading internal function bodies. Duplication of existing types, re-implementation of existing domain helpers, or creation of disjoint domain concepts is strictly prevented.
+- **Navigation boundary:** An agent in a later session can use generated context to
+  locate relevant declarations without loading every function body. The generated files
+  do not guarantee complete architectural awareness, correct AI interpretation, or
+  prevention of every duplicate concept; compiler and evidence gates remain the
+  enforcement mechanisms.
 
 #### 2. Zero-Tolerance Anti-Orphan Architecture
 - **Eradication of Stray Scripts:** In Python/TypeScript projects, agents frequently dump patch scripts (`fix_temp.py`, `utils_patch.js`, `debug_runner.py`) into directories to bypass structural tests.
@@ -148,11 +162,48 @@ To systematically prevent the multi-session "script akal-akalan" breakdown in la
 
 ---
 
+## Session 5 Context Spine and compatibility amendment (2026-12-04)
+
+The owner direction recorded in PREP-0009 is adopted as the active technical
+publication contract. The root index uses Context Spine schema version 2 and references
+deterministically named per-module detail files. Each generation carries one
+`project_snapshot`, `generation_id`, and schema version; `generated_at` is RFC3339 UTC
+metadata excluded from semantic and content hashes. Generation is derived from the shared
+semantic model after successful analysis, staged and validated, and published atomically
+through the existing journal/CAS path. A partial, mixed, missing, malformed, or tampered
+generation is rejected; the last complete generation remains active and is stale for a
+new snapshot. Generated context is rebuildable output, excluded from its own input hash,
+and never replaces source, manifest, policy, or evidence authority. A declaration, test,
+or contract listed in it records existence only, not execution or pass status.
+
+The previous one-file/2,000-token schema is superseded. Consumers that do not support
+schema version 2 reject it explicitly; no silent format migration is defined. This
+amendment changes Context Spine schema/publication behavior only; language version,
+JSONL protocol version, runtime ABI version, and persisted-data schema version remain
+independent compatibility axes.
+
 ## Consequences
 
 - **True Vibe Coding Realized:** Human engineers specify high-level schemas, intent, and macro-capability envelopes. The requirement for humans to review code diffs or micro-AST changes is completely eliminated.
-- **Permanent Elimination of Multi-Session Code Rot:** Multi-session agents operating over 50,000+ LOC codebases maintain global coherence via the 2,000-token Context Spine without suffering context window amnesia.
+- **Multi-session risk reduction:** Generated technical context and snapshot-bound
+  checks reduce known context-loss and orphaning risks. They do not eliminate code
+  rot or guarantee global coherence without required checks and evidence.
 - **Eradication of AI Workaround Pathologies:** Monkey patching, orphan scripts, error swallowing, test-literal mirroring, hallucinated mocks, and tautological contracts are blocked by compiler mechanics and structural type guarantees.
 - **Enterprise-Grade Fault Tolerance:** The combination of WASI component sandboxing, Actor supervision trees, and ephemeral container integration delivers resilient production software.
 - **Roadmap Alignment:** This ADR supersedes the manual contract, micro-approval, and static-only concurrency aspects of [ADR-007](ADR-007-deterministic-identity-and-gated-automation.md), [ADR-008](ADR-008-multi-version-anti-workaround-roadmap.md), and [ADR-009](ADR-009-unconventional-paradigm-unification.md), while preserving their immutable foundations (zero-unsafe, content-addressed determinism, and nominal branding).
 
+
+
+### Session 4 semantic and target boundary
+
+The seven pillars do not make LLVM or MLIR the language semantic authority. The
+shared semantic model and `VerifiedWolioIr` define the checked contract; target
+backends declare capabilities and reject unsupported operations without silently
+changing program meaning. Structural IR validation, differential/equivalence
+testing, and semantic-preservation proof are distinct evidence methods. Value
+semantics and canonical iteration/hash/serialization are distinct from physical
+layout, allocator, CoW/refcounting, and locality. Runtime/ABI/WASI adapters own
+ownership, lifetime, release/drop, errors, quotas, and capability checks. Current
+interop is WASI/WIT only; native OS, GPU, tensor, and autodiff paths need explicit
+workloads, representations, targets, conversions, and owner decisions. MLIR is an
+evaluation option only when a concrete tensor-level workload justifies its cost.

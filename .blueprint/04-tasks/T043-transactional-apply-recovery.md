@@ -29,7 +29,8 @@ In scope:
 - Exclusive project mutation lock and compare-and-swap check against
   `base_snapshot` and approval state before publication.
 - Write-ahead journal recording old/new content hashes, provenance and atomic
-  `POST_REVIEW` pending review record creation.
+  `POST_REVIEW` pending review record creation, including the complete Context Spine
+  root/detail generation when source changes require regeneration.
 - Deterministic startup/pre-mutation crash recovery (roll-forward or rollback)
   preserving concurrent user edits.
 
@@ -46,11 +47,16 @@ Out of scope (owner):
 - If the workspace snapshot or approval changed since `base_snapshot`, `apply`
   aborts with `WOLIO-STALE-001` without modifying any working-tree file
   (LOCAL_PROTOCOL_V1, EVIDENCE_MODEL).
+- Publication binds the complete evidence tuple: source/dependency closure,
+  manifest/lockfile, policy/oracle, schema/adapter, toolchain/runtime/backend,
+  test inputs and normalized snapshot. A changed member invalidates affected
+  evidence and approval; `apply` reruns the gate or aborts.
 - A write-ahead journal records old and new file content hashes, plan/diff
-  provenance and publication steps. For `POST_REVIEW` plans, the pending review
-  record under `.wolio-log/` is written atomically in the same recoverable
-  transaction; missing review record blocks `POST_REVIEW` publication
-  (LOCAL_PROTOCOL_V1, APPROVAL_MATRIX_V1).
+  provenance and publication steps. When source changes refresh the Context Spine,
+  the root index and every detail file are one CAS unit carrying one schema, snapshot,
+  and generation ID. For `POST_REVIEW` plans, the pending review record under
+  `.wolio-log/` is written atomically in the same recoverable transaction; missing
+  review record blocks `POST_REVIEW` publication (LOCAL_PROTOCOL_V1, APPROVAL_MATRIX_V1).
 - After an interruption or crash at any staging, journal or publication step,
   recovery completes or restores the entire managed transaction before another
   mutation can run, and never overwrites or discards concurrent/unrelated user
@@ -60,11 +66,12 @@ Out of scope (owner):
 Positive and boundary:
 - [ ] Valid `AUTO`, `POST_REVIEW` and approved `HUMAN_REQUIRED` plans verify in staging and publish atomically
 - [ ] `POST_REVIEW` publication atomically records a `pending` review entry in `.wolio-log/`
-- [ ] Fault injection at every journal and publication boundary recovers cleanly to a consistent snapshot on restart
+- [ ] Fault injection at every journal and publication boundary recovers cleanly to a consistent snapshot on restart, with either the prior complete spine generation or the new complete generation (never a mixed set)
 
 Rejection and failure:
 - [ ] Concurrent user edits or changed base snapshot abort `apply` with `WOLIO-STALE-001` and preserve user edits intact
 - [ ] Failed verification (`check` or `test`) in staging aborts `apply` with diagnostics and leaves the workspace untouched
+- [ ] A bound policy/oracle, dependency, adapter, toolchain or test-input change after verification prevents relying on the old pass
 - [ ] Missing `POST_REVIEW` review record or consumed single-use approval blocks publication
 
 Completion:

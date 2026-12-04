@@ -80,3 +80,32 @@ Record implementation reports in `.execution/reports/Tnnn.md` and preparation
 reports in `.execution/reports/PREP-nnnn.md`: task ID, baseline identity, changed
 paths, implemented behavior, commands/exit results, fixture families, limitations,
 and follow-up.
+
+## Session 2 assurance and release rules
+
+Every task that produces evidence names the obligation scope, enforcing component,
+method, normalized snapshot, dependency closure, policy/oracle, toolchain,
+adapter, inputs, and status. Changed bound inputs invalidate dependent evidence;
+missing, failed, `not_run`, or required `unknown` records block the applicable
+task gate. Implementation agents cannot weaken or replace owner policy/oracles to
+obtain a pass. Source mutation acceptance, Wolio toolchain release, and financial
+application deployment are separate decisions; task completion or a compiler
+check never authorizes deployment. These rules extend EVIDENCE_MODEL,
+APPROVAL_MATRIX_V1, LOCAL_PROTOCOL_V1, and RELEASE_CRITERIA without adding a
+parallel evidence model or mandatory human code review.
+
+## Session 3 financial execution rules
+
+Financial task evidence must identify currency/policy inputs, the production
+enforcer for any cross-record ledger invariant, and the resource adapter's
+transaction scope. `Decimal` remains unitless fixed-scale 6 with explicit
+rounding. Transaction outcomes distinguish rejection, rollback, rollback failure,
+commit, and commit unknown; a timeout after a commit attempt is not payment
+failure. Direct external effects are rejected inside a transaction unless a
+future adapter declares deferred/compensating behavior. Retry claims bind an
+operation identity, namespace, and retention interval; actor restart and crash
+recovery do not imply cancellation or exactly-once effects. Persisted replay binds
+schema ID/version, canonical encoding hash, and an explicit migration rule.
+Missing policy, enforcer, adapter capability, or replay evidence is unknown and
+blocks the relevant gate. These are documentation rules only until the owning
+tasks become ready; no task status changes follow from them.

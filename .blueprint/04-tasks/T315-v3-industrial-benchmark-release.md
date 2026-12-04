@@ -82,3 +82,9 @@ Evidence: `.execution/reports/T315.md` with benchmark SHA-256 manifest, 10,000-r
 - Execution prerequisites: model API access and benchmark compute budget (record under `.execution/blockers/` if unavailable; never fabricate or simulate benchmark runs).
 - Open: none.
 
+Session 2 assurance boundary: release eligibility binds all applicable
+policy/oracle, schema/adapter, toolchain/runtime/backend, dependency and test
+inputs to one evidence snapshot; stale or missing records block packaging. V3
+toolchain release does not authorize financial application deployment
+(EVIDENCE_MODEL, RELEASE_CRITERIA).
+

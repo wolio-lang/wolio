@@ -74,3 +74,9 @@ Evidence: `.execution/reports/T216.md` with archive SHA-256 digests and clean-in
 - Depends on: T215; blocks: T301 (V3 M12 entry).
 - Open: none.
 
+Session 2 assurance boundary: release eligibility binds source/dependency,
+policy/oracle, schema/adapter, toolchain/runtime/backend and input provenance to
+one snapshot; changed inputs invalidate dependent evidence. V2 toolchain release
+does not authorize financial application deployment (EVIDENCE_MODEL,
+RELEASE_CRITERIA).
+

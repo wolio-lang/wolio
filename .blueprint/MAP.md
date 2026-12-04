@@ -1,20 +1,21 @@
 `.blueprint/MAP.md`
-# Blueprint map (Revision 1.6 — V1, V2, and V3)
+# Blueprint map (Revision 2.1 — V1, V2, and V3)
 
-Revision 1.6 freeze candidate; zero conflicting historical documents remain.
+Revision 2.1 freeze candidate; zero conflicting historical documents remain.
 
 ## 1. Master baselines and authority
 
 1. [Document authority](DOCUMENT_AUTHORITY.md)
 2. [Vibe-Native Architecture (ADR-010)](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md)
-3. [V1 baseline (`M01`–`M07`)](BASELINE-V1.md)
-4. [V2 baseline (`M08`–`M11`: streams, collections, Decimal, architecture)](BASELINE-V2.md)
-5. [V3 baseline (`M12`–`M15`: `std::*`, WASI FFI, actors, ephemeral sandboxes)](BASELINE-V3.md)
-6. [Whole-project coverage](00-product/PROJECT_COVERAGE.md)
-7. [Delivery plan](06-project-management/DELIVERY_PLAN.md)
-8. [Task index (`T001`–`T074`, `T201`–`T216`, `T301`–`T320`)](04-tasks/task-index.md)
-9. [Acceptance matrix](05-quality/ACCEPTANCE_MATRIX.md)
-10. [Ubuntu and agent quickstart](07-ai-context/GETTING_STARTED.md)
+3. [Systems and AI extension boundary (ADR-013)](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
+4. [V1 baseline (`M01`–`M07`)](BASELINE-V1.md)
+5. [V2 baseline (`M08`–`M11`: streams, collections, Decimal, architecture)](BASELINE-V2.md)
+6. [V3 baseline (`M12`–`M15`: `std::*`, WASI FFI, actors, ephemeral sandboxes)](BASELINE-V3.md)
+7. [Whole-project coverage](00-product/PROJECT_COVERAGE.md)
+8. [Delivery plan](06-project-management/DELIVERY_PLAN.md)
+9. [Task index (`T001`–`T074`, `T201`–`T216`, `T301`–`T320`)](04-tasks/task-index.md)
+10. [Acceptance matrix](05-quality/ACCEPTANCE_MATRIX.md)
+11. [Ubuntu and agent quickstart](07-ai-context/GETTING_STARTED.md)
 
 ## 2. Self-contained task lookup
 

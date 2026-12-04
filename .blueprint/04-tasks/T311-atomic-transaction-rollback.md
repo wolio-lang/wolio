@@ -17,6 +17,10 @@ Implement `transaction (handle) { ... }` blocks with automatic pre-transaction
 state checkpointing, atomic rollback on `Result::Err` return or runtime fault,
 and error-branch `ensures` postcondition verification (Taxonomy `W10`).
 
+The transaction boundary is the resource adapter's declared checkpoint/commit/
+rollback scope. It does not provide universal rollback for network, filesystem,
+clock, WASI, or actor-send effects.
+
 ## Authority
 - Normative: [CORE_V3.md](../02-specifications/language/CORE_V3.md) (Section 5: Stateful resource handles and `transaction` blocks), [AI_BUG_TAXONOMY.md](../06-project-management/AI_BUG_TAXONOMY.md) (`W10`)
 - Implementation layout: [IMPLEMENTATION_SPECIFICATION_V3.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md) (Section 3.5: Atomic `transaction` blocks)
@@ -58,6 +62,10 @@ Out of scope (owner):
 
 ## Normative requirements
 - `transaction (handle) { ... }` requires `handle` to be a `resource` parameter in `modifies [handle]` and its body to return `Result<T, E>` (CORE_V3, IMPLEMENTATION_SPECIFICATION_V3).
+- Direct `Net::Http`, `Fs::*`, `Clock::Read`, `Wasi::Call`, or `Actor::Send`
+  effects inside the transaction are rejected unless the resource adapter has an
+  explicit deferred/compensating contract; a normal resource savepoint does not
+  roll them back.
 - Whenever a `transaction` block returns `Result::Err(...)` or faults after partially mutating `handle`, the runtime must roll `handle` back to its pre-transaction snapshot before evaluating outer `ensures` postconditions (CORE_V3, V3-TASKS, AI_BUG_TAXONOMY `W10`).
 - If an AI agent mutates `handle` across multiple steps *without* wrapping them in `transaction (handle) { ... }` and an later step returns `Result::Err(...)`, the error-branch `ensures` postcondition (`Balance(db, x) == old(Balance(db, x))`) fails during adversarial fuzzing with `WOLIO-CONTRACT-003` (CORE_V3, AI_BUG_TAXONOMY `W10`).
 
@@ -70,10 +78,16 @@ Positive and boundary:
 Rejection and failure:
 - [ ] Multi-step mutation omitting `transaction (db)` where step 1 mutates `db` and step 2 returns `Result::Err` fails the operation's rollback `ensures` clause with `WOLIO-CONTRACT-003`
 - [ ] Fault injection (arithmetic overflow or contract violation) mid-transaction rolls back `db` to its entry snapshot before aborting
+- [ ] A lost response after a commit attempt preserves a `commit_unknown` outcome
+  until reconciliation; it is not converted to payment failure. A rollback failure
+  is surfaced separately and cannot pass the transaction gate.
 - [ ] `transaction (x)` where `x` is not a `resource` in `modifies [x]` fails with `WOLIO-RESOURCE-001`, and a non-`Result` body fails with `WOLIO-TYPE-001`
 
 Completion:
-- [ ] Transaction rollback fixtures pass across interpreter and native runtime
+- [ ] Transaction rollback fixtures pass in the interpreter and supporting resource
+      adapter runtime; native LLVM parity for `transaction` regions is deferred to
+      T314's V3-RELEASE/NATIVE gate, which owns CORE_V3 lowering and differential
+      parity after M15 dependencies are complete
 - [ ] Common gates in EXECUTION_CONTRACTS pass; no unrelated changes
 - [ ] Report written in `.execution/reports/T311.md`
 
@@ -88,6 +102,10 @@ Evidence: `.execution/reports/T311.md` with `V3-TX` fault-injected transaction r
 ## Dependencies and open items
 - Depends on: T310; blocks: T316.
 - Open: none.
+
+Financial boundary (ADR-012): T311 does not define currency identity, ledger
+balancing, retry identity/retention, or persisted schema migration. Those are
+application or adapter policy inputs and must be named in evidence.
 
 
 

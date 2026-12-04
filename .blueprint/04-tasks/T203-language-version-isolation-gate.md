@@ -56,6 +56,11 @@ Out of scope (owner):
 - Projects declaring `[language] version = "2"` enable the `CORE_V2.md` profile; every valid V1 program compiles and executes identically under `version = "2"` (CORE_V2).
 - Unsupported `[language] version` values (e.g., `"3"` or `"99"` in V2) fail deterministically with `WOLIO-FEATURE-001` (INTERFACE_CONTRACTS, DELIVERY_POLICY).
 
+## Additional compatibility requirement
+
+- Context Spine schema compatibility is an independent axis: schema-version changes require explicit support and never reinterpret older generated files.
+
+
 ## Acceptance criteria
 Positive and boundary:
 - [ ] `wolio.toml` accepts both `[language] version = "1"` and `[language] version = "2"`

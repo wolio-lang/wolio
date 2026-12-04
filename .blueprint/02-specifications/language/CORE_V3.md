@@ -173,6 +173,28 @@ operation Transfer(db: resource DbHandle, from: AccountId, to: AccountId, amount
   - `old(expr)` inside `ensures` captures the entry snapshot of a pure inspector before the body runs.
   - `transaction (handle) { ... }` captures a checkpoint (`tx_begin`); `Result::Ok` commits (`tx_commit`), whereas `Result::Err` or any fault rolls back (`tx_rollback`) before returning or surfacing the fault. Optional `ensures` and `old` snapshots run only in adversarial fuzz verification, after commit/rollback; they do not control production transaction atomicity.
 
+### Financial transaction and failure boundary
+
+`transaction(handle)` is valid only for a resource adapter that declares its
+checkpoint, commit, and rollback scope. Rollback covers that adapter state; it
+does not undo a network, filesystem, clock, WASI, or actor-send effect. Such
+effects are rejected in a transaction unless a future adapter explicitly declares
+deferred or compensating behavior. A rollback failure is surfaced as a distinct
+adapter failure and cannot be reported as a successful commit.
+
+Applications classify outcomes as `rejected_before_commit`, `rolled_back`,
+`rollback_failed`, `committed`, or `commit_unknown`. A timeout or lost response
+after a commit attempt is `commit_unknown` until an adapter or ledger
+reconciliation resolves it; timeout is not payment failure. Retry/deduplication
+requires an application-defined operation identity, namespace, and retention
+interval recorded by the durable adapter. Actor restart does not cancel an
+external effect, resend a message, or provide exactly-once delivery.
+
+Persisted records and replay require a schema identifier/version, canonical
+encoding hash, and explicit migration/replay rule. Field-name stability alone is
+not a migration guarantee; language, protocol, runtime ABI, and persisted-data
+compatibility are separate scopes.
+
 ## 7. Adversarial property fuzzing (`property` and `wolio verify --fuzz`)
 
 ```wol
@@ -198,8 +220,9 @@ property clamp_bounds for Clamp(x: NonNegativeInt) {
 
 ## 8. Sandboxed WASI Component Model FFI (WIT)
 
-Wolio replaces host C-glue FFI with the **WebAssembly System Interface (WASI) Component
-Model** governed by **Wasm Interface Types (WIT)**:
+Wolio uses the **WebAssembly System Interface (WASI) Component
+Model** as its current foreign interop boundary, governed by **Wasm Interface Types (WIT)**.
+This boundary is an adapter contract, not a claim that component behavior or all resource risks are safe:
 
 ```wol
 pub wit CsvParser = "vendor:csv/parser@1.1.0" {
@@ -228,11 +251,12 @@ pub wit CsvParser = "vendor:csv/parser@1.1.0" {
 - **Hermetic Linear-Memory Sandbox:**
   - Third-party packages (compiled from Rust, C/C++, Go, etc. to WASI components) run
     inside isolated WebAssembly component instances via the embedded WASI runtime.
-  - Host memory pointers are 100% inaccessible. Out-of-bounds linear-memory accesses or
+  - WIT components cannot receive Wolio host pointers through the defined ABI. Out-of-bounds linear-memory accesses or
     infinite loops inside foreign components trap at the Wasm sandbox boundary or
     exhaust `fuel_limit`/`max_memory_mb` and marshal deterministically into
     `Result::Err(WitError::Trap | WitError::FuelExhausted | WitError::MemoryLimit)` without
-    crashing the host runtime.
+    crashing the host runtime; business correctness and denial-of-service resistance remain
+    separate adapter/policy obligations.
 - **WIT Canonical ABI & Linear Resource Handles (`WOLIO-WASI-002`):**
   - Wolio scalar types, fixed-width integers (`UInt8`..`UInt32`, `Int8`..`Int32`), `String`,
     `Bytes`, `List<T>`, `Option<T>`, `Result<T, E>`, records, and closed enums marshal cleanly
@@ -335,7 +359,7 @@ pub actor BankAccount(initial: NonNegativeInt) -> AccountState {
       with `ActorError::SupervisorExhausted` and surfaces budget escalation (`HUMAN_REQUIRED`
       when manifest quotas must be adjusted).
 - **Context Spine Export:** All `actor` declarations, `Msg` sum types, `StateType` schemas,
-  and supervision topologies are exported automatically into `.wolio/context-spine.json`.
+  and supervision topologies are exported automatically into the schema-versioned Context Spine root and per-module detail files under `.wolio/context/`.
 
 ## 11. WIT mapping, ownership, and actor lifecycle clarifications
 
@@ -408,6 +432,16 @@ resource parameters only for these snapshot inspections in fuzz evaluation;
 resource capture by ordinary stream callbacks is still forbidden. T310 owns this
 restricted inspector interface. The transfer signature assumes its domain types
 and schema accessors are declared by its fixture project.
+
+## 12. Semantic and backend boundary
+
+The CORE_V3 semantic model and WIT contracts do not depend on LLVM or MLIR.
+`VerifiedWolioIr` must preserve effects, faults, refinements, evaluation order,
+ownership/lifetime obligations, and observable results before code generation.
+Structural IR validation, interpreter/native differential testing, and any semantic
+preservation proof are separate evidence methods. Unsupported targets or WIT shapes
+fail explicitly; no backend may silently change meaning. The scalar IR does not
+represent tensor, autodiff, or GPU computation.
 
 ## Session 4 verification authority
 

@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V1.md`
 # Wolio V1 — Freeze Baseline
 
-**Status:** freeze candidate, 2026-12-03. Design revision: `1.6`.
+**Status:** freeze candidate, 2026-12-04. Design revision: `2.1`.
 
 Read [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md) for the complete active-document
 register and [PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md) for how V1
@@ -16,18 +16,51 @@ by design completion. The project owner records the actual freeze in
 
 Wolio is an industrial-grade, contract-first programming language built specifically
 for **Industrial Vibe Coding**—where the human acts as the system architect/specifier
-and never needs to read generated code, while the machine generates and verifies all
-implementations. Its primary engineering goal is to kill bugs from the very start and
-eliminate AI reward-hacking ("akal-akalan")—such as swallowed errors, hardcoded
-test-passing outputs, undeclared dependencies/effects, and silent contract weakening.
+and routine manual review of generated code is not part of the intended workflow,
+while the machine generates and checks implementations. Its primary engineering
+goal is to reduce defects and AI reward-hacking ("akal-akalan")—such as swallowed
+errors, hardcoded test-passing outputs, undeclared dependencies/effects, and silent
+contract weakening—through scoped mechanical checks.
 
-Wolio enforces an absolute **Zero-Unsafe Policy**: there is no `unsafe` keyword, no
+Wolio source enforces a **Zero-Unsafe Policy**: there is no `unsafe` keyword, no
 raw pointers, no manual memory management, and no in-source compiler suppression
 directives (`#[allow]`, `nolint`). Wolio deliberately trades away manual human coding
-brevity and readability in favor of 100% mechanical verifiability: verbose explicit
+brevity and readability in favor of mechanically checkable obligations: verbose explicit
 declarations (`dependencies [...]`, `effects [...]`, `errors [...]`, nominal wrappers,
-and multi-tiered analyzer constraints) are deliberate machine ratchets that make
-defects impossible to compile.
+and multi-tiered analyzer constraints) are deliberate machine ratchets. They do not
+prove every business rule or guarantee a defect-free program.
+
+### Product and assurance boundary
+
+Banking and fintech applications are the immediate product priority. A release
+claim is limited to the obligations, inputs, snapshot, policy, toolchain, and
+evidence required by its gate; static checks, runtime guards, tests, and property
+fuzzing remain distinct methods. The owner supplies business policy and release
+authority, agents implement within that policy, and the compiler/runtime/verifier
+enforce only their declared responsibilities. No workflow claim promises zero
+defects, universal proof, or an always-correct AI oracle.
+
+Services and infrastructure components running above a supported operating system
+are a future expansion direction. Kernel, driver, and bare-metal targets are not
+included in the V1–V3 support claim. An application that calls an AI service is
+also distinct from compiling tensor/GPU workloads; tensor/GPU compilation is not
+part of this baseline and requires a later target and semantic decision.
+
+Every assurance claim is scoped to its obligation, owner policy or oracle, source
+and dependency snapshot, toolchain, adapter, inputs, enforcer, method, and result.
+Required evidence that is missing, stale, failed, `not_run`, or `unknown` blocks
+its gate. The compiler/verifier, runtime, adapters, backend, and policy/oracle are
+distinct trusted components with stated responsibilities; structurally valid IR or
+schema does not prove semantic or business correctness. Acceptance of a source
+mutation, release of the Wolio toolchain, and deployment of a banking or fintech
+application are separate decisions. A compiler check or `wolio release` result
+never grants production deployment authorization.
+
+The systems/AI boundary in [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
+applies to the native profile: Wolio semantics and `VerifiedWolioIr` are independent
+of LLVM/MLIR, unsupported target capabilities fail explicitly, and structural IR
+validation is not semantic-preservation proof. Runtime/ABI ownership, lifetime,
+release/drop, errors, capabilities, and quotas are explicit adapter obligations.
 
 ## Delivery profiles (V1: M01–M07)
 
@@ -67,6 +100,9 @@ transactions, WASI components, actors, and contract fuzzing belong to [BASELINE-
   [APPROVAL_MATRIX_V1.md](02-specifications/protocol/APPROVAL_MATRIX_V1.md).
 - Package manager:
   [PACKAGE_MANAGER_SPEC.md](02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md).
+- Financial semantics and failure boundaries inherited across profiles:
+  [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md)
+  and [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md).
 - Standalone task contracts (`T001`–`T074`):
   [task-index.md](04-tasks/task-index.md) and [V1-TASKS.md](04-tasks/V1-TASKS.md).
 - Toolchain, architecture edges, and delivery gates:
@@ -96,7 +132,7 @@ and [ADR-007](01-architecture/decisions/ADR-007-deterministic-identity-and-gated
 2. **LLM Mutation Ergonomics:** Solved the JSON-AST verbosity paradox in
    `MUTATION_SCHEMA_V1` and `LOCAL_PROTOCOL_V1` by permitting canonical Wolio
    source code strings (`code: string`) in mutation payloads, parsed server-side
-   into verified AST diffs while preserving 100% strict semantic bounds.
+   into verified AST diffs while preserving the declared semantic bounds.
 3. **Early Anti-Hardcoding Defense:** Added automated scalar boundary and property
    fuzzing (`wolio verify --fuzz`) with `WOLIO-VERIFY-002` in M03 (`T032`),
    defeating AI test-overfitting on scalar types directly in V1.
@@ -125,6 +161,10 @@ versions. An amendment after owner freeze requires an ADR containing old/new
 rules, rationale, compatibility, affected fixtures/tasks, and owner decision.
 
 ## Session 5 reconciliation
+
+## Session 5 Context Spine and compatibility amendment
+
+Context Spine schema version 2 is a generated root index plus deterministic per-module detail files with no fixed token budget. Each generation shares one project snapshot and generation ID; publication is atomic and partial or mixed generations are rejected. Generated context is rebuildable output, excluded from its own source hash, and does not assert that a declaration, contract, or test was executed or passed. Unsupported spine schemas fail explicitly. Language, JSONL protocol, spine schema, runtime ABI, and persisted-data schema remain separate compatibility axes; no stable ABI or automatic data migration is promised.
 
 The active diagnostic/evidence rules are
 [DIAGNOSTIC_SPEC](02-specifications/verification/DIAGNOSTIC_SPEC.md) and

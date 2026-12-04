@@ -114,3 +114,9 @@ services and record teardown; hermetic results cannot replace that evidence.
 
 Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
 [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).
+
+Session 2 assurance boundary: the Critic is evidence for the declared property,
+not a universal oracle; schema validity is not business correctness. A
+property/oracle change creates a new input tuple and invalidates prior fuzz
+evidence. Required production invariants need a production enforcer and cannot be
+satisfied by fuzz-only samples.

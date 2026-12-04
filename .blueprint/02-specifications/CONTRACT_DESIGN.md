@@ -134,3 +134,47 @@ insufficient valid samples is `unknown`, blocking a required evidence gate;
 never report success from zero samples. Small finite input domains may be
 exhausted completely. Sampling constraints must not silently exclude invalid
 refinement-construction tests or required error cases.
+
+## 10. Assurance ownership and policy/oracle integrity (Session 2 amendment)
+
+Each assurance claim is an obligation record, not a property of the implementation
+agent. The record names the obligation, scope, enforcer, method, source/dependency
+snapshot, policy or oracle identity, relevant toolchain/adapter and input set, and
+the result. The owner supplies business policy and release authority; an agent may
+implement within those inputs but may not edit, weaken, replace, or derive a new
+oracle from its candidate solely to obtain a passing result. A policy or oracle
+change is a separately identified input change that invalidates affected evidence.
+
+The independent Critic can expose counterexamples for the properties it was given;
+it is not a universal correctness oracle. A schema that parses or validates
+structurally is not evidence that business behavior is correct, and implementation
+and oracle similarity is not proof of independence.
+
+Production invariants must name a production enforcer: static checking, a mandatory
+runtime guard, an adapter/database constraint, or another owner-approved mechanism.
+Refinement construction and its boundary check remain mandatory in every mode.
+Optional `requires` and `ensures` remain well-formedness plus `property_fuzz`
+evidence only; they are not silently promoted to production guards, and no claim
+assumes every property is statically provable. A required invariant without a
+named enforcer is `unknown` and blocks its gate.
+
+For financial workloads, a per-value refinement (including a currency-bearing
+nominal wrapper) does not establish a cross-record ledger invariant. A transfer or
+ledger batch that claims debit/credit balance must name a production database or
+adapter constraint, or a mandatory runtime guard executed before commit. The
+owner/application supplies currency set, jurisdiction, scale, conversion-rate,
+rounding, retry, and retention policy; the compiler does not infer a universal
+policy. Decimal scale and explicit rounding remain the V2 language rules.
+
+Transaction evidence must distinguish `rejected_before_commit`, `rolled_back`,
+`rollback_failed`, `committed`, and `commit_unknown`. Network/filesystem/WASI and
+actor-send effects are not rollback obligations of a resource transaction unless
+their adapter explicitly declares a deferred or compensating protocol. Retry
+claims require an operation identity, namespace, and validity interval; a crash or
+actor restart does not imply cancellation or exactly-once external effects.
+
+Acceptance design includes negative cases: an agent weakens an oracle, substitutes
+a policy, reuses a snapshot-bound proof after an input changes, or passes fuzz
+samples while violating a production invariant. The owning policy or verifier
+must reject or block the candidate and preserve original provenance. These are
+designed acceptance cases, not claims of executed tests.

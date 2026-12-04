@@ -74,6 +74,13 @@ Compiler warnings do not raise a tier; fatal analyzer errors reject the plan bef
 tier publication. A plan with failed, missing, `not_run`, or required `unknown`
 evidence cannot be applied or finalized.
 
+Business policy, schema expectations, and verification oracles are protected
+inputs. A mutation that edits, weakens, replaces, or hides one only to make its
+candidate pass is rejected as a verification bypass (`WOLIO-ANALYZER-001`) or
+scope violation. A separately authorized policy/oracle change receives a new
+policy hash and invalidates affected evidence, impact, approvals, and release
+eligibility. The agent cannot choose a weaker oracle or approval tier.
+
 ## 4. Operational Definition of HUMAN_REQUIRED Triggers
 
 Human intervention is strictly gated and triggered **ONLY** under three explicit conditions:
@@ -132,3 +139,11 @@ in `wolio.toml`, specifically:
    - Expiration timestamp (maximum 24 hours UTC).
    - Single-use consumption state.
 5. Once applied, the approval record is permanently consumed and marked used. Approval cannot legalize invalid syntax, failed verification, or a zero-unsafe policy violation.
+
+## 6. Evidence and release separation
+
+`AUTO`, `POST_REVIEW`, and approved `HUMAN_REQUIRED` authorize a source mutation;
+they do not certify business correctness or authorize deployment. `finalize`
+accepts only the complete applicable evidence tuple from `EVIDENCE_MODEL`. Toolchain
+release has its own reproducibility and review gates, and financial application
+deployment has a separate owner/operator decision and environment gate.

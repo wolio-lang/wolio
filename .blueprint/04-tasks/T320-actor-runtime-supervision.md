@@ -75,6 +75,9 @@ Rejection and failure:
 - [ ] Mutable/resource messages, reused replies, escaping references or unsupervised spawn fail WOLIO-ACTOR-001.
 - [ ] Full mailbox, dead actor, timeout and exhausted supervisor produce their exact ActorError variants.
 - [ ] External effects are not claimed rolled back by restart.
+- [ ] A timeout, crash, or restart does not imply cancellation, automatic resend,
+  or exactly-once delivery of an external financial effect; retry/deduplication
+  needs an application-defined operation identity and retention scope.
 
 Completion:
 - [ ] Common gates pass and conformance evidence is recorded in the report.

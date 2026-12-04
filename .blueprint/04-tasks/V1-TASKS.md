@@ -185,7 +185,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
 - **Acceptance families:** `AGENT` (repair, finalize, review, spine, auto-prune); `ANALYZER`; completes M04
 - **Self-contained contract:**
   - Enforce V1 analyzer rules (`WOLIO-ANALYZER-001`..`005`, including Zero-Unsafe Invariant, swallowed error rejection, Mechanical Auto-Prune pass for unused dependencies/imports, constant folding, and test-literal mirroring) and 6 hyper-strict lint rules (`WOLIO-LINT-001`..`006`).
-  - Implement `finalize` evidence binding, `POST_REVIEW` disposition lifecycle, Context Spine generator (`.wolio/context-spine.json` ≤ 2,000 tokens), and MCTS search-tree exploration with transactional state rollback.
+  - Implement `finalize` evidence binding, `POST_REVIEW` disposition lifecycle, Context Spine schema-versioned root plus per-module detail generator (no fixed token budget), and MCTS search-tree exploration with transactional state rollback.
 
 ---
 
@@ -221,7 +221,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
 - **Acceptance families:** `NATIVE` (all); completes M05
 - **Self-contained contract:**
   - Expose `wolio build` CLI command in human and `--json` modes.
-  - Build automated differential test harness (`tests/native`) proving 100% output, fault category, and contract parity between interpreter and release-optimized native builds.
+  - Build automated differential test harness (`tests/native`) recording output, fault category, and contract parity between interpreter and release-optimized native builds for the recorded conformance snapshot.
 
 ---
 

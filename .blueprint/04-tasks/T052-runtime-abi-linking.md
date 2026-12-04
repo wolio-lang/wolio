@@ -39,7 +39,9 @@ Out of scope (owner):
 ## Normative requirements
 - `wolio-runtime` never depends on `wolio-codegen` or LLVM (DELIVERY_POLICY).
 - Immutable heap values use reference counting initially, with value semantics
-  and no exposed pointer identity (CORE_V1, DELIVERY_POLICY).
+  and no exposed pointer identity (CORE_V1, DELIVERY_POLICY). The ABI records
+  ownership, lifetime, release/drop, error mapping and quota behavior; the strategy
+  is not a physical-layout or hard-real-time guarantee.
 - Recursive structural equality works across scalars, nominals, records and
   enums; `console::print(String) -> Unit` is the sole host adapter (CORE_V1,
   DELIVERY_POLICY).

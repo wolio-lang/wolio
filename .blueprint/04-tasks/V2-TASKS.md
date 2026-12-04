@@ -34,7 +34,7 @@ acceptance of the V2 execution start.
 - **Acceptance families:** `V2-REGRESSION`, all V1 families (`FRONT`..`TOOL`)
 - **Self-contained contract:**
   - Fix every root cause reproduced in `T201` without weakening any V1 contract, analyzer rule, or acceptance case.
-  - Ensure both the interpreter (`wolio-runtime`) and LLVM backend (`wolio-codegen`) pass 100% of `tests/conformance/regressions/BUG-*`.
+  - Ensure both the interpreter (`wolio-runtime`) and LLVM backend (`wolio-codegen`) pass all recorded `tests/conformance/regressions/BUG-*` fixtures.
 
 ### T203: Enforce `[language] version = "1" | "2"` isolation gate
 - **Depends on:** `T202` | **Blocks:** `T204`
@@ -138,9 +138,9 @@ acceptance of the V2 execution start.
 - **Bounded areas:** `crates/wolio-ir`, `crates/wolio-codegen`, `crates/wolio-runtime`
 - **Acceptance families:** `V2-NATIVE`
 - **Self-contained contract:**
-  - Extend `VerifiedWolioIr` with `VectorizedStreamRegion` (loop-fused finite stream pipelines lowering to SIMD-vectorizable LLVM loops), 128-bit `Decimal` ops with rounding modes, checked bitwise ops, `NonEmptyList`/`Stream` runtime ABI calls, and pure `predicate` calls.
+  - Extend `VerifiedWolioIr` with `StructuredStreamRegion` (finite ordered stream recipe; optional fusion/SIMD only when preservation evidence passes), 128-bit `Decimal` ops with rounding modes, checked bitwise ops, `NonEmptyList`/`Stream` runtime ABI calls, and pure `predicate` calls.
   - Emit verified textual LLVM IR (`.ll`) and invoke pinned `clang` toolchain (pure Rust codegen, zero `llvm-sys` / `inkwell` C++ build risk).
-  - Prove 100% differential parity between the interpreter and release-optimized native builds across all `V2-*` conformance fixtures.
+  - Record differential parity between the interpreter and release-optimized native builds across the snapshot-bound `V2-*` conformance fixtures.
 
 ### T214: Update `wolio fmt` and `wolio lsp` for all `CORE_V2` constructs
 - **Depends on:** `T213` | **Blocks:** `T215`

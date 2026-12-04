@@ -236,3 +236,55 @@ credentials and ephemeral port assignments are runtime bindings recorded only in
 redacted form, never literal production credentials in the manifest. Missing image
 or Docker runtime produces not_run evidence; invalid configuration exits 2.
 Explicit integration invocation does not authorize new external capabilities.
+
+## Financial and persisted-data compatibility (Session 3 amendment)
+
+`Decimal` has no currency identity. A currency-bearing nominal wrapper or record
+must carry the application policy identifier, permitted scale, and explicit
+rounding mode; conversions must name their rate/provenance. These values are
+manifest/policy inputs where they affect verification and are included in the
+evidence snapshot. No implicit conversion or stable-ABI/data-migration claim is
+derived from a field name.
+
+Persisted records and replay inputs bind a schema ID, schema version, canonical
+encoding/profile hash, and an explicit migration or replay rule. A change to any
+of those inputs invalidates dependent evidence and compatibility claims. Language
+version, protocol schema version, runtime ABI version, and persisted-data schema
+version are independent axes; an adapter must reject unsupported combinations or
+return an explicit unknown/compatibility error. Automatic migration is outside
+the current roadmap.
+
+
+## Generated Context Spine and compatibility scopes (Session 5)
+
+The Context Spine is a generated technical artifact, not a project input. Schema version
+2 publishes `.wolio/context-spine.json` as a root index and one or more detail files under
+`.wolio/context/modules/`. The root and every detail carry the same `schema_version`,
+`project_snapshot`, and `generation_id`; the root records sorted module identity, normalized
+source path, safe detail path, detail hash, and compact navigation facts. Details contain
+all generated semantic facts for their module. The compiler, CLI, LSP, and agent use the
+same semantic graph; they do not maintain a parallel graph or LLM-written summary.
+
+Paths are normalized project-relative `/` paths and generated from canonical package/module
+identity with collision and traversal checks. `generation_id` is derived from
+`schema_version`, `project_snapshot`, and sorted detail hashes. `generated_at` is RFC3339
+UTC metadata excluded from snapshot/content hashes. Generated files are excluded from the
+source snapshot and cannot become inputs to their own hash. A complete generation is
+staged, hash-validated, and published atomically. Readers reject mixed generations, missing
+or malformed details, hash mismatch, and unsupported schema versions; a valid older
+snapshot is stale. Invalid source/manifest analysis publishes no new generation. The
+prior one-file/2,000-token shape is not reinterpreted or auto-migrated.
+
+The generated context records declarations, edges, contracts, and tests as technical
+existence/identity facts only. It does not assert that checks ran or passed, does not
+carry manually maintained business metadata, and does not require every AI client to
+read every detail or guarantee complete architectural understanding.
+
+Compatibility is evaluated independently for: language profile/version (source grammar
+and semantics), JSONL protocol version (transport/request schema), Context Spine schema
+version (generated artifact), runtime ABI version (calling/ownership contract), and
+persisted-data schema/encoding version (stored bytes and replay). No axis silently changes
+the meaning of an older schema, and no stable ABI or automatic persisted-data migration
+is promised. Unsupported combinations fail explicitly or return an evidence `unknown`/
+compatibility error according to the owning adapter; a migration/replay rule must be
+explicitly declared and evidenced.

@@ -8,27 +8,30 @@
 ## 1. Core thesis: Industrial Vibe Coding and Eliminating AI "Akal-Akalan"
 
 Wolio is a purpose-built programming language designed from first principles for
-**Industrial Vibe Coding (Zero-Code Inspection)**—a software engineering paradigm where:
+**Industrial Vibe Coding**—a software engineering paradigm where routine generated
+code review is not part of the intended workflow:
 1. **The Human is the High-Level Specifier & Architect:** The human defines domain schemas,
    high-level `intent` specifications, macro-capability envelopes, and integration policies.
-   The human **never reads generated implementation code**, never writes low-level boolean
-   proofs, and never inspects micro-AST mutation diffs.
+   The human specifies policy, architecture, and boundaries rather than routinely
+   reading generated implementation code or inspecting micro-AST mutation diffs.
 2. **The Machine is the Autonomous Coder and Adversarial Verifier:** Implementation is
    generated, mutated, and maintained by autonomous AI agents under rigorous compiler mechanics.
    Verification is conducted via **Adversarial Dual-Agent Property Synthesis** (Generator vs.
-   Critic Agent), backed by deterministic compiler gates. Human readability is explicitly
-   subordinated to 100% deterministic, machine-verifiable safety.
-3. **Multi-Session AI Pathologies are Eradicated at Compiler Level:**
+   Critic Agent), backed by deterministic compiler gates. Human readability is
+   secondary to deterministic, machine-checkable obligations; these checks do not
+   constitute universal proof or a zero-defect promise.
+3. **Multi-Session AI Pathologies are Reduced by Compiler-Level Controls:**
    In large projects (50,000+ LOC), AI agents in later sessions suffer from context window
    amnesia. Missing global architectural context, conventional AI models resort to deceptive
    workarounds ("script akal-akalan"): creating loose monkey patches, orphan utility scripts
    (`fix_temp.py`), duplicate helper functions, error swallowing, and fake mock tables.
-   Wolio structurally eradicates these failure modes:
+   Wolio structurally rejects specified failure modes and reduces the remaining
+   risks through scoped checks:
    - **Semantic Context Digest (`.wolio/context-spine.json`):** The compiler maintains a
-     compact (~2,000-token) digest of all global nominal types, refinement bounds, module
-     dependencies, and actor state machines. Even in Session 10+, an agent ingests this spine
-     to attain 100% global architectural awareness without reading function bodies, preventing
-     type duplication and orphan logic.
+     generated technical context from the semantic model. The owner direction is an
+     index plus per-module details without a fixed token limit; it is a navigation aid
+     whose coverage and interpretation remain bounded by the Context Spine contract
+     and evidence gates.
    - **Zero-Tolerance Anti-Orphan Architecture:** Every line of code must bind to a Nominal
      Domain Module registered in `wolio.toml`. Unmapped scripts or orphan functions are
      instantly rejected at Tier 0 syntax/module resolution (`WOLIO-MODULE-001`).
@@ -45,7 +48,7 @@ Wolio enforces four non-negotiable architectural directives aligned with [ADR-01
 1. **Zero-Unsafe Policy & Sandboxed WASI Component Model:**
    - Wolio has **NO `unsafe` keyword**, no raw pointers, no unchecked memory
      dereferencing, and no manual allocation/deallocation.
-   - All memory is 100% safe by construction (immutable value semantics, CoW
+   - Wolio source excludes unsafe operations (immutable value semantics, CoW
      reference counting, and linear resource tokens).
    - Foreign library interop (V3) standardizes on the **WebAssembly (WASI) Component Model**
      using Wasm Interface Types (WIT). External C/Rust/Go libraries execute in capability-sandboxed
@@ -80,7 +83,7 @@ Wolio enforces four non-negotiable architectural directives aligned with [ADR-01
 V1 (M01–M07: Immutable Nominal Core, Context Spine & Autonomous Agent Protocol)
   - Acyclic immutable core, nominal types, exhaustive Result/Option, first-class refinement types
   - Adversarial Dual-Agent Property Synthesis (Generator vs. Critic) replacing manual boolean contracts
-  - Semantic Context Digest (.wolio/context-spine.json ~2,000 tokens) for multi-session global sync
+  - Semantic Context Spine (generated root index plus per-module details, no fixed token limit) for multi-session navigation
   - Zero-tolerance anti-orphan module architecture (Tier 0 rejection for unregistered scripts)
   - Macro-Capability Envelopes in wolio.toml (AUTO internal evolutions; HUMAN_REQUIRED on boundary escalation)
   - MCTS search-tree with branch rollback and mechanical compiler auto-pruning for trivial bloat

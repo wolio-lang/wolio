@@ -1,11 +1,16 @@
 # Wolio V3 — WASI Components, Actors, Standard Library and Industrial Verification
 
-**Status:** planned baseline, revision `1.6`, amended 2026-12-03; owner acceptance pending.
+**Status:** planned baseline, revision `2.1`, amended 2026-12-04; owner acceptance pending.
 **Entry:** Complete V2 plus the V2 defect/performance gate M12.
 
 V1 establishes nominal refinements and optional adversarial contracts; V2 adds
 finite functional streams. V3 adds sandboxed WIT interop and isolated actor
-services without host pointers, shared mutable memory or async/await syntax.
+services without source-level raw pointers, shared mutable memory or async/await
+syntax. WIT isolation is a bounded adapter property, not a universal correctness
+or resource-safety guarantee.
+All V3 assurance and release claims inherit the scoped-obligation, protected
+policy/oracle, trusted-component, evidence-invalidation, and separate deployment
+authority rules of the earlier baselines.
 
 ## Delivery profiles
 
@@ -13,7 +18,7 @@ services without host pointers, shared mutable memory or async/await syntax.
 |---|---|---|---|
 | M12 | T301–T303 | V2 defect regressions, CoW collections, language isolation and LSP performance | Zero open P0/P1, memory/CoW and regression results |
 | M13 | T304–T307 | Pure std modules, Secret redaction, refinement validation provenance, crypto | Standard-library conformance and secret/provenance rejection |
-| M14 | T308–T311, T316–T320 | Capability I/O; schema unit tests and ephemeral integration; linear resources and atomic transactions; pinned WASI Component Model/WIT; fixed-width integers; actors and supervision | V3-IO/TX/FFI/DATA/ACTOR fixtures, trap/quota/error isolation, ownership, restart and native parity |
+| M14 | T308–T311, T316–T320 | Capability I/O; schema unit tests and ephemeral integration; linear resources and atomic transactions; pinned WASI Component Model/WIT; fixed-width integers; actors and supervision | V3-IO/TX/FFI/DATA/ACTOR fixtures, trap/quota/error isolation, ownership, restart, and task-local runtime/adapter evidence; full CORE_V3 native parity is gated by T314 in M15 |
 | M15 | T312–T315 | Independent Critic properties and deterministic shrinking; protocol v3; formatter/LSP/backend parity; industrial benchmark/release | Fuzz counterexamples, all V3 families and reproducible release evidence |
 
 ## Language and boundary rules
@@ -30,13 +35,25 @@ services without host pointers, shared mutable memory or async/await syntax.
 - `Secret<T>` stays opaque. Untrusted data requires checked refinement construction;
   an optional ensures clause cannot confer trusted provenance.
 - `modifies` and linear ownership are static obligations. Transaction rollback on
-  Err/fault is unconditional. Optional ensures/old snapshots run only in fuzz mode.
+  Err/fault is unconditional within the supporting resource adapter scope; direct
+  network/filesystem/clock/WASI/actor-send effects are rejected inside a transaction
+  by default. Optional ensures/old snapshots run only in fuzz mode. Commit-unknown,
+  rollback-failure, retry identity, and persisted-schema rules follow ADR-012.
 - Tests use `with schema(...)` or `with sandbox(...)`; handwritten with_mock is
   rejected. Live integration is allowed only inside configured ephemeral sandboxes.
 - Only external capability escalation, breaking external public schema changes,
-  or quota increases require HUMAN_REQUIRED; internal changes stay AUTO.
+  or quota increases require HUMAN_REQUIRED; internal changes stay AUTO. Runtime/ABI
+  and WIT adapters must declare ownership, lifetime, release/drop, error mapping,
+  target capabilities, and quotas. CoW/refcounting is an implementation strategy,
+  not a hard-real-time guarantee; native OS and GPU integration needs a separate
+  target/adapter decision.
 
 ## Authority
+
+V3 remains within the product and assurance boundary in
+[BASELINE-V1.md](BASELINE-V1.md): fintech is the immediate priority, userspace
+systems services are a future direction, kernel/driver/bare-metal support is not
+claimed, and AI application integration is distinct from tensor/GPU compilation.
 
 - [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md)
 - [CORE_V3.md](02-specifications/language/CORE_V3.md)
@@ -48,6 +65,8 @@ their contracts now implement WASI instead of the superseded C-glue design.
 
 ## Session 5 reconciliation
 
+Context Spine schema version 2 and its atomic root/detail publication contract are inherited from the V1 baseline and `LOCAL_PROTOCOL_V1`/`MUTATION_SCHEMA_V1`; the previous one-file/2,000-token shape is superseded. Compatibility of language, JSONL protocol, spine schema, runtime ABI, and persisted data remains independent.
+
 The active diagnostic/evidence rules are
 [DIAGNOSTIC_SPEC](02-specifications/verification/DIAGNOSTIC_SPEC.md) and
 [EVIDENCE_MODEL](02-specifications/verification/EVIDENCE_MODEL.md). V1 T020 owns
@@ -58,3 +77,13 @@ lifecycle; T312 adds full property fuzzing. Missing required evidence blocks the
 gate. T309 owns schema-derived hermetic tests and ephemeral live sandboxes;
 T316–T319 own the WASI/WIT component path; T320 owns actor runtime and
 supervision. No owner acceptance or implementation execution is asserted.
+
+The semantic/backend boundary in [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
+applies to V3: `VerifiedWolioIr` shape checks, backend equivalence evidence, and
+semantic-preservation evidence are distinct; tensor/GPU semantics are not implied
+by scalar or WIT IR.
+
+Financial transaction and recovery boundaries are defined by
+[ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md),
+`CONTRACT_DESIGN`, and the T310/T311/T320 contracts. This does not add a universal
+money type, outbox, idempotency service, or automatic persisted-data migration.

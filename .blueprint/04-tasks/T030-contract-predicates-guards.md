@@ -62,6 +62,13 @@ Out of scope (owner):
   produce `WOLIO-CONTRACT-004`, never a passing check (CONTRACT_DESIGN, EVIDENCE_MODEL).
 - Diagnostics identify clause/refinement, operation, caller, and source span without
   dumping runtime argument values (CONTRACT_DESIGN, EVIDENCE_MODEL).
+- A required production invariant must name its production enforcer (static,
+  mandatory runtime guard, adapter/database constraint, or owner-approved
+  mechanism). Fuzz-only clauses cannot be promoted silently, and a Critic or
+  schema-valid result is not a universal/business oracle.
+- The owner policy/oracle is a protected input. The implementation agent cannot
+  weaken or replace it to obtain a passing candidate; changing it invalidates
+  affected evidence and requires a separately authorized input change.
 
 ## Acceptance criteria
 Positive and boundary:
@@ -75,6 +82,8 @@ Rejection and failure:
 - [ ] False `ensures` fails with `WOLIO-CONTRACT-003`
 - [ ] Tautological `ensures true` fails statically (`WOLIO-LINT-003`)
 - [ ] Overflow, division by zero, or `MIN / -1` inside an optional fuzz clause fails with `WOLIO-CONTRACT-004`; a faulting try_from refinement returns ConstraintViolated
+- [ ] Missing production enforcement for a required invariant records `unknown` and blocks the applicable gate
+- [ ] Oracle/policy weakening or substitution is rejected and does not reuse prior evidence
 
 Completion:
 - [ ] Common gates in EXECUTION_CONTRACTS pass

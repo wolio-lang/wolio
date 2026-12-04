@@ -1,7 +1,7 @@
 `.blueprint/DOCUMENT_AUTHORITY.md`
-# Document authority — revision 1.6
+# Document authority — revision 2.1
 
-This register is the entry point for the entire Wolio blueprint. Revision 1.6 is
+This register is the entry point for the entire Wolio blueprint. Revision 2.1 is
 a pre-implementation freeze candidate across the three-generation roadmap
 (`V1 -> V2 -> V3`), not owner acceptance or shipped software.
 
@@ -17,6 +17,9 @@ Those historical sections do not define executable task requirements.
 
 1. **Authority & Version Baselines:**
    - This register (`DOCUMENT_AUTHORITY.md`)
+   - [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md): Product Scope and Assurance Boundaries
+   - [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md): Financial Semantics and Failure Boundaries
+   - [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md): Systems and AI Extension Boundaries
    - [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md): Vibe-Native Zero-Code Inspection Architecture (7 pillars, Context Spine, and anti-pathology mechanics).
    - [BASELINE-V1.md](BASELINE-V1.md): V1 scope (`M01`–`M07`, `T001`–`T074`)
    - [BASELINE-V2.md](BASELINE-V2.md): V2 scope (`M08`–`M11`, `T201`–`T216`)
@@ -51,7 +54,7 @@ Those historical sections do not define executable task requirements.
    - [CHANGELOG.md](CHANGELOG.md): Non-normative history of blueprint revisions.
    - [04-tasks/V1-TASKS.md](04-tasks/V1-TASKS.md), [04-tasks/V2-TASKS.md](04-tasks/V2-TASKS.md), and [04-tasks/V3-TASKS.md](04-tasks/V3-TASKS.md): Milestone task summary indexes (the respective `Tnnn-*.md` files are sole normative sources).
 
-## 3. Revision 1.6 governance
+## 3. Revision 1.6 inherited governance
 
 Revision 1.6 incorporates [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md),
 [ADR-009](01-architecture/decisions/ADR-009-unconventional-paradigm-unification.md),
@@ -98,3 +101,99 @@ navigation keys where renaming would break links. This is documentation
 preparation only and does not imply owner baseline acceptance or implementation.
 The registry contains no T045; approval and mutation references resolve to T042
 and T044 as recorded in BASELINE-V1 and task-index.
+
+## 7. Revision 1.7 product-scope amendment (2026-12-03)
+
+[ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md)
+records the product boundary derived from the owner's foundation brief:
+banking/fintech is the immediate priority; routine generated-code review is not
+part of the intended workflow; every assurance claim is scoped to an obligation,
+enforcer, method, and evidence result; userspace services above an operating
+system are a future direction; kernel, driver, and bare-metal support are not
+claimed; and AI applications are distinct from future tensor/GPU compilation.
+This amendment does not change language, protocol, runtime, ABI, or task
+semantics. At revision 1.7, Context Spine schema and publication details remained
+deferred; they are now defined by the revision 2.1 amendment below.
+
+## 8. Revision 1.8 verification and release amendment (2026-12-03)
+
+The active verification and delivery rules require every assurance claim to name
+its obligation, enforcer, examination method, bound inputs and snapshot, and
+result. `CONTRACT_DESIGN` owns production enforcement versus optional fuzz-only
+clauses; `EVIDENCE_MODEL` owns provenance, invalidation, trusted components, and
+aggregate status; `APPROVAL_MATRIX_V1` and the local protocol own mutation
+authorization; and `RELEASE_CRITERIA` owns toolchain release gates. A structurally
+valid schema is not a business oracle, and a Critic is not universal proof. Agents
+cannot rewrite owner policy or an oracle to make a candidate pass. Missing, stale,
+failed, `not_run`, or `unknown` required evidence blocks its gate. Source-change
+acceptance, toolchain release, and financial application deployment are separate
+decisions; compiler checks do not grant deployment authority. Context Spine
+schema/publication details remain deferred to its dedicated amendment.
+
+## 9. Revision 1.9 financial semantics amendment (2026-12-03)
+
+[ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md)
+defines the minimum financial boundary for the fintech priority. `Decimal` remains
+unitless fixed-scale 6; currency identity, domain scale, conversion rates and
+rounding policy are explicit application/library or adapter inputs. Ledger balance
+requires a named production enforcer. Resource transactions roll back only within
+the supporting adapter scope; direct network/filesystem/clock/WASI/actor-send
+effects are rejected inside a transaction by default. Commit, rollback and
+connection-loss outcomes are distinct, retry requires an operation identity and
+retention scope, actor restart makes no exactly-once claim, and persisted replay
+requires versioned schema/encoding rules. No new keyword, universal money type,
+outbox service, or automatic data migration is introduced. Affected baselines,
+contracts, acceptance, and evidence rules are synchronized below; owner acceptance
+and implementation remain separate.
+
+## 10. Revision 2.0 systems and AI extension amendment (2026-12-03)
+
+[ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
+defines the active boundary for future systems and AI work. Wolio semantics and
+the checked IR are independent of LLVM and MLIR; backends accept only checked
+representations, declare target capabilities, and reject unsupported operations
+explicitly without a meaning-changing fallback. Finite streams retain order,
+effects, faults, refinement, and observable behavior until a lowering accounts
+for them. Value-level equality, canonical iteration/hash/serialization, and
+determinism are separated from physical layout and allocator strategy.
+
+Runtime and ABI adapters must state ownership, lifetime, release/drop, error,
+capability, and quota rules; CoW/reference counting are not hard-real-time
+guarantees. Financial numeric restrictions are versioned scope with an explicit
+future extension path, not a permanent ban on other numerics. Current interop is
+WASI/WIT only; native OS and GPU adapters require separate target decisions, and
+raw pointers/`unsafe` source are not introduced. MLIR remains a workload-triggered
+evaluation option, not a dependency. Affected baselines, implementation docs,
+acceptance rules, and task contracts are synchronized; no implementation or
+owner acceptance follows.
+
+## 11. Revision 2.1 Context Spine and compatibility amendment (2026-12-04)
+
+ADR-010's Session 5 amendment and the synchronized protocol/schema rules adopt
+PREP-0009's technical direction. Context Spine schema version 2 is a generated root
+index plus deterministic per-module detail files with no fixed token budget. Generations
+are identified by the source snapshot, schema version, and sorted detail hashes;
+`generated_at` is non-semantic UTC metadata. Publication is staged and atomic, and
+partial, mixed, missing, malformed, tampered, or stale generations never count as a
+current pass. Generated context is rebuildable output, excluded from its own snapshot
+hash, and is neither business metadata nor an authoritative compiler/evidence input.
+The prior one-file/2,000-token shape is superseded and unsupported consumers must
+reject schema version 2 explicitly. Language, protocol, spine schema, runtime ABI, and
+persisted-data schema are separate compatibility scopes; no stable ABI or automatic
+persisted-data migration is introduced.
+
+Affected normative surfaces are `LOCAL_PROTOCOL_V1`, `MUTATION_SCHEMA_V1`,
+`INTERFACE_CONTRACTS`, `SEMANTIC_MODEL`, `EXTENSION_BOUNDARIES`, `EVIDENCE_MODEL`, V1–V3 baselines,
+implementation/quality rules, and task contracts T023, T040, T043, and T044.
+This is documentation preparation only; owner baseline acceptance and implementation
+remain separate.
+
+## 12. Revision 2.1 Session 6 final audit (2026-12-04)
+
+The final audit found one gate-ordering conflict: M14 transaction runtime/adapter
+behavior cannot require native LLVM transaction parity because T314 owns that
+lowering after the M15 protocol dependencies. T311 now gates interpreter and
+supporting adapter rollback evidence; T314 owns full CORE_V3 native differential
+parity. BASELINE-V3 and IMPLEMENTATION_SPECIFICATION_V3 state the same ownership.
+This clarification does not add a feature, change language meaning, or record
+owner baseline acceptance.

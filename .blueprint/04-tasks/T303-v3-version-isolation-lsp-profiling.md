@@ -56,6 +56,7 @@ Out of scope (owner):
 ## Normative requirements
 - Using any V3 construct (`import std::*`, `Secret<T>`, `resource`, `wit`, `actor`, `supervise`, `spawn`, `send`, `ask`, fixed-width integers, `modifies`, `old`, `transaction`, `property`, `schema`, `sandbox`) in a project declaring `[language] version = "1"` or `"2"` must fail deterministically with `WOLIO-FEATURE-001` (CORE_V3, EXTENSION_BOUNDARIES).
 - Upgrading the compiler binary to V3 must keep `sym_` declaration IDs, clause hashes, and snapshot hashes bit-identical for all existing V1 (`version = "1"`) and V2 (`version = "2"`) projects (DELIVERY_POLICY).
+- Language-version isolation does not silently upgrade the independent JSONL protocol, Context Spine schema, runtime ABI, or persisted-data schema; each unsupported version is rejected explicitly and has its own compatibility evidence.
 - Incremental LSP updates on a 100-module V2 workspace must only recompute affected modules and preserve unsaved in-memory buffer isolation (V3-TASKS, DELIVERY_POLICY).
 
 ## Acceptance criteria

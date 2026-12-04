@@ -8,7 +8,15 @@
 | PREP-0005 ADR-010 Session 3 language amendment | DONE | reports/PREP-0005.md; documentation checks only |
 | PREP-0006 ADR-010 Session 4 verification amendment | DONE | reports/PREP-0006.md; documentation checks only |
 | PREP-0007 ADR-010 Session 5 baseline and task reconciliation | DONE | reports/PREP-0007.md; documentation checks only |
-| T001 | BLOCKED | owner acceptance of the amended revision 1.6 baseline |
+| PREP-0008 Context Spine evolution proposal | DONE | reports/PREP-0008.md; non-normative design proposal only |
+| PREP-0009 Context Spine technical multi-file proposal | DONE | reports/PREP-0009.md; clarified scope supersedes PREP-0008 proposal; documentation only |
+| PREP-0010 foundation and product-boundary amendment | DONE | reports/PREP-0010.md; documentation only; baseline acceptance pending |
+| PREP-0011 verification and release-boundary amendment | DONE | reports/PREP-0011.md; documentation only; baseline acceptance pending |
+| PREP-0012 financial semantics and failure-boundary amendment | DONE | reports/PREP-0012.md; documentation only; baseline acceptance pending |
+| PREP-0013 systems/AI extension-boundary amendment | DONE | reports/PREP-0013.md; documentation only; baseline acceptance pending |
+| PREP-0014 Context Spine technical schema and compatibility amendment | DONE | reports/PREP-0014.md; documentation only; baseline acceptance pending |
+| PREP-0015 final cross-layer audit and baseline review readiness | DONE | reports/PREP-0015.md; documentation only; baseline acceptance pending |
+| T001 | BLOCKED | owner acceptance of the amended revision 2.1 baseline |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |
 | T004 | PLANNED | T003 |

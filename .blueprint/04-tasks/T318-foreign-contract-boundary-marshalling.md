@@ -31,7 +31,8 @@ C-glue/mock implementation instructions are replaced by this contract.
 
 - Instantiate only digest-verified components in a pinned Component Model runtime.
   Host imports default to deny; exposed adapters intersect the component request
-  with manifest network/filesystem/effect limits. No host pointers or native dlopen.
+  with manifest network/filesystem/effect limits and declare ownership, lifetime,
+  release/drop, quota, and error mapping. No host pointers or native dlopen.
 - Marshal CORE_V3 §11 types using WIT Canonical ABI; validate nominal refinements
   on decode before exposing values. Reject malformed UTF-8, invalid enum tags,
   length/range violations or bad refinements as `WitError::DecodeError`.
@@ -39,8 +40,9 @@ C-glue/mock implementation instructions are replaced by this contract.
   business Result nested in T. The complete closed error enum is Trap, DecodeError,
   FuelExhausted, MemoryLimit; errors lists include all four. Never forge success.
 - Traps, memory limit and fuel exhaustion end the invocation safely and return the
-  corresponding error. Isolation prevents host corruption; it does not prove
-  component business correctness. Record runtime version and resource limits.
+  corresponding error. Isolation reduces host-memory exposure; it does not prove component business
+  correctness, policy correctness, or absence of all resource/denial-of-service risk.
+  Record runtime version and resource limits.
 - T317 supplies resource ownership/drop rules; runtime dispatch enforces instance
   identity and exactly-once cleanup on success, error, trap and unwind.
 - Refinements are always checked. Optional requires/ensures run only inside the

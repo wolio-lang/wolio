@@ -28,7 +28,7 @@ In scope:
 - Request envelope validation (`protocol_version: 1`, `request_id`, `method`,
   `base_snapshot`, `params`) and 1 MiB line limit.
 - Snapshot-checked `inspect`, `impact` and `verify` protocol methods reusing
-  M03 services, plus Context Spine query (`inspect` with `kind: "context_spine"`).
+  M03 services, plus Context Spine query (`inspect` with `kind: "context_spine"`) returning the schema-versioned root/detail generation.
 - Append-only `.wolio-log/` request/response ledger and `request_id` replay/
   conflict detection.
 
@@ -59,7 +59,7 @@ Out of scope (owner):
 
 ## Acceptance criteria
 Positive and boundary:
-- [ ] Valid `inspect`, `impact`, `verify`, and Context Spine (`inspect` with `kind: "context_spine"`) requests over JSONL return deterministic results matching CLI services
+- [ ] Valid `inspect`, `impact`, `verify`, and Context Spine (`inspect` with `kind: "context_spine"`) requests over JSONL return deterministic results matching CLI services; spine responses identify one schema version, snapshot, generation, and complete detail-hash set
 - [ ] Repeated `request_id` with identical payload replays the recorded response from `.wolio-log/`
 - [ ] `.wolio-log/` entries do not alter the project source snapshot hash
 
