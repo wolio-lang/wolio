@@ -1,5 +1,43 @@
 # Current state
 
+2026-12-05: [PREP-0018](reports/PREP-0018.md) completes Session 3 of
+`WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative requirement/
+decision preparation. It proposes persistent requirement and logical-root identity
+separate from `sym_` declarations, one protected project-policy input referenced by
+the manifest, bounded three-valued applicability, separate selection/default,
+validity/authority, enforcer, evidence and gate dimensions, and lifecycle rules for
+delegation, conflict, default drift and revocation. Transfer, pure-interest,
+library-without-main, missing implementation, invalid choice and uncertain
+applicability controls are traced. No `.blueprint/` authority, baseline acceptance,
+task readiness or implementation status changed; T001 remains `BLOCKED`. Sesi 4 is
+the next handoff for Assurance Contract representation/composition. No compiler,
+runtime or transaction validation was run; user changes remain preserved.
+
+2026-12-05: [PREP-0017](reports/PREP-0017.md) completes Session 2 of
+`WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative architecture
+preparation. It maps six layers and their authority/enforcement boundaries,
+proposes a local contract-metadata subset before full package management, compares
+three delivery options, and traces payment planning through live adapter gates.
+User-defined generics/interfaces, data-sized effectful batches, and service/resource
+lifetime remain expressivity gaps for Session 9. Legacy crate scopes in
+T070/T306/T310 are recorded in a [conflict report](blockers/PREP-0017-task-crate-placement.md)
+for coordinated amendment. Session 3 is the next handoff. Active revision 2.1,
+baseline acceptance, and implementation readiness are unchanged; no compiler or
+runtime validation was run. Existing user and Session 1 changes remain preserved.
+
+2026-12-05: [PREP-0016](reports/PREP-0016.md) completes Session 1 of
+`WOLIO-BLUEPRINT-RESTRUCTURE`. The audit confirms that language, evidence,
+mutation trust, and release/deployment boundaries are already specified, and
+records three cross-layer design gaps for later sessions: a canonical
+requirement/decision/applicability model, a minimum library/framework assurance
+contract surface, and AI business-question/decision transport. A payment transfer
+walkthrough shows that the workflow benefit should be tested earlier while
+Decimal/adapter/transaction mechanics remain owned by their V2/V3 tasks. No active
+normative rule, baseline acceptance, or task readiness changed; T001 remains
+`BLOCKED`, and no implementation or validation run has started. User changes to
+`WOLIO-BLUEPRINT-SESSION-PROMPTS.md` and the untracked session guide remain
+preserved.
+
 2026-12-04: [PREP-0015](reports/PREP-0015.md) completes Session 6's final
 cross-layer audit. Revision 2.1 is ready for owner review and remains unfrozen.
 The audit corrected one gate-ordering conflict: T311 accepts interpreter and

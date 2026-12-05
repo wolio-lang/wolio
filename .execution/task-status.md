@@ -16,6 +16,9 @@
 | PREP-0013 systems/AI extension-boundary amendment | DONE | reports/PREP-0013.md; documentation only; baseline acceptance pending |
 | PREP-0014 Context Spine technical schema and compatibility amendment | DONE | reports/PREP-0014.md; documentation only; baseline acceptance pending |
 | PREP-0015 final cross-layer audit and baseline review readiness | DONE | reports/PREP-0015.md; documentation only; baseline acceptance pending |
+| PREP-0016 Session 1 audit and completeness inventory | DONE | reports/PREP-0016.md; non-normative design preparation; baseline acceptance pending |
+| PREP-0017 Session 2 layer ownership and architecture options | DONE | reports/PREP-0017.md; non-normative design preparation; crate-scope conflict recorded; baseline acceptance pending |
+| PREP-0018 Session 3 requirement, decision, and applicability model | DONE | reports/PREP-0018.md; non-normative design preparation; baseline acceptance pending |
 | T001 | BLOCKED | owner acceptance of the amended revision 2.1 baseline |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |
