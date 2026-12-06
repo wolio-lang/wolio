@@ -1,6 +1,6 @@
 # Wolio V3 — WASI Components, Actors, Standard Library and Industrial Verification
 
-**Status:** planned baseline, revision `2.1`, amended 2026-12-04; owner acceptance pending.
+**Status:** revision `3.0` documentation candidate, 2026-12-05; owner acceptance pending.
 **Entry:** Complete V2 plus the V2 defect/performance gate M12.
 
 V1 establishes nominal refinements and optional adversarial contracts; V2 adds
@@ -87,3 +87,24 @@ Financial transaction and recovery boundaries are defined by
 [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md),
 `CONTRACT_DESIGN`, and the T310/T311/T320 contracts. This does not add a universal
 money type, outbox, idempotency service, or automatic persisted-data migration.
+
+## Revision 3.0 candidate workflow scope
+
+[ADR-014](01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md)
+and [migration register](06-project-management/REVISION-3-MIGRATION.md) integrate
+the requirement/decision/contract workflow without changing CORE_V3 semantics.
+V1 adds T025 host admission before run, T035/T036 local policy/contract normalization
+and required-set derivation before evidence, and T046/T047 authority/dialogue before
+M04 finalize. M03 remains a provisioned local workflow; interactive dialogue is
+M04, Decimal remains V2 and real transaction/adapter work remains V3. No workflow
+claim implies live banking, chain consensus, generic effectful stream/retry/server
+support, tensor/GPU or bare-metal support. Deferred scope has explicit reopen
+triggers in EXTENSION_BOUNDARIES and is not a hidden gate on unrelated programs.
+
+Required policy/default/enforcer/contract authority and evidence remain scoped;
+missing/unknown/not_run blocks only the affected gate. Candidate schema axes are
+policy/contract/evaluator 1, CLI/diagnostic 2, evidence 2, lock 2 and additional
+protocol/mutation 4; source snapshot/API hash/Context Spine 2 meanings are retained.
+All registered task identities persist. Owner review of roadmap option B and
+production workload/policy/delegation/target remains open; no acceptance, status,
+implementation evidence or deployment authority is recorded here.

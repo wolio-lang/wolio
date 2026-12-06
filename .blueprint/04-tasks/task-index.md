@@ -30,7 +30,8 @@ Milestone summary: [V1-TASKS.md](V1-TASKS.md). Individual task contract files be
 | T021 | [T021-nominal-record-enum-types.md](T021-nominal-record-enum-types.md) | T020 | SEM constructors/types |
 | T022 | [T022-generics-match-result.md](T022-generics-match-result.md) | T021 | SEM matches/Result |
 | T023 | [T023-semantic-identity-graph.md](T023-semantic-identity-graph.md) | T022 | ID |
-| T024 | [T024-interpreter-run.md](T024-interpreter-run.md) | T023 | RUN; all M02 |
+| T025 | [T025-host-execution-admission.md](T025-host-execution-admission.md) | T023 | EXECUTION console-stage admission |
+| T024 | [T024-interpreter-run.md](T024-interpreter-run.md) | T025 | RUN; all M02 |
 
 ### M03 — Trial (entry: M02)
 
@@ -38,7 +39,9 @@ Milestone summary: [V1-TASKS.md](V1-TASKS.md). Individual task contract files be
 |---|---|---|---|
 | T030 | [T030-contract-predicates-guards.md](T030-contract-predicates-guards.md) | T024 | CONTRACT |
 | T031 | [T031-errors-effects-dependencies.md](T031-errors-effects-dependencies.md) | T030 | EFFECT |
-| T032 | [T032-test-runner-evidence-verify.md](T032-test-runner-evidence-verify.md) | T031 | EVID |
+| T035 | [T035-assurance-input-normalization.md](T035-assurance-input-normalization.md) | T031 | ASSURANCE-INPUT |
+| T036 | [T036-requirement-decision-evaluator.md](T036-requirement-decision-evaluator.md) | T035 | ASSURANCE |
+| T032 | [T032-test-runner-evidence-verify.md](T032-test-runner-evidence-verify.md) | T036 | EVID |
 | T033 | [T033-inspect-impact-compatibility.md](T033-inspect-impact-compatibility.md) | T032 | QUERY |
 | T034 | [T034-trial-examples-pilot.md](T034-trial-examples-pilot.md) | T033 | TRIAL; all M03 |
 
@@ -48,9 +51,11 @@ Milestone summary: [V1-TASKS.md](V1-TASKS.md). Individual task contract files be
 |---|---|---|---|
 | T040 | [T040-agent-envelopes-replay.md](T040-agent-envelopes-replay.md) | T034 | AGENT versions/query/replay |
 | T041 | [T041-typed-plans-ast-diffs.md](T041-typed-plans-ast-diffs.md) | T040 | AGENT plan/raw-text/ID mapping |
-| T042 | [T042-scope-approval-tiers.md](T042-scope-approval-tiers.md) | T041 | AGENT deny/traversal/tier/expiry/revocation |
+| T046 | [T046-protected-authority-controller.md](T046-protected-authority-controller.md) | T041, T036 | AUTHORITY |
+| T042 | [T042-scope-approval-tiers.md](T042-scope-approval-tiers.md) | T046 | AGENT deny/traversal/tier/expiry/revocation |
 | T043 | [T043-transactional-apply-recovery.md](T043-transactional-apply-recovery.md) | T042 | AGENT crash/concurrent edits |
-| T044 | [T044-repair-finalize-review-analyzer.md](T044-repair-finalize-review-analyzer.md) | T043 | AGENT repair/review/schema-versioned spine integrity/auto-prune/global regression; ANALYZER root causes; all M04 |
+| T047 | [T047-assurance-business-dialogue.md](T047-assurance-business-dialogue.md) | T043, T046 | DIALOGUE |
+| T044 | [T044-repair-finalize-review-analyzer.md](T044-repair-finalize-review-analyzer.md) | T043, T047 | AGENT repair/review/schema-versioned spine integrity/auto-prune/global regression; ANALYZER root causes; all M04 |
 
 ### M05 — Native (entry: M03, independent of M04)
 
@@ -167,3 +172,46 @@ Milestone summary: [V3-TASKS.md](V3-TASKS.md). Individual task contract files be
 | T313 | [T313-agent-protocol-v3-mutations.md](T313-agent-protocol-v3-mutations.md) | T312 | V3-FUZZ, AGENT (`protocol_version: 3`) |
 | T314 | [T314-v3-ir-llvm-formatter-lsp-parity.md](T314-v3-ir-llvm-formatter-lsp-parity.md) | T313 | V3-RELEASE, NATIVE, TOOL |
 | T315 | [T315-v3-industrial-benchmark-release.md](T315-v3-industrial-benchmark-release.md) | T314 | V3-RELEASE, BENCH (W01–W16); all M15 |
+
+## Revision 3.0 candidate allocation
+
+ADR-014 adds T025 (M02), T035/T036 (M03), T046/T047 (M04) in previously
+unallocated legal blocks. There is no T045. Rows are dependency mirrors, not live
+status. [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md)
+covers every old task and changed authority. No milestone/version feature is
+moved and no task ID is recycled.
+
+## Session 11 dependency DAG (derived view)
+
+Each arrow is an immediate prerequisite edge from the task contracts above.
+External baseline/version acceptance, installed host controls, model/tools/budget
+and selected adapters remain readiness gates, not invented task nodes. M06 uses
+local descriptor data; package/framework and V3 live evidence cannot be required
+early. No concrete framework task is allocated; T035/T036 and T070/T071 provide
+contract input support before any future framework consumer can be proposed.
+
+```mermaid
+flowchart TD
+  T001 --> T002 --> T003 --> T004 --> T020 --> T021 --> T022 --> T023 --> T025 --> T024
+  T024 --> T030 --> T031 --> T035 --> T036 --> T032 --> T033 --> T034
+  T034 --> T040 --> T041 --> T046 --> T042 --> T043 --> T047 --> T044
+  T036 --> T046
+  T046 --> T047
+  T043 --> T044
+  T034 --> T050 --> T051 --> T052 --> T053
+  T044 --> T060 --> T061 --> T062 --> T063
+  T044 --> T070
+  T053 --> T070 --> T071 --> T072 --> T073 --> T074
+  T063 --> T201
+  T074 --> T201 --> T202 --> T203 --> T204 --> T205 --> T206 --> T207 --> T208
+  T208 --> T209 --> T210 --> T211 --> T212 --> T213 --> T214 --> T215 --> T216
+  T216 --> T301 --> T302 --> T303 --> T304 --> T305 --> T306 --> T307 --> T308
+  T308 --> T309 --> T310 --> T311 --> T316 --> T317 --> T318 --> T319 --> T320
+  T320 --> T312 --> T313 --> T314 --> T315
+```
+
+Corrected immediate Blocks mirrors are T063/T074→T201, T204→T205 and T205→T206;
+no actual Depends-on edge, task ID, milestone or version is moved in Session 11.
+T001's contract names pending revision-3.0 owner acceptance; predecessor execution
+records are not silently upgraded. BENCHMARK_PLAN delegates corpus/harness/runs/
+analysis to T060/T061/T062/T063 and later dataset extensions to T215/T315.

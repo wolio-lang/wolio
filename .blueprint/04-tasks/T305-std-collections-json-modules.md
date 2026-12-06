@@ -45,7 +45,7 @@ support).
 
 ## Scope
 In scope:
-- Builtin symbol resolution and generic type checking for `std::collections` and `std::json` in `wolio-resolver` and `wolio-types`.
+- Builtin symbol resolution and generic type checking for `std::collections` and `std::json` in `wolio-semantic` (resolver and types submodules).
 - Pure runtime evaluation in `wolio-runtime` and C ABI runtime helpers for `std::collections` and `std::json`.
 - Marking `std::json::parse` outputs with `UntrustedOrigin` provenance metadata for `T306` validation checks.
 

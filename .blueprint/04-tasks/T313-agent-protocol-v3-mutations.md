@@ -67,3 +67,14 @@ language, preserving transactional planning, MCTS rollback, approvals, and CAS.
 Run common fmt/clippy/test gates from EXECUTION_CONTRACTS during implementation.
 Store actual results in `.execution/reports/T313.md`. T314 consumes these schemas;
 this task does not reimplement the runtime or imply baseline acceptance.
+
+## Revision 3.0 candidate integration
+
+In addition to legacy protocol 3, enable language-3 body validation under ASSURANCE_PROTOCOL_V4. Resource/WIT/actor/property bodies retain their current checks; envelope authority does not legalize unsupported syntax or target. No policy self-adoption or hidden host effects.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

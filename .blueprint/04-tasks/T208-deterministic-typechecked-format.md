@@ -41,8 +41,8 @@ for `format(template: String, args...) -> String`, completing M09.
 
 ## Scope
 In scope:
-- Compile-time template parsing, placeholder counting, and scalar argument type checking in `wolio-types`.
-- Pure runtime evaluation of `format(...)` in `wolio-runtime` and contract predicates (`wolio-contracts`).
+- Compile-time template parsing, placeholder counting, and scalar argument type checking in `wolio-semantic` types submodule.
+- Pure runtime evaluation of `format(...)` in `wolio-runtime` and contract predicates (`wolio-semantic` contracts submodule).
 - Completing all M09 (`V2-STREAM` and `V2-DATA`) conformance suites.
 
 Out of scope (owner):

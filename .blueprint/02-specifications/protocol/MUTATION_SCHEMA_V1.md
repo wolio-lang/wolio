@@ -303,3 +303,12 @@ publish normalized source and spine atomically with existing journal/CAS semanti
 The global gate in EVIDENCE_MODEL includes both old/new dependency closures and
 required Stage 1/Stage 2 records. No candidate may omit a failing downstream
 obligation or relabel missing integration as pass.
+
+## Additional mutation schema 4 (revision 3.0 candidate)
+
+The exact new envelope and nested language-body selection are delegated to
+[ASSURANCE_PROTOCOL_V4](ASSURANCE_PROTOCOL_V4.md). Legacy wolio.mutation.v1/v2/v3
+payloads receive no unknown assurance fields. T041 supports language 1, T211
+adds 2 and T313 adds 3 under profile 4; negotiation never enables future AST
+features early. Context Spine schema 2 is unchanged, including required closed
+fields and atomic generation integrity. Source policy proposals cannot self-adopt.

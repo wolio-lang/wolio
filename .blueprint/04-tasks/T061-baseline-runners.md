@@ -13,72 +13,55 @@
 | Report | `.execution/reports/T061.md` |
 
 ## Objective
-Build the reproducible benchmark execution harness that runs Wolio, Go, Rust and
-TypeScript arms under identical model settings, repair budgets, wall-clock
-timeouts and hidden-test isolation.
+Implement the reusable isolated five-arm workflow runner and independent scoring
+harness with reproducible budget enforcement and redacted raw telemetry.
 
 ## Authority
-- Normative: [DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md) (Benchmark protocol), [BASELINE-V1.md](../BASELINE-V1.md)
-- Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `BENCH`, [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
-- Taxonomy: [AI_BUG_TAXONOMY.md](../06-project-management/AI_BUG_TAXONOMY.md)
+- [BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md): dataset, arms, protocol and metrics (ADR-014 C11-01/02).
+- [DELIVERY_PLAN](../06-project-management/DELIVERY_PLAN.md), [BASELINE-V1](../BASELINE-V1.md): milestone/version scope.
+- [ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) BENCH/A11, [RELEASE_CRITERIA](../05-quality/RELEASE_CRITERIA.md), [EXECUTION_CONTRACTS](EXECUTION_CONTRACTS.md): acceptance, claims, readiness/report rules.
+- [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md): evidence status/trust; [AI_BUG_TAXONOMY](../06-project-management/AI_BUG_TAXONOMY.md): W01–W16 labels.
 
-## Scope
-In scope:
-- Runner adapters for Wolio (using the M04 local protocol and interpreter, plus
-  an optional separate native stratum when M05 is available) and conventional
-  Go, Rust and TypeScript baselines with their normal strict type checkers,
-  linters, validation libraries and test runners.
-- Enforcement of frozen model ID, sampling parameters, 3-repair-attempt budget,
-  10-minute per-task timeout, randomized run order and isolated workspaces
-  withholding hidden acceptance tests during agent turns.
-- Structured telemetry capture (tokens, wall-clock time, cost, compiler/linter
-  loops, repair attempts, hidden-test verdicts, `AI_BUG_TAXONOMY` tags).
-
-Out of scope (owner):
-- Executing the 10 × 5 paired benchmark campaign (T062); statistical
-  bootstrap analysis and final evaluation report (T063).
-
-## Normative requirements
-- Benchmark against conventional languages (Go, Rust, TypeScript) configured
-  with their normal strict compiler checks, linters, validation libraries and
-  test tooling, not unvalidated strawmen (BASELINE-V1, DELIVERY_PLAN).
-- Pin and record exact model identifier, sampling settings, tool versions,
-  hardware description and pricing table before measured runs; enforce the same
-  model/settings, comparable documentation allowance, 3 repair attempts and
-  10-minute timeout per task across all arms (DELIVERY_PLAN).
-- Keep hidden acceptance tests outside agent context during generation and
-  repair; evaluate hidden acceptance tests only in a separate post-run harness
-  step (DELIVERY_PLAN).
+## Scope and self-contained implementation context
+Own `benchmarks/runners`; use conventional strict Go/Rust/TypeScript tools and
+Wolio CLI/local profile-4 services from T044 (including T047). Reuse T025 admission,
+T046 authority and T032 evidence. Keep scoring/hidden oracle outside candidate
+write rights. No new compiler crate/dependency or Wolio semantic implementation.
+T062 owns measured runs, T063 analysis; T215/T315 extend this harness later.
 
 ## Acceptance criteria
-Positive and boundary:
-- [ ] Runners for Wolio, Go, Rust and TypeScript execute end-to-end smoke checks against isolated workspaces and evaluate hidden tests post-run
-- [ ] Exact tool versions, model configuration, hardware metadata and budget limits are validated and recorded in run headers
-- [ ] Run-order randomization is deterministic from a recorded seed
+- [ ] Five-arm smoke checks prove equivalent semantic requirements, authentic
+  scripted-owner answer access, oracle specification, docs and tool permissions.
+- [ ] WC retains the same owner obligations without third-party attachments; WD
+  attaches equivalent metadata. Baselines may use normal validation/test libraries.
+- [ ] Pin model/settings/tools/hardware/pricing and enforce frozen token/tool,
+  three-repair/ten-minute ceilings; record question/decision/review/intervention counts.
+- [ ] Record deterministic paired arm order, evaluator seeds/inputs, immutable
+  corpus IDs, actual output, cost, latency, required evidence and all failure states.
+- [ ] Reject mismatched input hashes, unpinned settings, swapped writable harness,
+  hidden-test leakage and guest self-published pass; cancel/quota/crash cleanup tested.
+- [ ] Unavailable required tool/host/model/service is blocked/not_run; a denial
+  test can pass without making the missing positive workload pass.
+- [ ] Primary M06 uses interpreter/local descriptors, no T053/T071/T309 dependency.
+  Native stratum is optional only when T053 really exists; keep results separate.
 
-Rejection and failure:
-- [ ] Exceeding 3 repair attempts or the 10-minute wall-clock limit terminates the run and records a budget/timeout failure without dropping the record
-- [ ] Mismatched corpus hashes or unpinned tool/model settings abort runner startup
-
-Completion:
-- [ ] Common gates in EXECUTION_CONTRACTS pass
-- [ ] No semantics beyond the cited authority; no unrelated changes
-- [ ] Report written under the EXECUTION_CONTRACTS report contract
+## Compatibility and limitations
+Dataset `workflow-v1-r3` replaces the four-arm V1 design; no schema/language/ABI or
+persisted-data change. Compare strict Go/Rust/TypeScript, Wolio core and Wolio with
+equivalent domain contracts; all receive the same requirements, oracle, decisions,
+tool access and budget. Compiler diagnostics or Critic success are not business
+correctness. V1 planning/denial tests do not execute live payments, Decimal, Git
+package management or V3 services. No routine code review or deployment authority.
 
 ## Verification
-```bash
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-```
-Run deterministic dry-run/smoke harness checks verifying budget enforcement,
-timeout handling, hidden-test isolation and schema completeness across all four
-language runners.
-Evidence: `.execution/reports/T061.md` with runner configurations and pinned baseline tool versions.
+For changed Rust runner/validator code run common fmt/clippy/workspace tests.
+For dataset/report-only edits validate manifests, labels, arm parity, hidden-test
+isolation, recorded inputs and the task-specific acceptance above. Store commands,
+exit codes, hashes and limitations in this task's `.execution/reports/Tnnn.md`
+(using its actual ID). These are implementation-time requirements, not checks run
+by this documentation amendment. Missing prerequisites never permit simulated pass.
 
 ## Dependencies and open items
-- Depends on: T060; blocks: T062.
-- Execution prerequisites: Go, Rust and TypeScript (Node/tsc) baseline toolchains
-  installed on the host.
-- Open: none.
-
+Depends on T060; blocks T062. Owner baseline acceptance, installed strict baseline
+toolchains, protected host/evaluator/controller, model access and budget for end-to-end
+smoke runs are required. No production credentials. Report `.execution/reports/T061.md`.

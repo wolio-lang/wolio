@@ -6,7 +6,7 @@
 | Milestone | `M09` |
 | Priority | `P0` |
 | Depends on | T204 |
-| Blocks | T206, T207, T208 |
+| Blocks | T206 |
 | Acceptance families | V2-DATA (scalar types, exact Decimal math, and bitwise operations) |
 | Bounded areas | `crates/wolio-semantic` (submodules `resolver`, `types`), `crates/wolio-runtime` |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -62,7 +62,7 @@ In scope:
 - Contract predicate evaluation support (`WOLIO-CONTRACT-004` on arithmetic/scale/shift fault inside a contract clause).
 
 Out of scope (owner):
-- Bounded `for` loop checking and execution (T206); `List<T>` and `Map<K, V>` (T207); `format(...)` (T208); native LLVM lowering for `Decimal`/`UInt`/`Bytes`/bitwise (T213).
+- Finite stream combinator checking and execution (T206); `List<T>` and `Map<K, V>` (T207); `format(...)` (T208); native LLVM lowering for `Decimal`/`UInt`/`Bytes`/bitwise (T213).
 
 ## Normative requirements
 - `UInt`, `Bytes`, `Decimal`, and bitwise functions are available only when `[language] version = "2"` (or higher); referencing them under `version = "1"` fails with `WOLIO-FEATURE-001` (CORE_V2, EXTENSION_BOUNDARIES).
@@ -99,6 +99,6 @@ cargo test --workspace
 Evidence: `.execution/reports/T205.md` with `V2-DATA` scalar and `Decimal` boundary fixtures.
 
 ## Dependencies and open items
-- Depends on: T204; blocks: T206, T207, T208.
+- Depends on: T204; blocks: T206.
 - Open: none.
 

@@ -123,3 +123,14 @@ Session 2 assurance boundary: policy/oracle provenance is owner-controlled and
 immutable for a candidate. Changing it, the schema closure, adapter, toolchain or
 input invalidates affected evidence; the agent cannot rewrite expectations to make
 a candidate pass. Schema validity is not business correctness.
+
+## Revision 3.0 candidate integration
+
+Extend T025 minimum host admission with pinned schema/OCI/generator, run-owned service lifecycle, readiness/teardown receipts and protected harness/oracle in schema-2 evidence. Missing runtime/image/service is not_run, no synthetic Stage-1 result becomes Stage-2 pass. Cleanup failure fail/ambiguity unknown; no production credentials. Valid schema does not prove business semantics.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

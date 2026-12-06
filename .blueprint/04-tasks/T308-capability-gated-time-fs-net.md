@@ -49,8 +49,8 @@ in `wolio.toml` (`WOLIO-EFFECT-001` and `HUMAN_REQUIRED` approval tier).
 
 ## Scope
 In scope:
-- Parsing and hashing `[capabilities]` in `wolio.toml` and checking operation `effects [...]` against `allowed_effects` in `wolio-effects`.
-- Resolving, type-checking, and executing `std::time`, `std::fs`, and `std::net` in `wolio-resolver`, `wolio-types`, and `wolio-runtime` (with C ABI runtime hooks for native codegen).
+- Parsing and hashing `[capabilities]` in `wolio.toml` and checking operation `effects [...]` against `allowed_effects` in `wolio-semantic` (effects submodule).
+- Resolving, type-checking, and executing `std::time`, `std::fs`, and `std::net` in `wolio-semantic` (resolver/types submodules) and `wolio-runtime` (with C ABI runtime hooks for native codegen).
 - Propagating `Provenance::Untrusted` on `std::fs::read_text` and `std::net::http_send` outputs.
 
 Out of scope (owner):

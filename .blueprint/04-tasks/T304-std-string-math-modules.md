@@ -53,7 +53,7 @@ escalation, breaking public schema, or quota breach can trigger `HUMAN_REQUIRED`
 
 ## Scope
 In scope:
-- Builtin module registration and `sym_` identities for `std::string` and `std::math` in `wolio-resolver`, `wolio-semantic`, and `wolio-types`.
+- Builtin module registration and `sym_` identities for `std::string` and `std::math` in `wolio-semantic` (resolver, types and graph submodules).
 - Dependency and analyzer constant-folding support for `std::string` and `std::math`.
 - Interpreter implementation in `wolio-runtime` and C runtime ABI stubs for native parity (`wolio_rt_std_string_*`, `wolio_rt_std_math_*`).
 
@@ -90,5 +90,8 @@ Evidence: `.execution/reports/T304.md` with `V3-STD` (`std::string`, `std::math`
 
 ## Dependencies and open items
 - Depends on: T303; blocks: T305.
-- Open: none.
+- Open: [PREP-0027 D12-02](../../.execution/blockers/PREP-0027-final-audit-conflicts.md)
+  records the unresolved ordinary-mode clamp fault versus fuzz-only CONTRACT-002
+  conflict. Stop implementation decisions depending on it until a coordinated
+  semantic/diagnostic amendment; no replacement behavior is inferred here.
 

@@ -6,7 +6,7 @@
 | Milestone | `M03` |
 | Priority | `P0` |
 | Depends on | T030 |
-| Blocks | T032 |
+| Blocks | T035 |
 | Acceptance families | EFFECT |
 | Bounded areas | `crates/wolio-semantic` (effects submodule) |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -24,8 +24,9 @@ M03 contract clause profile.
 
 ## Scope
 In scope:
-- Well-formedness of `errors`, `effects`, `dependencies` and `intent` clauses
-  (replacing M02's `WOLIO-FEATURE-001` rejection for M03 contract clauses).
+- Static set verification of `errors`, `effects`, `dependencies` and `intent`
+  clauses already parsed, type-checked and permitted in M02; set verification
+  is not_run until this task (CORE_V1/INTERFACE/T024).
 - Static conservative analysis of possible `Result::Err` variants against
   declared `errors`, reusing T022's `Result`-handling analysis.
 - Transitive `effects` upper-bound checking and explicit `dependencies` call
@@ -83,6 +84,6 @@ cargo run -p wolio-cli -- check --project <effect-fixture-project> --json
 Evidence: `.execution/reports/T031.md` with the EFFECT fixture list.
 
 ## Dependencies and open items
-- Depends on: T030; blocks: T032.
+- Depends on: T030; blocks: T035.
 - Open: none.
 

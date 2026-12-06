@@ -6,7 +6,7 @@
 | Milestone | `M04` |
 | Priority | `P0` |
 | Depends on | T040 |
-| Blocks | T042 |
+| Blocks | T046 |
 | Acceptance families | AGENT (plan, raw-text rejection, old/new ID mapping) |
 | Bounded areas | agent (`crates/wolio-agent`), semantic |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -94,7 +94,7 @@ cargo test --workspace
 Evidence: `.execution/reports/T041.md` with typed payload round-trip, rejection and canonical diff fixtures.
 
 ## Dependencies and open items
-- Depends on: T040; blocks: T042.
+- Depends on: T040; blocks: T046.
 - Open: none.
 
 
@@ -103,3 +103,14 @@ Session 3 AST parity: nominal declarations store an optional refinement constrai
 constraint hash and nominal identity across AST/code payloads. Empty optional
 requires/ensures arrays mean absent fuzz-only clauses. Test same-representation
 distinct domain wrappers as valid and colliding resolved identities as invalid.
+
+## Revision 3.0 candidate integration
+
+Support mutation schema 4 with language-1 typed body and normalized assurance-binding refs. T211/T313 enable later body versions; negotiation does not enable future syntax. Normalize/prune before binding plan/diff/input/epoch. Source repair cannot adopt policy/oracle or erase protected obligations. Business interpretation is not a micro-AST review request.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

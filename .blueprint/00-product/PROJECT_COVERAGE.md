@@ -22,12 +22,12 @@ compilation, which is outside V1–V3.
 | Local JSONL agent protocol, typed AST plans/diffs, Macro-Capability envelopes & risk-tier approvals (`AUTO`/`POST_REVIEW`/`HUMAN_REQUIRED`), CAS/journal recovery | **V1** `M04` (`T040`–`T043`) | [LOCAL_PROTOCOL_V1.md](../02-specifications/protocol/LOCAL_PROTOCOL_V1.md), [MUTATION_SCHEMA_V1.md](../02-specifications/protocol/MUTATION_SCHEMA_V1.md), [APPROVAL_MATRIX_V1.md](../02-specifications/protocol/APPROVAL_MATRIX_V1.md) | `AGENT` |
 | Anti-workaround analyzer (`WOLIO-ANALYZER-001`..`005`), Mechanical Auto-Pruning, schema-versioned Context Spine root/detail generator, MCTS state rollback repair, `finalize`, owner review disposition | **V1** `M04` (`T044`) | [DIAGNOSTIC_SPEC.md](../02-specifications/verification/DIAGNOSTIC_SPEC.md) | `AGENT`, `ANALYZER` |
 | Typed SSA-like IR, `VerifiedWolioIr` verifier, pinned LLVM lowering, C/runtime ABI, `build` parity | **V1** `M05` (`T050`–`T053`) | [DELIVERY_POLICY.md](../03-implementation/DELIVERY_POLICY.md) | `NATIVE` |
-| Contract-and-protocol benchmark (10 paired tasks across Wolio, Go, Rust, TS evaluating refinement/contract verification, error handling, and agent repair) | **V1** `M06` (`T060`–`T063`) | [DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md) | `BENCH` |
+| Contract-and-protocol benchmark (10 tasks across Wolio core, Wolio domain-contract, Go, Rust, and TS evaluating requirements, decisions, repair safety, and agent workflow) | **V1** `M06` (`T060`–`T063`) | [DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md) | `BENCH` |
 | Git package resolution, `wolio.lock`, SHA-256 content-addressed cache, `--locked --offline`, `fmt`, `lsp`, Linux x86_64 archive | **V1** `M07` (`T070`–`T074`) | [PACKAGE_MANAGER_SPEC.md](../02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md), [DELIVERY_POLICY.md](../03-implementation/DELIVERY_POLICY.md) | `PKG`, `TOOL` |
 | **V1 Bug-Fix & Regression Gate** (fix all V1 compiler/protocol/benchmark defects with `BUG-*` conformance fixtures) | **V2** `M08` (`T201`–`T203`) | [BASELINE-V2.md](../BASELINE-V2.md), [DELIVERY_POLICY.md](../03-implementation/DELIVERY_POLICY.md) | `V2-REGRESSION` |
 | Functional Stream Combinators (`map`, `filter`, `fold`, `chunk`, `paginate`, `zip`, `take`, `flat_map`) with pure `fn` lambdas & termination-by-construction; lowering preserves declared semantics, `NonEmptyList<T>`, turbofish `List<T>`, `Map<K,V>` & `Set<T>`, exact `Decimal` with `RoundingMode`, checked bitwise ops, `UInt`, `Bytes`, `format(...)` | **V2** `M09` (`T204`–`T208`) | [CORE_V2.md](../02-specifications/language/CORE_V2.md), [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md), [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md) | `V2-STREAM`, `V2-DATA` |
 | Reusable pure `predicate` declarations (callable in nominal refinements & stream filters), `[architecture]` module allow/deny rules (`WOLIO-ARCH-001`), multi-module Agent Protocol v2 (`create_module`, `add_import`) | **V2** `M10` (`T209`–`T212`) | [CORE_V2.md](../02-specifications/language/CORE_V2.md), [BASELINE-V2.md](../BASELINE-V2.md) | `V2-PRED`, `V2-ARCH`, `V2-AGENT` |
-| V2 native backend lowering (textual `.ll`, checked stream regions; optional fusion/SIMD only with preservation evidence), formatter/LSP support for streams/collections/predicates, 24-task algorithmic benchmark (960 runs) | **V2** `M11` (`T213`–`T216`) | [BASELINE-V2.md](../BASELINE-V2.md) | `V2-NATIVE`, `V2-BENCH` |
+| V2 native backend lowering (textual `.ll`, checked stream regions; optional fusion/SIMD only with preservation evidence), formatter/LSP support for streams/collections/predicates, 24-task algorithmic/policy benchmark (1,200 runs) | **V2** `M11` (`T213`–`T216`) | [BASELINE-V2.md](../BASELINE-V2.md) | `V2-NATIVE`, `V2-BENCH` |
 | **V2 Bug-Fix, Memory & Performance Gate** (CoW `List`/`Map` optimization, large-workspace LSP/formatter hardening) | **V3** `M12` (`T301`–`T303`) | [BASELINE-V3.md](../BASELINE-V3.md) | `V3-REGRESSION` |
 | Industrial standard library (`std::string`, `std::collections`, `std::math`, `std::json`, `std::crypto`) & opaque `Secret<T>` (`WOLIO-SECURITY-001`) | **V3** `M13` (`T304`–`T307`) | [CORE_V3.md](../02-specifications/language/CORE_V3.md) | `V3-STD`, `V3-SECRET` |
 | Capability-gated external I/O (`std::time`, `std::fs`, `std::net`), Stage 1 Schema-Driven Fuzzing & Stage 2 Ephemeral Container Live Sandboxes (`WOLIO-EFFECT-002`, `WOLIO-ANALYZER-006`), linear `resource` & `transaction` rollback (`WOLIO-RESOURCE-001`), Sandboxed WASI Component Model FFI (`wit`, `[capabilities.wasi]`, `WOLIO-WASI-001`/`002`, `Wasi::Call`), fixed-width integers (`UInt8`..`Int32`), Process-Isolated Actor Model & Supervision Trees (`actor`, `spawn`, `send`, `ask`, `supervise`, `WOLIO-ACTOR-001`) | **V3** `M14` (`T308`–`T311`, `T316`–`T320`) | [CORE_V3.md](../02-specifications/language/CORE_V3.md), [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md) | `V3-IO`, `V3-TX`, `V3-FFI`, `V3-ACTOR` |
@@ -40,3 +40,19 @@ compilation, which is outside V1–V3.
 - **V1 Complete:** All `M01`–`M07` (`T001`–`T074`) accepted.
 - **V2 Complete:** All `M08`–`M11` (`T201`–`T216`) accepted after V1 bug-fix gate.
 - **V3 Complete:** All `M12`–`M15` (`T301`–`T320`) accepted after V2 bug-fix gate.
+
+## Revision 3.0 candidate workflow coverage
+
+| Capability | Version / owner | Authority / family |
+|---|---|---|
+| Minimum isolated generated execution, no ambient authority | V1 M02 T025 before T024; inherited by tests/native/MCTS | EXECUTION_TRUST_V1 / EXECUTION |
+| Local protected policy/descriptor input, bounded requirements and decisions | V1 M03 T035/T036 before T032 | ASSURANCE_INPUTS_V1, CONTRACT_DESIGN, SEMANTIC_MODEL / ASSURANCE-INPUT, ASSURANCE |
+| Protected adoption/delegation/review and business dialogue | V1 M04 T046/T047 | APPROVAL_MATRIX, ASSURANCE_PROTOCOL_V4 / AUTHORITY, DIALOGUE |
+
+M03's workflow uses provisioned local authority, not interactive M04 dialogue or
+Git M07 integrity. V2 adds exact unitless numeric mechanisms; V3 adds declared
+adapter/runtime mechanisms. Full payment policy/ledger/concurrency/recovery,
+crypto chain and provider-specific service integration are not automatically
+covered by those mechanics. Migration/deferral owners are in
+[REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md).
+No capability claim is inferred solely from metadata, schema validity or a flag.

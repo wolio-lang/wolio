@@ -1,7 +1,7 @@
 `.blueprint/BASELINE-V1.md`
 # Wolio V1 — Freeze Baseline
 
-**Status:** freeze candidate, 2026-12-04. Design revision: `2.1`.
+**Status:** revision `3.0` documentation candidate, 2026-12-05; owner acceptance pending.
 
 Read [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md) for the complete active-document
 register and [PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md) for how V1
@@ -53,7 +53,7 @@ its gate. The compiler/verifier, runtime, adapters, backend, and policy/oracle a
 distinct trusted components with stated responsibilities; structurally valid IR or
 schema does not prove semantic or business correctness. Acceptance of a source
 mutation, release of the Wolio toolchain, and deployment of a banking or fintech
-application are separate decisions. A compiler check or `wolio release` result
+application are separate decisions. A compiler check or toolchain packaging result
 never grants production deployment authorization.
 
 The systems/AI boundary in [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
@@ -67,11 +67,11 @@ release/drop, errors, capabilities, and quotas are explicit adapter obligations.
 | Profile | Delivery | Work units | Included | Exit evidence |
 |---|---|---|---|---|
 | Frontend | M01 | T001–T004 | init, lexer (with V1+V2+V3 reserved keywords), parser, AST, JSON diagnostics | valid/invalid grammar fixtures |
-| Executable core | M02 | T020–T024 | resolution, cycle rejection, nominal/refinement/record/enum types, Result/Option, exhaustive match, `sym_` IDs, interpreter, `run` | executable examples and negative type/cycle fixtures |
-| Trial | M03 | T030–T034 | nominal refinements and optional fuzz clauses, static error/effect/dependency sets, `test`/`verify`, `inspect`/`impact`, pilot benchmark | contract failures, three change cycles, raw pilot results |
-| Agent | M04 | T040–T044 | local JSONL protocol, typed plans, Macro-Capability envelopes, Context Spine, orphan rejection, MCTS rollback, Mechanical Auto-Prune, global regression, `WOLIO-ANALYZER-001`..`005` | stale/rejected/accepted mutation, spine/orphan, root-cause, auto-prune, and global-regression fixtures |
+| Executable core | M02 | T020–T025 | resolution, cycle rejection, nominal/refinement/record/enum types, Result/Option, exhaustive match, `sym_` IDs, interpreter, `run` | executable examples and negative type/cycle fixtures |
+| Trial | M03 | T030–T036 | nominal refinements and optional fuzz clauses, static error/effect/dependency sets, `test`/`verify`, `inspect`/`impact`, pilot benchmark | contract failures, three change cycles, raw pilot results |
+| Agent | M04 | T040–T044, T046/T047 | local JSONL protocol, typed plans, Macro-Capability envelopes, Context Spine, orphan rejection, MCTS rollback, Mechanical Auto-Prune, global regression, `WOLIO-ANALYZER-001`..`005` | stale/rejected/accepted mutation, spine/orphan, root-cause, auto-prune, and global-regression fixtures |
 | Native | M05 | T050–T053 | typed IR, `VerifiedWolioIr` verifier, textual LLVM lowering, bounded internal runtime ABI, interpreter/native parity | interpreter/native differential corpus |
-| Evaluation | M06 | T060–T063 | 10-task contract-first benchmark across Wolio, Go, Rust, TypeScript (200 runs; 24-task algorithmic benchmark in V2 T215) | reproducible bootstrap report, including negative findings |
+| Evaluation | M06 | T060–T063 | 10-task workflow benchmark across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript (250 runs; 24-task algorithmic benchmark in V2 T215) | reproducible bootstrap report, including negative findings |
 | Toolchain | M07 | T070–T074 | Git packages, SHA-256 cache/offline lock, canonical formatter, LSP, Linux x86_64 archive | offline locked build, format idempotence, editor diagnostics |
 
 `M03` is a legitimate standalone trial checkpoint. `M04` and `M05` independently
@@ -119,6 +119,9 @@ optional clauses, finite streams, WASI/WIT, actors, schema-bound test environmen
 Old loops, C-glue FFI and manual mocks are not executable roadmap requirements.
 Canonical reservation/diagnostic tables and individual amended tasks control
 these details. No baseline acceptance or implementation is asserted.
+
+Historical benchmark counts below are also superseded by ADR-014 C11-01 and
+[BENCHMARK_PLAN](06-project-management/BENCHMARK_PLAN.md); retain them as history.
 
 
 Revision 1.5 incorporates critical architecture and vibe-coding optimizations
@@ -179,3 +182,24 @@ or implementation execution is asserted.
 Approval and mutation protocol work is allocated to T040–T044; there is no T045
 allocation in the task registry. Any T045 reference resolves to T042 (scope and
 approval tiers) or T044 (repair, finalize, and analyzer).
+
+## Revision 3.0 candidate workflow scope
+
+[ADR-014](01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md)
+and [migration register](06-project-management/REVISION-3-MIGRATION.md) integrate
+the requirement/decision/contract workflow without changing CORE_V1 semantics.
+V1 adds T025 host admission before run, T035/T036 local policy/contract normalization
+and required-set derivation before evidence, and T046/T047 authority/dialogue before
+M04 finalize. M03 remains a provisioned local workflow; interactive dialogue is
+M04, Decimal remains V2 and real transaction/adapter work remains V3. No workflow
+claim implies live banking, chain consensus, generic effectful stream/retry/server
+support, tensor/GPU or bare-metal support. Deferred scope has explicit reopen
+triggers in EXTENSION_BOUNDARIES and is not a hidden gate on unrelated programs.
+
+Required policy/default/enforcer/contract authority and evidence remain scoped;
+missing/unknown/not_run blocks only the affected gate. Candidate schema axes are
+policy/contract/evaluator 1, CLI/diagnostic 2, evidence 2, lock 2 and additional
+protocol/mutation 4; source snapshot/API hash/Context Spine 2 meanings are retained.
+All registered task identities persist. Owner review of roadmap option B and
+production workload/policy/delegation/target remains open; no acceptance, status,
+implementation evidence or deployment authority is recorded here.

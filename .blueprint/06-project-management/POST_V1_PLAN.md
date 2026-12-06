@@ -21,3 +21,14 @@ concrete, non-colliding release blueprints: [BASELINE-V2.md](../BASELINE-V2.md)
 
 | `E04`, `E09` | Distributed cross-node actor clustering & remote multi-tenant agent server | Deferred Post-V3 research | Requires separate Post-V3 ADR after `M15` |
 | `E03` (shared-memory), `E10` (excluded) | Shared-memory concurrency, `async`/`await`, threads, locks/mutexes, unbounded `while (true)` loops, manual `bound`/`invariant` loop syntax, manual `with_mock` tables, IEEE-754 binary floats in business logic, inheritance, open trait hierarchies, macros | Permanently rejected | Violates deterministic AI anti-workaround guarantees ([ADR-009](../01-architecture/decisions/ADR-009-unconventional-paradigm-unification.md), [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md), Zero-Unsafe Policy) |
+
+## Revision 3.0 candidate migration
+
+[REVISION-3-MIGRATION](REVISION-3-MIGRATION.md) preserves all V2/V3 task IDs and
+version gates. The historical rejected-package row above is scoped to the named
+V1–V3 constructs, not a permanent ban on separately designed future non-monetary
+numerics or target work under ADR-013. Generic abstraction, effectful batches,
+service lifetime, crypto codec/custody and native OS/tensor/GPU/bare-metal/driver/
+kernel need explicit workload, representation/ABI/ownership/verification decision
+and new work units before claiming support. No ordinary library or unsafe source
+shortcut supplies a missing primitive. EXTENSION_BOUNDARIES owns reopen criteria.

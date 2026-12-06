@@ -39,7 +39,7 @@ Taxonomy `W11`).
 
 ## Scope
 In scope:
-- `Type::Secret` and `WOLIO-SECURITY-001` checks in `wolio-types`, `wolio-effects`, and `wolio-analyzer`.
+- `Type::Secret` and `WOLIO-SECURITY-001` checks in `wolio-semantic` (types, effects and analyzer submodules).
 - `std::env::read_secret` (`effects [Secret::Use]`), `std::secret::to_bytes`, and test-only `Secret::for_test`.
 - External input validation provenance tracking (`Provenance::Untrusted` -> validated smart constructor) emitting `WOLIO-SECURITY-001`.
 - Redaction of `Secret<T>` in `wolio-runtime` and `wolio-diagnostics`.

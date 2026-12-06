@@ -91,3 +91,11 @@ Execution-mode rule: production run/test/build retain arithmetic and nominal
 refinement boundary checks. Optional requires/ensures are executed only by the
 adversarial verification harness; any contract-guard IR or parity case above is
 scoped to that harness, never production native instrumentation.
+
+## Revision 3.0 candidate integration
+
+Native builds consume T025 pre-effect admission and EXECUTION_TRUST_V1 before
+running generated artifacts. IR structural validity and target capability remain
+separate from assurance eligibility; schema-valid IR, old evidence or a local flag
+cannot create a business or deployment pass. T050 does not import the assurance
+normalizer or protected controller.

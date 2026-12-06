@@ -88,3 +88,14 @@ Evidence: `.execution/reports/T211.md` with `V2-AGENT` multi-module mutation, ti
 ## Dependencies and open items
 - Depends on: T210; blocks: T212.
 - Open: none.
+
+## Revision 3.0 candidate integration
+
+In addition to legacy protocol 2, enable language-2 body validation under ASSURANCE_PROTOCOL_V4 after T041/T047. Preserve module/stream/predicate/version isolation, authority bindings and exact schemas. Profile negotiation cannot bypass unsupported language or mutate unknown assurance fields in legacy v2.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

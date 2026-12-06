@@ -49,6 +49,12 @@ Completion:
 - [ ] No semantics beyond the cited authority; no unrelated changes
 - [ ] Report written under the EXECUTION_CONTRACTS report contract
 
+## Compatibility and limitations
+- `<language/protocol/manifest/contract/evidence/Spine/ABI/data/target scopes changed or retained>`
+- `<named excluded/deferred behavior and consumer; no unsupported fallback>`
+- `<diagnostic/response codes, or explicitly no new code>`
+- `<evidence producer, enforcer, bound inputs, invalidation and missing-stage result>`
+
 ## Verification
 ```bash
 <commands>

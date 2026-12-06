@@ -5,7 +5,7 @@
 |---|---|
 | Milestone | `M04` |
 | Priority | `P0` |
-| Depends on | T041 |
+| Depends on | T046 |
 | Blocks | T043 |
 | Acceptance families | AGENT (deny, traversal, tier, expiry, revocation) |
 | Bounded areas | agent (`crates/wolio-agent`) |
@@ -103,6 +103,16 @@ cargo test --workspace
 Evidence: `.execution/reports/T042.md` with scope, tier and approval fixtures.
 
 ## Dependencies and open items
-- Depends on: T041; blocks: T043.
+- Depends on: T046; blocks: T043.
 - Open: none.
 
+## Revision 3.0 candidate integration
+
+Consume T046 protected event/approval service. Own existing three-trigger tier classification, exact signed plan/diff/base/input/epoch and single-use ≤24h validation. Private high-risk repair in unchanged policy may stay AUTO with stronger required evidence. Authority adoption/execution/deployment are separate checks; no trigger fourth or self-approval. Test wrong role/tenant/revoked/expired/reused records and policy tamper.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

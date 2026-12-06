@@ -109,3 +109,14 @@ a second constructor checker. `run`/ordinary `test` do not evaluate optional cla
 A false generated target requires filters a sample; a false nested requires fails
 WOLIO-CONTRACT-002. These semantics are tested through the harness API here; T032
 exposes the CLI and evidence aggregation.
+
+## Revision 3.0 candidate integration
+
+Source refinements and optional fuzz clauses remain separate from Assurance Contract metadata. T035/T036 own input/requirement semantics; no-choice obligations need no artificial decision. Production ledger balance is not a refinement/fuzz result. Retain all mandatory constructor checks and ordinary optional-clause not_run behavior.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

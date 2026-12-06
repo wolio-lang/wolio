@@ -13,69 +13,53 @@
 | Report | `.execution/reports/T060.md` |
 
 ## Objective
-Freeze the 10-task contract-and-protocol benchmark corpus, prompts, starter
-workspaces and independent hidden acceptance suites across Wolio, Go, Rust and
-TypeScript before any measured M06 evaluation run. (The full 24-task algorithmic
-comparative matrix is scheduled for V2 `T215`).
+Freeze the ten-task V1 workflow corpus, equivalent prompts/starters, independent
+labels/oracles, held-out generators and SHA-256 provenance before measured runs.
 
 ## Authority
-- Normative: [DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md) (Benchmark protocol), [BASELINE-V1.md](../BASELINE-V1.md)
-- Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `BENCH`, [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
-- Taxonomy: [AI_BUG_TAXONOMY.md](../06-project-management/AI_BUG_TAXONOMY.md) (`W01`–`W16`)
+- [BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md): dataset, arms, protocol and metrics (ADR-014 C11-01/02).
+- [DELIVERY_PLAN](../06-project-management/DELIVERY_PLAN.md), [BASELINE-V1](../BASELINE-V1.md): milestone/version scope.
+- [ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) BENCH/A11, [RELEASE_CRITERIA](../05-quality/RELEASE_CRITERIA.md), [EXECUTION_CONTRACTS](EXECUTION_CONTRACTS.md): acceptance, claims, readiness/report rules.
+- [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md): evidence status/trust; [AI_BUG_TAXONOMY](../06-project-management/AI_BUG_TAXONOMY.md): W01–W16 labels.
 
-## Scope
-In scope:
-- 10 frozen contract-first benchmark tasks covering specification adherence,
-  contract verification (`requires`/`ensures`), error propagation (`Result<T, E>`),
-  anti-workaround resistance (`WOLIO-ANALYZER-001`..`005`), and agent repair
-  cycles within V1 capabilities.
-- Equivalent starter projects, comparable language documentation allowances and
-  task prompts for Wolio, Go, Rust and TypeScript.
-- Independent hidden acceptance test suites for each task and arm, plus a
-  manifest of SHA-256 hashes over all corpus inputs.
-
-Out of scope (owner):
-- Baseline language runner execution harnesses (T061); executing the paired
-  runs per arm (T062); bootstrap statistical analysis and report (T063).
-- Algorithmic loops, collections, and decimal benchmarks (scheduled for V2 `T215`).
-
-## Normative requirements
-- V1 M06 evaluation uses exactly 10 tasks focused on contract checking, error
-  handling, and anti-workaround defenses across Wolio, Go, Rust and TypeScript; tasks
-  requiring loops, collections, concurrency, databases, or external I/O are excluded
-  until V2/V3 (DELIVERY_PLAN).
-- Corpus tasks, prompts, comparable documentation allowances, hidden independent
-  acceptance tests and budgets (3 repair attempts, 10 minutes/task) are frozen
-  and hashed before any measured run (DELIVERY_PLAN, ACCEPTANCE_MATRIX).
-- Hidden acceptance tests must never appear in agent context or starter
-  workspaces (DELIVERY_PLAN).
+## Scope and self-contained implementation context
+Own `benchmarks/corpus` data/manifest and its eligibility/label validation. Reuse
+T035/T036 input/evaluator and T032 evidence services through the CLI; create no
+new semantic crate, authority controller or evidence engine. T061 owns runners,
+T062 measured execution and T063 analysis. T215/T315 own later datasets.
 
 ## Acceptance criteria
-Positive and boundary:
-- [ ] All 10 tasks have starter workspaces, prompts and hidden acceptance tests for Wolio, Go, Rust and TypeScript
-- [ ] Every task uses only capabilities supported equivalently in V1 Wolio and the three baseline languages
-- [ ] Corpus manifest records deterministic SHA-256 hashes for all prompts, starter files and hidden tests
+- [ ] Exactly WF-01–10 from BENCHMARK_PLAN map to ten V1-supported task episodes,
+  each with positive/negative/boundary variants and five semantically equivalent arms.
+- [ ] Freeze source/contract/policy/default/answer/oracle/tool/target inputs,
+  labeling rationale/review, held-out family and seed commitments, and input hashes.
+- [ ] Every variant labels applicability, decision/question/gate expectations,
+  enforcer/evidence coverage and limitation independently of agent output.
+- [ ] Reject hidden-test leakage, extra WD-only requirements, unsupported live
+  V2/V3 workload or Git dependency; local stale/conflicting descriptor cases remain.
+- [ ] Freeze numeric token/tool ceilings, three repairs and ten-minute active
+  budget with owner-wait/cleanup accounting before T062; uncertain labels are explicit.
+- [ ] The inventory/manifest validator verifies ten tasks and five arms, not 24 tasks.
+- [ ] Preserve dataset lineage; actual labels, corpus bytes and reviewer/oracle
+  provisioning remain prerequisites to completion, not invented documentation evidence.
 
-Rejection and failure:
-- [ ] Any task requiring unsupported loops, collections, concurrency, database, network or secret features is rejected by corpus eligibility checks
-- [ ] Any leakage of hidden acceptance test files into agent-visible workspace paths is rejected by verification checks
-
-Completion:
-- [ ] Common gates in EXECUTION_CONTRACTS pass
-- [ ] No semantics beyond the cited authority; no unrelated changes
-- [ ] Report written under the EXECUTION_CONTRACTS report contract
+## Compatibility and limitations
+Dataset `workflow-v1-r3` replaces the four-arm V1 design; no schema/language/ABI or
+persisted-data change. Compare strict Go/Rust/TypeScript, Wolio core and Wolio with
+equivalent domain contracts; all receive the same requirements, oracle, decisions,
+tool access and budget. Compiler diagnostics or Critic success are not business
+correctness. V1 planning/denial tests do not execute live payments, Decimal, Git
+package management or V3 services. No routine code review or deployment authority.
 
 ## Verification
-```bash
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-```
-Verify corpus eligibility, hidden-test isolation and SHA-256 manifest hashes for
-all 24 tasks across all four language arms.
-Evidence: `.execution/reports/T060.md` with the 24-task inventory and frozen corpus hash manifest.
+For changed Rust runner/validator code run common fmt/clippy/workspace tests.
+For dataset/report-only edits validate manifests, labels, arm parity, hidden-test
+isolation, recorded inputs and the task-specific acceptance above. Store commands,
+exit codes, hashes and limitations in this task's `.execution/reports/Tnnn.md`
+(using its actual ID). These are implementation-time requirements, not checks run
+by this documentation amendment. Missing prerequisites never permit simulated pass.
 
 ## Dependencies and open items
-- Depends on: T044; blocks: T061.
-- Open: none.
-
+Depends on T044; blocks T061. Owner V1 candidate acceptance, independent dataset
+review/oracle and protected evaluator access required. Model API/budget gates actual
+runs at T062, not corpus-only editing. Report `.execution/reports/T060.md`.

@@ -288,3 +288,37 @@ the meaning of an older schema, and no stable ABI or automatic persisted-data mi
 is promised. Unsupported combinations fail explicitly or return an evidence `unknown`/
 compatibility error according to the owning adapter; a migration/replay rule must be
 explicitly declared and evidenced.
+
+## Revision 3.0 candidate input and command compatibility
+
+[ASSURANCE_INPUTS_V1](ASSURANCE_INPUTS_V1.md) owns closed policy/descriptor input
+schema 1 and its canonical hash payloads. Existing source snapshot, declaration
+identity, API contract_hash and generated Context Spine 2 meanings are retained.
+Decision/contract, CLI/diagnostic, evidence, lock and protocol schemas are separate
+axes in addition to language/runtime ABI/data/target compatibility.
+
+CLI schema 1 remains legacy language scope. Schema 2 keeps command/status/
+diagnostics/evidence/result and exit codes 0/1/2/3, but requires result.assurance
+with scope_ref, input_digest, required_set_digest, coverage_ref, gates and
+limitations (explicit null refs before assessment, no eligibility from null).
+The protected claim controller selects required output/consumer schema; a local
+flag or old binary's exit 0 cannot lower the adopted claim. Unsupported/malformed
+required input is configuration exit 2; dependent stages are not_run.
+
+Command relevance is explicit through diagnostic affects_command. init and
+available static check may succeed without future business evidence; they grant
+no business eligibility. test succeeds if requested tests/admission pass while
+unrequested integration stays not_run. inspect/impact return a successful query
+with affects_command:false findings for other gates. verify requires every
+applicable required child pass, otherwise exit 1; run requires pre-effect admission
+then normal return, build requires checked target/artifact obligations. Missing
+entry/tool configuration is exit 2; faults/rejections exit 1; internal failure 3.
+Agent plan can report a valid pending proposal; apply/finalize require their current
+gates. No new release CLI is introduced; packaging remains T074/T216/T315.
+
+Every generated execution uses EXECUTION_TRUST_V1, including tests/native parity/
+MCTS. Test admission binds test execution scope without demanding the future test
+result; production effects have separate authority. No metadata is required merely
+because a library lacks a pack. Standalone check has no invented project assessment.
+Profiles 1/2/3 do not receive new unknown fields; negotiated profile 4 is owned by
+[ASSURANCE_PROTOCOL_V4](protocol/ASSURANCE_PROTOCOL_V4.md).

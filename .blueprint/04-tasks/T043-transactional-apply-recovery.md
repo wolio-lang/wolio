@@ -6,7 +6,7 @@
 | Milestone | `M04` |
 | Priority | `P0` |
 | Depends on | T042 |
-| Blocks | T044 |
+| Blocks | T044, T047 |
 | Acceptance families | AGENT (crash recovery, concurrent-edit preservation) |
 | Bounded areas | agent (`crates/wolio-agent`), filesystem transaction/journal adapter |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -90,6 +90,16 @@ concurrent-edit preservation.
 Evidence: `.execution/reports/T043.md` with fault-injection and concurrent-edit fixtures.
 
 ## Dependencies and open items
-- Depends on: T042; blocks: T044.
+- Depends on: T042; blocks: T044, T047.
 - Open: none.
 
+## Revision 3.0 candidate integration
+
+Use T046 reservation/protected ledger, T025 execution admission and T032 global evidence aggregate. Publish normalized source/Spine/evidence/review/consumption recoverably with current snapshot and epoch. Test crash at each reservation/publication boundary, removed edges, policy changed after verify, concurrent user edits and ambiguous state denial. No dependency on T044 or T047, no cross-filesystem atomic-rename assumption.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

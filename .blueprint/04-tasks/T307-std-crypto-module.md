@@ -39,7 +39,7 @@ milestone M13 (`V3-STD` and `V3-SECRET`).
 
 ## Scope
 In scope:
-- `std::crypto` module resolution, typing, `dependencies [...]` checking, and `Secret::Use` effect checking in `wolio-resolver`, `wolio-types`, and `wolio-effects`.
+- `std::crypto` module resolution, typing, `dependencies [...]` checking, and `Secret::Use` effect checking in `wolio-semantic` (resolver, types and effects submodules).
 - Deterministic SHA-256, HMAC-SHA-256, constant-time equality, and hex encoding/decoding in `wolio-runtime` and C ABI runtime helpers (`wolio_rt_std_crypto_*`).
 
 Out of scope (owner):

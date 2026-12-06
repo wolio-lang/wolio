@@ -52,7 +52,7 @@ must consume the Context Spine rather than introducing parallel helper state.
 In scope:
 - Parsing and AST nodes for `resource` type declarations, `resource` parameters, `modifies [...]` contract clauses, and `old(expr)`.
 - Static linear non-aliasing checks and transitive `modifies [...]` frame verification emitting `WOLIO-RESOURCE-001`.
-- Entry snapshot evaluation of `old(expr)` in `wolio-contracts` and `wolio-runtime`.
+- Entry snapshot evaluation of `old(expr)` in `wolio-semantic` (contracts submodule) and `wolio-runtime`.
 - Including `modifies [...]` in semantic contract hashes and `wolio impact` (HUMAN_REQUIRED only for a breaking external public schema change or capability/quota escalation).
 
 Out of scope (owner):

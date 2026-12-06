@@ -1,5 +1,157 @@
 # Current state
 
+2026-12-05: [PREP-0027](reports/PREP-0027.md) completes Session 12 as the final
+documentation-only adversarial audit of WOLIO-BLUEPRINT-RESTRUCTURE guide v2.
+Twenty scenarios and B01–B30 map authority, applicability, decisions, enforcers,
+evidence, gates, tasks, fixture designs and limitations. ADR-014 C12-01 reconciles
+T216 V2 distribution with finite streams, profile-4 compatibility, current evidence
+and protected review state; navigation/undefined release-CLI examples are corrected.
+The 73-task/77-edge candidate DAG and all live Tnnn rows are unchanged.
+
+The audit found an unresolved semantic conflict: T304's ordinary invalid-range
+clamp abort uses fuzz-only CONTRACT-002. ADR-014 C12-02 and
+[D12-02](blockers/PREP-0027-final-audit-conflicts.md) record exact sources and the
+required coordinated mode/diagnostic amendment; dependent implementation decisions
+stop until resolution. The candidate can be reviewed with explicit gaps but is
+not declared complete, ready to freeze or implementation-ready. Production payment
+policy/oracle/adapter/enforcer/isolation, delegation/data authority and later target
+choices remain open for their claims. Owner acceptance remains pending; the
+predecessor baseline-acceptance record is preserved. No compiler/runtime, sandbox,
+benchmark, release, deployment, commit or push occurred. Next is D12-02 amendment
+and owner review, not automatic T001 or another implementation session.
+
+The Session-11 entry below is the prior handoff, retained as dated history.
+
+2026-12-05: [PREP-0026](reports/PREP-0026.md) completes Session 11 as a
+documentation-only task/benchmark audit. The immediate task DAG has no unknown
+dependencies or cycles; stale direct `Blocks` mirrors were corrected. T025/T035/
+T036/T046/T047 addenda state inputs, outputs, ownership, evidence boundaries and
+limitations. BENCHMARK_PLAN resolves conflicting four-arm counts with five-arm
+candidate matrices: M06 250, M11 1,200 and M15 1,500 primary runs. Requirements,
+oracles and budgets are equivalent; held-out provenance, questions, safe repair,
+evidence coverage and negative findings are required. V1 local workflow, V2 pure
+Decimal/Git and V3 real payment-adapter evidence remain separate. Missing external
+prerequisites block their own work; no simulated pass. Owner acceptance and all
+Tnnn live states remain unchanged; no implementation/runtime/benchmark/release/
+deployment was executed. Session 12 is next.
+
+The dated entries below preserve earlier handoffs and preparation history.
+
+2026-12-05: [PREP-0025](reports/PREP-0025.md) completes Session 10 of
+`WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as a revision-3.0 candidate
+normative tree and migration register. ADR-014 consolidates requirement/decision
+semantics, declarative assurance inputs, negotiated profile-4 transport, protected
+authority/execution trust, evidence schema-2 bindings, and the five separate gates.
+Task IDs T025/T035/T036/T046/T047 are candidate additions with self-contained
+contracts; existing V1–V3 IDs are retained or revised in place, with no status
+change. Crate/staging/crypto conflicts receive coordinated candidate resolution;
+V1/V2/V3 language, Context Spine 2, runtime/persisted-data/target boundaries and
+T311 versus T314 ownership remain. Open owner choices include roadmap option,
+production payment policy/oracle/adapter, delegation/default classes, data policy,
+and later targets. No baseline acceptance, compiler/runtime/integration evidence,
+release/deployment, commit or push occurred. Session 11 is the next handoff.
+
+Earlier dated entries below preserve history; their old revision/readiness/next-step
+statements do not override the Session-11 candidate above or unchanged live status.
+
+2026-12-05: [PREP-0024](reports/PREP-0024.md) completes Session 9 of
+`WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative generalization
+and expressivity preparation. Marketplace, microservice and external AI-service
+walkthroughs map applicability, composition, authority, production enforcers,
+evidence, gates and invalidation. Grammar examples distinguish concrete pure
+operations and one HTTP call from gaps in effectful batches/retry, user generics,
+service/resource lifetime and authenticated provider adapters. Fixed-limb crypto
+arithmetic is a possible concrete library design; byte codecs and chain integration
+remain explicit work. Tensor/GPU/native OS/bare-metal/driver/kernel extensions
+have decision, acceptance and reopen criteria, without claiming current support.
+Existing blockers remain open. No normative blueprint, baseline acceptance or
+Tnnn status changed; no compiler/runtime/integration evidence was produced.
+Session 10 is the next handoff.
+
+2026-12-05: [PREP-0023](reports/PREP-0023.md) completes Session 8 of
+`WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative banking,
+payment, and cryptocurrency vertical-slice preparation. The report maps one
+payment transfer through currency/scale/rounding, authorization, limits, a
+named ledger enforcer, resource-local transaction outcomes, same-snapshot
+concurrency/isolation, durable operation identity, retry/reconciliation,
+persistence/replay, audit/redaction, secrets, capabilities, quotas, WASI, and
+actor boundaries. It shows why two concurrent balanced transactions can still
+overdraw a shared balance and requires serialization or same-snapshot CAS plus
+durable identity and reconciliation. Crypto amount/network/nonce/fee/custody/
+finality decisions remain explicit or deferred; no consensus or custody support
+is claimed. Missing policy, oracle, enforcer, adapter, schema, runtime, and
+integration remain `unknown`/`not_run`; G1–G5 remain separate and G5 remains
+owner/operator authority. It records a new T307 crate-scope blocker in
+[PREP-0023-crypto-crate-placement](blockers/PREP-0023-crypto-crate-placement.md);
+the earlier PREP-0017 and PREP-0020 blockers remain open. No normative blueprint,
+baseline acceptance, or Tnnn implementation status, runtime, release, or
+deployment changed. The PREP-0023 preparation row was appended to the execution
+register. Session 9 is the next handoff.
+
+2026-12-05: [PREP-0022](reports/PREP-0022.md) completes Session 7 of
+`WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative evidence,
+production-enforcer and gate-separation preparation. It defines candidate input
+bindings for source/graph/root/decision/policy/contracts/lock/schema/generator,
+adapter/enforcer, target/profile, toolchain/runtime/backend and actual test inputs;
+separates identity, authority, results and provenance; and preserves child statuses.
+Invalidation includes removed edges, defaults/delegation/revocation, composition,
+enforcer coverage and producer trust. Unaffected reuse requires exact closure
+hashes and a trusted attestation retaining the original run snapshot. Fourteen
+acceptance designs map complete/stale/missing evidence, ledger guard bypass,
+generator-owned harnesses and release/deployment separation. Pre-effect test
+admission is scoped separately from production authority and post-run evidence.
+PREP-0018/0019/0020/0021 retain requirement, attachment, response and controller
+proposal ownership; PREP-0022 owns evidence bindings and the five-gate mapping.
+Existing blockers remain open. Session 8 is the next handoff for payment, concurrent
+transfers, recovery and crypto design validation; it has not been run here.
+Revision 2.1, baseline acceptance and all Tnnn states remain unchanged. No compiler,
+runtime, integration, release or deployment was executed; prior edits are preserved.
+
+2026-12-05: [PREP-0021](reports/PREP-0021.md) completes Session 6 of
+`WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative autonomy,
+authority and execution-trust preparation. It retains the three HUMAN_REQUIRED
+triggers while separating business-policy adoption, mutation tier, execution grants,
+evidence and release/deployment decisions. The proposal specifies host/CI principal
+separation, protected authority and review stores, authentic decision/delegation
+lifecycle, signed single-use approvals, crash/replay/revocation handling, and minimum
+pre-run isolation, credentials, quotas and cleanup. Twelve acceptance designs cover
+policy tampering, autonomous repair, internal payment risk, ambient access and
+pending-review release denial. PREP-0018/0019/0020 retain requirement, contract and
+response proposal ownership; PREP-0021 owns concrete controller/execution trust.
+Existing blockers remain open; Session 7 is the next handoff for evidence binding
+and gate separation. Revision 2.1, baseline acceptance and all Tnnn states are
+unchanged; no compiler/runtime, controller, sandbox or integration was run or
+implemented. Existing Session 4/5 changes are preserved.
+
+2026-12-05: [PREP-0020](reports/PREP-0020.md) completes Session 5 of
+`WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative diagnostic,
+CLI and AI-response preparation. It proposes structured assurance assessments,
+three candidate diagnostic codes, major command/diagnostic schema compatibility
+with supported-consumer negotiation, eight response classes, command/exit/gate
+separation, and a payment business-question/manifest/recheck transcript. Fourteen
+acceptance designs retain intent and heuristic meanings, scoped evidence and
+pre-effect denial without routine code review. Additional T031 staging and T308
+crate-scope conflicts are recorded in a [blocker](blockers/PREP-0020-cli-staging-contracts.md)
+for coordinated amendment. PREP-0018/0019 retain requirement/contract proposal
+ownership; PREP-0020 owns the latest response proposal. Session 6 is the next
+handoff for concrete authority/controller and execution trust. Active revision
+2.1, baseline acceptance and all Tnnn states are unchanged; no compiler/runtime,
+integration or business transaction was run. Existing Session 4 edits are preserved.
+
+2026-12-05: [PREP-0019](reports/PREP-0019.md) completes Session 4 of
+`WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative third-party
+Assurance Contract preparation. It proposes declarative package attachments,
+separate assurance digests with an explicit lock-schema migration preserving
+the existing API `contract_hash`, bounded applicability, deterministic conjunction/
+conflict/default composition, protected requirement survival, and capability
+requests without grants. Pure-interest, payment-adapter and REST examples cover
+offline/tamper, removal, unknown applicability and older consumers. The report
+owns the latest attachment/composition proposal; PREP-0018 still owns the
+requirement/decision model. No active blueprint, baseline acceptance or Tnnn
+status changed; T001 remains `BLOCKED`. Session 5 is the next handoff for
+diagnostic/CLI/AI responses. Checks cover documentation data only; no compiler,
+framework, sandbox or integration implementation was run.
+
 2026-12-05: [PREP-0018](reports/PREP-0018.md) completes Session 3 of
 `WOLIO-BLUEPRINT-RESTRUCTURE` (guide version 2) as non-normative requirement/
 decision preparation. It proposes persistent requirement and logical-root identity

@@ -41,3 +41,12 @@ ditulis ulang sebagai stream ownership; ia tidak mengaktifkan loop syntax.
 Lihat [laporan Sesi 2](../reports/PREP-0017.md) untuk boundary/authority dan
 migration proposal. Penggantian aturan aktif perlu tercatat dalam satu amendemen
 konsisten; laporan ini tidak menyatakan konflik sudah diselesaikan.
+
+## Resolution addendum — Session 10, 2026-12-05
+
+The original occurrences above are preserved as the discovery record. ADR-014
+C10-07 and PREP-0025 reconcile the exact affected task scopes in the revision-3.0
+documentation candidate: unified wolio-semantic submodules, runtime kept separate,
+M02 declarative clauses permitted and static set checks not_run until T031.
+T205 points to finite streams. This closes the documented textual conflict only;
+it does not accept a baseline, change Tnnn status or validate an implementation.

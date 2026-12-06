@@ -1,7 +1,7 @@
 `.blueprint/03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md`
 # Wolio implementation specification V3 (`M12`–`M15`)
 
-Status: revision 2.1 freeze candidate (aligned with ADR-010). This document is the
+Status: revision 3.0 documentation candidate (aligned with ADR-010). This document is the
 authoritative crate-level implementation specification for Wolio V3
 (`[language] version = "3"`, milestones `M12`–`M15`, tasks `T301`–`T320`). It extends
 [IMPLEMENTATION_SPECIFICATION_V1.md](IMPLEMENTATION_SPECIFICATION_V1.md) and
@@ -132,3 +132,13 @@ V2 extends these existing passes. V3 T309 adds pinned schema adapters and local
 Testcontainers/Docker lifecycle; T312 adds independent property generation and
 shrinking. Missing runtime/oracle/stage evidence never becomes pass. Detailed
 ownership and required fixtures are embedded in the amended individual tasks.
+
+## Revision 3.0 inherited assurance services
+
+Inherit the unchanged crate DAG and T025 admission, T035/T036 input/evaluator,
+T032 evidence, T046 controller and T047 dialogue services from V1. T313 enables language-3 typed bodies
+under negotiated protocol/mutation 4 alongside the legacy profile. This does not
+change source grammar, callback purity, ownership, runtime ABI or target support.
+T309 extends minimum host admission with pinned schema/real sandbox lifecycle; T311 needs same-state guard/isolation/durable-identity coverage, T314 still owns full native parity.
+Consume EVIDENCE_MODEL schema 2 and EXECUTION_TRUST_V1; producer or adapter names
+without installed path coverage/readiness do not constitute evidence.

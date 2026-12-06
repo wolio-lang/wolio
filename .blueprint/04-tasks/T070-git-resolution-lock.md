@@ -8,7 +8,7 @@
 | Depends on | T044, T053 |
 | Blocks | T071 |
 | Acceptance families | PKG (graph, conflicts, imports) |
-| Bounded areas | package (`crates/wolio-package`), resolver (`crates/wolio-resolver`), CLI (`crates/wolio-cli`) |
+| Bounded areas | package (`crates/wolio-package`), resolver (`crates/wolio-semantic`, resolver submodule), CLI (`crates/wolio-cli`) |
 | Execution status | `.execution/task-status.md` (sole source) |
 | Report | `.execution/reports/T070.md` |
 
@@ -87,3 +87,13 @@ Evidence: `.execution/reports/T070.md` with PKG resolution, conflict and module-
 - Depends on: T044, T053; blocks: T071.
 - Open: none.
 
+## Revision 3.0 candidate integration
+
+Implement full PACKAGE_MANAGER lock-schema-2 attachment integration using T035 validated descriptor format and T036 semantics. Preserve API contract_hash and existing resolver identity/DAG. Explicit schema-1 upgrade verifies all closure bytes; ordinary install never refreshes mismatch/default/adoption. No second resolver, evaluator or compiler callback.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

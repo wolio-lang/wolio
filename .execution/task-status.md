@@ -19,7 +19,16 @@
 | PREP-0016 Session 1 audit and completeness inventory | DONE | reports/PREP-0016.md; non-normative design preparation; baseline acceptance pending |
 | PREP-0017 Session 2 layer ownership and architecture options | DONE | reports/PREP-0017.md; non-normative design preparation; crate-scope conflict recorded; baseline acceptance pending |
 | PREP-0018 Session 3 requirement, decision, and applicability model | DONE | reports/PREP-0018.md; non-normative design preparation; baseline acceptance pending |
-| T001 | BLOCKED | owner acceptance of the amended revision 2.1 baseline |
+| PREP-0019 Session 4 third-party Assurance Contract integration | DONE | reports/PREP-0019.md; non-normative design preparation; baseline acceptance pending |
+| PREP-0020 Session 5 diagnostics, CLI and AI responses | DONE | reports/PREP-0020.md; non-normative design preparation; staging/crate conflicts recorded; baseline acceptance pending |
+| PREP-0021 Session 6 autonomy, policy trust and execution safety | DONE | reports/PREP-0021.md; non-normative design preparation; controller/sandbox prerequisites proposed; baseline acceptance pending |
+| PREP-0022 Session 7 evidence binding, production enforcers and separate gates | DONE | reports/PREP-0022.md; non-normative design preparation; invalidation/reuse and Session 8 handoff; baseline acceptance pending |
+| PREP-0023 Session 8 banking/payment/crypto vertical slice | DONE | reports/PREP-0023.md; non-normative vertical-slice validation; concurrency, recovery, crypto boundaries and Session 9 handoff; baseline acceptance pending |
+| PREP-0024 Session 9 generalization, expressivity and future target boundaries | DONE | reports/PREP-0024.md; non-normative design preparation; marketplace/microservice/AI, extension gaps and Session 10 handoff; baseline acceptance pending |
+| PREP-0025 Session 10 normative candidate tree and roadmap migration | DONE | reports/PREP-0025.md; revision-3.0 candidate authority/migration register; owner acceptance, baseline freeze and implementation pending |
+| PREP-0026 Session 11 task contracts, dependency, acceptance and benchmark redesign | DONE | reports/PREP-0026.md; documentation-only audit and candidate benchmark plan; baseline acceptance and all Tnnn statuses unchanged |
+| PREP-0027 Session 12 final adversarial audit and owner-review gaps | DONE | reports/PREP-0027.md; documentation-only 20-scenario/B01–B30 audit; C12-01 release reconciliation; D12-02 semantic conflict unresolved; no freeze or Tnnn state change |
+| T001 | BLOCKED | owner acceptance of the revision 3.0 candidate; `.execution/baseline-acceptance.md` still records revision 2.1 pending |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |
 | T004 | PLANNED | T003 |
@@ -88,5 +97,9 @@
 | T319 | PLANNED | T318 |
 | T320 | PLANNED | T319 |
 
-Each allocated V1 (`T001`–`T074`), V2 (`T201`–`T216`), and V3 (`T301`–`T320`)
-task ID has one row mirroring `.blueprint/04-tasks/task-index.md`.
+The 68 Tnnn rows preserve predecessor execution states and dependency notes.
+Revision-3.0 candidate contracts/index contain 73 tasks, including proposed
+T025/T035/T036/T046/T047 without live status rows. Their absence is not READY;
+candidate dependency/acceptance edits do not silently upgrade this execution
+record. Owner acceptance and an explicit readiness reconciliation are required
+before implementation. PREP rows record documentation work only.

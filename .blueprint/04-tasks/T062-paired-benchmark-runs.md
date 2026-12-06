@@ -1,5 +1,5 @@
 `.blueprint/04-tasks/T062-paired-benchmark-runs.md`
-# T062: Execute 10 paired benchmark runs per arm and archive raw records
+# T062: Execute five paired seeds per task across five arms and archive raw records
 
 | Field | Value |
 |---|---|
@@ -13,68 +13,54 @@
 | Report | `.execution/reports/T062.md` |
 
 ## Objective
-Execute the 10-task × 5-paired-seed benchmark matrix across Wolio, Go, Rust and
-TypeScript in randomized order (200 total runs) and archive every raw run record
-without omission.
+Execute the ten-task × five-seed × five-arm paired workflow campaign (250 primary
+runs) and archive every scheduled cell, actual input, transcript and outcome.
 
 ## Authority
-- Normative: [DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md) (Benchmark protocol), [RELEASE_CRITERIA.md](../05-quality/RELEASE_CRITERIA.md) (Evaluation claims), [BASELINE-V1.md](../BASELINE-V1.md)
-- Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `BENCH`, [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
-- Taxonomy: [AI_BUG_TAXONOMY.md](../06-project-management/AI_BUG_TAXONOMY.md)
+- [BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md): dataset, arms, protocol and metrics (ADR-014 C11-01/02).
+- [DELIVERY_PLAN](../06-project-management/DELIVERY_PLAN.md), [BASELINE-V1](../BASELINE-V1.md): milestone/version scope.
+- [ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) BENCH/A11, [RELEASE_CRITERIA](../05-quality/RELEASE_CRITERIA.md), [EXECUTION_CONTRACTS](EXECUTION_CONTRACTS.md): acceptance, claims, readiness/report rules.
+- [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md): evidence status/trust; [AI_BUG_TAXONOMY](../06-project-management/AI_BUG_TAXONOMY.md): W01–W16 labels.
 
-## Scope
-In scope:
-- Execution of 10 contract-first tasks × 5 paired runs per arm (Wolio, Go, Rust,
-  TypeScript; 200 total runs; optional native Wolio stratum recorded separately if run).
-- Complete raw JSONL/archive artifacts under `benchmarks/results` containing
-  prompts, corpus hashes, model/tool versions, repair transcripts, diagnostics,
-  hidden-test verdicts, token counts, wall time, cost and `AI_BUG_TAXONOMY`
-  classifications.
-
-Out of scope (owner):
-- Paired bootstrap confidence intervals, economic threshold evaluation and
-  final narrative report (T063).
-
-## Normative requirements
-- Run 10 tasks × 5 paired seeds/runs per arm across Wolio, Go, Rust and
-  TypeScript in randomized order under the frozen T060/T061 protocol
-  (DELIVERY_PLAN).
-- Every timeout, tool error, repair exhaustion and failed acceptance test counts
-  and must be retained in the raw dataset; selective omission or re-running
-  failed seeds is forbidden (DELIVERY_PLAN, ACCEPTANCE_MATRIX,
-  RELEASE_CRITERIA).
-- Model API access and budget are mandatory execution prerequisites; missing
-  access marks this task BLOCKED under `.execution/blockers/` and never permits
-  simulated or fabricated benchmark runs (EXECUTION_CONTRACTS).
+## Scope and self-contained implementation context
+Own `benchmarks/results` and run/archive validation; consume frozen T060 dataset and
+T061 harness, no compiler changes or new diagnostic codes. Paired arm order comes
+from recorded seeds; hidden acceptance runs only in protected post-run scoring.
+T063 alone owns comparative analysis/claim publication.
 
 ## Acceptance criteria
-Positive and boundary:
-- [ ] All 24 × 10 × 4 paired runs (960 primary runs) are executed and archived with verifiable SHA-256 digests
-- [ ] Every record includes seed, run order, model/tool versions, corpus hash, repair attempts, tokens, wall-clock time, cost and hidden-test outcome
+- [ ] All 10 × 5 × 5 = 250 scheduled primary cells have verifiable hashes and
+  records; task completion additionally requires actual execution of required cells.
+- [ ] Each record binds case/variant/seed/arm/order, full input closure, model/tool
+  versions, answers/authority receipts, repair transcript, label verdicts, evidence
+  children, token/tools/time/cost and limitations; redact secrets and private data.
+- [ ] Retain compile errors, timeout, exhausted repair, unsafe repair, unresolved
+  or invalid choices and unsupported-target outcomes; no selective seed replacement.
+- [ ] Missing infrastructure is not_run/blocked, distinct from candidate failure;
+  an incomplete campaign cannot pass completion or produce improvement claims.
+- [ ] Corpus mutation, unknown seeds, missing/duplicate cells or hidden-test
+  leakage fail archive validation. Infrastructure reruns retain originals separately.
+- [ ] Archive actual held-out inputs and fault schedules for replay; no promise of
+  deterministic regeneration from an external model alone.
 
-Rejection and failure:
-- [ ] Timeouts, failed builds, failed repairs and escaped defects are retained in full with no omitted or replaced seeds
-- [ ] Integrity validator rejects incomplete matrices, altered corpus hashes or unrecorded seeds
-
-Completion:
-- [ ] Common gates in EXECUTION_CONTRACTS pass
-- [ ] No semantics beyond the cited authority; no unrelated changes
-- [ ] Report written under the EXECUTION_CONTRACTS report contract
+## Compatibility and limitations
+Dataset `workflow-v1-r3` replaces the four-arm V1 design; no schema/language/ABI or
+persisted-data change. Compare strict Go/Rust/TypeScript, Wolio core and Wolio with
+equivalent domain contracts; all receive the same requirements, oracle, decisions,
+tool access and budget. Compiler diagnostics or Critic success are not business
+correctness. V1 planning/denial tests do not execute live payments, Decimal, Git
+package management or V3 services. No routine code review or deployment authority.
 
 ## Verification
-```bash
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-```
-Run the benchmark archive validator over `benchmarks/results` to verify 24 × 10
-completeness per arm, hash consistency and failure retention.
-Evidence: `.execution/reports/T062.md` with archive hashes and run-completion ledger.
+For changed Rust runner/validator code run common fmt/clippy/workspace tests.
+For dataset/report-only edits validate manifests, labels, arm parity, hidden-test
+isolation, recorded inputs and the task-specific acceptance above. Store commands,
+exit codes, hashes and limitations in this task's `.execution/reports/Tnnn.md`
+(using its actual ID). These are implementation-time requirements, not checks run
+by this documentation amendment. Missing prerequisites never permit simulated pass.
 
 ## Dependencies and open items
-- Depends on: T061; blocks: T063.
-- Execution prerequisites: model API access, credentials and budget for 960
-  paired agent runs (record a blocker under `.execution/blockers/` if
-  unavailable).
-- Open: none.
-
+Depends on T061; blocks T063. Owner baseline, pinned five toolchains, protected
+harness/host, real model credentials/access and approved budget for 250 primary
+runs are execution prerequisites. Missing access is recorded in `.execution/blockers/`;
+never fabricate results. Report `.execution/reports/T062.md` with archive manifest.

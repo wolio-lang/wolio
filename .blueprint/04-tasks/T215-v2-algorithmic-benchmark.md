@@ -14,7 +14,7 @@
 
 ## Objective
 Freeze and execute the 24-task × 10-seed paired comparative V2 benchmark across
-Wolio V2 (`[language] version = "2"`), Go, Rust, and TypeScript, measuring AI
+Wolio V2 core and domain-contract arms (`[language] version = "2"`), Go, Rust, and TypeScript, measuring AI
 defect prevention on finite iteration via Functional Stream Combinators (`W07`),
 exact `Decimal` financial rules and reusable predicates (`W08`), and multi-module
 `[architecture]` boundaries (`W04`).
@@ -32,13 +32,13 @@ exact `Decimal` financial rules and reusable predicates (`W08`), and multi-modul
     4. **Stratum D (6 tasks — Multi-Module Architecture & Agent Protocol v2, `W04`/`W12`/`W15`):** Adding domain/application modules and imports under `[architecture]` `allow_imports`/`deny_imports` rules via `protocol_version: 2`.
 - **Execution & statistical protocol (`DELIVERY_PLAN.md`):**
   - Freeze all 24 task prompts, starter workspaces, and hidden independent acceptance tests (with SHA-256 manifest) before running any measured trial.
-  - Run 24 tasks × 10 paired random seeds × 4 language arms (`960` total runs), budget max 3 repair attempts and 10 minutes per task.
+  - Run 24 tasks × 10 paired random seeds × 5 arms (`1,200` total runs), budget max 3 repair attempts and 10 minutes per task.
   - Compute 10,000-resample paired bootstrap 95% confidence intervals over tasks for hidden-test pass rate, escaped `W01`–`W08` defect rate, repair iterations, token usage, and wall-clock time.
 
 ## Scope
 In scope:
 - Freezing `benchmarks/v2/corpus/` (prompts, starter workspaces, hidden tests, SHA-256 hash manifest).
-- Executing the 960 paired runs across Wolio V2, Go, Rust, and TypeScript.
+- Executing the 1,200 paired runs across Wolio V2 core, Wolio V2 with equivalent domain contracts, Go, Rust, and TypeScript.
 - Computing the 10,000-resample bootstrap statistical analysis and publishing all raw run records and negative/inconclusive findings in `.execution/reports/T215.md`.
 
 Out of scope (owner):
@@ -51,8 +51,8 @@ Out of scope (owner):
 
 ## Acceptance criteria
 Positive and boundary:
-- [ ] All 24 V2 tasks (`W04`, `W07`, `W08` plus V1 regression classes) have frozen starter projects, prompts, hidden tests, and SHA-256 manifest hashes across Wolio V2, Go, Rust, and TypeScript
-- [ ] All 24 × 10 × 4 paired runs complete (with timeouts/failures recorded) and raw JSONL transcripts are archived
+- [ ] All 24 V2 tasks (`W04`, `W07`, `W08` plus V1 regression classes) have frozen starter projects, prompts, hidden tests, and SHA-256 manifest hashes across Wolio V2 core, Wolio V2 with equivalent domain contracts, Go, Rust, and TypeScript
+- [ ] All 24 × 10 × 5 paired runs complete (with timeouts/failures recorded) and raw JSONL transcripts are archived
 - [ ] 10,000-resample paired bootstrap 95% confidence intervals and negative findings are published in `.execution/reports/T215.md`
 
 Rejection and failure:
@@ -75,3 +75,17 @@ Evidence: `.execution/reports/T215.md` with frozen corpus SHA-256 manifest, raw 
 - Execution prerequisites: model API access and benchmark compute budget (record under `.execution/blockers/` if unavailable; never fabricate or simulate benchmark runs).
 - Open: none.
 
+
+## Session 11 dataset handoff
+
+[BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md) owns dataset
+`algorithm-v2-r3`, five-arm information parity, held-out inputs and metrics. Keep
+the four six-task strata; map LW-01 pure Decimal policy into stratum C and LW-02
+Git contract/default/lock drift into stratum D before freeze. Reuse T061 runner
+and T032 evidence engine, no new crates/diagnostic codes. Exact arm requirements,
+oracle, three-repair/ten-minute and frozen token/tool ceilings must match.
+Report workflow/repair safety, labeled FP/FN, necessary/repeated questions, code
+reviews, cost/latency and trusted evidence coverage as well as algorithmic results.
+Missing tool/model/budget/held-out oracle remains blocked/not_run; no live transfer
+or V3 sandbox dependency. Corpus/lock version changes invalidate comparisons;
+language/protocol/ABI/data semantics do not change. A11-01–12 apply at this stage.

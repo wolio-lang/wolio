@@ -2,7 +2,7 @@
 # Complete V1–V3 delivery plan
 
 Task status is execution data in `.execution/task-status.md`. Below is the
-frozen multi-generation work breakdown across V1 (`M01`–`M07`), V2 (`M08`–`M11`),
+revision-3.0 candidate multi-generation work breakdown across V1 (`M01`–`M07`), V2 (`M08`–`M11`),
 and V3 (`M12`–`M15`).
 
 ## 1. V1 Delivery (`M01`–`M07`, `[language] version = "1"`)
@@ -10,11 +10,11 @@ and V3 (`M12`–`M15`).
 | Milestone | Ordered work units | Acceptance and verification |
 |---|---|---|
 | `M01` — Frontend | `T001` workspace/toolchain; `T002` lexer (with V1+V2+V3 reserved keywords); `T003` grammar/AST (incl. nominal `where`); `T004` JSON CLI/`init`/`check` | `cargo fmt --check`; `cargo clippy --workspace -- -D warnings`; `cargo test --workspace`; `FRONT` valid/invalid fixtures |
-| `M02` — Executable Core | `T020` resolver/cycles/anti-orphan (`WOLIO-MODULE-001`); `T021` nominal & refinement types (`PositiveInt`..`SanitizedString`, `try_from`); `T022` `Result`/`Option`/`match`; `T023` `sym_` identities/graph; `T024` interpreter/`run` | Execute pure examples; reject bad types/cycles/orphans; delete cache and reproduce graph; boundary arithmetic faults |
-| `M03` — Trial | `T030` nominal refinement boundaries & optional `requires`/`ensures` via Adversarial Property Fuzzing; `T031` errors/effects/dependencies; `T032` `test`/`verify` runner & Critic property fuzzing; `T033` compatibility/`impact`; `T034` trial examples & pilot | All contract/refinement conformance cases; success/error/boundary tests; raw 6-task pilot; three sequential change cycles |
-| `M04` — Agent | `T040` envelopes/query/replay/spine; `T041` plans/diffs; `T042` scope/macro-capability tiers; `T043` transactional `apply`/journal; `T044` MCTS repair/`finalize`/analyzer/auto-prune | Complete `LOCAL_PROTOCOL_V1` and `ANALYZER` acceptance suites, including Context Spine, auto-prune, and MCTS state rollback |
+| `M02` — Executable Core | `T020` resolver/cycles/anti-orphan (`WOLIO-MODULE-001`); `T021` nominal & refinement types (`PositiveInt`..`SanitizedString`, `try_from`); `T022` `Result`/`Option`/`match`; `T023` `sym_` identities/graph; `T025` isolated host admission; `T024` interpreter/`run` | Execute pure examples; reject bad types/cycles/orphans; delete cache and reproduce graph; boundary arithmetic faults |
+| `M03` — Trial | `T030` nominal refinement boundaries & optional `requires`/`ensures` via Adversarial Property Fuzzing; `T031` errors/effects/dependencies; `T035` local assurance input; `T036` required-set evaluator; `T032` `test`/`verify` runner & Critic property fuzzing; `T033` compatibility/`impact`; `T034` trial examples & pilot | All contract/refinement conformance cases; success/error/boundary tests; raw 6-task pilot; three sequential change cycles |
+| `M04` — Agent | `T040` envelopes/query/replay/spine; `T041` plans/diffs; `T046` protected authority controller; `T042` scope/macro-capability tiers; `T043` transactional `apply`/journal; `T047` business dialogue; `T044` MCTS repair/`finalize`/analyzer/auto-prune | Complete `LOCAL_PROTOCOL_V1` and `ANALYZER` acceptance suites, including Context Spine, auto-prune, and MCTS state rollback |
 | `M05` — Native | `T050` typed IR/`VerifiedWolioIr` verifier; `T051` LLVM lowering; `T052` C/runtime ABI; `T053` parity/`build` | Native and interpreter agree on outputs, fault categories, and violated refinement/contract clause IDs across all conformance fixtures |
-| `M06` — Evaluation | `T060` 10-task contract corpus; `T061` baseline runners; `T062` 5 paired runs/arm (200 runs); `T063` bootstrap analysis/report | Published prompts, hashes, model/tool versions, raw runs, and 10,000-resample 95% intervals; no selective omission (24-task algorithmic benchmark scheduled for V2 M11 `T215`) |
+| `M06` — Evaluation | `T060` 10-task workflow corpus; `T061` baseline runners; `T062` 5 paired seeds/task across five arms (250 runs); `T063` bootstrap analysis/report | Published prompts, hashes, model/tool versions, raw runs, and 10,000-resample 95% intervals; no selective omission (24-task algorithmic benchmark scheduled for V2 M11 `T215`) |
 | `M07` — Toolchain | `T070` Git resolution/lock; `T071` SHA-256 integrity/cache/offline; `T072` formatter; `T073` LSP; `T074` Linux x86_64 archive | Moved-tag rejection; `--locked --offline` reproduction; format idempotence; stale editor tests; clean-machine install |
 
 ## 2. V2 Delivery (`M08`–`M11`, `[language] version = "2"`)
@@ -42,12 +42,39 @@ nominal-ID lookup returning typed errors, and multi-operation order total), a de
 wrong implementation that passes type checking but fails Adversarial Property Fuzzing /
 `ensures`, and three contract change cycles.
 
-Benchmark rules (for `M03` 6-task pilot, `M06` V1 10-task evaluation, `M11` V2
-algorithmic evaluation, and `M15` V3 full industrial evaluation):
-- Freeze corpus, hidden independent acceptance tests, prompts, exploration/time budgets,
-  model identifier, sampling settings, tool versions, hardware, and pricing before any measured run.
-- Hidden tests never enter agent context. Randomize run order. Retain all
-  failures and timeouts.
-- Compute paired bootstrap 95% confidence intervals over tasks (10,000 resamples).
-  An improvement claim requires a positive 95% lower bound for paired correctness
-  difference and median cost/time `<= 2x` baseline.
+The normative [BENCHMARK_PLAN](BENCHMARK_PLAN.md), adopted by ADR-014 C11-01/02,
+owns experiment design for M03/M06/M11/M15. M03 retains its six-task descriptive
+pilot. The later five-arm matrices are M06 250, M11 1,200 and M15 1,500 primary
+runs. It requires equal semantic requirements/oracle/budgets/tools, independent
+labels, held-out provenance, retained failures, task-clustered 10,000-resample
+95% paired intervals and the existing improvement cost/time thresholds. Task
+contracts own corpus/harness/run/analysis delivery; no runtime is moved earlier.
+
+## Revision 3.0 candidate delivery and prerequisites
+
+Option B is the technical candidate for owner review: preserve milestone and
+language order, add local requirement/contract workflow before M03 evidence,
+interactive business dialogue in M04, numeric policy in V2 and adapter-backed
+transaction evidence in V3. It is not a live-payment acceleration or release date.
+New dependency chain: T023→T025→T024→T030→T031→T035→T036→T032;
+T041→T046→T042→T043→T047→T044, with T046 also depending on T036 and
+T047 on T046. Task contracts own exact dependencies; task-index mirrors them.
+Host principal/isolation/producer controls are prerequisites before generated
+execution, never a dependency on future T309. Local provisioned anchor validation
+at T035 needs no interactive T046 controller or Git package manager.
+
+T032 owns the one evidence engine; T043 consumes it and does not depend on T044.
+M05 stays independent of M04 through T034; native invocation consumes T025 admission.
+V2/V3 bug-fix gates and T311 interpreter/adapter versus T314 native split remain.
+Live payment additionally requires selected real provider/schema/ACL/oracle/isolation
+and recovery policy. Missing external prerequisites are blocked/not_run, no fake
+runtime or hashes. Workload-specific adapter implementation remains unallocated
+until its workload is selected; it cannot be hidden in an existing compiler task.
+
+Session 11's BENCHMARK_PLAN defines the candidate corpus/measurement design;
+actual dataset construction/labels, services, runs and results remain future work.
+T060/T061/T062/T063 retain corpus/harness/run/analysis ownership. T215/T315 reuse
+the harness at their own runtime gates. Decision/erasure/authority/unknown/default/
+old-consumer cases are acceptance requirements, not measured results or an assumed
+Wolio advantage. See REVISION-3-MIGRATION for dispositions and task-index for the
+derived DAG. No deadline, cost result or release command is introduced.

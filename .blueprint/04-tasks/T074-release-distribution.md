@@ -6,7 +6,7 @@
 | Milestone | `M07` |
 | Priority | `P0` |
 | Depends on | T073 |
-| Blocks | none |
+| Blocks | T201 |
 | Acceptance families | TOOL (clean install); completes M07 and full V1 |
 | Bounded areas | release packaging, user/install documentation, CI workflows |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -81,9 +81,19 @@ documented sample workflow.
 Evidence: `.execution/reports/T074.md` with archive SHA-256 digests, pinned toolchain versions, owner license reference and clean-install transcript.
 
 ## Dependencies and open items
-- Depends on: T073; blocks: none.
+- Depends on: T073; blocks: T201 (with T063 and owner V2 gate acceptance).
 - Execution prerequisites: owner license decision recorded under
   `.execution/decisions/` before publication (record a blocker under
   `.execution/blockers/` if absent).
 - Open: none.
 
+## Revision 3.0 candidate integration
+
+Consume EVIDENCE_MODEL G4 and protected T046 review dispositions on the current tuple. Missing/stale/unknown/not_run required evidence, missing license, pending/rejected/missing review blocks packaging. Toolchain release does not authorize G5 application deployment. No new wolio release CLI is introduced by this amendment.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

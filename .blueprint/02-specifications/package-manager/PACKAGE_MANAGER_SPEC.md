@@ -73,3 +73,31 @@ and predicates. Dependency hash covers sorted child identities and lock entries.
 Build scripts are unsupported. Cache hits must pass integrity verification.
 Offline missing objects fail explicitly. Tags are not inherently immutable: a
 locked tag observed at a different commit fails instead of rewriting the lock.
+
+## Assurance attachment and lock schema 2 (revision 3.0 candidate)
+
+[ASSURANCE_INPUTS_V1](../ASSURANCE_INPUTS_V1.md) owns descriptor bytes/manifest
+syntax/hash domains. Each package explicitly lists all descriptors; no discovery,
+registry or executable hook. Source hash includes manifest and descriptor bytes.
+Keep existing API contract_hash. Lock schema 2 retains schema-1 fields and adds
+per-package assurance_contracts sorted by path: {path,package,key,version,
+schema_version,evaluator_version,descriptor_hash}, plus assurance_hash using the
+assurance-set domain. Empty sets are explicit. Exact requires_contracts refs are
+resolved after the existing SemVer/source DAG, not by a second resolver. One
+identity cannot have conflicting version/digest; exact diamonds are deduplicated.
+
+Upgrade 1→2 is explicit against verified source bytes, with old/new impact and no
+automatic evidence/default/adoption import. Normal install never upgrades schema
+or refreshes mismatch; update is explicit. Dependency hashing is bottom-up over
+child entries; descriptors never include parent source/lock/self hashes. Offline
+requires full source/descriptor/schema closure and never fetches. Integrity
+mismatch uses PACKAGE-INTEGRITY-001; missing bytes reject configuration/dependent
+not_run. Cache presence/signature/pin is not authority or business evidence.
+
+T035 supplies the earlier local subset: explicit local source/manifest/descriptor
+closure with digests and provisioned authority input, no Git/SemVer/cache/credentials
+or fake lock. T070/T071 own full package integration. Old lock consumers reject
+schema 2; the protected launcher also rejects old consumer evidence for an adopted
+assurance claim even if an old executable ignored manifest fields. Removal/upgrade
+must preserve protected adopted requirements; retirement is policy authority,
+not package deletion.

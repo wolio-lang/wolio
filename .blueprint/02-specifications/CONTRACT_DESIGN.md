@@ -178,3 +178,64 @@ a policy, reuses a snapshot-bound proof after an input changes, or passes fuzz
 samples while violating a production invariant. The owning policy or verifier
 must reject or block the candidate and preserve original provenance. These are
 designed acceptance cases, not claims of executed tests.
+
+## 11. Requirement and Assurance Contract semantics (revision 3.0 candidate)
+
+This section owns requirement/decision/composition meaning. Source contracts above
+remain type/operation clauses; metadata is not a new source declaration or
+inheritance mechanism. Encoding belongs to [ASSURANCE_INPUTS_V1](ASSURANCE_INPUTS_V1.md).
+
+One protected project policy contains owner requirements, roots, decisions,
+adoptions, delegations, providers, oracles and claims. The external authority
+anchor survives deletion of its candidate manifest pointer. A new policy needs
+an authentic adoption event; intent, a transcript, package pin or `approved:true`
+is not authority. Retirement needs reason, lineage and authorized policy revision.
+
+Root analysis unions application entrypoint, package-under-analysis exports,
+exposed/claimed adapter and actor boundaries, and protected expected roots.
+Dependency exports become consumer roots only when reachable/claimed; analyzing
+that library itself includes all its exports. Tests are not the only roots.
+Missing implementation does not retire an expected root. No domain is guessed
+from an operation name or Net::Http plus retry. Pure interest may need rounding
+policy; unrelated Hello World requires no payment decision or package metadata.
+
+For each requirement keep applicability (`applicable`, `not_applicable`,
+`undetermined`), selection (`explicit`, `defaulted`, `unresolved`), validity/authority
+(`valid`, `invalid`, `undetermined`), enforcer binding/coverage, evidence, gate,
+limitation and invalidation separate. An obligation with no choice needs no
+fictional decision. An explicit invalid choice remains explicit and invalid.
+An unsafe_to_default or explicit_required constraint forbids defaults; delegated
+candidate defaults require exact adopted revision/digest, scope/tenant, recipient,
+validity and current revocation state. Installation never adopts a default.
+
+Evaluate schema/integrity first, then roots and bounded applicability, then
+selection/authority, enforcer coverage, evidence and gate. A valid closed-fact
+exclusion omits behavior from the required set with reason; unknown, missing,
+stale or opaque facts never establish exclusion. Three-valued operators obey
+all(false,unknown)=false, any(true,unknown)=true and not(unknown)=unknown; validate
+the entire rule before short-circuit evaluation. Exhausted evaluation budget is
+undetermined, not false. Only declarative typed facts/equality/membership/bounded
+graph reachability are allowed; no arbitrary host callback, URL fetch or script.
+
+Compose all reachable/adopted contracts deterministically by conjunction. Sort
+identities, resolve exact references and deduplicate identical diamond definitions
+with all provenance paths. Different namespaces stay distinct; an authorized
+mapping may share a decision variable without deleting either requirement.
+Intersect choices/constraints, union gates/enforcer/evidence needs. Empty
+intersection is conflict; unknown implication stays unknown. Explicit authorized
+choice in the intersection may resolve conflicting default candidates; load order
+never selects a winner. A contract cannot weaken core/owner constraints, remove
+required tests, escalate capability or substitute its own oracle.
+
+Missing authority/oracle/enforcer or undetermined applicability yields unknown;
+proven invalid choice/denial/conflict/bypass fails; an unrun or unavailable stage
+is not_run. EVIDENCE_MODEL owns aggregation. A role name is insufficient: provider
+artifact and installed guard must cover all relevant commit/effect/retry/fallback/
+recovery paths and the same state snapshot, with fail-closed unavailable behavior.
+Refinement/fuzz/schema validity cannot replace a cross-record production enforcer.
+
+Decisions survive policy-preserving implementation repair and are not repeatedly
+asked. Differing answers require authorized supersession, not last-write-wins.
+Revocation/expiry is rechecked at admission/apply/finalize/release; it does not undo
+already external effects. Business authority is separate from mutation tier; high
+risk strengthens enforcement/evidence without routine human code review.

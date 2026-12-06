@@ -6,7 +6,7 @@
 | Milestone | `M09` |
 | Priority | `P0` |
 | Depends on | T203 |
-| Blocks | T205, T206, T209 |
+| Blocks | T205 |
 | Acceptance families | V2-STREAM (syntax cases) |
 | Bounded areas | `crates/wolio-lexer`, `crates/wolio-ast`, `crates/wolio-parser` |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -116,4 +116,4 @@ cargo test --workspace
 Evidence: `.execution/reports/T204.md` with `V2-STREAM` syntax fixture list.
 
 ## Dependencies and open items
-- Depends on: T203; blocks: T205, T206, T209.
+- Depends on: T203; blocks: T205.

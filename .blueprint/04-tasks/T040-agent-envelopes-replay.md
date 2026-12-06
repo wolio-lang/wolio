@@ -85,3 +85,13 @@ Evidence: `.execution/reports/T040.md` with AGENT envelope and replay fixtures.
 - Depends on: T034; blocks: T041.
 - Open: none.
 
+## Revision 3.0 candidate integration
+
+Own profile-4 negotiate/consumer/schema/feature validation and historical receipt transport per ASSURANCE_PROTOCOL_V4 alongside unchanged legacy profile 1. Full assurance dialogue dispatch is T047, authority endpoint T046. Reject old consumer, partial/mismatched response and request-ID payload mismatch; replay must not re-execute tests/effects or claim current eligibility.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

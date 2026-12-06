@@ -1,0 +1,64 @@
+# T047: Connect assurance assessments to business questions and adoption receipts
+
+| Field | Value |
+|---|---|
+| Milestone | `M04` |
+| Priority | `P0` |
+| Depends on | T043, T046 |
+| Blocks | T044 |
+| Acceptance families | DIALOGUE |
+| Bounded areas | crates/wolio-agent, crates/wolio-cli, crates/wolio-diagnostics |
+| Execution status | `.execution/task-status.md` (sole source; no status asserted here) |
+| Report | `.execution/reports/T047.md` |
+
+## Objective and lineage
+
+Connect assurance assessments to business questions and adoption receipts. New revision-3.0 candidate work, split from unallocated PREP-0017–0022
+proposals; no former ID is replaced, recycled or renumbered. Owner baseline
+acceptance remains required before implementation.
+
+## Authority
+
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md); [APPROVAL_MATRIX_V1](../02-specifications/protocol/APPROVAL_MATRIX_V1.md); [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md); [INTERFACE_CONTRACTS](../02-specifications/INTERFACE_CONTRACTS.md).
+Crate boundaries: [IMPLEMENTATION_SPECIFICATION_V1](../03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md).
+
+## Self-contained scope and boundaries
+
+Implement profile-4 assurance assess/propose/question/receipt transport over T040 negotiation and T046 authority. Use schema-2 diagnostic/command views, source attribution, typed actions and redaction. Group/deduplicate by decision/root/tenant/revision/authority; reuse valid answers and delegated defaults. Present interpretation, choices, consequences and limits in business terms, no routine code/AST review. Separate unsupported/configuration/verification/internal failure from unresolved business policy. Adoption itself belongs only to authenticated T046 channel. Replay returns historical receipt without new execution or eligibility.
+
+## Diagnostics and compatibility
+
+Consumes existing ASSURANCE-001/002/003; introduces no domain diagnostic or new evidence status. T040 owns transport/replay primitives; T046 adoption; T032 evidence engine; T044 finalize.
+Language 1/2/3 semantics, source snapshots, API contract_hash, Context Spine 2,
+runtime ABI and persisted-data schema retain independent compatibility. New
+assurance input 1, command/diagnostic 2, evidence 2 and protocol/mutation 4 must be
+negotiated by the relevant consumer; no silent legacy downgrade. Later language
+or external runtime features are not provided by this task.
+
+## Acceptance and evidence
+
+Business prompt→interpretation→authentic answer→policy→required-set→repair→fresh evidence→gate transcript; no prompt for existing valid policy; ambiguity remains unresolved; unsupported runtime is not a business question. Reject old/partial/wrong-schema/tuple responses and injection in publisher remediation; never expose secrets/PII or ask for production credentials. inspect can succeed while verify/finalize is blocked; receipt replay cannot rerun effects.
+Record actual commands, positive/negative fixture inputs, protected producer and
+input digests, result and limitation. Missing tool/host/runtime remains blocked or
+not_run, never simulated pass. Static/host fixture tests are not production
+payment, backend parity or deployment evidence.
+
+## Verification and readiness
+
+Run common fmt/clippy/workspace-test gates from
+[EXECUTION_CONTRACTS](EXECUTION_CONTRACTS.md), plus the acceptance fixtures above
+under the real supported host/service. Documentation checks do not execute them.
+Dependencies: T043, T046. External prerequisite: accepted candidate baseline and the
+operator-provisioned trust/host controls relevant to scope. Report unrun checks
+honestly; no automatic commit or push.
+
+## Session 11 implementation handoff
+
+Agent keeps parser/semantic/verify/diagnostics dependencies; CLI only composes it.
+Implement assurance.assess/propose/question/receipt responses from schema-2 views;
+assurance.adopt remains the separate authenticated T046 endpoint. Inputs are typed
+assessment/event references and business proposals; outputs are redacted structured
+responses/question refs/receipts, never a client-authored pass. A10-06/A11-02/03
+tests use T032 verify/current gate eligibility; actual finalize/MCTS is T044's
+later consumer test. Do not make T047 depend on that future task or T074 release.
+Unsupported runtime is a capability response, not another owner policy question.

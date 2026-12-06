@@ -76,3 +76,34 @@ atomically. An unsupported schema, mixed/partial/tampered generation, or stale
 snapshot is rejected explicitly; generated context never replaces the manifest,
 semantic model, policy/oracle, or evidence record. Language, JSONL protocol, spine
 schema, runtime ABI, and persisted-data schema remain separate compatibility axes.
+
+## Revision 3.0 expressivity and target register
+
+These are explicitly unsupported/deferred additions, not hidden release blockers
+for unrelated supported code. Metadata/owner approval never supplies absent syntax,
+backend or runtime. Current language/task semantics remain. No new implementing
+ID is allocated for these deferred additions.
+
+| ID / workload gap | Minimum alternative / owning layer and compatibility | Reopen trigger and required acceptance |
+|---|---|---|
+| X9-01 data-sized batch I/O | Pure stream may build requests, not run effects. Prefer separately specified bounded trusted batch adapter on supported userspace; core effect traversal alternative needs language/effect/IR amendment. T206 retained. | Selected variable batch; new adapter/task/ABI with order, first fault, partial effects/commit uncertainty, per-item/total quotas, cancellation and cleanup; empty/one/limit/over-limit/partial timeout. No undisclosed host loop. |
+| X9-02 retry count from data | Fixed nested match is finite fixed count; arbitrary n needs explicit bounded adapter or new core primitive. T308/T320 do not own a general retry engine. | Selected retry workload; max attempts/deadline/identity/backoff, n=0/1/max, exhaustion/late reply/unknown commit→reconcile and revocation; no purity change or automatic resend. |
+| X9-03 user generics/interfaces | Builtin generics do not declare Repository<T>. Concrete per-schema operations/closed enum dispatch are expressible; checked pinned codegen alternative is not a package build script. T022 retained. | Second incompatible schema requiring abstraction; new core/type task plus resolution/dispatch/effects/cycles/identity/API compatibility fixtures. |
+| X9-04 actor resource/service lifetime | Lexical per-handler authorized acquire/drop is limited; state/message resource escape forbidden. Host ingress/pool/lifecycle needs a new runtime API/ABI/task. T310/T317/T320 retained. | Service must outlive supervise scope; readiness/lease/drain/drop/crash/reference validity/bounded shutdown evidence; no hidden self-send keepalive or claim of indefinite service support. |
+| X9-05 exact crypto >scale6 / U256 codec | Decimal scale6 unchanged. Eight UInt32 limbs with finite pure zip/fold and UInt carry can express exact addition, but this is not a verified library; Bytes indexing/packing needs explicit primitive/codec or pinned bounded WIT adapter. | Select chain/amount/encoding workload; new library/codec task, vectors zero/one/max/overflow, exact atomic unit scale18, endian/roundtrip and independent oracle. Numeric core alternative requires language/IR/ABI migration. |
+| X9-06 AI local numeric representation | Remote AI uses an adapter, not local tensor/float semantics. Money remains explicit Decimal policy; scientific dtype/precision/NaN/conversion/determinism needs separate core/backend decision. | Select local workload; independent vectors, tolerance/cross-target parity and explicit unsupported conversion; new tasks before consumers. |
+| CPU tensor | New shape/dtype/layout/reduction-order/checked IR and buffer lifetime/allocation quota/errors; core/IR/runtime owner. | Chosen workload/CPU/oracle plus numeric/fault equivalence; MLIR only after measured workload benefit, not dependency by label. |
+| GPU device | New target/driver/memory-space/transfer/synchronization/fault/cancellation/lifetime/quota and versioned ABI; target/runtime/backend owner. | Chosen device/workload, leak/quota/device-fault/numeric parity; no CPU meaning-changing fallback. |
+| Native OS userspace | New OS/CPU/syscall surface, descriptor/buffer/privilege/signal/shutdown ownership/error/budget; runtime/target owner. | Required OS operation outside existing T052/T308/WIT support; real-target denied privilege, cleanup and ABI evidence. |
+| Bare metal | Board/CPU/startup/linker/memory map, allocation model, stack/static/heap budgets, interrupt/atomicity/volatile-MMIO/fault/clock/reset ownership; core/runtime/backend owner. | Hardware/workload selected; boot/link/image, memory worst-case, interrupt/device faults on declared target/emulator. CoW/refcount/Linux/WASI is insufficient; no unsafe source. |
+| Driver/kernel | Kernel/version/ABI/privilege/interrupt/preemption/DMA/pinning/device/concurrency/recovery trust boundary; target/core/runtime owner. | Specific kernel/device, ABI/isolation/fault/lifetime evidence and new tasks. Ordinary package cannot create missing semantics. |
+
+Marketplace order/inventory/pricing/refund/tenant, microservice schema/auth/retry/
+compatibility/persistence/observability, and external AI provider/model/data/cost/
+fallback/secret/output-policy obligations are library/adapter/project contracts
+when the concrete behavior is expressible. Missing transition/guard/oracle remains
+unknown; closed enum/schema/sandbox is not transition legality. Deferred generic
+frameworks/long-lived servers/provider signing do not become supported by examples.
+Crypto chain/network/nonce/fee/custody/confirmation/finality/reorg/replay policy
+requires a selected adapter; no compiler consensus or universal crypto amount is
+introduced. See ACCEPTANCE_MATRIX A10-13–15 and ADR-014 C10-08.

@@ -211,7 +211,7 @@ deterministically from the AST diff according to `APPROVAL_MATRIX_V1.md`.
   Failed, missing, or `not_run` required evidence strictly blocks `finalize`.
 - `AUTO` and approved `HUMAN_REQUIRED` plans finalize without delay.
 - `POST_REVIEW` plans finalize and allow local build artifacts, while appending a durable
-  review ledger record. Release packaging (`wolio release`) remains gated until an owner
+  review ledger record. Toolchain release packaging remains gated until an owner
   records `accepted`.
 
 Before `apply` or `finalize`, evidence is bound to the applicable source/dependency,
@@ -256,3 +256,14 @@ Apply publication and finalize require the complete applicable gate; missing
 integration evidence stays not_run until explicit `verify --integration` execution.
 Malformed/tampered consumed spines use WOLIO-SPINE-001; stale ones retain
 WOLIO-STALE-001. Rollback never leaves a candidate spine installed as current.
+
+## Assurance profile 4 (revision 3.0 candidate)
+
+[ASSURANCE_PROTOCOL_V4](ASSURANCE_PROTOCOL_V4.md) owns additional negotiated
+wire/lifecycle rules. Legacy profiles 1/2/3 stay closed and unchanged. T040 owns
+negotiation/replay transport, T041 typed plans, T046 protected authority/adoption,
+T047 business dialogue, T042 tier/approval, T043 CAS/recovery and T044 finalize/
+review consumption. Identity/hash does not grant authority; a replay receipt is
+historical, not current eligibility. Context Spine schema 2 remains unchanged.
+Every staged invocation uses EXECUTION_TRUST_V1; normalization precedes bound
+approval and evidence. Unknown/incomplete global evidence blocks publication.

@@ -237,3 +237,41 @@ agent publication includes the normalized diff under the existing CAS journal.
 Evidence, impact, approvals and spine bind the post-prune candidate snapshot.
 A second pass produces no removals. Info/warnings alone exit 0; any other failed
 check retains its own error and exit status.
+
+## Assurance diagnostic schema 2 (revision 3.0 candidate)
+
+EVIDENCE_MODEL owns the three new ASSURANCE registry allocations. ASSURANCE-001/
+002 are tier 2 error/category assurance; 003 is tier 2 error/category assurance_input
+with configuration exit 2. 001 means a gap, not a proven behavioral failure.
+Retain unknown/not_run children; no invented counterexample. Existing concrete
+codes take precedence for their exact triggers. LINT-005 remains public intent;
+ANALYZER-005 remains a suspected warning, never universal business proof.
+
+Schema 2 retains the existing diagnostic shape, allows source:null when genuinely
+unlocated, and adds required reason, affects_command, assessment, response,
+ai_question and redaction. Existing diagnostics without an assurance assessment
+use null assessment/question/response and their original source/trigger. assessment
+contains requirement/root/scope/claim/revision, decision_id or null, origins with
+path/pointer/digest, applicability state/rule/facts/bounds/reason, selection/value/
+choices/default/delegation refs, authority validity/event/epoch/reason, enforcer
+provider/artifact/boundary/coverage/failure refs, evidence required children/status/
+limitations, input_digest and gates. No requirement ID is put in a sym_ target.
+These are views of owned records, not alternate definitions or agent inputs.
+
+Closed reasons: 001 decision_unresolved, applicability_undetermined,
+authority_missing, enforcer_missing, oracle_missing, evidence_stale, stage_not_run,
+evidence_missing, analysis_budget_exhausted; 002 choice_invalid, authority_denied,
+authority_revoked, choice_conflict, default_conflict; 003 input_missing,
+input_malformed, schema_unsupported, feature_unsupported, reference_unresolved,
+configuration_limit. Versioned additions require review, not package-defined codes.
+
+INTERFACE owns affects_command/exit relevance. Located diagnostics sort first,
+then file/start/code/non-null-target-first/target/requirement/root/decision/reason;
+source-null last, absent comparator strings empty only for ordering. Related paths
+retain existing shortest-path/lexicographic ordering. Original UTF-8 spans are
+unchanged. Escape/untrust publisher prose; redact secrets/PII/runtime payloads.
+Typed remediation forbids suppression, required-boundary/test removal, policy/oracle
+weakening and capability escalation as repair shortcuts. Ask grouped/deduplicated
+business questions only outside valid policy/delegation; unsupported tools/features
+are technical responses. Schema 1 keeps legacy meaning; old consumers cannot
+approve schema-2 claims from diagnostics-empty output.

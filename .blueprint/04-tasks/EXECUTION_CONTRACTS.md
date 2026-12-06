@@ -109,3 +109,49 @@ schema ID/version, canonical encoding hash, and an explicit migration rule.
 Missing policy, enforcer, adapter capability, or replay evidence is unknown and
 blocks the relevant gate. These are documentation rules only until the owning
 tasks become ready; no task status changes follow from them.
+
+## Revision 3.0 candidate execution ownership
+
+Additional allocated IDs are T025 (M02), T035/T036 (M03), T046/T047 (M04).
+No T045, task move, recycled ID or execution status is introduced. Individual
+contracts and task-index name exact dependencies; REVISION-3-MIGRATION records
+old/new lineage and all dispositions. T001 and every new task still require
+owner baseline acceptance and actual external prerequisites. Absence of a status
+row is not READY. Preparation does not update Tnnn status.
+
+One owner per implementation behavior: T025 host admission/receipts; T035 input
+validation/local closure; T036 graph requirement/decision normalization and
+required-set derivation; T032 evidence normalization/aggregation/invalidation/reuse;
+T040 transport/negotiation/replay; T041 typed plan/diff; T046 protected authority/
+adoption/review state; T042 tier/approval; T043 source publication; T047 business
+question presentation/transport; T044 finalize/MCTS/review consumption. Producers
+cannot self-approve policy/oracle or replace trusted harnesses. Common Cargo gates
+validate toolchain implementation only; no such check is production adapter or
+application deployment evidence. Every generated invocation needs T025 admission;
+missing host/runtime/service remains blocked/not_run and cleanup failure is not pass.
+
+## Session 11 task handoff and evaluation rules
+
+Read each task's cited authority for its semantic details, never infer new semantics
+from a benchmark. Self-contained contracts must identify the implementing owner,
+scope and excluded owner, bounded crate/service dependencies, diagnostic/response
+(or explicitly no new code), compatible consumer/version, evidence output,
+positive/negative acceptance, limitations and external readiness prerequisites.
+An out-of-scope list is a limitation, not a missing implementation. A later task
+extends/consumes the earlier service; repeated integration fixtures do not assign
+two implementation owners. Combined headings are allowed; exact heading spelling
+is not a completeness test. The task template records these fields for future work.
+
+Common fmt/clippy/test gates check Rust implementation. Documentation links/DAG
+checks check documentation. Neither supplies Wolio conformance execution, production
+adapter evidence, business oracle, benchmark result or deployment authority. For
+non-Rust corpus/report edits run relevant data/document checks; Rust runner changes
+still run common gates. Record which checks actually ran and their limitations.
+
+BENCHMARK_PLAN owns paired datasets/arms/budgets, provenance and held-out protocol.
+T060 corpus → T061 harness → T062 raw runs → T063 analysis remains M06; T215/T315
+consume that harness with their own datasets after their runtime dependencies.
+Missing model/tools/host/service/oracle remains blocked/not_run; passing a negative
+denial fixture is not evidence for an absent positive integration. No routine
+internal generated-code review is introduced; business adoption, POST_REVIEW
+disposition, dataset labeling and technical implementation checks remain distinct.

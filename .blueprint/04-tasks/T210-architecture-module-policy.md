@@ -53,7 +53,7 @@ introduces a forbidden cross-layer dependency (Taxonomy `W04`).
 In scope:
 - Parsing and validating `[architecture]` `allow_imports` and `deny_imports` in `wolio.toml`.
 - Including `[architecture]` policy in the semantic snapshot hash and `wolio impact` compatibility checks (any change to `[architecture]` is classified as `HUMAN_REQUIRED`).
-- Direct and transitive module import checking in `wolio-effects` emitting `WOLIO-ARCH-001`.
+- Direct and transitive module import checking in `wolio-semantic` effects submodule emitting `WOLIO-ARCH-001`.
 
 Out of scope (owner):
 - Agent Protocol v2 `add_import` / `create_module` operations consuming this check (T211).

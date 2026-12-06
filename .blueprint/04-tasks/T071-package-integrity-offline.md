@@ -89,3 +89,13 @@ Evidence: `.execution/reports/T071.md` with online/offline Git fixture transcrip
 - Depends on: T070; blocks: T072.
 - Open: none.
 
+## Revision 3.0 candidate integration
+
+Verify all transitive assurance descriptors/schema closure and separate attachment digests under lock 2. Offline never fetches; missing bytes are configuration/unrun, tamper PACKAGE-INTEGRITY-001. Old consumer cannot satisfy anchored assurance claim from exit 0. Publisher signature/cache/pin does not grant authority, oracle correctness or capability.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

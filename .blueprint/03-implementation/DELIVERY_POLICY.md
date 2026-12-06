@@ -124,3 +124,13 @@ state ownership, lifetime, release/drop, errors, target capability, and quotas;
 cleanup or quota failures are observable evidence. Current WASI/WIT interop does not
 provide native OS or GPU access. A future tensor/numeric path requires a concrete
 workload, target, representation, conversions, determinism, and acceptance owner.
+
+## Revision 3.0 candidate assurance delivery
+
+Use EXECUTION_TRUST_V1 before all generated execution and EVIDENCE_MODEL schema 2
+for adopted assurance claims. Keep M03 local/provisioned workflow, M04 authority/
+dialogue, V2 numeric policy and V3 supporting adapter/runtime scopes distinct.
+Toolchain packaging is G4; application deployment is G5 with separate operator
+policy/environment authority. T074/T216/T315 do not become deployment controllers.
+The new requirement/contract schemas cannot enable unsupported targets or hidden
+host loops, and missing prerequisites never become simulated evidence.

@@ -1,0 +1,117 @@
+# Assurance protocol and mutation profile 4
+
+Revision 3.0 candidate. LOCAL_PROTOCOL_V1 delegates new-profile lifecycle and
+MUTATION_SCHEMA_V1 delegates its wire schema to this file. Profiles 1/2/3 retain
+their existing envelopes, closed payloads and language gates. Profile 4 is
+additional, not an unknown-field extension of those profiles.
+
+## Negotiation and envelopes
+
+JSONL transport and request-ID replay rules remain. Every profile-4 request has
+exactly `protocol_version:4`, `request_id`, `method`, `params`; responses have
+`protocol_version:4`, `request_id` and exactly one of `result` or `error`.
+Schema/UTF-8/duplicate/unknown key rejection follows ASSURANCE_INPUTS_V1.
+The first request is `negotiate`, whose params are exactly `{language_version,
+claim_ref, required_features, schemas}`. Language is `"1"`, `"2"` or `"3"`;
+claim_ref is a Ref or null only for language-only scope. Features are sorted
+unique strings; schemas is exactly `{command:2, diagnostic:2, policy:1,
+contract:1, evaluator:1, evidence:2, mutation:4, spine:2}`.
+
+The result is exactly `{consumer:Ref, language_version, schemas,
+supported_features, claim_ref, scope_ref, input_digest, required_set_digest,
+authority_epoch, negotiation_id}`. Digest/scope/required-set may be null only
+when no assurance assessment exists yet; null never supplies eligibility.
+Required features include `bounded-applicability-v1`,
+`conjunctive-composition-v1`, `protected-authority-v1`, `evidence-tuple-v2`,
+`gate-separation-v1` and `assurance-dialogue-v1` for the full workflow.
+Unsupported required schemas/features/language are rejected before dependent
+staging/execution. No retry that removes required fields or downgrades the claim.
+
+The trusted launcher checks the installed executable/dependency/config identity
+against the protected consumer allowlist; self-reported support is insufficient.
+It verifies response schema, echoed scope, tuple, complete required-set/child
+coverage, authority epoch and freshness. Old exit-0/schema-1 output is never
+accepted as new-claim evidence. Consumer unavailable produces not_run children.
+
+## Methods
+
+After negotiation every params object contains `negotiation_id` and the fields
+below, with no additional keys. Ref and Scope are ASSURANCE_INPUTS_V1 types.
+
+| Method | Additional params | Result / effect |
+|---|---|---|
+| `assurance.assess` | `scope:Scope`, `base_snapshot` | `{assessment_ref:Ref, input_digest, required_set_digest, gates:[Gate], response:Response}`; no execution or adoption |
+| `assurance.propose` | `decision_id`, `requirement_revision`, `scope:Scope`, `predecessor`, `interpretation`, `options:[{value,consequence}]` | `{proposal_ref:Ref, response:Response}`; value is typed Scalar, prose untrusted; never approves |
+| `assurance.question` | `assessment_ref:Ref`, `decision_id` | `{question_ref:Ref, response:Response}`; dedup by decision/root/tenant/revision/authority; valid answers reused |
+| `assurance.receipt` | `event_ref:Ref` | `{receipt_ref:Ref, historical:true, original_snapshot, original_epoch, current_eligibility:false}`; lookup only, no effect replay |
+| `assurance.adopt` | `proposal_ref:Ref`, `answer_ref:Ref`, `predecessor`, `base_snapshot` | Human/delegated controller endpoint only; `{event_ref:Ref, policy_ref:Ref, authority_epoch}` after recoverable activation; generator endpoint rejects |
+| `plan` | `base_snapshot`, `mutation`, `scope:Scope` | Existing normalized typed plan/diff/tier plus assessment/input/authority refs; proposal can succeed while gate is pending |
+| `apply`, `verify`, `finalize` | `plan_ref:Ref`, `base_snapshot`, `input_digest`, `authority_epoch`, `approval_ref` (Ref or null) | `{receipt_ref:Ref, snapshot, input_digest, gates:[Gate], historical:false}` only after applicable gates pass |
+
+`Gate = {role, required_set_digest, status, eligible, reasons:[string]}` uses
+EVIDENCE_MODEL statuses and the five gate roles there. `Response = {class,
+reason, question_ref, next_actions:[string], limitation}`; question_ref Ref or
+null. Classes: `continue`, `repair`, `ask_owner`, `safe_default`,
+`unsupported`, `configuration_failure`, `verification_failure`, `internal_failure`.
+These are response actions, never new evidence statuses. No business question
+for unsupported syntax/runtime or missing tool; ask only for unresolved business
+meaning outside valid delegation. Present interpretation, consequences and source;
+ambiguous free text remains unresolved rather than silently adopted.
+
+`error` uses existing code/message/diagnostics and includes explicit dependent
+not_run references when the requested stage could not execute. Unknown enums,
+truncated/partial/mismatched replies cannot be successful receipts.
+
+## Mutation schema 4
+
+`mutation` has exactly `schema:"wolio.mutation.v4"`, `language_version`,
+`payload_schema`, `payload`, `assurance_binding`. Payload is the exact validated
+existing mutation-body schema for `wolio.mutation.v1`, `v2` or `v3` selected by
+language_version, without legacy envelope duplication. No arbitrary JSON body:
+all typed operations/code parsing/unknown-key rejection of that schema apply.
+T041 supports language 1; T211 enables 2; T313 enables 3. Earlier milestones
+reject later payloads even after profile-4 negotiation. Raw textual patches and
+assurance policy edits disguised as source repair remain forbidden.
+
+`assurance_binding` is exactly `{policy_ref, contract_set_digest,
+required_set_digest, input_digest, authority_epoch}`; policy_ref Ref or null
+only for genuinely policy-free scope. All fields bind normalized candidate inputs
+after safe auto-prune. They are checked by the server, not assertions of pass.
+
+Profile-4 mutation approval extends existing exact plan/diff/base/capability
+binding with project, scope, input digest, policy/contract refs, authority epoch,
+issuer/role/key, issued_at/expires_at UTC, nonce and revocation handle. The signed
+body is canonical JSON with domain `wolio.mutation-approval.v4`; signature is
+Ed25519 under operator-provisioned role/key mapping. Maximum approval lifetime
+is 24 hours and use is single transaction. Approval never adopts a business policy.
+
+## Publication, authority and replay
+
+Business adoption, mutation approval, execution grants and review receipts are
+different protected record kinds. Adoption checks authentic answer/role/delegation,
+exact interpretation, scope, predecessor and epoch. Candidate `approved:true`,
+source/descriptor text or stdout is not an authority event. Policy adoption uses
+controller write-ahead state and CAS against both protected predecessor and live
+workspace snapshot. Activation remains pending until policy/manifest bindings match;
+recovery completes the valid pair or preserves the old valid pair. Mixed state
+denies affected gates and concurrent user edits are preserved as stale/replan.
+
+Apply reserves a token for one transaction, rechecks snapshot/epoch/required
+evidence, then publishes source/Spine/evidence/review and consumption recoverably.
+No atomic rename across stores is assumed. Ambiguous recovery denies eligibility;
+reserved tokens cannot be used by another plan. Replay of identical request ID
+and canonical payload returns a historical receipt without apply/test/effects;
+different payload with the same ID is rejected. Historical success never renews
+authority, expiry or freshness. New action requires current validation.
+
+Revocation denies new admission. A broker serializes epoch check with controlled
+commit admission; bounded leases/revocable handles replace transferable credentials.
+Remote effects already dispatched are not cancelled by source rollback/revocation;
+unknown commit remains unknown pending authorized reconciliation.
+
+POST_REVIEW disposition is protected controller state; checkout `.wolio-log/`
+is only a mirror. Pending/rejected/missing disposition blocks toolchain release
+and official baseline acceptance, while local testing/artifact/finalize can pass
+their own gates. A rejected review requires a new current-snapshot repair/revert,
+never silent rollback of later user changes. T046 owns the controller; T042/T043/
+T044 consume it. Routine internal implementation repair needs no human code review.

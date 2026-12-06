@@ -6,7 +6,7 @@
 | Milestone | `M02` |
 | Priority | `P0` |
 | Depends on | T022 |
-| Blocks | T024 |
+| Blocks | T025 |
 | Acceptance families | ID |
 | Bounded areas | `crates/wolio-semantic` (graph submodule), CLI (diagnostic targets) |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -90,8 +90,18 @@ cargo test --workspace
 Evidence: `.execution/reports/T023.md` with ID fixtures and hash vectors.
 
 ## Dependencies and open items
-- Depends on: T022; blocks: T024.
+- Depends on: T022; blocks: T025.
 - Hand-off: the "package identity change without impact" and evidence
   invalidation cases are completed by T033 and T032 using these identities.
 - Open: none.
 
+## Revision 3.0 candidate integration
+
+Expose typed graph storage/query interfaces for T036 requirement/root/decision nodes without changing sym_ identity. T036 owns normalization and required-set derivation; T023 does not infer business intent. Acceptance includes same declaration IDs after formatting and requirement mappings bound to source incarnation/revision, never current pass from Spine presence.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

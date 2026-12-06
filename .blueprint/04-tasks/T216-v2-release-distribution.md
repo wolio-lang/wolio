@@ -20,17 +20,18 @@ and `[language] version = "2"` workflows, completing M11 and V2.
 
 ## Authority
 - Normative: [BASELINE-V2.md](../BASELINE-V2.md), [DELIVERY_POLICY.md](../03-implementation/DELIVERY_POLICY.md), [RELEASE_CRITERIA.md](../05-quality/RELEASE_CRITERIA.md), [APPROVAL_MATRIX_V1.md](../02-specifications/protocol/APPROVAL_MATRIX_V1.md)
+- Assurance release binding: [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md), [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md), [EXECUTION_TRUST_V1](../03-implementation/EXECUTION_TRUST_V1.md); [ADR-014 C12-01](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md).
 - Implementation layout: [IMPLEMENTATION_SPECIFICATION_V2.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md)
 - Acceptance: [ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) `V2-NATIVE` and `TOOL`, M11 row of [DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md), [DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md)
 
 ## Self-contained implementation context
 - **Release bundle contents:**
-  - `wolio` binary (supporting `[language] version = "1"` and `"2"`, `protocol_version: 1` and `2`, native `build`, `fmt`, `lsp`, and package manager commands).
+  - `wolio` binary (supporting `[language] version = "1"` and `"2"`, legacy `protocol_version: 1` and `2` plus negotiated assurance profile 4 for supported language bodies, native `build`, `fmt`, `lsp`, and package manager commands).
   - `SHA256SUMS` manifest covering the archive and binary.
   - `TOOLCHAIN.json` recording exact pinned Rust version, `Cargo.lock` SHA-256, LLVM version/digest, and target triple (`x86_64-unknown-linux-gnu`).
-  - `LICENSE` and `RELEASE_NOTES_V2.md` (summarizing `M08` bug fixes, `M09` bounded loops/collections/`Decimal`, `M10` predicates/`[architecture]`/Protocol v2, and `M11` native parity & benchmark findings).
+  - `LICENSE` and `RELEASE_NOTES_V2.md` (summarizing `M08` bug fixes, `M09` finite pure streams/collections/`Decimal`, `M10` predicates/`[architecture]`/Protocol v2 and assurance profile 4, and `M11` native parity & benchmark findings).
 - **Clean-machine verification:**
-  - Verify that a fresh Linux x86_64 environment without a Rust build tree can unpack the archive, verify `SHA256SUMS`, run a V1 project (`version = "1"`) with unchanged hashes, and run/test/verify/fmt/build a V2 project (`version = "2"`) using bounded `for` loops, `List`/`Map`, `Decimal`, `predicate`, and `[architecture]` rules.
+  - Verify that a fresh Linux x86_64 environment without a Rust build tree can unpack the archive, verify `SHA256SUMS`, run a V1 project (`version = "1"`) with unchanged hashes, and run/test/verify/fmt/build a V2 project (`version = "2"`) using finite pure `Stream` combinators, `List`/`Map`, `Decimal`, `predicate`, and `[architecture]` rules. Legacy loop syntax remains rejected with `WOLIO-SYNTAX-001`.
 
 ## Scope
 In scope:
@@ -43,7 +44,7 @@ Out of scope (owner):
 
 ## Normative requirements
 - Release artifacts require a Linux x86_64 `.tar.gz`, SHA-256 checksums, exact pinned toolchain/lock metadata, license, and release notes (DELIVERY_POLICY, RELEASE_CRITERIA).
-- Any `pending` or `rejected` `POST_REVIEW` record in `.wolio-log/` or any failing V1/V2 conformance or `BUG-*` regression test blocks release publication (APPROVAL_MATRIX_V1, DELIVERY_POLICY).
+- Any `pending`, `rejected`, or missing required `POST_REVIEW` disposition in the protected T046 controller, or any failing V1/V2 conformance or `BUG-*` regression test, blocks release publication. Generator-writable `.wolio-log/` is a mirror, never disposition authority (APPROVAL_MATRIX_V1, ASSURANCE_PROTOCOL_V4, RELEASE_CRITERIA).
 - Clean-machine installation must verify both upward V1 compatibility (`[language] version = "1"`) and full V2 capability (`[language] version = "2"`) across `init`, `check`, `run`, `test`, `verify`, `fmt`, and `build` (BASELINE-V2, DELIVERY_POLICY).
 
 ## Acceptance criteria
@@ -54,6 +55,8 @@ Positive and boundary:
 Rejection and failure:
 - [ ] Corrupted archive bytes or mismatched SHA-256 checksums are rejected by verification scripts
 - [ ] Any `pending` or `rejected` `POST_REVIEW` record blocks release packaging
+- [ ] A forged accepted checkout review or missing protected disposition cannot grant release; stale/missing/unknown/not_run required schema-2 evidence blocks the affected G4 gate
+- [ ] Clean-install fixtures negotiate profile 4 with language-1/2 bodies, reject unsupported consumers/language-3 bodies, and reject legacy loop syntax; ordinary legacy profiles retain their scope
 
 Completion:
 - [ ] All M08–M11 gates in `DELIVERY_PLAN` and `ACCEPTANCE_MATRIX` (`V2-REGRESSION`, `V2-STREAM`, `V2-DATA`, `V2-PRED`, `V2-ARCH`, `V2-AGENT`, `V2-NATIVE`, `V2-BENCH`) pass
@@ -79,4 +82,17 @@ policy/oracle, schema/adapter, toolchain/runtime/backend and input provenance to
 one snapshot; changed inputs invalidate dependent evidence. V2 toolchain release
 does not authorize financial application deployment (EVIDENCE_MODEL,
 RELEASE_CRITERIA).
+
+## Session 12 release reconciliation (ADR-014 C12-01)
+
+Consume the existing T032 evidence engine, T025 execution admission and T046
+protected review authority. Do not implement another evaluator/controller or
+assume a fresh machine already has host controls installed. Provision the declared
+host envelope for clean-install tests; missing controls deny execution/not_run.
+For adopted assurance scope bind current CLI/diagnostic 2, evidence 2, local or
+lock-2 contract closure, policy/epoch and installed producer. A12-01 covers clean
+install, stream/legacy rejection, forged review, stale evidence and old consumers.
+This consumes existing semantics without a new CLI, schema or dependency edge;
+G4 never authorizes application deployment G5. License/toolchain/host/authority
+provisioning remain actual prerequisites, not documentation evidence.
 

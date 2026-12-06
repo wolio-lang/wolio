@@ -1,7 +1,7 @@
 `.blueprint/03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md`
 # Wolio implementation specification V1 (`M01`–`M07`)
 
-Status: revision 2.1 freeze candidate. This document is the authoritative
+Status: revision 3.0 documentation candidate. This document is the authoritative
 reference for workspace crate boundaries, dependency direction, and compiler
 pipeline staging for Wolio V1 (`[language] version = "1"`, milestones `M01`–`M07`,
 tasks `T001`–`T074`). For V2 (`M08`–`M11`, `T201`–`T216`) and V3 (`M12`–`M15`,
@@ -43,10 +43,10 @@ Create crates only when their milestone begins (`T001` creates only the `M01` cr
 | `crates/wolio-ast` | `M01` (`T001`) | Spanned AST nodes for declarations (including nominal `where` refinements), optional contracts, expressions, types, patterns | `wolio-diagnostics` |
 | `crates/wolio-lexer` | `M01` (`T001`/`T002`) | UTF-8 validation, tokenization, V1 active (23) + V2/V3 forward-reserved keywords (35), string escape validation | `wolio-diagnostics` |
 | `crates/wolio-parser` | `M01` (`T001`/`T003`) | Recursive-descent/Pratt parser for `CORE_V1` (and `CORE_V2`/`CORE_V3` by version) | `wolio-lexer`, `wolio-ast`, `wolio-diagnostics` |
-| `crates/wolio-semantic` | `M02` (`T020`–`T023`, `T030`–`T031`, `T044`) | Unified compiler middle-end: `resolver` (`T020`, anti-orphan `WOLIO-MODULE-001`), `types` (`T021`–`T022`, First-Class Nominal Refinement Types `PositiveInt`/`NonNegativeInt`/`NonEmptyString`/`SanitizedString` & `where` bounds), `graph` (`T023`), `contracts` (`T030`), `effects` (`T031`), and `analyzer` (`T044`) | `wolio-parser`, `wolio-ast`, `wolio-diagnostics` |
-| `crates/wolio-runtime` | `M02` (`T024`) | Interpreter evaluator, checked arithmetic, nominal refinement smart constructors (`try_from`), optional contract evaluators (`T030`), native C ABI (`T052`) | `wolio-ast`, `wolio-semantic`, `wolio-diagnostics` (NEVER `wolio-codegen` or LLVM) |
+| `crates/wolio-semantic` | `M02` (`T020`–`T023`; later `T030`/`T031`/`T035`/`T036`/`T044`) | Unified compiler middle-end: `resolver` (`T020`, anti-orphan `WOLIO-MODULE-001`), `types` (`T021`–`T022`, First-Class Nominal Refinement Types `PositiveInt`/`NonNegativeInt`/`NonEmptyString`/`SanitizedString` & `where` bounds), `graph` (`T023`), `contracts` (`T030`), `effects` (`T031`), and `analyzer` (`T044`) | `wolio-parser`, `wolio-ast`, `wolio-diagnostics` |
+| `crates/wolio-runtime` | `M02` (`T025` host admission before `T024` interpreter) | Interpreter evaluator, checked arithmetic, nominal refinement smart constructors (`try_from`), optional contract evaluators (`T030`), native C ABI (`T052`) | `wolio-ast`, `wolio-semantic`, `wolio-diagnostics` (NEVER `wolio-codegen` or LLVM) |
 | `crates/wolio-verify` | `M03` (`T032`) | Test discovery/runner, obligation evidence binding, `verify` gates, Adversarial Dual-Agent Property Fuzzing (`wolio verify --fuzz`, Critic property & boundary fuzzing) | `wolio-semantic`, `wolio-runtime`, `wolio-diagnostics` |
-| `crates/wolio-agent` | `M04` (`T040`–`T044`) | Local JSONL server, canonical code parsing, `MUTATION_SCHEMA` validation, schema-versioned Context Spine root/detail generation, Auto-Prune pass, MCTS state rollback, AST diffs, scope/approvals, CAS journal | `wolio-parser`, `wolio-semantic`, `wolio-verify`, `wolio-diagnostics` |
+| `crates/wolio-agent` | `M04` (`T040`–`T044`, `T046`/`T047`) | Local JSONL server, canonical code parsing, `MUTATION_SCHEMA` validation, schema-versioned Context Spine root/detail generation, Auto-Prune pass, MCTS state rollback, AST diffs, scope/approvals, CAS journal | `wolio-parser`, `wolio-semantic`, `wolio-verify`, `wolio-diagnostics` |
 | `crates/wolio-ir` | `M05` (`T050`) | Typed SSA-like IR lowering and structural verifier producing opaque `VerifiedWolioIr` | `wolio-semantic`, `wolio-diagnostics` (NEVER LLVM) |
 | `crates/wolio-codegen` | `M05` (`T051`) | Emits verified textual LLVM IR (`.ll`) from `VerifiedWolioIr` and invokes pinned `clang` toolchain with runtime linking (pure Rust, zero `llvm-sys` FFI build risk) | `wolio-ir`, `wolio-runtime`, `wolio-diagnostics` |
 | `crates/wolio-package` | `M07` (`T070`–`T071`) | Git SemVer resolver, `wolio.lock`, SHA-256 content-addressed `~/.wolio/cache/`, offline install | `wolio-semantic`, `wolio-diagnostics` |
@@ -104,3 +104,26 @@ V2 extends these existing passes. V3 T309 adds pinned schema adapters and local
 Testcontainers/Docker lifecycle; T312 adds independent property generation and
 shrinking. Missing runtime/oracle/stage evidence never becomes pass. Detailed
 ownership and required fixtures are embedded in the amended individual tasks.
+
+## Revision 3.0 candidate services (same crate DAG)
+
+No new crate is introduced. T025 adds host admission/collector service in
+wolio-runtime before T024 (AST/semantic/diagnostics dependencies only), shared
+receipt DTO in diagnostics, and thin CLI composition. Runtime has no dependency
+on verify/agent. T035 adds closed input DTO/canonical codec to diagnostics and
+validated input service to semantic, with CLI supplying local bytes; T036 owns
+requirement graph normalization/applicability/composition/required-set derivation
+in semantic contracts/graph submodules. Semantic never imports package/agent or
+runs executable descriptors. T023 graph storage is reused, not reimplemented.
+T032 consumes this data and trusted invocation receipts, owning schema-2 evidence
+aggregation/invalidation/reuse. T046 protected controller and T047 dialogue live
+in wolio-agent with existing allowed dependencies; no reverse dependency is added.
+
+T040 owns profile-4 negotiation/transport, T041 mutation-4 language-1 bodies,
+T042 approval/tier, T043 CAS publication/recovery, T044 finalize/MCTS/review
+consumption. The external controller process uses protected operator-provisioned
+state/keys and EXECUTION_TRUST_V1; writing a checkout file does not implement
+principal separation. T046 controls policy activation; T043 consumes its token/
+epoch/recovery primitives without T043→T044 cycle. Git descriptors are loaded by
+package after T070/T071 and handed as validated data to the same consumer.
+M02 console admission cannot claim M03 assurance evaluator is already available.

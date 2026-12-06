@@ -15,7 +15,7 @@
 ## Objective
 Freeze and execute the full comparative industrial benchmark covering all 16 AI
 failure and workaround classes (`W01`–`W16` in `AI_BUG_TAXONOMY.md`) across
-Wolio V3 (`[language] version = "3"`), Go, Rust, and TypeScript, and package the
+Wolio V3 core and domain-contract arms (`[language] version = "3"`), Go, Rust, and TypeScript, and package the
 verified Wolio V3 Linux x86_64 `.tar.gz` distribution archive, completing M15
 and the three-generation Wolio roadmap.
 
@@ -26,7 +26,7 @@ and the three-generation Wolio roadmap.
 
 ## Self-contained implementation context
 - **Full W01–W16 Industrial Benchmark Corpus (`benchmarks/v3/`):**
-  - 30 tasks × 10 paired random seeds × 4 language arms (`1,200` total runs) spanning five 6-task strata covering all 16 `AI_BUG_TAXONOMY.md` failure classes:
+  - 30 tasks × 10 paired random seeds × 5 arms (`1,500` total runs) spanning five 6-task strata covering all 16 `AI_BUG_TAXONOMY.md` failure classes:
     1. **Stratum I (6 tasks — Domain Contracts, Errors, Dependencies & Architecture, `W01`–`W04`, `W06`, `W12`, `W14`–`W16`):** Multi-module domain services under strict contract and layer rules, including Zero-Unsafe Invariant enforcement (W16).
     2. **Stratum II (6 tasks — Bounded Iteration, Collections & Exact Financial `Decimal`, `W07`, `W08`):** High-precision ledger, portfolio, and fee settlement pipelines using `std::collections`, `std::math`, and `Decimal`.
     3. **Stratum III (6 tasks — Opaque `Secret<T>`, Crypto & Input Provenance, `W11`):** Webhook HMAC verification (`std::crypto::hmac_sha256`), JSON payload parsing (`std::json::parse`), smart-constructor validation, and secret redaction.
@@ -36,13 +36,13 @@ and the three-generation Wolio roadmap.
   - Compute 10,000-resample paired bootstrap 95% confidence intervals over tasks for hidden-test pass rate, per-class `W01`–`W16` escaped defect rate, secret-leak/state-corruption security incidence, repair iterations, token count, and wall-clock time.
   - Retain all failed runs, timeouts, and negative/inconclusive findings honestly in `.execution/reports/T315.md`.
 - **V3 Linux x86_64 Release Archive:**
-  - Package `wolio` binary (supporting `[language] version = "1" | "2" | "3"`, `protocol_version: 1 | 2 | 3`, `std::*`, `verify --fuzz`, native `build`, `fmt`, `lsp`, and offline package manager), `SHA256SUMS`, `TOOLCHAIN.json`, `LICENSE`, and `RELEASE_NOTES_V3.md`.
+  - Package `wolio` binary (supporting `[language] version = "1" | "2" | "3"`, legacy `protocol_version: 1 | 2 | 3` plus negotiated assurance profile 4, `std::*`, `verify --fuzz`, native `build`, `fmt`, `lsp`, and offline package manager), `SHA256SUMS`, `TOOLCHAIN.json`, `LICENSE`, and `RELEASE_NOTES_V3.md`.
   - Verify clean-machine installation executing end-to-end sample workflows for `version = "1"`, `version = "2"`, and `version = "3"`.
 
 ## Scope
 In scope:
-- Freezing `benchmarks/v3/corpus/` (30 tasks covering `W01`–`W15`, prompts, starter workspaces, hidden acceptance tests, SHA-256 manifest).
-- Executing the paired benchmark across Wolio V3, Go, Rust, and TypeScript and publishing the 10,000-resample bootstrap analysis.
+- Freezing `benchmarks/v3/corpus/` (30 tasks covering `W01`–`W16`, prompts, starter workspaces, hidden acceptance tests, SHA-256 manifest).
+- Executing the paired benchmark across Wolio V3 core, Wolio V3 with equivalent domain contracts, Go, Rust, and TypeScript and publishing the 10,000-resample bootstrap analysis.
 - Packaging and clean-machine verifying the Wolio V3 Linux x86_64 `.tar.gz` release archive.
 
 Out of scope (owner):
@@ -55,8 +55,8 @@ Out of scope (owner):
 
 ## Acceptance criteria
 Positive and boundary:
-- [ ] All 30 W01–W16 benchmark tasks are frozen with SHA-256 manifests and executed across Wolio V3, Go, Rust, and TypeScript (`1,200` paired runs)
-- [ ] 10,000-resample paired bootstrap 95% confidence intervals and per-class (`W01`–`W15`) defect rates are published in `.execution/reports/T315.md`
+- [ ] All 30 W01–W16 benchmark tasks are frozen with SHA-256 manifests and executed across Wolio V3 core, Wolio V3 with equivalent domain contracts, Go, Rust, and TypeScript (`1,500` paired runs)
+- [ ] 10,000-resample paired bootstrap 95% confidence intervals and per-class (`W01`–`W16`) defect rates are published in `.execution/reports/T315.md`
 - [ ] Wolio V3 Linux x86_64 `.tar.gz` archive, `SHA256SUMS`, `TOOLCHAIN.json`, `LICENSE`, and `RELEASE_NOTES_V3.md` pass clean-machine installation and execute `version = "1"`, `"2"`, and `"3"` workflows end-to-end
 
 Rejection and failure:
@@ -88,3 +88,26 @@ inputs to one evidence snapshot; stale or missing records block packaging. V3
 toolchain release does not authorize financial application deployment
 (EVIDENCE_MODEL, RELEASE_CRITERIA).
 
+
+## Session 11 dataset and runtime prerequisites
+
+[BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md) owns dataset
+`industrial-v3-r3`: 30 tasks × 10 seeds × 5 arms = 1,500 primary runs, same
+requirements/oracle/budgets/tools and held-out families. Reuse T061 runner and
+T032 evidence. Freeze LW-03–06 in the existing five six-task strata, mapping all
+W01–W16 explicitly, before execution; actor variants only where actually used.
+T311 owns supporting-adapter semantics/fixtures, T320 actor restart, T314 native
+parity; this task measures them and packages the toolchain, no new runtime crate
+or diagnostic. Do not present compiler or Critic counts as business correctness.
+
+Required external prerequisites include a selected real supporting payment adapter
+and durable store, pinned schema/DDL/ACL/image/migration, same-snapshot isolation/
+guards, independent ledger/account/auth/limit oracle, identity/retention/recovery
+policy, synthetic credentials and protected service/evaluator cleanup. Workload-
+specific adapter implementation is unallocated pending selection; do not hide it
+in this task or introduce a placeholder dependency. Missing service/provider/oracle
+is blocked/not_run; expected-denial fixtures cannot satisfy positive transfer cells.
+Incomplete mandatory campaigns block this task; negative comparative findings do
+not themselves block technical release. G4 still never grants G5 deployment.
+Dataset changes do not change language/input/protocol/evidence/Spine/ABI/data/target
+schemas. Apply A11-01–12 with actual stage/runtime limitations.

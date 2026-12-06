@@ -5,7 +5,7 @@
 |---|---|
 | Milestone | `M02` |
 | Priority | `P0` |
-| Depends on | T023 |
+| Depends on | T025 |
 | Blocks | T030 |
 | Acceptance families | RUN; completes M02 |
 | Bounded areas | runtime/interpreter (`crates/wolio-runtime`), CLI (`crates/wolio-cli`) |
@@ -73,5 +73,16 @@ cargo run -p wolio-cli -- run --project <run-fixture-project> --json
 Evidence: `.execution/reports/T024.md` with RUN fixtures and exit codes.
 
 ## Dependencies and open items
-- Depends on: T023; blocks: T030.
+- Depends on: T025; blocks: T030.
 - Open: none.
+
+## Revision 3.0 candidate integration
+
+T025 admission precedes every invocation. At M02 only the operator-authorized console execution envelope is available; absent isolation means not_run/denied, never host ambient fallback. Declarative error/effect clauses remain permitted while set checks are not_run until T031. Run success is not assurance/deployment authority.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

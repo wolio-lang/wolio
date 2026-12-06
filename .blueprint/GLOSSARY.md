@@ -17,3 +17,17 @@
 - **Anti-workaround analyzer (`WOLIO-ANALYZER-001`..`006`):** Static compiler pass rejecting suppression (`001`), swallowed errors returning dummy `Ok` (`002`), auto-pruning unused dependencies/imports (`003` rewrite pass), forbidden constant-folded literals (`004`), test-literal mirroring (`005`), and manual `with_mock` overrides (`006`).
 - **Verified IR (`VerifiedWolioIr`):** Opaque token constructed exclusively by the `wolio-ir` structural verifier and required by `wolio-codegen` before LLVM lowering.
 - **Package identity:** Canonical repository path (`github.com/<owner>/<repo>`) bound in `wolio.lock` with commit, source, contract, and dependency SHA-256 hashes.
+
+## Revision 3.0 candidate terms
+
+- **Assurance Contract:** declarative package requirement metadata, distinct from
+  Wolio source clauses; meaning in CONTRACT_DESIGN, encoding in ASSURANCE_INPUTS_V1.
+- **Logical root / requirement / decision:** persistent scoped policy identities
+  in SEMANTIC_MODEL, separate from declaration sym_ identity and authority events.
+- **Authority anchor:** protected controller generation/root/claim inventory;
+  candidate manifest/Spine/log output cannot adopt or replace it.
+- **Gate eligibility:** EVIDENCE_MODEL derived current required-set result for
+  G1–G5; command success, AUTO and historical replay receipt are separate facts.
+
+See [revision migration](06-project-management/REVISION-3-MIGRATION.md); these
+are navigation definitions, not a second normative schema.

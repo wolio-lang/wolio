@@ -111,3 +111,14 @@ application or adapter policy inputs and must be named in evidence.
 
 Optional ensures checks and old snapshots in this task run only in adversarial
 fuzz mode. Production rollback on Err/fault does not depend on those clauses.
+
+## Revision 3.0 candidate integration
+
+Require named adapter guard/constraint coverage on every commit/retry/fallback/recovery path, same-state authorization/limit/balance/isolation checks and durable unique operation identity. Acceptance includes concurrent debits 80/30 from 100, wrong account/tenant, duplicate ID/different payload, timeout-after-commit, rollback_failed, crash/replay and policy cutover. Supporting adapter must supply real pinned schema/ACL/constraint/isolation/oracle and integration evidence; absent provider is unknown/not_run. Do not implement a universal bank adapter, outbox, retry/reconciliation service or distributed rollback. T314 retains full native parity ownership.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

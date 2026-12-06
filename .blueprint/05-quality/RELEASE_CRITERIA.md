@@ -38,9 +38,22 @@ runtime, backend, manifest/lockfile, adapters, policy/oracle inputs, reproducibl
 artifacts, and review dispositions to match the release snapshot. Deployment of a
 banking or fintech application is a separate owner/operator decision covering its
 environment, business policy, credentials, data, and operational controls; a
-compiler check, `finalize`, or `wolio release` result never grants permission.
+compiler check, `finalize`, or toolchain packaging result never grants permission.
 
 Required release evidence names its enforcer and scope. Missing, stale, failed,
 `not_run`, or `unknown` records block release. A schema-valid adapter, passing
 Critic, or structurally verified IR is insufficient where a production invariant,
 policy/oracle, integration, or backend-parity obligation is required.
+
+## Revision 3.0 candidate gate binding
+
+For adopted assurance scope, release consumes EVIDENCE_MODEL schema-2 tuple,
+required-set/child coverage, trusted producer and current protected authority/review
+epoch. No source/manifest/profile flag may lower that scope or substitute old
+consumer output. Missing/unknown/not_run required evidence or pending/rejected/
+missing review blocks G4. T025 process admission and T309 real integration controls
+must actually be available for the relevant invocation. M03 remains provisioned
+local workflow; interactive authority/dialogue is M04 and live payment needs
+selected V3 adapter/policy/oracle/runtime evidence. G5 deployment has separate
+operator/environment authority; G4 distribution/clean-install never grants it.
+No new release CLI or default legal/currency/crypto policy is introduced.

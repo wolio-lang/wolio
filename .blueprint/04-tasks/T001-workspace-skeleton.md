@@ -5,7 +5,7 @@
 |---|---|
 | Milestone | `M01` |
 | Priority | `P0` |
-| Depends on | owner acceptance of the revision 2.1 baseline |
+| Depends on | owner acceptance of the revision 3.0 candidate baseline |
 | Blocks | T002 |
 | Acceptance families | common gates (ACCEPTANCE_MATRIX) |
 | Bounded areas | repository root manifests, toolchain/CI configuration, M01 crate skeletons |

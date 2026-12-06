@@ -8,9 +8,9 @@ Every V1 task (`T001`–`T074`) has its own complete, standalone self-contained
 contract file linked below:
 
 - **M01 (`T001`–`T004`):** [T001-workspace-skeleton.md](T001-workspace-skeleton.md), [T002-minimal-lexer.md](T002-minimal-lexer.md), [T003-minimal-parser-ast.md](T003-minimal-parser-ast.md), [T004-diagnostics-cli.md](T004-diagnostics-cli.md)
-- **M02 (`T020`–`T024`):** [T020-resolver-visibility.md](T020-resolver-visibility.md), [T021-nominal-record-enum-types.md](T021-nominal-record-enum-types.md), [T022-generics-match-result.md](T022-generics-match-result.md), [T023-semantic-identity-graph.md](T023-semantic-identity-graph.md), [T024-interpreter-run.md](T024-interpreter-run.md)
-- **M03 (`T030`–`T034`):** [T030-contract-predicates-guards.md](T030-contract-predicates-guards.md), [T031-errors-effects-dependencies.md](T031-errors-effects-dependencies.md), [T032-test-runner-evidence-verify.md](T032-test-runner-evidence-verify.md), [T033-inspect-impact-compatibility.md](T033-inspect-impact-compatibility.md), [T034-trial-examples-pilot.md](T034-trial-examples-pilot.md)
-- **M04 (`T040`–`T044`):** [T040-agent-envelopes-replay.md](T040-agent-envelopes-replay.md), [T041-typed-plans-ast-diffs.md](T041-typed-plans-ast-diffs.md), [T042-scope-approval-tiers.md](T042-scope-approval-tiers.md), [T043-transactional-apply-recovery.md](T043-transactional-apply-recovery.md), [T044-repair-finalize-review-analyzer.md](T044-repair-finalize-review-analyzer.md)
+- **M02 (`T020`–`T025`):** [T020-resolver-visibility.md](T020-resolver-visibility.md), [T021-nominal-record-enum-types.md](T021-nominal-record-enum-types.md), [T022-generics-match-result.md](T022-generics-match-result.md), [T023-semantic-identity-graph.md](T023-semantic-identity-graph.md), [T024-interpreter-run.md](T024-interpreter-run.md)
+- **M03 (`T030`–`T036`):** [T030-contract-predicates-guards.md](T030-contract-predicates-guards.md), [T031-errors-effects-dependencies.md](T031-errors-effects-dependencies.md), [T032-test-runner-evidence-verify.md](T032-test-runner-evidence-verify.md), [T033-inspect-impact-compatibility.md](T033-inspect-impact-compatibility.md), [T034-trial-examples-pilot.md](T034-trial-examples-pilot.md)
+- **M04 (`T040`–`T044`, `T046`/`T047`):** [T040-agent-envelopes-replay.md](T040-agent-envelopes-replay.md), [T041-typed-plans-ast-diffs.md](T041-typed-plans-ast-diffs.md), [T042-scope-approval-tiers.md](T042-scope-approval-tiers.md), [T043-transactional-apply-recovery.md](T043-transactional-apply-recovery.md), [T044-repair-finalize-review-analyzer.md](T044-repair-finalize-review-analyzer.md)
 - **M05 (`T050`–`T053`):** [T050-typed-ir-verifier.md](T050-typed-ir-verifier.md), [T051-llvm-lowering.md](T051-llvm-lowering.md), [T052-runtime-abi-linking.md](T052-runtime-abi-linking.md), [T053-native-build-parity.md](T053-native-build-parity.md)
 - **M06 (`T060`–`T063`):** [T060-benchmark-corpus.md](T060-benchmark-corpus.md), [T061-baseline-runners.md](T061-baseline-runners.md), [T062-paired-benchmark-runs.md](T062-paired-benchmark-runs.md), [T063-benchmark-analysis-report.md](T063-benchmark-analysis-report.md)
 - **M07 (`T070`–`T074`):** [T070-git-resolution-lock.md](T070-git-resolution-lock.md), [T071-package-integrity-offline.md](T071-package-integrity-offline.md), [T072-formatter.md](T072-formatter.md), [T073-language-server.md](T073-language-server.md), [T074-release-distribution.md](T074-release-distribution.md)
@@ -57,7 +57,11 @@ These tasks become eligible upon owner baseline acceptance recorded in
 
 ---
 
-## M02 — Executable Core (`T020`–`T024`)
+## M02 — Executable Core (`T020`–`T025`)
+
+**Candidate additions:** [T025 host execution admission](T025-host-execution-admission.md)
+precedes T024 `run`, binds console-only execution to the external host envelope,
+and records no business or deployment authority.
 
 ### T020: Resolve modules, imports, visibility and cycle checks
 - **Depends on:** `T004` | **Blocks:** `T021`
@@ -84,7 +88,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Enforce exhaustive pattern matching without wildcards/guards and enforce the Result-handling obligation (must match or forward).
 
 ### T023: Compute deterministic identities, snapshot graph and provenance model
-- **Depends on:** `T022` | **Blocks:** `T024`
+- **Depends on:** `T022` | **Blocks:** `T025`
 - **Bounded areas:** `crates/wolio-semantic` (graph submodule), CLI (diagnostic targets)
 - **Acceptance families:** `ID`
 - **Self-contained contract:**
@@ -92,7 +96,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Build the topologically sorted typed semantic graph and snapshot hash; define the change provenance model without external UUID registers.
 
 ### T024: Implement the interpreter, runtime and `run` command
-- **Depends on:** `T023` | **Blocks:** `T030` (M03 entry)
+- **Depends on:** `T025` | **Blocks:** `T030` (M03 entry)
 - **Acceptance families:** `RUN`; completes M02
 - **Bounded areas:** runtime/interpreter (`crates/wolio-runtime`), CLI (`crates/wolio-cli`)
 - **Self-contained contract:**
@@ -101,7 +105,12 @@ These tasks become eligible upon owner baseline acceptance recorded in
 
 ---
 
-## M03 — Trial (`T030`–`T034`)
+## M03 — Trial (`T030`–`T036`)
+
+**Candidate additions:** [T035 assurance input normalization](T035-assurance-input-normalization.md)
+then [T036 requirement/decision evaluator](T036-requirement-decision-evaluator.md)
+precede T032. They provide local/provisioned inputs and required sets; T032 remains
+the sole evidence engine.
 
 ### T030: Enforce nominal refinement boundaries and optional contract evaluation
 - **Depends on:** `T024` | **Blocks:** `T031`
@@ -112,7 +121,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Enforce refinement boundaries and optional contract evaluation across calls and Adversarial Property Fuzzing without treating agent-authored boolean predicates as self-referential proofs.
 
 ### T031: Enforce declared errors, transitive effects and operation dependencies
-- **Depends on:** `T030` | **Blocks:** `T032`
+- **Depends on:** `T030` | **Blocks:** `T035`
 - **Bounded areas:** `crates/wolio-semantic` (effects submodule)
 - **Acceptance families:** `EFFECT`
 - **Self-contained contract:**
@@ -120,7 +129,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Statically enforce transitive `effects [...]` upper bounds and explicit `dependencies [...]` declarations for all operation calls (`WOLIO-DEPENDENCY-001`).
 
 ### T032: Implement test discovery, runner, evidence model and `verify` CLI
-- **Depends on:** `T031` | **Blocks:** `T033`
+- **Depends on:** `T036` | **Blocks:** `T033`
 - **Bounded areas:** verification (`crates/wolio-verify`), CLI (`crates/wolio-cli`)
 - **Acceptance families:** `EVID`
 - **Self-contained contract:**
@@ -145,7 +154,12 @@ These tasks become eligible upon owner baseline acceptance recorded in
 
 ---
 
-## M04 — Agent (`T040`–`T044`)
+## M04 — Agent (`T040`–`T044`, `T046`/`T047`)
+
+**Candidate additions:** [T046 protected authority controller](T046-protected-authority-controller.md)
+and [T047 business dialogue](T047-assurance-business-dialogue.md). T046 owns
+protected adoption/review state, T047 owns negotiated question/receipt presentation;
+existing T042/T043/T044 retain tier/publication/finalize ownership.
 
 ### T040: Implement local agent JSONL transport, query methods and replay log
 - **Depends on:** `T034` | **Blocks:** `T041`
@@ -156,7 +170,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Expose snapshot-checked `inspect` (including Context Spine queries), `impact`, and `verify` query methods; maintain append-only idempotent `.wolio-log/` request/response replay ledger.
 
 ### T041: Implement typed mutation plans, canonical AST diffs and identity links
-- **Depends on:** `T040` | **Blocks:** `T042`
+- **Depends on:** `T040` | **Blocks:** `T046`
 - **Bounded areas:** agent (`crates/wolio-agent`), semantic
 - **Acceptance families:** `AGENT` (plan, raw-text rejection, old/new ID mapping)
 - **Self-contained contract:**
@@ -164,7 +178,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Reject raw-text source edits; compute plan hash and canonical AST diff; maintain atomic reference updates and old/new `sym_` provenance mappings.
 
 ### T042: Enforce path/symbol scope, capability policy and risk-tier approvals
-- **Depends on:** `T041` | **Blocks:** `T043`
+- **Depends on:** `T046` | **Blocks:** `T043`
 - **Bounded areas:** agent (`crates/wolio-agent`)
 - **Acceptance families:** `AGENT` (deny, traversal, tier, expiry, revocation)
 - **Self-contained contract:**
@@ -172,7 +186,7 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Calculate risk tiers (`AUTO` for all internal evolutions within capability envelopes, `POST_REVIEW` for non-breaking additions, `HUMAN_REQUIRED` strictly for capability escalation, breaking public API changes, or resource budget breaches); validate owner approval records (<= 24h UTC expiry, single-use).
 
 ### T043: Implement staged verification, CAS publication and journal crash recovery
-- **Depends on:** `T042` | **Blocks:** `T044`
+- **Depends on:** `T042` | **Blocks:** `T044`, `T047`
 - **Bounded areas:** agent (`crates/wolio-agent`), filesystem transaction/journal adapter
 - **Acceptance families:** `AGENT` (crash recovery, concurrent-edit preservation)
 - **Self-contained contract:**
@@ -180,12 +194,12 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Publish atomically via exclusive mutation lock, compare-and-swap snapshot verification, and write-ahead journal recovery that never discards concurrent user edits.
 
 ### T044: Implement MCTS state rollback repair, Context Spine generator, `finalize`, review disposition and anti-workaround analyzer
-- **Depends on:** `T043` | **Blocks:** `T060`, `T070`
+- **Depends on:** `T043`, `T047` | **Blocks:** `T060`, `T070`
 - **Bounded areas:** agent (`crates/wolio-agent`), `crates/wolio-semantic` (analyzer submodule), verification (`crates/wolio-verify`)
 - **Acceptance families:** `AGENT` (repair, finalize, review, spine, auto-prune); `ANALYZER`; completes M04
 - **Self-contained contract:**
   - Enforce V1 analyzer rules (`WOLIO-ANALYZER-001`..`005`, including Zero-Unsafe Invariant, swallowed error rejection, Mechanical Auto-Prune pass for unused dependencies/imports, constant folding, and test-literal mirroring) and 6 hyper-strict lint rules (`WOLIO-LINT-001`..`006`).
-  - Implement `finalize` evidence binding, `POST_REVIEW` disposition lifecycle, Context Spine schema-versioned root plus per-module detail generator (no fixed token budget), and MCTS search-tree exploration with transactional state rollback.
+  - Implement `finalize` evidence binding and consume T046 protected `POST_REVIEW` disposition, Context Spine schema-versioned root plus per-module detail generator (no fixed token budget), and MCTS search-tree exploration with transactional state rollback.
 
 ---
 
@@ -232,8 +246,8 @@ These tasks become eligible upon owner baseline acceptance recorded in
 - **Bounded areas:** `benchmarks/corpus`
 - **Acceptance families:** `BENCH` (corpus and 10-task eligibility)
 - **Self-contained contract:**
-  - Freeze the 10-task contract-and-protocol benchmark corpus, prompts, starter workspaces, and independent hidden acceptance tests across Wolio, Go, Rust, and TypeScript.
-  - Record SHA-256 manifests of all inputs; exclude tasks requiring loops or external I/O (scheduled for V2 `T215`).
+  - Freeze the 10-task workflow corpus, prompts, starter workspaces, and independent hidden acceptance tests across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript.
+  - Record SHA-256 manifests of all inputs; finite stream/Decimal/Git variants belong to V2 T215 and real external I/O/transaction variants to V3 T315 under BENCHMARK_PLAN.
 
 ### T061: Implement isolated Wolio, Go, Rust and TypeScript benchmark runners
 - **Depends on:** `T060` | **Blocks:** `T062`
@@ -243,16 +257,16 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Build reproducible runner harness running Wolio and baseline languages (Go, Rust, TypeScript) under strictly equivalent constraints.
   - Enforce frozen model settings, 3-repair budget, 10-minute timeout, randomized execution order, and hidden-test isolation; capture detailed telemetry.
 
-### T062: Execute 10 paired benchmark runs per arm and archive raw records
+### T062: Execute five paired seeds per task across five arms and archive raw records
 - **Depends on:** `T061` | **Blocks:** `T063`
 - **Bounded areas:** `benchmarks/results`
 - **Acceptance families:** `BENCH` (complete runs including failures)
 - **Self-contained contract:**
-  - Execute 10 contract-first tasks × 5 paired runs per arm across Wolio, Go, Rust, and TypeScript (200 total runs) in randomized order.
+  - Execute 10 workflow tasks × 5 paired runs across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript (250 total runs) in randomized order.
   - Archive all raw JSONL records without selective omission; record every timeout, tool error, and repair exhaustion.
 
 ### T063: Compute paired bootstrap intervals and publish the M06 evaluation report
-- **Depends on:** `T062` | **Blocks:** none
+- **Depends on:** `T062` | **Blocks:** `T201` (with T074 and owner V2 gate acceptance)
 - **Bounded areas:** `benchmarks/analysis`, evaluation documentation
 - **Acceptance families:** `BENCH` (intervals, negative findings); completes M06
 - **Self-contained contract:**
@@ -265,10 +279,10 @@ These tasks become eligible upon owner baseline acceptance recorded in
 
 ### T070: Implement Git package resolution, `wolio.lock` and package CLI
 - **Depends on:** `T044`, `T053` | **Blocks:** `T071`
-- **Bounded areas:** package (`crates/wolio-package`), resolver (`crates/wolio-resolver`), CLI (`crates/wolio-cli`)
+- **Bounded areas:** package (`crates/wolio-package`), resolver (`crates/wolio-semantic`, resolver submodule), CLI (`crates/wolio-cli`)
 - **Acceptance families:** `PKG` (graph, conflicts, imports)
 - **Self-contained contract:**
-  - Resolve Git repository package dependencies deterministically; generate and parse canonical `wolio.lock` (schema version 1).
+  - Resolve Git repository package dependencies deterministically; retain legacy lock schema 1 and explicitly migrate adopted assurance scope to schema 2 per PACKAGE_MANAGER_SPEC.
   - Enforce flat module imports across locked closure with collision rejection; expose `wolio add`, `remove`, `list`, `info`, and `graph`.
 
 ### T071: Enforce Git package integrity, content-addressed cache and offline install
@@ -296,10 +310,19 @@ These tasks become eligible upon owner baseline acceptance recorded in
   - Implement workspace rename emitting versioned edits with explicit old/new `sym_` identity mappings, rejecting stale document versions.
 
 ### T074: Package Linux x86_64 release artifacts, checksums and clean-install verification
-- **Depends on:** `T073` | **Blocks:** none
+- **Depends on:** `T073` | **Blocks:** `T201` (with T063 and owner V2 gate acceptance)
 - **Bounded areas:** release packaging, user/install documentation, CI workflows
 - **Acceptance families:** `TOOL` (clean install); completes M07 and full V1
 - **Self-contained contract:**
   - Build reproducible Linux x86_64 `.tar.gz` distribution archive with SHA-256 checksums, toolchain/lock metadata, license, and release notes.
   - Enforce release eligibility gate (zero failing checks, zero pending/rejected `POST_REVIEW` records) and verify clean-machine installation.
 
+## Revision 3.0 candidate additions
+
+M02 adds [T025](T025-host-execution-admission.md) before T024. M03 adds
+[T035](T035-assurance-input-normalization.md) and
+[T036](T036-requirement-decision-evaluator.md) before T032. M04 adds
+[T046](T046-protected-authority-controller.md) before T042 and
+[T047](T047-assurance-business-dialogue.md) after T043/before T044. Exact task
+contracts/task-index own scope/allocation; no status, T045 or version-feature move
+is asserted by this non-normative summary.

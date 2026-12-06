@@ -1,0 +1,229 @@
+# Revision 3.0 candidate — normative tree and migration register
+
+**Status:** candidate output of WOLIO-BLUEPRINT-RESTRUCTURE Session 10,
+2026-12-05. It is not an owner acceptance, freeze, implementation plan, task
+status update or release claim. Revision 3.0 supersedes the 2.1 documentation candidate only; neither is owner
+accepted. T001 remains blocked by the unchanged acceptance record.
+
+## Candidate normative tree
+
+One owner exists for each fact:
+
+| Fact | Candidate owner | Consumers |
+|---|---|---|
+| Product boundary, assurance and target claims | ADR-011–014; baselines for version scope | coverage, delivery, quality |
+| Wolio grammar, types, effects, resources and observable semantics | CORE_V1/V2/V3; CONTRACT_DESIGN | semantic, runtime, IR, tasks |
+| Declaration identity, roots, typed edges and Context Spine projection | SEMANTIC_MODEL; LOCAL_PROTOCOL/MUTATION for publication | query, evidence, agent, LSP |
+| Policy requirement, decision, applicability, selection and composition meaning | CONTRACT_DESIGN (candidate requirement section) | policy normalizer, contracts, protocol, evidence |
+| Input bytes, canonical JSON/hash and compatibility axes | INTERFACE_CONTRACTS; ASSURANCE_INPUTS_V1 for schema-1 payload | CLI, package, protocol, evidence |
+| Package attachment, lock/source/API integrity | PACKAGE_MANAGER_SPEC | T070/T071 and consumers |
+| Mutation authority, adoption, delegation and review lifecycle | APPROVAL_MATRIX_V1 and LOCAL_PROTOCOL_V1 | T040–T044, T046/T047, release |
+| Evidence method/status/provenance, tuple, invalidation and aggregation | EVIDENCE_MODEL | T032, T043/T044, release |
+| Diagnostic meaning and presentation | DIAGNOSTIC_SPEC | CLI, AI client, tasks |
+| Crate DAG and staging | IMPLEMENTATION_SPECIFICATION_V1–V3 | task bounded areas |
+| Milestone order and release gates | DELIVERY_PLAN/POST_V1_PLAN; task files own task scope | task-index, acceptance |
+
+Context Spine remains generated technical output. Decision/policy/contract facts
+are referenced by identity and digest; they are not copied into the Spine or a
+second business graph. The five gates remain distinct: pre-effect admission,
+source mutation acceptance, verify/finalize, toolchain release, and application
+deployment.
+
+## Migration matrix
+
+No existing ID is renamed, reused, or silently given a new semantic contract.
+`Retained` means the task keeps its behavior; `Revised in place` means its
+self-contained contract gains the candidate bindings below. `Proposed addition`
+is a new, currently unimplemented task and is not an execution status.
+
+| Existing IDs | Disposition | Candidate change / lineage |
+|---|---|---|
+| T001–T004 | T001 revised in place; T002–T004 retained | T001 candidate prerequisite names revision-3.0 owner acceptance; no acceptance is recorded. Frontend/CLI semantics unchanged; assurance input is not required for ordinary language checks. |
+| T020–T023 | Retained, T023 revised in place | Shared graph gains typed requirement/decision/root edges only when the candidate input consumer is selected; `sym_` identity meaning remains unchanged. |
+| T024 | Revised in place | T025 pre-effect admission is a dependency; M02 still supports only the declared console boundary. |
+| T025 | Proposed addition | runtime host-admission service: bounded host admission for generated `run`/test command scope; no V3 runtime dependency. |
+| T030–T031 | Revised in place | Optional clauses remain fuzz-only; T031 no longer describes M02 rejection of declarations already permitted by CORE_V1/T024. |
+| T032–T034 | Revised in place | T035/T036 supply candidate requirement/contract inputs before evidence; T034 adds a workflow fixture without claiming payment runtime. |
+| T035–T036 | Proposed additions | T035 validates local input/descriptor bytes and provisioned authority refs; T036 normalizes requirement/decision graph and derives bounded required sets. No arbitrary package executable. |
+| T040–T043 | Revised in place | Preserve protocol 1 and mutation authority; consume new receipt/tuple references only through negotiated profile. |
+| T044 | Revised in place | Consumes global required-set/evidence aggregate and protected review state; does not implement a second evidence engine. |
+| T046–T047 | Proposed additions | Protected authority/adoption controller and business-dialogue transport; no T045 is allocated. |
+| T050, T053 | Revised in place | Checked IR/build/parity consume host admission and evidence bindings; no new language/backend semantic scope. |
+| T051–T052 | Retained | Textual LLVM/runtime ABI scope remains; host admission is inherited, no unsupported-target fallback. |
+| T060–T063 | Revised in place | C11-01/02: workflow-v1-r3 has ten tasks, five seeds and five equivalent-information arms (250 runs). Corpus/harness/run/analysis owners retained; T063 Blocks mirror includes T201. |
+| T070–T071 | Revised in place | Preserve `contract_hash`; add explicit assurance attachment/lock migration and old-consumer rejection. |
+| T072–T073 | Retained | Formatter/LSP retain behavior. |
+| T074 | Revised in place | Consume current schema-2 release tuple and protected review state; release remains separate from application deployment. |
+| T201–T203, T206–T207, T209, T212–T214 | Retained | V2 language, finite streams, Decimal and native gates remain at their milestones. |
+| T216 | Revised in place | C12-01 consumes existing finite-stream, profile-4, evidence-2 and protected review rules in V2 distribution; rejects legacy loops/forged checkout review. Depends on T215 and blocks T301 unchanged; A12-01. |
+| T204, T215 | Revised in place | T204 direct Blocks mirror corrected only; T215 retains 24-task/ten-seed strata and adopts five-arm algorithm-v2-r3 (1,200 runs), pure-policy/Git variants and T061 harness reuse. No dependency moves. |
+| T205, T208, T210 | Revised in place | Documentation-only stream ownership and unified semantic submodule corrections, no semantic or dependency change. |
+| T211 | Revised in place | Enable language-2 typed bodies under profile4 in addition to unchanged legacy protocol2. |
+| T301–T303 | Retained | V3 bug-fix, CoW and profiling gate remains before V3 features. |
+| T304–T307 | Revised in place | Unified `wolio-semantic` ownership; crypto remains a library boundary and does not claim chain consensus/custody. C12-02 adds T304's unresolved clamp mode/diagnostic conflict pointer only; no replacement semantics adopted. |
+| T308–T311 | Revised in place | Unified semantic paths; named adapter/enforcer and evidence tuple are required. T311 interpreter/adapter scope remains separate from T314. |
+| T312, T314 | Retained | Fuzz and full native parity ownership remains. |
+| T315 | Revised in place | C11-01/02: industrial-v3-r3 retains 30-task/ten-seed strata, five arms (1,500 runs), real adapter/oracle/runtime prerequisites and T061 harness reuse; W01–W16 coverage and negotiated profile4 release checks explicit. |
+| T313 | Revised in place | Enable language-3 typed bodies under profile4 alongside legacy protocol3. |
+| T316–T319 | Retained | WASI/WIT ownership remains; unsupported target/import fails explicitly. |
+| T320 | Revised in place | Actor schedule/restart evidence consumes host admission and schema-2 bindings; no service lifetime or exactly-once extension. |
+
+There are no proposed task moves, supersessions or deferred existing IDs. The
+only additions are T025, T035, T036, T046 and T047; their contracts are
+candidate work units with dependencies and acceptance before any consumer claims
+readiness. If the owner chooses another roadmap, these additions are revised or
+withdrawn with a new ADR; their numbers are never recycled.
+
+## Affected-task and compatibility map
+
+| Area | Tasks | Compatibility and fixture obligation |
+|---|---|---|
+| Requirement graph and policy survival | T023, T033, T035, T036 | Remove operation/effect/pack while protected requirement remains; exported library without `main`; three-valued applicability; invalid/default/revoked decisions. Language identity and Context Spine 2 remain separate. |
+| Attachments and package closure | T035, T036, T070, T071 | Canonical descriptor, lock 1→2 candidate, all transitive attachments, offline missing/tamper and old-reader rejection; API `contract_hash` unchanged. |
+| Evidence and invalidation | T032, T035, T036, T043, T044 | One versioned input tuple; identity/trust/result/provenance separate; fail > unknown > not_run > all-pass; exact closure reuse only. |
+| Protocol and authority | T040–T044, T046/T047, T211, T313 | Legacy protocol 1/2/3 reject unsupported assurance profile; candidate profile 4 negotiates consumer/features, receipts and scope; no unknown-field upgrade. |
+| Execution trust and gates | T024, T025, T043, T046, T047, T074 | Pre-effect denial without sandbox/authority; source acceptance, verify/finalize, release and deployment remain separate. |
+| Financial and vertical workload | T205, T306, T308–T311, T320, T034/T060–T063 | Two concurrent transfers need same-snapshot isolation/serialization and durable identity; missing policy/enforcer/oracle remains unknown/not_run; no universal money/outbox/crypto keyword. |
+| Systems and AI targets | T050–T053, T316–T319, T320, T060–T063 | AI service is separate from tensor/GPU; OS/bare-metal/driver/kernel need new target/ABI/resource decisions; unsupported target has no fallback. |
+
+Compatibility axes are independent: language, mutation protocol, decision/contract
+schema, Context Spine, evidence, runtime ABI, persisted data, and target/backend.
+No axis is upgraded by a version string on another axis, and no automatic data
+migration or stable ABI promise is introduced.
+
+## Open owner decisions and explicit deferrals
+
+The owner must still choose whether to accept the workflow-first roadmap option,
+the production payment workload/policy/oracle and adapter/isolation, delegated
+default classes, data classification/retention authority, and any later crypto
+chain/provider or systems target. Until then, those obligations are visible and
+block only claims that include them. Deferred work includes generic user
+interfaces, effectful data-sized stream batches/retry, indefinite service lifetime,
+tensor/GPU/native OS/bare-metal/driver/kernel targets, and crypto chain consensus
+or custody. Reopen triggers are the concrete workload, target and evidence rows in
+PREP-0024 §4–§5; no marketing label is a support claim.
+
+## Owner-review exit criteria
+
+Review can accept, amend or reject this candidate only after checking the linked
+ADR entries, exact task contracts, dependency DAG, compatibility axes and fixture
+designs. This register intentionally makes no baseline acceptance, task readiness,
+compiler/runtime result, release or deployment claim.
+
+## Changed-source migration inventory
+
+This inventory covers each changed/new blueprint source, including non-normative
+navigation mirrors. Unlisted CORE_V1/V2/V3, ADR-010–013, V2/V3 summaries and
+unchanged task contracts retain their existing definitions; no source deletion is
+proposed. Every row's release impact and owner decision is ADR-014's cited entry.
+
+| Source | Disposition / owning change and migration |
+|---|---|
+| [00-product/PROJECT_COVERAGE.md](../00-product/PROJECT_COVERAGE.md) | C10-06/08; version/workflow coverage, not domain runtime support |
+| [01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md) | C10-01–08; old/new decisions and owner-review boundary |
+| [02-specifications/ASSURANCE_INPUTS_V1.md](../02-specifications/ASSURANCE_INPUTS_V1.md) | C10-01/02/05; new delegated encoding owner, input migration/fixture vectors |
+| [02-specifications/CONTRACT_DESIGN.md](../02-specifications/CONTRACT_DESIGN.md) | C10-01/02; semantic owner; source clauses retained |
+| [02-specifications/EXTENSION_BOUNDARIES.md](../02-specifications/EXTENSION_BOUNDARIES.md) | C10-08; deferred X9/target owners/acceptance/reopen, no new support |
+| [02-specifications/INTERFACE_CONTRACTS.md](../02-specifications/INTERFACE_CONTRACTS.md) | C10-02/03/05; delegated input/command compatibility; legacy meanings retained |
+| [02-specifications/SEMANTIC_MODEL.md](../02-specifications/SEMANTIC_MODEL.md) | C10-01/05; identity/graph owner; sym_ and Spine2 retained |
+| [02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md](../02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md) | C10-02; lock1→2 explicit, API hash retained |
+| [02-specifications/protocol/APPROVAL_MATRIX_V1.md](../02-specifications/protocol/APPROVAL_MATRIX_V1.md) | C10-04; authority separate from three mutation triggers |
+| [02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md) | C10-03/04; new additional profile owner, legacy rejection and replay/activation fixtures |
+| [02-specifications/protocol/LOCAL_PROTOCOL_V1.md](../02-specifications/protocol/LOCAL_PROTOCOL_V1.md) | C10-03/04; delegate new profile, retain legacy/Spine |
+| [02-specifications/protocol/MUTATION_SCHEMA_V1.md](../02-specifications/protocol/MUTATION_SCHEMA_V1.md) | C10-03; delegate mutation4, retain closed legacy/Spine |
+| [02-specifications/verification/DIAGNOSTIC_SPEC.md](../02-specifications/verification/DIAGNOSTIC_SPEC.md) | C10-03/05; diagnostic2 presentation/reasons; legacy codes retained |
+| [02-specifications/verification/EVIDENCE_MODEL.md](../02-specifications/verification/EVIDENCE_MODEL.md) | C10-05; schema2 tuple/results/reuse; allocation ASSURANCE001–003 |
+| [03-implementation/DELIVERY_POLICY.md](../03-implementation/DELIVERY_POLICY.md) | C10-04/06; execution and release/deployment separation |
+| [03-implementation/EXECUTION_TRUST_V1.md](../03-implementation/EXECUTION_TRUST_V1.md) | C10-04/06; host admission/producer/principal boundary, no installed runtime claim |
+| [03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md) | C10-06/07; same DAG with exact service ownership and staging |
+| [03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md) | C10-06/07; same DAG with exact service ownership and staging |
+| [03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md) | C10-06/07; same DAG with exact service ownership and staging |
+| [04-tasks/EXECUTION_CONTRACTS.md](../04-tasks/EXECUTION_CONTRACTS.md) | C10-06; legal ID allocation/readiness and one implementation owner |
+| [04-tasks/V1-TASKS.md](../04-tasks/V1-TASKS.md) | C10-06/07; non-normative milestone/dependency/layout mirror |
+| [04-tasks/V2-TASKS.md](../04-tasks/V2-TASKS.md) | C12-01; five-arm benchmark and protected V2 release navigation mirror; task contracts retain authority |
+| [04-tasks/task-index.md](../04-tasks/task-index.md) | C10-06; task allocation/path/dependency mirror, not status |
+| [05-quality/ACCEPTANCE_MATRIX.md](../05-quality/ACCEPTANCE_MATRIX.md) | C10-01–08; A10 fixture families/completion/release evidence, not executed results |
+| [05-quality/DEFINITION_OF_DONE.md](../05-quality/DEFINITION_OF_DONE.md) | C10-01–08; A10 fixture families/completion/release evidence, not executed results |
+| [05-quality/RELEASE_CRITERIA.md](../05-quality/RELEASE_CRITERIA.md) | C10-01–08; A10 fixture families/completion/release evidence, not executed results |
+| [06-project-management/DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md) | C10-06; new task ordering, retained version/milestone boundaries |
+| [06-project-management/POST_V1_PLAN.md](../06-project-management/POST_V1_PLAN.md) | C10-08; scoped historic exclusions and deferred extension lineage |
+| [06-project-management/REVISION-3-MIGRATION.md](../06-project-management/REVISION-3-MIGRATION.md) | C10-06; this candidate authority/task disposition owner, no execution status |
+| [BASELINE-V1.md](../BASELINE-V1.md) | C10-06/08; revision3 candidate version coverage, owner acceptance pending |
+| [BASELINE-V2.md](../BASELINE-V2.md) | C10-06/08; revision3 candidate version coverage, owner acceptance pending |
+| [BASELINE-V3.md](../BASELINE-V3.md) | C10-06/08; revision3 candidate version coverage, owner acceptance pending |
+| [DOCUMENT_AUTHORITY.md](../DOCUMENT_AUTHORITY.md) | C10-01–08; authority delegation and exact supersession register |
+| [GLOSSARY.md](../GLOSSARY.md) | C10-01–05; non-normative navigation to sole semantic owners |
+
+The affected-task set is every task row marked revised above plus five additions.
+Task contracts own objectives/dependencies/acceptance; this map owns disposition
+only. Documentation-only crate corrections include T208/T210 discovered by the
+same exact-path scan as C10-07. `.execution/blockers/` retains historical conflict
+text plus resolution addenda, current-state records preparation, and PREP-0025
+records actual checks. `.execution/task-status.md` and baseline-acceptance are
+unchanged predecessor execution records: no new row, readiness, acceptance or
+old dependency mirror is silently promoted to a revision-3 execution decision.
+Session 11 must retain that separation while auditing the candidate.
+
+## Session 11 delivery/evaluation migration addendum
+
+ADR-014 C11-01/02 amends delivery details, not any source-language/protocol/input/
+evidence/Spine/ABI/persisted-data/target schema. Task IDs, Depends-on edges and
+milestones are unchanged. Corpus versions replace prior experiment designs; past
+PREP/changelog counts remain historical, with no fabricated past run migration.
+
+| Changed source set | C11 disposition / sole purpose |
+|---|---|
+| [BENCHMARK_PLAN.md](BENCHMARK_PLAN.md) | New delegated normative experiment owner: datasets, five arms, information parity, held-out provenance, run/scoring metrics and prerequisites |
+| ADR-014, DOCUMENT_AUTHORITY, DELIVERY_PLAN | Coordinate supersession/delegation; baseline acceptance remains owner-controlled |
+| BASELINE-V1, BASELINE-V2, PROJECT_COVERAGE, V1-TASKS | Current count/scope mirrors; V1 historical 200-run paragraph retained and labeled superseded |
+| EXECUTION_CONTRACTS, [TASK_TEMPLATE](../04-tasks/TASK_TEMPLATE.md), task-index | Self-contained handoff substance, evidence/check separation, immediate DAG mirror; no new crate/task or readiness |
+| T001, T025, T034, T035, T036, T046, T047 | Acceptance identity, producer/consumer handoffs, diagnostics/limits and stage boundaries; T034 pilot unchanged, stale T060 24-task pointer corrected |
+| T060, T061, T062, T063, T215, T315 | Corpus/harness/run/analysis and stage-specific dataset ownership corrected in place; old incompatible counts superseded |
+| T074, T204, T205 | Immediate Blocks mirrors corrected; no Depends-on edge or implementation scope change |
+| [ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) | BENCH current count and A11-01–12 fixture ownership/limitations |
+
+All earlier changed-authority inventory entries remain in force. BASELINE-V3 and
+implementation specs require no Session-11 edit: existing task/runtime ownership
+and DAG are retained. RELEASE_CRITERIA already distinguishes negative performance
+from missing required evidence and G4 from G5; BENCHMARK_PLAN applies that rule.
+Execution preparation adds PREP-0026, its resolved documentation-conflict record,
+current-state and preparation-only status rows (including the missing PREP-0025
+history row). All 68 Tnnn status states and baseline-acceptance bytes are unchanged;
+only T001's dependency note now names the revision-3.0 candidate and explicitly
+retains the pending revision-2.1 acceptance record. Five candidate additions still
+have no live status row and are never inferred READY.
+Session 12 still audits adversarial readiness; no freeze or implementation follows.
+
+## Session 12 final audit disposition
+
+ADR-014 C12-01 repairs stale release/navigation prose against existing owners;
+C12-02 records an unresolved semantic conflict rather than choosing behavior.
+The [final audit](../../.execution/reports/PREP-0027.md) covers twenty scenarios and
+B01–B30 with expected fixtures, limitations and actual checks. It is not a new
+normative registry. The Session-11 handoff above is retained as dated history.
+
+| Changed authority / task | Disposition / compatibility / acceptance |
+|---|---|
+| ADR-014, DOCUMENT_AUTHORITY | C12-01/02 and audit outcome; preparation complete, D12-02 unresolved, no owner acceptance |
+| T216 | Revised in place, existing CORE_V2 stream/legacy rejection, T025 admission/T032 evidence/T046 protected disposition/T211 profile4 reused; A12-01; no dependency/ID change |
+| T304 | Open-items pointer to D12-02; unqualified clamp fault remains disputed, no silent semantic/code change; V3-STD/native mode amendment still required |
+| BASELINE-V1, APPROVAL_MATRIX_V1, LOCAL_PROTOCOL_V1, RELEASE_CRITERIA | Remove undefined release-command examples; G4 packaging remains T074/T216/T315, G5 separate; no new CLI/schema |
+| V1-TASKS, V2-TASKS | Non-normative mirrors: T063/T074→T201, five paired seeds/five arms, V2 pure/Git versus V3 live I/O, lock1→2 and protected V2 distribution |
+| ACCEPTANCE_MATRIX, DEFINITION_OF_DONE | A12-01 release regression design and explicit unresolved audit outcome, no test result or completeness claim |
+| REVISION-3-MIGRATION | Covers these source/task dispositions and retains earlier lineage; inventory is not task status |
+
+All compatibility axes and the 73-task/77-edge DAG remain unchanged. Existing
+PREP-0017/0020/0023/0026 textual conflicts have candidate resolution addenda.
+[D12-02](../../.execution/blockers/PREP-0027-final-audit-conflicts.md) is still an
+active documentation conflict affecting T304 and dependent V3 completion; it is
+not an optional target deferral or permission to bypass the task. The technical
+contract owner must settle ordinary/fuzz invalid-range behavior, diagnostic and
+compatibility in one coordinated amendment before closing it.
+
+Owner review still decides roadmap/baseline adoption, workload/policy/oracle,
+production adapter/enforcer/isolation, default/delegation and data authority.
+Concrete financial or future-target support is incomplete without those inputs;
+X9/target deferrals retain EXTENSION_BOUNDARIES reopen criteria and do not gate
+unrelated supported scope. PREP-0027/current-state and one preparation row record
+this audit; all Tnnn live rows and the pending revision-2.1 acceptance record are
+preserved byte-for-byte. No freeze, implementation, release or deployment follows.

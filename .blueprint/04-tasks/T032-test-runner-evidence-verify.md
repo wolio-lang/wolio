@@ -5,7 +5,7 @@
 |---|---|
 | Milestone | `M03` |
 | Priority | `P0` |
-| Depends on | T031 |
+| Depends on | T036 |
 | Blocks | T033 |
 | Acceptance families | EVID |
 | Bounded areas | verification (`crates/wolio-verify`), CLI (`crates/wolio-cli`) |
@@ -99,7 +99,7 @@ cargo run -p wolio-cli -- verify --project <evid-fixture-project> --json
 Evidence: `.execution/reports/T032.md` with the EVID fixture list.
 
 ## Dependencies and open items
-- Depends on: T031; blocks: T033.
+- Depends on: T036; blocks: T033.
 - Open: none.
 
 ## Session 4 verification contract
@@ -114,3 +114,14 @@ cached obligations are reusable only with recorded unchanged dependencies.
 
 Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
 [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).
+
+## Revision 3.0 candidate integration
+
+Consume T036 required sets and T025 trusted invocation receipts. Own evidence schema-2 normalization, child coverage, aggregation, invalidation and exact-closure reuse in EVIDENCE_MODEL. Bound decision/default/contract/schema/enforcer/producer/epoch drift invalidates affected evidence. Reject self-published guest pass, missing enforcer and stale tuple; preserve unknown plus not_run children. Test admission never requires the future test result. This is the single evidence engine consumed by agent/release.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

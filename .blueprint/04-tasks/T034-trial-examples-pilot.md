@@ -38,7 +38,7 @@ In scope:
 
 Out of scope (owner):
 - Local agent mutation protocol (T040–T044); native LLVM backend (T050–T053);
-  24-task expanded evaluation (T060–T063).
+  10-task expanded workflow evaluation (T060–T063); V2 24-task evaluation (T215).
 
 ## Normative requirements
 - M03 ships three runnable examples (bounded discount, nominal-ID lookup with
@@ -91,3 +91,13 @@ Evidence: `.execution/reports/T034.md` with trial command transcripts and raw pi
   unavailable).
 - Open: none.
 
+## Revision 3.0 candidate integration
+
+Keep the original three runnable examples, pilot and change cycles. Add a local-data acceptance walkthrough for owner requirement→authorized provisioned decision→contract composition→missing implementation→repair→evidence. It requires T035/T036/T032, not Git PM or interactive M04 adoption. Live Decimal/payment/runtime and AI question transport are not M03 results; full dialogue is tested after T047. Fixtures use illustrative policy/oracles without production authority.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

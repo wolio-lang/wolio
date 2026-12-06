@@ -121,7 +121,7 @@ in `wolio.toml`, specifically:
 2. Atomically with publication, the agent runtime records an append-only audit record in `.wolio-log/`:
    - Plan hash, diff hash, base/result snapshots, actor, affected IDs, evidence references, and timestamp.
 3. Review status `pending` does NOT block local developer workflows or local testing.
-4. However, `pending` or `rejected` review records strictly block production release packaging (`wolio release`) and official baseline acceptance.
+4. However, `pending` or `rejected` review records strictly block toolchain release packaging and official baseline acceptance. Packaging is owned by T074/T216/T315; this does not define a release CLI.
 5. The repository owner records disposition:
    - `pending -> accepted`: Clears release eligibility gating.
    - `pending -> rejected`: Requires a new repair or revert plan against the current snapshot; never silently rolls back downstream work.
@@ -147,3 +147,21 @@ they do not certify business correctness or authorize deployment. `finalize`
 accepts only the complete applicable evidence tuple from `EVIDENCE_MODEL`. Toolchain
 release has its own reproducibility and review gates, and financial application
 deployment has a separate owner/operator decision and environment gate.
+
+## Protected business authority (revision 3.0 candidate)
+
+The three HUMAN_REQUIRED triggers and tier precedence remain. “Only three” means
+source mutation tier triggers; business adoption, execution admission and deployment
+are separate authority checks. High-risk private payment/auth/retry changes within
+policy may remain AUTO but must pass all affected production obligations/evidence.
+Policy/oracle/default edits cannot self-adopt or turn failed behavior into policy.
+
+T046 implements protected policy/delegation/review state and authenticated channels;
+T042 classifies tier and validates approval; T043 handles publication; T044 consumes
+review/finalize gates. EXECUTION_TRUST_V1 owns host principals, installed executable
+trust, credentials and execution leases. ASSURANCE_PROTOCOL_V4 owns profile-4 event/
+approval binding, atomic recovery, expiry/revocation and historical replay. Checkout
+.wolio-log is a mirror when generator-writable, never authoritative disposition.
+POST_REVIEW pending/rejected blocks release, not otherwise eligible local testing/
+build/finalize. Safe defaults require exact current delegation, without a new code
+approval prompt; ambiguous answers remain unresolved.

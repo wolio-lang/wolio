@@ -98,3 +98,14 @@ contract; missing runtimes/services are blocked evidence, never a simulated pass
 ## Dependencies and open items
 
 Depends on: T319; blocks: T312. No owner baseline acceptance is implied.
+
+## Revision 3.0 candidate integration
+
+Bind actor schedules/restart/late replies/quotas to schema-2 evidence and T025 host admission. Restart cannot undo an external effect or establish durable deduplication/ledger isolation. Required recovery uses the selected adapter identity/reconciliation policy. Generic ingress/pool/indefinite service lifetime is deferred; no hidden self-send loop is promised.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.

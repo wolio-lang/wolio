@@ -155,7 +155,7 @@ acceptance of the V2 execution start.
 - **Bounded areas:** `benchmarks/`
 - **Acceptance families:** `V2-BENCH`
 - **Self-contained contract:**
-  - Freeze and run 24 algorithmic, stream-processing, exact-financial (`Decimal`), and multi-module architecture tasks × 10 paired seeds across Wolio V2, Go, Rust, and TypeScript.
+  - Freeze and run 24 algorithmic, stream-processing, exact-financial (`Decimal`), and multi-module architecture tasks × 10 paired seeds across Wolio V2 core, Wolio V2 domain-contract, Go, Rust, and TypeScript (1,200 primary runs under BENCHMARK_PLAN).
   - Compute 10,000-resample paired bootstrap 95% confidence intervals and publish raw records and negative findings.
 
 ### T216: Package and verify Wolio V2 Linux x86_64 release distribution
@@ -164,3 +164,4 @@ acceptance of the V2 execution start.
 - **Acceptance families:** `V2-NATIVE`, `TOOL`
 - **Self-contained contract:**
   - Package the V2 Linux x86_64 `.tar.gz` release archive with SHA-256 checksums, verify clean-machine installation, and confirm both `version = "1"` and `version = "2"` sample workflows pass.
+  - Consume protected T046 review state and current schema-2 evidence; verify finite streams, legacy-loop rejection and negotiated profile 4 on a provisioned host (ADR-014 C12-01/A12-01). Checkout logs cannot authorize release.

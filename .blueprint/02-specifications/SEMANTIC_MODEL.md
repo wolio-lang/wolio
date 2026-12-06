@@ -103,3 +103,29 @@ and rebuilding the output from the same source/manifest/policy reproduces the sa
 hashes and generation identity. The projection may be consumed selectively and does not
 replace this model, the manifest, or evidence; declaration and test references do not
 mean that checks executed or passed.
+
+## Requirement identities and graph extension (revision 3.0 candidate)
+
+T023 owns declaration identity and graph storage; T036 owns requirement/decision
+normalization and these extensions. Use the INTERFACE length-prefixed H fields:
+`req_` + H(`wolio.requirement.v1`, authority namespace, stable requirement key),
+`root_` + H(`wolio.root.v1`, project authority namespace, stable root key), and
+`dec_` + H(`wolio.decision.v1`, requirement ID, root ID, tenant-or-explicit-null,
+decision key). Neither source path, symbol ID, text nor package version changes
+logical requirement identity. Revision digests bind definition/source/scope using
+ASSURANCE_INPUTS_V1; a revision or authority event is not the logical ID.
+
+Add requirement, decision and logical-root nodes, and typed `scoped_to`, `decides`,
+`derived_from`, `implemented_by`, `enforced_by`, `requires_evidence` edges to the
+same graph. A binding is a resolved source/provider reference, not proof that
+behavior is correct. CONTRACT_DESIGN owns roots/applicability; missing expected
+symbols leave logical roots with empty mappings. Delete/recreate symbol rules
+remain: ID alone never reuses evidence or approvals. Namespace/key changes need
+explicit lineage, including local-to-Git contract publication. Definition bytes
+for protected adoptions remain available at exact digest or assessment is unknown.
+
+Query/impact include current and removed old edges, policies, decisions, default/
+authority/provider/schema closures and all exported/expected roots. No second
+business graph is created. Context Spine 2 remains a technical declaration/module
+projection: new IDs are queried through assurance assessment, not mandatory new
+Spine fields, manual policy records or claims of executed tests.

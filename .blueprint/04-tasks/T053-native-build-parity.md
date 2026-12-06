@@ -85,3 +85,11 @@ Execution-mode rule: production run/test/build retain arithmetic and nominal
 refinement boundary checks. Optional requires/ensures are executed only by the
 adversarial verification harness; any contract-guard IR or parity case above is
 scoped to that harness, never production native instrumentation.
+
+## Revision 3.0 candidate integration
+
+Interpreter/native differential invocation uses the same T025 admission envelope,
+input tuple and trusted collector. T032 records parity as a child result; it does
+not turn structural IR or a passing differential corpus into universal business
+proof. Unsupported target, missing runtime, sandbox or cleanup remains explicit
+not_run/unknown and T314 retains full V3 parity ownership.

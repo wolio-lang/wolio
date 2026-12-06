@@ -273,3 +273,71 @@ behavior. The existence of a declaration, test, or contract in generated context
 substitutes for its static, runtime_guard, test, property_fuzz, or integration evidence.
 A changed source, manifest, dependency, policy, toolchain, schema, adapter, or spine schema
 invalidates dependent evidence; a generated file timestamp alone does not.
+
+## Assurance evidence schema 2 (revision 3.0 candidate)
+
+Existing methods, stages, statuses, source snapshot and financial meanings remain.
+Schema 2 is a record envelope {schema_version:2, input_digest, inputs, record,
+producer, authority, provenance}. record retains the existing obligation/method/
+stage/status/results and references. producer is a pinned executable/config Ref;
+authority references the protected anchor/epoch and adoption; provenance names
+actual invocation/artifacts/origin run. These fields are checked by the trusted
+collector/consumer, never facts asserted by generator stdout or writable files.
+
+inputs is an ordered array of 13 groups, each {kind, binding}. Kinds, in order:
+source, graph, requirement_scope, manifest_decision, policy_oracle, contracts,
+lock_source_closure, schema_generator, adapter_enforcer, target_profile,
+toolchain, runtime_backend, execution_inputs. Each binding is {state, refs,
+reason}; state is present, not_applicable, missing or unknown; refs is a sorted
+set of exact {id,version,digest}; reason is mandatory for non-present. Group
+payloads are immutable referenced canonical records: source includes discovered
+untracked local bytes and incarnations; graph includes current typed graph plus
+old/removed impact edges; requirement_scope binds root/tenant/claim/revisions and
+complete applicability/selection derivation; manifest_decision binds adoption/
+delegation/revocation and epoch; policy_oracle binds independent expectations;
+contracts binds full attachment/composition; lock_source_closure binds full source/
+API/dependency entries; schema_generator binds schema/encoding/generator/seed policy;
+adapter_enforcer binds artifact, path-coverage specification, installed guard,
+ownership/drop/error/quota requirements; target_profile binds protected environment/
+capability/quotas; toolchain and runtime_backend pin executable/config/OCI/WIT
+closures; execution_inputs binds actual test/assertion/oracle/corpus/seed/PRNG/
+budget/initial state/schedule/clock/fault-injection inputs. Observed live state that
+cannot be frozen is recorded with limits, not claimed deterministic by a seed.
+
+H(wolio.assurance-input.v2, canonical inputs) excludes itself and outputs. Source
+snapshot remains separately referenced. Actual case counts/readiness/trace/
+assertions/cleanup are child result artifacts; they cannot enter their own run's
+input hash. Request IDs and generated_at are metadata; authority expiry/lease/
+clock configuration that changes eligibility is substantive input.
+
+The consumer computes a complete required-set/coverage record, exclusions with
+closed authoritative reasons and every child. Preserve fail > unknown > not_run/
+missing > all-required-pass; unknown enforcer/oracle can coexist with integration
+not_run. No fabricated invocation fills a missing record. Zero valid fuzz cases
+is unknown for required coverage; retain attempted/valid/rejected/completed counts.
+Changed applicability/root, selection/default/delegation/epoch, contract composition,
+removed edges, schema/generator, adapter/enforcer, target/capability, tools/runtime,
+or actual inputs invalidate affected evidence. Global uncertainty invalidates the
+whole claim. Reuse requires identical obligation/closure/provenance inputs plus
+trusted attestation connecting original run snapshot to current scope. Historical
+records keep original provenance; schema-1 records cannot silently pass a schema-2
+claim. A mere identity hash is not trust, execution result or enforcer coverage.
+
+Gate roles are before_effect (G1), source_acceptance (G2), claim_verification and
+finalize (G3), toolchain_release (G4), application_deployment (G5). Gate = role,
+required_set_digest, status, eligible, reasons; eligible requires every applicable
+required child pass and fresh authority. G1 test admission checks execution
+prerequisites, not future test results. G2/G3 consume post-run evidence. G4 also
+needs release/review/distribution checks; G5 is separate operator/environment
+policy and permission. No compiler/finalize/release result grants G5.
+
+### Assurance diagnostic allocation
+
+| Code | Candidate version/owner | Exact trigger |
+|---|---|---|
+| WOLIO-ASSURANCE-001 | V1 M03 T036; consumers T032/T047 | Required assessment incomplete: unresolved decision, undetermined applicability/authority, missing enforcer/oracle, stale or unrun required evidence |
+| WOLIO-ASSURANCE-002 | V1 M03 T036 | Proven invalid choice/range, authority denial/revocation, required composition/default conflict |
+| WOLIO-ASSURANCE-003 | V1 M03 T035 | Required assurance input missing/malformed/unsupported, unresolved contract ref, oversized configuration |
+
+Concrete existing syntax/type/scope/stale/integrity/analysis triggers retain their
+codes; these allocations do not change LINT-005 or heuristic ANALYZER-005.

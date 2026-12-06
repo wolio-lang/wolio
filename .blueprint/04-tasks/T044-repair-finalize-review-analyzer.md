@@ -5,7 +5,7 @@
 |---|---|
 | Milestone | `M04` |
 | Priority | `P0` |
-| Depends on | T043 |
+| Depends on | T043, T047 |
 | Blocks | T060, T070 |
 | Acceptance families | AGENT (repair, finalize, review, spine, auto-prune); ANALYZER; completes M04 |
 | Bounded areas | agent (`crates/wolio-agent`), `crates/wolio-semantic` (analyzer submodule), verification (`crates/wolio-verify`) |
@@ -116,7 +116,7 @@ cargo test --workspace
 Evidence: `.execution/reports/T044.md` with AGENT repair/finalize/review/spine/auto-prune and ANALYZER `001`–`005` fixtures.
 
 ## Dependencies and open items
-- Depends on: T043; blocks: T060, T070.
+- Depends on: T043, T047; blocks: T060, T070.
 - Open: none.
 
 Context Spine nominal identity includes the declaration sym_ ID and normalized
@@ -143,3 +143,14 @@ no candidate evidence current; warning-only valid case vs independent counterexa
 
 Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
 [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).
+
+## Revision 3.0 candidate integration
+
+After T047 dialogue, consume T032 required coverage and T046 current protected review/authority state; do not reimplement evaluator/evidence/controller. MCTS branches share T025 parent quotas and cleanup and never publish stale branch evidence. Retain three HUMAN_REQUIRED triggers and warning-only ANALYZER-005; missing ledger enforcer or bypassed guard blocks its claim. POST_REVIEW pending permits eligible local finalize but blocks release.
+
+Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md),
+[CONTRACT_DESIGN](../02-specifications/CONTRACT_DESIGN.md),
+[EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
+These are required fixture designs, not executed evidence; status remains solely
+in `.execution/task-status.md`.
