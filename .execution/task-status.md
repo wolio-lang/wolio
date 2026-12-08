@@ -28,6 +28,7 @@
 | PREP-0025 Session 10 normative candidate tree and roadmap migration | DONE | reports/PREP-0025.md; revision-3.0 candidate authority/migration register; owner acceptance, baseline freeze and implementation pending |
 | PREP-0026 Session 11 task contracts, dependency, acceptance and benchmark redesign | DONE | reports/PREP-0026.md; documentation-only audit and candidate benchmark plan; baseline acceptance and all Tnnn statuses unchanged |
 | PREP-0027 Session 12 final adversarial audit and owner-review gaps | DONE | reports/PREP-0027.md; documentation-only 20-scenario/B01–B30 audit; C12-01 release reconciliation; D12-02 semantic conflict unresolved; no freeze or Tnnn state change |
+| PREP-0028 Session 1 total audit and product constitution draft | DONE | reports/PREP-0028.md; non-normative 23-claim audit, assurance foundations and constitution draft; inherited/new conflicts recorded; no blueprint/task-contract, baseline acceptance or Tnnn state change |
 | T001 | BLOCKED | owner acceptance of the revision 3.0 candidate; `.execution/baseline-acceptance.md` still records revision 2.1 pending |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |

@@ -1,5 +1,23 @@
 # Current state
 
+2026-12-08: [PREP-0028](reports/PREP-0028.md) records Session 1 of the new
+product-constitution audit as documentation preparation only. The 23-claim matrix
+separates designed enforcers from absent implementation evidence, compares
+Ada/SPARK, Rust, TypeScript, SMT verification and ordinary agent workflows, and
+proposes assurance-method, proof-artifact, semantic-model, TCB and machine-gate
+foundations. The [constitution draft](proposals/PREP-0028-product-constitution.md)
+is non-normative and strengthens the product target to no human code review and
+human business authority only; no existing authority or task contract is amended.
+[Conflict findings](blockers/PREP-0028-product-assurance-conflicts.md) retain
+D12-02 and record transition-legality overclaim, reserved-word count ambiguity,
+and strict no-review versus POST_REVIEW interpretation for explicit resolution.
+The next work is constitution/semantic/proof design and coordinated conflict
+amendment, not automatic implementation. All Tnnn rows, baseline acceptance,
+blueprint/task contracts and prior PREP history remain unchanged. No compiler,
+runtime, formal verifier, benchmark, release or deployment was run or implemented.
+
+The Session-12 entry below is the prior handoff, retained as dated history.
+
 2026-12-05: [PREP-0027](reports/PREP-0027.md) completes Session 12 as the final
 documentation-only adversarial audit of WOLIO-BLUEPRINT-RESTRUCTURE guide v2.
 Twenty scenarios and B01–B30 map authority, applicability, decisions, enforcers,
