@@ -1,6 +1,11 @@
 `.blueprint/02-specifications/verification/EVIDENCE_MODEL.md`
 # Verification evidence and diagnostic registry V1–V3
 
+Session 3 candidate design: [ASSURANCE_MODEL](ASSURANCE_MODEL.md), under
+[ADR-016](../../01-architecture/decisions/ADR-016-assurance-ladder-and-formal-claims.md),
+owns the assurance ladder and logical formal assessment vocabulary. The execution
+methods/statuses below retain their wire meaning; they are not the assessment enum.
+
 Each obligation records `id`, `symbol`, `clause`, `source_hash`, `tool_version`,
 `method`, `status`, and related diagnostic/test IDs. Methods are `static`,
 `runtime_guard`, `test`, `property_fuzz`, or `review`. Status is
@@ -341,3 +346,79 @@ policy and permission. No compiler/finalize/release result grants G5.
 
 Concrete existing syntax/type/scope/stale/integrity/analysis triggers retain their
 codes; these allocations do not change LINT-005 or heuristic ANALYZER-005.
+
+## Session 2 producer, authority and proof boundary (ADR-015)
+
+[EXECUTION_TRUST_V1](../../03-implementation/EXECUTION_TRUST_V1.md) owns the
+thirteen actor boundaries. A record is admitted only from its scoped installed
+producer through the trusted collector. The consumer checks producer identity,
+role/scope, actual invocation/artifact binding, independent oracle lineage and
+complete required-set coverage; a signature, AI confidence or schema-valid file
+alone is insufficient. Generator/Critic proposals are not self-admitted evidence.
+
+Human business answer, adoption and POST_REVIEW disposition are authority facts,
+not method review technical correctness. Method `review` remains a scoped,
+attributed analysis record; it never requests human source/diff/implementation
+inspection or substitutes for checks, oracle or proof. A valid decision/accepted
+disposition may coexist with technical fail/unknown/not_run and an ineligible gate.
+
+Existing schema-2 authority and requirement_scope/manifest_decision/policy_oracle
+input references bind the protected answer's interpretation, requirement revision,
+project/root/tenant/claim, issuer/delegation, validity/expiry, revocation and epoch
+per ASSURANCE_PROTOCOL_V4. No new envelope keys or statuses are introduced here.
+Expiry/revocation or any changed bound authority invalidates affected eligibility;
+retained historical pass does not refresh it. Failed/unknown child records remain
+immutable. New execution can produce a separate pass only with actual admitted
+results on the current tuple; no edit, averaging or reinterpretation changes old
+failure into success. Required set still includes anchored requirements whose
+source/symbol/manifest/descriptor pointer was removed.
+
+Methods remain static/runtime_guard/test/property_fuzz/review and statuses
+pass/fail/not_run/unknown. Tests and fuzz pass mean recorded cases only. Static
+IR validation means structural invariants only. None can be labeled deductive
+proof, certificate-verified, model-checked or translation-validated. This session
+does not define those semantics, artifacts or trusted checker methods. A required
+proof with unavailable checker/method has no proof record: retain not_run for the
+unexecuted check and unknown adequacy, so the affected gate is ineligible. Do not
+encode an unsupported proof as static/review pass. Future proof admission needs
+an explicit versioned method/artifact/verifier design; a solver's success text
+alone is insufficient. No proof of pure behavior supplies database/adapter or
+production-guard coverage.
+
+L consumes complete current aggregates and protected business disposition before
+G4 action; E cannot authorize deployment. G5 separately requires authorized
+operator/environment and current technical checks. No authority event can waive
+a failed technical gate, and no technical gate grants business permission.
+
+## Session 3 assessment and formal-admission boundary (ADR-016)
+
+ASSURANCE_MODEL defines proven/disproven/tested/runtime_enforced/model_checked/
+unknown/not_run/blocked/not_applicable for **logical obligation assessment**.
+These are not new values in schema-2 record.status, Gate.status, stage or method.
+Legacy pass means only success of its recorded examination. It cannot be mapped
+to proven merely because method is static or review. Test/fuzz success supports
+tested only with actual coverage; installed guard success supports runtime_enforced
+only for established paths/modes/environment. Preserve execution and applicability
+dimensions and original child results; no positive result erases a failed child.
+
+The formal admission design additionally binds obligation/proposition/semantics,
+assumption and VC dependency closure, model/domain/bounds/fairness, proof format,
+artifact and exact theorem, trusted verifier/kernel/config and actual invocation.
+These are logical requirements, not additional envelope keys. Existing input
+tuple/invalidation rules apply, including changes to semantics, assumptions,
+VC generators, models, bounds, checker/kernel and source-to-target correspondence.
+
+No current closed evidence/input/protocol schema admits new A05–A09 methods or
+certificates. A required unsupported formal child remains not_run, its adequacy
+unknown, and the affected gate ineligible. A schema-valid proposal or stored
+certificate Ref is not a proof run. A future coordinated versioned encoding and
+installed producer/consumer amendment is required before formal admission.
+T032 remains the single existing aggregation engine, not a newly allocated prover.
+
+For any future formal gate, successful examination must match the required
+method, proposition, assumptions and scope, with all dependent children met.
+An invalid certificate fails its validation child without disproving the theorem;
+a validated in-scope counterexample can disprove it. Runtime or integration
+infrastructure failure blocks its run without refuting an unrelated proposition.
+No schema validity, AI Critic, pure proof or refinement substitutes for A10 ledger
+enforcement. Source acceptance, finalize, release and deployment remain separate.

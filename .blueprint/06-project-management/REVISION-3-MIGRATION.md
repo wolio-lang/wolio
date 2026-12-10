@@ -227,3 +227,67 @@ X9/target deferrals retain EXTENSION_BOUNDARIES reopen criteria and do not gate
 unrelated supported scope. PREP-0027/current-state and one preparation row record
 this audit; all Tnnn live rows and the pending revision-2.1 acceptance record are
 preserved byte-for-byte. No freeze, implementation, release or deployment follows.
+
+## Session 2 trust-model migration (ADR-015, 2026-12-09)
+
+This is an explicit candidate amendment after the Session-1 audit, not a silent
+reinterpretation of prior PREP history or acceptance. Existing inventory entries
+remain historical migration lineage. S2-01–12 in ACCEPTANCE_MATRIX are new expected
+trust fixtures only. No task IDs/crates/Depends-on edges/milestones or live states
+change. T072 remains retained; T073 is now narrowly clarified in place.
+
+| Changed source | Disposition / compatibility / consumers |
+|---|---|
+| ADR-015 (new), DOCUMENT_AUTHORITY | Explicit strict no-code-review/business-only resolution of C28-03; delegate actor trust to EXECUTION_TRUST; ADR-014 history retained |
+| EXECUTION_TRUST_V1 | Fourteen actor register, isolation/non-bypass rules and human dialogue; existing host controls retained, no installed component claim |
+| APPROVAL_MATRIX_V1, LOCAL_PROTOCOL_V1 | POST_REVIEW/HUMAN_REQUIRED business consequences only; exact hashes, three triggers and existing G3/G4 timing retained |
+| ASSURANCE_PROTOCOL_V4 | New required negotiated feature business-authority-only-v1 for strict workflow; protected answer scope/lifetime/revocation lifecycle behind existing Refs; old consumer explicitly rejects, no downgrade |
+| EVIDENCE_MODEL | Admitted producer versus proposal/authority distinction; preserve method/status/child history; no testing-to-proof promotion, no future proof method hidden in static/review |
+| CONTRACT_DESIGN, BASELINE-V1 | Strict product authority clarification; source clause/refinement/transaction semantics unchanged; no adoption of full constitution |
+| T040/T044/T046/T047 | Narrow feature/controller/disposition/dialogue handoffs and S2 acceptance mapped to existing owners, no duplicated evidence or controller engine |
+| T073 | “Reviewed” workspace edits become mechanically validated; source/diff review excluded, version and identity checks retained |
+| ACCEPTANCE_MATRIX, RELEASE_CRITERIA | S2-01–12 expected positive/negative trust fixtures; accepted business disposition cannot override technical failure; G4 never grants G5 |
+| REVISION-3-MIGRATION | This coordinated disposition record; all prior history retained |
+
+All wire/schema axes remain unchanged: policy/contract/evaluator 1, profile/mutation
+4 closed shapes, evidence 2, CLI/diagnostic 2, Spine 2, lock 2, languages and runtime
+ABI/persisted data/targets. The added negotiation feature prevents older consumers
+claiming strict trust semantics without support; no automatic event interchange
+or schema migration is defined. Proof verifier remains an unallocated future role;
+T050 remains structural, T312 remains fuzzing. T032 and T074/T216/T315 consume their
+amended evidence/release authorities without new task implementation scope.
+
+C28-03 resolution applies only to review meaning, not C28-01/02 or D12-02. Session 3
+must design formal methods/status/artifacts and technical checker trust before a
+bounded proof roadmap can be proposed. Production policy/oracle/enforcer, delegated
+classes/lifetimes, operating risk and baseline acceptance remain business inputs.
+PREP-0029 records actual document checks; it supplies no executable assurance.
+
+## Session 3 assurance-ladder migration (ADR-016, 2026-12-10)
+
+| Changed source | Disposition / compatibility / consumer |
+|---|---|
+| ADR-016 (new), DOCUMENT_AUTHORITY | Explicit S3-01–06 decisions; register assurance design separately from encoded evidence; no wholesale constitution adoption |
+| verification/ASSURANCE_MODEL (new) | A01–A10, nine logical statuses, proof-obligation/artifact/verifier admission, TCB/soundness and method-specific gate vector; formal support remains unallocated |
+| EVIDENCE_MODEL | Preserve schema-2 execution enums; distinguish logical assessment, exact proof binding, invalid-certificate versus disproven and unsupported proof behavior |
+| CONTRACT_DESIGN | Existing optional clauses stay fuzz-only; no new production guard, transition relation or SMT meaning |
+| ASSURANCE_PROTOCOL_V4 | Closed keys/versions unchanged; formal results cannot masquerade as legacy pass; no weaker-claim retry or new feature string |
+| EXECUTION_CONTRACTS, T032/T050 | Narrow claim/non-promotion handoffs; same single evidence engine and structural IR verifier, no formal solver/kernel implementation scope |
+| ACCEPTANCE_MATRIX, RELEASE_CRITERIA | S3-01–16 expected scenarios and complete method-compatible gate vector; explicit future positive formal prerequisites, no simulated evidence |
+| REVISION-3-MIGRATION | This source/task disposition record; prior migration history retained |
+
+Policy/contract/evaluator 1, evidence 2, profile/mutation 4, CLI/diagnostic 2,
+Spine 2, lock 2, language/ABI/persisted-data/target axes retain their meanings.
+The new statuses are a logical design vocabulary, not admitted enum extensions.
+C30-01's compatibility tension is explicitly resolved by separating dimensions;
+exact future method/artifact formats, schema migration/negotiation, semantics,
+trusted checker/kernel selection and implementation allocation remain prerequisites.
+Current required formal claims stay not_run/unknown and gate ineligible.
+
+No task IDs/Depends-on edges/milestones move. T053 differential parity, T309 real
+integration, T311 transaction enforcement, T312 fuzzing and T320 actor traces
+retain existing ownership. S3 designs do not allocate formal implementation through
+those tasks. Session 4 owns detailed semantic categories. C28-01/02 and D12-02
+remain open; no candidate freeze, owner acceptance or Tnnn status update follows.
+[PREP-0030](../../.execution/reports/PREP-0030.md) records changed paths, checks
+and limitations; the conflict record preserves exact compatibility sources.

@@ -82,3 +82,19 @@ tidak dibuka ulang hanya karena teks discovery historis masih ada.
 Gap formal-methods dan implementation belum ada bukan konflik dua aturan.
 Baseline-acceptance revision 2.1 pending versus candidate 3.0 merupakan
 perbedaan yang sudah dinyatakan, bukan izin untuk menerima baseline otomatis.
+
+## Session 2 resolution addendum — C28-03 (2026-12-09)
+
+[ADR-015](../../.blueprint/01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md)
+S2-01/02 explicitly adopts the proposed business-only POST_REVIEW interpretation
+within the candidate. Owner disposition remains protected and keeps existing
+pending/rejected G4/baseline blocking, but concerns distribution/compatibility/
+exposure/cost/operational consequences; no human source/diff/implementation review.
+Acceptance remains machine-enforced, and accepted business disposition cannot
+waive failed/unknown/not_run checks. Protocol, approval/evidence/trust, T044/T046/
+T047 and T073 wording are coordinated; S2-06/08/09/11 are expected regression
+fixtures, not executed evidence. No automatic delegated review clearance is added.
+
+This resolves C28-03's product ambiguity at candidate-design level without claiming
+owner baseline acceptance or deleting this discovery history. C28-01, C28-02 and
+inherited D12-02 remain unresolved and dependent decisions still stop.

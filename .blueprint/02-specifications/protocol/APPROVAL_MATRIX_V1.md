@@ -123,7 +123,7 @@ in `wolio.toml`, specifically:
 3. Review status `pending` does NOT block local developer workflows or local testing.
 4. However, `pending` or `rejected` review records strictly block toolchain release packaging and official baseline acceptance. Packaging is owned by T074/T216/T315; this does not define a release CLI.
 5. The repository owner records disposition:
-   - `pending -> accepted`: Clears release eligibility gating.
+   - `pending -> accepted`: Clears only the business disposition requirement; technical release gates remain.
    - `pending -> rejected`: Requires a new repair or revert plan against the current snapshot; never silently rolls back downstream work.
 6. AI agents cannot resolve their own review records (`accepted`/`rejected`).
 
@@ -165,3 +165,28 @@ approval binding, atomic recovery, expiry/revocation and historical replay. Chec
 POST_REVIEW pending/rejected blocks release, not otherwise eligible local testing/
 build/finalize. Safe defaults require exact current delegation, without a new code
 approval prompt; ambiguous answers remain unresolved.
+
+## Session 2 strict business-only authority (ADR-015)
+
+No human source, diff, AST or implementation inspection is part of acceptance,
+including HUMAN_REQUIRED, POST_REVIEW and rename. The three tier triggers and
+all exact plan/diff/snapshot signatures remain; hashes bind the machine-computed
+candidate while the human sees its business consequences. Human approval cannot
+supply technical correctness or waive required failed/unknown/not_run evidence.
+
+POST_REVIEW owner disposition concerns public availability, compatibility,
+exposure, cost and operational consequences only. The protected controller
+retains pending/accepted/rejected and its existing G4/baseline gate. “Accepted”
+clears only that business disposition requirement; it does not itself grant
+release eligibility. The agent cannot accept or reject its own record. Delegated
+business adoption uses only existing exact protected delegation; no new automatic
+POST_REVIEW clearance is introduced. A negative disposition produces current-
+snapshot repair/revert under the same technical gates, not a code-review prompt.
+
+Separately authorized business policy/oracle changes need their own purpose,
+scope and lineage, never an agent request to weaken a guarantee just to pass.
+Deleting source, symbol, test or manifest pointer never deletes protected
+requirements. Generator/Critic findings, test/fuzz pass and valid IR cannot be
+adopted as proof. Agent writes to protected results, oracle or authority are
+rejected through existing scope/bypass rules. Missing technical support goes to
+repair/unsupported/blocked handling; human code review is never a fallback.

@@ -267,3 +267,14 @@ review consumption. Identity/hash does not grant authority; a replay receipt is
 historical, not current eligibility. Context Spine schema 2 remains unchanged.
 Every staged invocation uses EXECUTION_TRUST_V1; normalization precedes bound
 approval and evidence. Unknown/incomplete global evidence blocks publication.
+
+## Session 2 business-only review interpretation
+
+[ADR-015](../../01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md)
+clarifies every product approval/disposition: humans decide business/operational
+consequences and never inspect generated source/diff/AST/implementation as an
+acceptance step. Exact internal plan/diff bindings and existing tier/replay/gate
+timing remain mandatory. POST_REVIEW accepted clears only protected business
+disposition, not technical eligibility. The strict assurance workflow uses the
+additional profile-4 feature defined in ASSURANCE_PROTOCOL_V4; no legacy wire
+extension or downgrade may satisfy it.

@@ -62,3 +62,20 @@ responses/question refs/receipts, never a client-authored pass. A10-06/A11-02/03
 tests use T032 verify/current gate eligibility; actual finalize/MCTS is T044's
 later consumer test. Do not make T047 depend on that future task or T074 release.
 Unsupported runtime is a capability response, not another owner policy question.
+
+## Session 2 trust handoff and acceptance
+
+ADR-015/ASSURANCE_PROTOCOL_V4 require business-authority-only-v1 for strict
+trust dialogue and prohibit all human source/diff/AST/implementation review,
+including public changes and technical failure fallback. Present requirement
+revision/factual source, exact Scope, interpretation, feasible typed options,
+consequences/risk and authority gap through existing fields/protected question
+Refs. Adoption/lifetime/revocation validation belongs to T046. S2-06/08/10 require
+valid-answer reuse, ambiguity unresolved, technical unavailable response without
+ask_owner certification, and autonomous repair after authentic business answer.
+
+Authority: [ADR-015](../01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md),
+[APPROVAL_MATRIX](../02-specifications/protocol/APPROVAL_MATRIX_V1.md),
+[ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) S2 designs, not executed checks.
+No task ID, dependency, milestone or live status change.

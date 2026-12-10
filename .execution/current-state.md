@@ -1,5 +1,42 @@
 # Current state
 
+2026-12-10: [PREP-0030](reports/PREP-0030.md) completes Session 3 assurance-ladder
+and formal-verification design as a revision-3.0 candidate documentation amendment.
+[ADR-016](../.blueprint/01-architecture/decisions/ADR-016-assurance-ladder-and-formal-claims.md)
+and ASSURANCE_MODEL define ten method-specific levels, nine logical assessment
+statuses, obligation/artifact/trusted-verifier admission, soundness/TCB boundaries
+and method-compatible G1–G5 coverage. Formal statuses are separate from legacy
+execution results; evidence 2/profile 4/closed input enums remain unchanged.
+No current formal encoding/checker is admitted, so required unsupported proof is
+not_run/unknown and blocks its claim. C30-01 receives an explicit compatibility
+resolution; C28-01/02 and D12-02 remain open. S3-01–16 are expected acceptance
+designs, not executed formal/conformance evidence. T032/T050 receive narrow
+non-promotion handoffs without new IDs/dependencies or proof implementation scope.
+Session 4 is next for detailed semantic obligation categories; formal encoding,
+kernel/tool selection and coordinated implementation allocation remain prerequisites.
+All Tnnn rows, pending owner baseline acceptance and prior PREP history are preserved.
+No compiler/runtime/prover/kernel/release/deployment was implemented or run.
+
+The Session-2 entry below is retained as dated history.
+
+2026-12-09: [PREP-0029](reports/PREP-0029.md) completes Session 2 trust and
+responsibility design as a revision-3.0 candidate documentation amendment.
+[ADR-015](../.blueprint/01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md)
+defines thirteen actor boundaries, strict business-only human authority, machine
+implementation acceptance and protected scoped/expiring/revocable answers.
+POST_REVIEW retains its business disposition and gate timing; no human code review
+is an acceptance step. C28-03 receives an explicit candidate resolution; C28-01/02
+and D12-02 remain open. Protocol adds negotiated business-authority-only-v1 without
+new wire keys/schema versions; older consumers reject this claim. Evidence retains
+existing methods/statuses and forbids test/fuzz-to-proof promotion. Proof verifier
+is a future design role; Session 3 must define semantics/ladder/artifacts/checkers
+and compatibility before proof implementation allocation. Narrow task handoffs and
+S2-01–12 acceptance designs do not change IDs/dependencies/milestones or Tnnn rows.
+Owner baseline acceptance remains pending and the constitution remains a draft.
+No compiler/runtime/formal verifier/release/deployment was implemented or run.
+
+The Session-1 entry below is retained as dated history.
+
 2026-12-08: [PREP-0028](reports/PREP-0028.md) records Session 1 of the new
 product-constitution audit as documentation preparation only. The 23-claim matrix
 separates designed enforcers from absent implementation evidence, compares

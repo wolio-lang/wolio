@@ -62,3 +62,21 @@ publishes source. Test activation crash recovery and review-state refusal throug
 this controller service, not future T044 finalize or T074 packaging. A10-07/11,
 A11-02/04/11 require real principal separation; a temporary fixture directory with
 the generator's write rights cannot certify the production trust boundary.
+
+## Session 2 trust handoff and acceptance
+
+Enforce ADR-015 and ASSURANCE_PROTOCOL_V4 protected answer lifecycle behind
+existing answer_ref/authority_event Refs: exact interpretation/value and question,
+requirement revision, full project/root/tenant/claim Scope, issuer/role/delegation,
+issued/valid/expiry policy, revocation, predecessor and epoch. Null tenant grants
+no wildcard; indefinite business lifetime requires explicit adopted permission,
+not the mutation approval's 24h TTL. Business-only POST_REVIEW keeps existing
+pending/accepted/rejected gate timing and prohibits self-disposition. S2-01/03/07/
+09 cover tamper, deletion, wrong scope, expiry/revocation and accepted-but-failed
+gates; implement no new portable event or proof schema.
+
+Authority: [ADR-015](../01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md),
+[APPROVAL_MATRIX](../02-specifications/protocol/APPROVAL_MATRIX_V1.md),
+[ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) S2 designs, not executed checks.
+No task ID, dependency, milestone or live status change.

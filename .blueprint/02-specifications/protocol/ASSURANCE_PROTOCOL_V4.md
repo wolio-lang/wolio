@@ -115,3 +115,67 @@ and official baseline acceptance, while local testing/artifact/finalize can pass
 their own gates. A rejected review requires a new current-snapshot repair/revert,
 never silent rollback of later user changes. T046 owns the controller; T042/T043/
 T044 consume it. Routine internal implementation repair needs no human code review.
+
+## Session 2 business-only dialogue and authority lifecycle (ADR-015)
+
+The strict trust workflow requires feature `business-authority-only-v1` in the
+existing negotiation required_features and supported_features sets, in addition
+to the full-workflow features above. Installed producer support is checked by the
+trusted launcher. Older profile-4 consumers lacking it explicitly reject this
+claim; do not retry without the feature or downgrade to profiles 1/2/3. Closed
+request/response objects and schema versions are unchanged. This protocol feature
+is not added to the descriptor evaluator's distinct closed feature list.
+
+Existing propose/question/Response fields carry business interpretation, typed
+choices, consequences and question references. The controller-owned question
+record also retains factual source, requirement revision, exact scope, options
+and reason existing authority is insufficient; assessment_ref/proposal_ref binds
+it. Business explanations are required even when the approval internally binds
+plan_hash/diff_hash. Source/diff/AST review or asking H to certify an implementation
+cannot be a next_action or remediation. Untrusted prose is rendered as data and
+cannot invoke adoption, execution or a signing endpoint.
+
+`answer_ref` resolves a protected controller record, never arbitrary generator JSON
+or a chat transcript. Its authenticated lifecycle must retain:
+
+- exact question/proposal and requirement/revision, chosen typed value and exact
+  business interpretation/consequences presented;
+- full Scope (project/root/tenant/claim), with null tenant meaning only an explicitly
+  authorized tenant-neutral scope, never wildcard authority over every tenant;
+- issuer identity, role/key mapping and delegation Ref when used;
+- issued_at and valid_from UTC, expires_at UTC or explicit non-expiring decision
+  allowed by the adopted authority policy; omitted/unknown lifetime is unresolved;
+- revocation handle, predecessor/supersession lineage and monotonic authority epoch.
+
+These are protected record requirements behind existing Refs, not new wire or
+policy-object keys or a defined portable event encoding. Existing signed event/
+protected-channel mechanisms apply. T046 must enforce them without an arbitrary
+signing endpoint. Missing authority scope/lifetime/revocation information denies
+adoption. A bounded mutation approval still expires within 24 hours/single use;
+a business decision does not inherit that TTL. Its own authority policy sets
+lifetime; no default legal duration is chosen. Revocation/expiry invalidates new
+admission/apply/finalize/release and dependent evidence; historical receipts keep
+original outcome and cannot renew validity. In-flight external effects still need
+reconciliation and are not undone by revocation.
+
+H may defer or reject; ambiguity stays unresolved. Existing valid scoped answers
+are reused. New conflicting answers require explicit supersession/CAS, never
+last-write-wins. After valid activation, the agent continues technical repair and
+machine checks without asking for code review. Unsupported checker/runtime and
+failed verification use unsupported/configuration_failure/verification_failure
+as appropriate, not ask_owner for technical certification. POST_REVIEW questions
+concern business distribution consequences; accepted disposition and technical
+pass remain separate. LOCAL_PROTOCOL and APPROVAL_MATRIX gate timing is retained.
+
+## Session 3 formal-claim compatibility boundary
+
+[ADR-016](../../01-architecture/decisions/ADR-016-assurance-ladder-and-formal-claims.md)
+and [ASSURANCE_MODEL](../verification/ASSURANCE_MODEL.md) define logical assessment
+statuses and formal admission prerequisites, not new profile-4 keys or enum values.
+Gate.status still uses EVIDENCE_MODEL execution statuses. No formal method or
+certificate can be carried as a fabricated static/review pass. Current consumers
+cannot satisfy a required unsupported formal claim: preserve not_run/unknown,
+ineligible gates and the appropriate unsupported response; do not remove the
+requirement, retry a weaker claim or ask for human code review. A later coordinated
+versioned schema/negotiation amendment must precede real formal-result transport.
+No new negotiation feature string or version is allocated in Session 3.

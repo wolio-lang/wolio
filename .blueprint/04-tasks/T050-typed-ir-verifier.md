@@ -99,3 +99,13 @@ running generated artifacts. IR structural validity and target capability remain
 separate from assurance eligibility; schema-valid IR, old evidence or a local flag
 cannot create a business or deployment pass. T050 does not import the assurance
 normalizer or protected controller.
+
+## Session 3 claim boundary
+
+Under [ASSURANCE_MODEL](../02-specifications/verification/ASSURANCE_MODEL.md)
+A02/A09 and ADR-016, the retained API name VerifiedWolioIr means its structural
+rules passed for the bound artifact; it supplies no deductive, certificate or
+translation proof. S3-03 requires scoped reporting with obligation/enforcer/method/
+scope/TCB/snapshot/evidence. T053 differential parity remains empirical. No source-
+to-VC, solver, proof kernel or verified-lowering implementation is assigned here;
+unsupported formal requirements stay unknown/not_run at the consuming gate.

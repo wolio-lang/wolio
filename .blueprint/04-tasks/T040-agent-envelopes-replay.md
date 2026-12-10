@@ -95,3 +95,15 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Session 2 trust handoff and acceptance
+
+For ADR-015's strict trust workflow require negotiated business-authority-only-v1
+per ASSURANCE_PROTOCOL_V4. Reject unsupported feature without weakening claim or
+adding legacy wire keys. S2-10 validates negotiation only; T047 owns presentation.
+
+Authority: [ADR-015](../01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md),
+[APPROVAL_MATRIX](../02-specifications/protocol/APPROVAL_MATRIX_V1.md),
+[ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) S2 designs, not executed checks.
+No task ID, dependency, milestone or live status change.

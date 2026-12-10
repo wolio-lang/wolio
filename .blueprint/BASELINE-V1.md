@@ -16,8 +16,9 @@ by design completion. The project owner records the actual freeze in
 
 Wolio is an industrial-grade, contract-first programming language built specifically
 for **Industrial Vibe Coding**—where the human acts as the system architect/specifier
-and routine manual review of generated code is not part of the intended workflow,
-while the machine generates and checks implementations. Its primary engineering
+and humans decide business goals, policy, risk and operating consequences without
+reviewing generated source, diffs or implementations; the machine generates and
+checks implementations under [ADR-015](01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md). Its primary engineering
 goal is to reduce defects and AI reward-hacking ("akal-akalan")—such as swallowed
 errors, hardcoded test-passing outputs, undeclared dependencies/effects, and silent
 contract weakening—through scoped mechanical checks.

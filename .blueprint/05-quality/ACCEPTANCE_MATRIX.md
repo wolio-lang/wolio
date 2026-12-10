@@ -206,3 +206,50 @@ families without creating another normative evidence model. D12-02 in the
 [conflict record](../../.execution/blockers/PREP-0027-final-audit-conflicts.md)
 leaves T304 clamp mode/diagnostic acceptance unresolved; no passing fixture or
 replacement semantic rule is claimed for it.
+
+## Session 2 trust-boundary acceptance (AGENT/EVID/TOOL, ADR-015)
+
+S2 labels are local fixture designs, not diagnostics, implementation results or
+new task IDs. Missing positive runtime/checker evidence remains not_run/unknown;
+a passing denial fixture cannot supply it.
+
+| Case | Required acceptance / adversarial rejection | Existing owner / limitation |
+|---|---|---|
+| S2-01 policy tamper | Generator cannot rewrite/adopt a weaker policy/oracle to pass; legitimate separately authorized business revision invalidates evidence and retains failure history | T046 authority, T036 derivation, T032 evidence |
+| S2-02 oracle laundering | Reject candidate-derived expected outputs and shared-model Critic declared independent; generator tests can yield observations, not independent business oracle | T032 collector/provenance; T025 host controls |
+| S2-03 requirement deletion | Remove symbol/test/descriptor/manifest pointer: protected requirement/root remains, missing implementation visible and gate ineligible; retirement requires authenticated lineage | T036 consumes protected T046 anchor, T032 coverage |
+| S2-04 result rewrite | Reject generator write to collector/result/producer/config; keep fail/unknown children and original provenance. Fresh admitted rerun may separately pass | T025 isolation, T032 aggregation; no imaginary run |
+| S2-05 proof overclaim | Test/fuzz/IR-shape pass cannot be presented as proof/certificate/translation validation or external invariant coverage; unavailable required proof blocks | T032 output/boundary, T050 structural IR only; future proof checker unallocated |
+| S2-06 business dialogue | Present source of business need, revision, choices/consequences, risk and Scope; authentic unambiguous answer adopted, valid answer reused, then autonomous repair/checks | T047 presentation, T046 activation; no actual business policy selected here |
+| S2-07 scope and lifetime | Wrong role/tenant/root/claim/revision, omitted expiry policy, revoked/expired answer, stale predecessor/epoch or replayed receipt cannot authorize new action; tenant null is not wildcard | T046 lifecycle; T042 existing mutation approval checks |
+| S2-08 ambiguity and unsupported | Silence/ambiguous answer stays unresolved; missing technical checker/runtime returns technical limitation and gate blocked, never asks a human to inspect code or certify correctness | T047 classes, T046 adoption |
+| S2-09 business disposition | POST_REVIEW local G3 may pass while pending blocks G4; accepted business disposition with technical failure still blocks release; agent cannot self-dispose | T044 consumes T046, T074/T216/T315 consume release rules |
+| S2-10 old consumer | Require business-authority-only-v1; old profile-4/legacy client rejected without retry dropping claim requirements. No added closed payload fields | T040 negotiation, T047 dialogue |
+| S2-11 machine rename | Valid versioned rename updates references and identity provenance mechanically, no human source/diff review; stale/invalid rename rejected | T073 TOOL; no new rename semantics |
+| S2-12 release separation | Valid business answer/static check/release receipt alone never grants deployment; privileged host/producer compromise remains explicit TCB limit | T032 aggregate, T074/T216/T315 G4; production G5 operator environment remains external |
+
+## Session 3 assurance-method acceptance designs (ADR-016)
+
+These are expected scenarios, not executed conformance evidence. Current owners
+exercise legacy rejection/non-promotion/coverage paths only. Positive A05–A09
+formal runs remain unallocated until semantics, encoding and installed verifier
+support exist; no new family implies a new task, solver or mock passing proof.
+
+| ID | Scenario and required outcome | Owner / support boundary |
+|---|---|---|
+| S3-01 method separation | Nonempty independently-oracled fuzz pass supports tested for recorded cases only; cannot satisfy a deductive-proof child | T032 reporting/aggregation; future formal positive path unallocated |
+| S3-02 missing checker | Formal requirement with unavailable verifier: not_run execution, unknown adequacy and blocked affected gate; unrelated scoped obligations retained | T032 unsupported boundary; future verifier unallocated |
+| S3-03 IR claim | Valid VerifiedWolioIr supplies only named structural evidence; mutated IR rejected; neither it nor differential parity is translation proof | T050 structural; T053 empirical parity |
+| S3-04 mandatory guard | Correct guard installation/path coverage can support runtime_enforced; missing/removed native guard blocks guard child even with pure proof | T030/T050/T052 mode/guard paths; future proof positive unallocated |
+| S3-05 input coverage | Zero valid samples or incomplete exhaustive search cannot become tested/full coverage; enumeration of finite domain cannot claim unbounded proof | T032 zero-sample/claim rejection; A05 completion checker unallocated |
+| S3-06 model boundary | Completed finite actor/transaction model supports model_checked for bound/model only; timeout unknown; missing fairness cannot establish liveness | A06 checker unallocated; T320 actor traces remain empirical |
+| S3-07 deductive assumptions | Checked exact theorem can support conditional proven; circular lemmas, changed VC/axioms, vacuous unsupported domain or missing source correspondence blocks discharge | A07 verifier/VC support unallocated; no current positive run |
+| S3-08 certificate | Valid bound certificate independently replayed by approved kernel can support proven; malformed/unbound certificate fails validation, without disproving theorem | A08 kernel/encoding unallocated; no accepted certificate method today |
+| S3-09 counterexample | Independently replayed in-scope counterexample disproves exact property; spurious abstract trace/infra failure cannot disprove concrete theorem | T032 empirical counterexample provenance; formal replay unallocated |
+| S3-10 immutable history | Later successful run creates new record; altered snapshot/kernel/model/bounds invalidates dependent proof, never edits old failed/unknown record | T032 existing invalidation; formal fields require future encoding |
+| S3-11 external boundary | Pure numeric proof/refinement and valid SQL schema cannot satisfy cross-record ledger, isolation or commit_unknown obligations; real enforcer/oracle/integration required | T311/T309 existing real scopes; A07 positive unallocated |
+| S3-12 applicability | Authorized closed-fact exclusion retains derivation as not_applicable assessment, not evidence pass; deleted root/manifest or unknown applicability cannot exclude | T036 required sets, T032 coverage; formal assessment encoding unallocated |
+| S3-13 closed consumer | proven as schema-2 execution status, new proof method as static/review, unknown proof wire key or weaker-profile retry rejected | T035/T040 existing closed schema/unsupported handling; no new feature/version |
+| S3-14 claim wording | Reject unqualified verified/certified wording; scoped claim supplies all seven dimensions, limitations and exact admitted evidence | Producing tasks under shared EXECUTION_CONTRACTS; formal positive claim unallocated |
+| S3-15 gate vector | Proof child satisfied but required runtime/external/integration child unknown/not_run remains ineligible; compiler exit 0 or business disposition cannot override | T032/T044 G3, T074/T216/T315 G4; operator G5 separate |
+| S3-16 lowering chain | Exact before/after semantics/artifacts plus admitted preservation derivation can satisfy A09 only for covered boundaries; unchecked clang/link/runtime remains TCB, stale/wrong target rejects | A09 validator unallocated; T051/T053 retain structural/empirical support |

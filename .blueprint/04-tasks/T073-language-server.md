@@ -31,8 +31,8 @@ In scope:
 - Diagnostics, hover (signatures, contracts, nominal types, `sym_` IDs),
   go-to-definition and find-references backed by the shared semantic snapshot
   model.
-- Workspace rename emitting reviewed versioned edits plus explicit old/new
-  `sym_` identity provenance mappings, rejecting stale document versions.
+- Workspace rename emitting mechanically validated versioned edits plus explicit
+  old/new `sym_` identity provenance mappings, rejecting stale document versions.
 
 Out of scope (owner):
 - Release binary archive packaging and installation verification (T074).
@@ -44,8 +44,8 @@ Out of scope (owner):
   IMPLEMENTATION_SPECIFICATION_V1).
 - Unsaved editor buffers never overwrite disk files or pollute on-disk project
   caches (DELIVERY_POLICY, ACCEPTANCE_MATRIX).
-- Rename emits a reviewed workspace edit including explicit old/new `sym_`
-  identity mappings (moving an operation and its implementation together and
+- Rename emits a mechanically validated workspace edit including explicit old/new
+  `sym_` identity mappings (moving an operation and its implementation together and
   updating resolved references); stale document versions reject edit generation
   or application (DELIVERY_POLICY, SEMANTIC_MODEL).
 
@@ -76,3 +76,11 @@ Evidence: `.execution/reports/T073.md` with LSP session, unsaved-buffer isolatio
 - Depends on: T072; blocks: T074.
 - Open: none.
 
+## Session 2 review clarification
+
+[ADR-015](../01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md)
+resolves “reviewed” as machine validation of versioned edits and identity/reference
+preservation. No human source/diff/implementation review is an acceptance step.
+[ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) S2-11 checks that boundary;
+public compatibility/capability changes retain APPROVAL_MATRIX business authority
+and technical gates. Rename behavior, dependencies and live status are unchanged.

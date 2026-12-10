@@ -155,3 +155,16 @@ Missing model/tools/host/service/oracle remains blocked/not_run; passing a negat
 denial fixture is not evidence for an absent positive integration. No routine
 internal generated-code review is introduced; business adoption, POST_REVIEW
 disposition, dataset labeling and technical implementation checks remain distinct.
+
+## Session 3 assurance claim handoff
+
+[ASSURANCE_MODEL](../02-specifications/verification/ASSURANCE_MODEL.md) and ADR-016
+define method-specific assurance, formal status meaning and proof admission design.
+All claims name obligation, enforcer, method, scope, TCB, input snapshot and
+evidence. Existing methods/statuses/closed schemas remain unchanged; unsupported
+formal requirements cannot be encoded as static/review pass. Required unknown or
+not_run blocks the affected gate. T032 keeps aggregation ownership; T050 remains
+structural and T053 remains differential parity, not semantic-preservation proof;
+T312 remains property fuzzing. Formal implementation scope, exact encoding and
+checker/kernel dependencies need later coordinated task/schema allocation.
+No Tnnn readiness or owner baseline acceptance follows from this design.

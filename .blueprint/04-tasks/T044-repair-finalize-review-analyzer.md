@@ -154,3 +154,18 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Session 2 trust handoff and acceptance
+
+Consume ADR-015/APPROVAL_MATRIX business-only POST_REVIEW disposition: owner
+accepts distribution/compatibility/exposure/cost/operational consequences without
+source/diff/AST/implementation review. Accepted clears only the disposition check;
+failed/unknown/not_run technical evidence still blocks. Retain all existing local
+pending and release gate timing, ledger history and self-disposition prohibition.
+S2-09 consumes T046/T032 results; no new controller/evidence engine.
+
+Authority: [ADR-015](../01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md),
+[ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md),
+[APPROVAL_MATRIX](../02-specifications/protocol/APPROVAL_MATRIX_V1.md),
+[ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) S2 designs, not executed checks.
+No task ID, dependency, milestone or live status change.

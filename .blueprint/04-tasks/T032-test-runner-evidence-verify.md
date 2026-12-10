@@ -125,3 +125,16 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Session 3 assurance boundary (no formal implementation allocation)
+
+Consume [ASSURANCE_MODEL](../02-specifications/verification/ASSURANCE_MODEL.md)
+and ADR-016 claim limits. Keep the five existing methods and four execution
+statuses in evidence schema 2. Reject proof/model-check/certificate/translation
+claims disguised as static/review pass; required unsupported formal examination
+remains not_run with unknown adequacy and ineligible affected gate. No new wire
+status or prover/kernel service belongs to T032. Existing closure/invalidation
+and immutable child history rules apply; do not remove a requirement to fit a
+consumer. S3-01/02/05/09/10/12/13/15 acceptance designs exercise these boundaries
+through current input rejection, scoped reporting and aggregation. Future formal
+positive runs require separately allocated methods/schemas/tools, not mock proof.
