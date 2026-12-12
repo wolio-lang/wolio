@@ -100,6 +100,11 @@
 | T318 | PLANNED | T317 |
 | T319 | PLANNED | T318 |
 | T320 | PLANNED | T319 |
+| PREP-0032 Session 5 language assurance surface | DONE | reports/PREP-0032.md; candidate language/SPO design; no implementation, baseline acceptance, or Tnnn state change |
+| PREP-0033 Session 5A roadmap reconciliation gate | DONE | reports/PREP-0033.md; prompt/process amendment only; no Tnnn state or baseline acceptance change |
+| PREP-0034 Session 5A roadmap reconciliation | DONE | reports/PREP-0034.md; candidate ownership audit; Session 6 gated; no Tnnn state or baseline acceptance change |
+| PREP-0035 Audit later-session prompt gates | DONE | reports/PREP-0035.md; added session-exit reconciliation rule; no Tnnn state or baseline acceptance change |
+| PREP-0036 Copy-paste safety for continuation sessions | DONE | reports/PREP-0036.md; explicit global-prompt and Sesi 6–12 prerequisites; no Tnnn state or baseline acceptance change |
 
 The 68 Tnnn rows preserve predecessor execution states and dependency notes.
 Revision-3.0 candidate contracts/index contain 73 tasks, including proposed

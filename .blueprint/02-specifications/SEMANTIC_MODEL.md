@@ -141,3 +141,11 @@ package, adapter, schema, or manifest pointer leaves an unresolved protected roo
 An obligation revision changes when its proposition, scope, assumptions, policy,
 or required enforcer/method changes. Evidence and approvals are never reused from
 an old revision by ID alone.
+
+## Language assurance projection (Session 5 candidate)
+
+[LANGUAGE_ASSURANCE_MODEL](LANGUAGE_ASSURANCE_MODEL.md) defines the derived
+structured proof obligation (SPO) emitted from V1–V3 language constructs. SPOs
+are semantic records linked to protected `obl_` revisions; they do not add source
+syntax or replace the obligation graph. Method, enforcer, evidence, and
+invalidation semantics remain owned by `ASSURANCE_MODEL` and `EVIDENCE_MODEL`.

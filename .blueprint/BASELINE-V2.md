@@ -140,3 +140,9 @@ protocol/mutation 4; source snapshot/API hash/Context Spine 2 meanings are retai
 All registered task identities persist. Owner review of roadmap option B and
 production workload/policy/delegation/target remains open; no acceptance, status,
 implementation evidence or deployment authority is recorded here.
+
+The Session 5 language-assurance handoff assigns V2 pure predicates and finite
+stream termination to derived structured proof obligations. Predicate purity,
+acyclicity, finite source, order, short-circuiting, effects, and faults remain
+checked semantics; no manual loop-invariant syntax or universal proof claim is
+added. Formal discharge beyond structural or bounded methods remains unallocated.

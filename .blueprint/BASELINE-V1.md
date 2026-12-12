@@ -204,3 +204,15 @@ protocol/mutation 4; source snapshot/API hash/Context Spine 2 meanings are retai
 All registered task identities persist. Owner review of roadmap option B and
 production workload/policy/delegation/target remains open; no acceptance, status,
 implementation evidence or deployment authority is recorded here.
+
+## Session 5 language assurance handoff
+
+The candidate [LANGUAGE_ASSURANCE_MODEL](02-specifications/LANGUAGE_ASSURANCE_MODEL.md)
+maps existing V1 constructs to structured proof obligations without adding proof
+or loop-invariant syntax. V1 owns refinement, checked arithmetic, explicit errors,
+effects, immutable state, and fuzz-only optional relational clauses. V2 owns pure
+predicates and finite-stream termination; V3 owns resource/transaction,
+capability/WASI, actor, property, and provenance boundaries. Cross-record and
+external business correctness remain named adapter/database/runtime or owner-policy
+obligations. This is a documentation handoff only; exact proof encoding, trusted
+verifier, task allocation, baseline acceptance, and implementation remain open.
