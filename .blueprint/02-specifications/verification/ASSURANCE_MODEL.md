@@ -135,6 +135,16 @@ Absent such semantics, a formal assertion is a proposal with unknown adequacy,
 not an admitted proof. This session introduces no universal theorem, SMT encoding,
 new production optional-clause guard or guarantee of transition legality.
 
+## 4A. Semantic obligation categories
+
+The thirteen categories, their semantic relations, checked-IR representation,
+static/runtime/adapter boundaries, and invalidation rules are defined by
+[SEMANTIC_OBLIGATION_MODEL](../SEMANTIC_OBLIGATION_MODEL.md). The assurance
+ladder applies per category and per required child; no category is discharged by
+a stronger-looking result from another category. In particular, pure/refinement
+proof does not discharge state, transaction, actor, temporal, external-system,
+or business-policy obligations.
+
 ## 5. Machine gate and soundness rules
 
 For each G1–G5 role derive required children from protected policy and actual scope.

@@ -129,3 +129,15 @@ authority/provider/schema closures and all exported/expected roots. No second
 business graph is created. Context Spine 2 remains a technical declaration/module
 projection: new IDs are queried through assurance assessment, not mandatory new
 Spine fields, manual policy records or claims of executed tests.
+
+
+## Semantic obligation graph (Session 4 candidate)
+
+[SEMANTIC_OBLIGATION_MODEL](SEMANTIC_OBLIGATION_MODEL.md) defines protected `obl_`
+identities, the thirteen obligation categories, checked-IR discharge edges,
+enforcer bindings, and intent-to-gate traceability. Requirements and obligations
+are semantic graph nodes, not source declarations: deleting a declaration, test,
+package, adapter, schema, or manifest pointer leaves an unresolved protected root.
+An obligation revision changes when its proposition, scope, assumptions, policy,
+or required enforcer/method changes. Evidence and approvals are never reused from
+an old revision by ID alone.

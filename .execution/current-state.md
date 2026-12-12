@@ -1,3 +1,5 @@
+2026-12-11: [PREP-0031](reports/PREP-0031.md) completes Session 4 semantic obligation design as a revision-3.0 candidate documentation amendment. [ADR-017](../.blueprint/01-architecture/decisions/ADR-017-semantic-obligation-model.md) and [SEMANTIC_OBLIGATION_MODEL](../.blueprint/02-specifications/SEMANTIC_OBLIGATION_MODEL.md) define thirteen categories, protected `obl_` revisions, checked-IR discharge edges, static/runtime/adapter boundaries, and business-intent-to-release traceability. Deletion, replacement, package/policy/toolchain/adapter/schema changes invalidate affected mappings and evidence; unknown/not_run/blocked remain gate-ineligible. No syntax, wire schema, proof encoding, compiler/runtime/adapter/database implementation, task status, or baseline acceptance changed. Formal correspondence and implementation allocation remain open; C28-01/02 and D12-02 remain unresolved. Session 5 is next.
+
 # Current state
 
 2026-12-10: [PREP-0030](reports/PREP-0030.md) completes Session 3 assurance-ladder

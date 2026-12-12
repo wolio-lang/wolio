@@ -291,3 +291,19 @@ those tasks. Session 4 owns detailed semantic categories. C28-01/02 and D12-02
 remain open; no candidate freeze, owner acceptance or Tnnn status update follows.
 [PREP-0030](../../.execution/reports/PREP-0030.md) records changed paths, checks
 and limitations; the conflict record preserves exact compatibility sources.
+
+
+## Session 4 semantic obligation migration (ADR-017, 2026-12-11)
+
+| Changed source | Disposition / compatibility / consumer |
+|---|---|
+| ADR-017, DOCUMENT_AUTHORITY | Registers protected semantic obligation model and Session 4 handoff; candidate only |
+| SEMANTIC_OBLIGATION_MODEL (new) | Thirteen categories, `obl_` revisions, checked-IR/enforcer boundaries, traceability and invalidation; no schema or syntax allocation |
+| SEMANTIC_MODEL | Links obligation graph to existing requirement/root graph; declaration identity and Context Spine remain unchanged |
+| ASSURANCE_MODEL | Delegates category semantics while preserving A01–A10 and formal-admission boundaries |
+| PREP-0031/current-state/task-status | Records documentation checks and handoff; all Tnnn rows, baseline acceptance and prior history preserved |
+
+No task ID, dependency, milestone, wire key, status value, proof format, compiler,
+runtime, adapter or database behavior is allocated. Formal correspondence, exact
+encoding, business policy/oracle/enforcer, and disputed C28-01/02/D12-02 decisions
+remain open for coordinated owner review.

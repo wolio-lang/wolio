@@ -300,3 +300,15 @@ limit claims without allocating proof support; G1–G5 and human business-only
 authority remain. C28-01/02 and D12-02 remain open; PREP-0030 records compatibility
 resolution, expected acceptance designs and actual documentation checks. Detailed
 semantic categories remain Session 4. No baseline acceptance or Tnnn state changes.
+
+
+## 18. Session 4 semantic obligation amendment (2026-12-11)
+
+[ADR-017](01-architecture/decisions/ADR-017-semantic-obligation-model.md) and
+[SEMANTIC_OBLIGATION_MODEL](02-specifications/SEMANTIC_OBLIGATION_MODEL.md) define
+thirteen obligation categories, protected `obl_` revisions, checked-IR discharge
+edges, enforcer boundaries, intent-to-gate traceability, and deletion/replacement
+invalidation. This is a candidate semantic design only: no syntax, wire schema,
+formal encoding, proof kernel, compiler/runtime/adapter/database implementation,
+or task/status change follows. ADR-016 formal support remains unallocated;
+C28-01/02 and D12-02 remain open.

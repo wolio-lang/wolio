@@ -31,6 +31,7 @@
 | PREP-0028 Session 1 total audit and product constitution draft | DONE | reports/PREP-0028.md; non-normative 23-claim audit, assurance foundations and constitution draft; inherited/new conflicts recorded; no blueprint/task-contract, baseline acceptance or Tnnn state change |
 | PREP-0029 Session 2 trust model and responsibility boundaries | DONE | reports/PREP-0029.md; candidate ADR/protocol/approval/evidence amendment; business-only disposition; no baseline acceptance or Tnnn state change |
 | PREP-0030 Session 3 assurance ladder and formal-verification design | DONE | reports/PREP-0030.md; candidate A01–A10/logical-status/proof-admission design; legacy schemas unchanged, formal support unallocated; no baseline acceptance or Tnnn state change |
+| PREP-0031 Session 4 semantic obligation model and traceability | DONE | reports/PREP-0031.md; candidate thirteen-category obligation model, protected revisions, checked-IR/enforcer boundaries and invalidation; no baseline acceptance or Tnnn state change |
 | T001 | BLOCKED | owner acceptance of the revision 3.0 candidate; `.execution/baseline-acceptance.md` still records revision 2.1 pending |
 | T002 | PLANNED | T001 |
 | T003 | PLANNED | T002 |
