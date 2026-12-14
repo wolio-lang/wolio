@@ -307,3 +307,13 @@ No task ID, dependency, milestone, wire key, status value, proof format, compile
 runtime, adapter or database behavior is allocated. Formal correspondence, exact
 encoding, business policy/oracle/enforcer, and disputed C28-01/02/D12-02 decisions
 remain open for coordinated owner review.
+
+## Session 5 language-assurance addendum (2026-12-12)
+
+ADR-018 and LANGUAGE_ASSURANCE_MODEL add a candidate language/assurance boundary:
+existing V1–V3 constructs emit semantic structured proof obligations, while no
+new general proof or loop-invariant syntax is introduced. SEMANTIC_MODEL and the
+three baselines record the projection and version allocation. This addendum does
+not allocate a Tnnn task, change a dependency, or alter a compatibility schema;
+exact SPO encoding, proof artifact, verifier, and implementation ownership remain
+open for a later coordinated amendment.

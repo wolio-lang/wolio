@@ -1,5 +1,10 @@
 Berikut paket prompt yang bisa dipakai berurutan untuk merombak blueprint Wolio. Jalankan satu sesi sampai selesai sebelum masuk sesi berikutnya.
 
+Urutan sesi memiliki satu gate wajib tambahan: setelah Sesi 5 selesai, jalankan
+Sesi 5A — Reconciliation Roadmap sebelum Sesi 6. Sesi 6 tidak boleh dimulai
+selama hasil Sesi 1–5 belum dipetakan ke task, owner, dependensi, acceptance,
+evidence, dan prerequisite yang konsisten.
+
 Tujuan akhirnya harus eksplisit:
 
 > Wolio adalah bahasa pemrograman industrial-grade untuk professional vibe coder. Manusia tidak melakukan code review. Manusia hanya menetapkan tujuan bisnis, policy, risiko, batas operasi, dan keputusan otorisasi. AI agent menghasilkan dan memperbaiki implementasi. Compiler, verifier, runtime, adapter, oracle, dan evidence system memastikan implementasi tersebut layak.
@@ -7,6 +12,12 @@ Tujuan akhirnya harus eksplisit:
 ## Prompt global
 
 Gunakan teks ini di awal setiap sesi:
+
+Untuk setiap sesi lanjutan, salin **Prompt global + blok sesi yang sedang
+dijalankan**. Jangan menyalin blok sesi saja. Sebelum menjalankan blok tersebut,
+baca laporan PREP sesi sebelumnya dan pastikan gate penerusannya berstatus lulus.
+Jika gate belum lulus, kerjakan rekonsiliasi yang diminta atau berhenti dengan
+status `BLOCKED`; jangan mengulang Sesi 1 dan jangan melompat ke sesi berikutnya.
 
 ```text
 Anda adalah principal language architect, formal-methods architect,
@@ -77,6 +88,17 @@ Aturan kerja:
 9. Jangan membuat human code review sebagai fallback.
 10. Jika sebuah obligation tidak dapat dibuktikan, dienforce, atau diuji,
     hasilnya harus unknown atau blocked, bukan pass.
+11. Sebelum Sesi 5A selesai dan hasilnya direkonsiliasi, jangan menjalankan Sesi 6
+    atau merancang proof artifact, trusted kernel, atau checked-IR implementation
+    sebagai pekerjaan yang siap dieksekusi.
+12. Pada akhir setiap sesi, lakukan session-exit reconciliation sebelum sesi
+    berikutnya: petakan keputusan baru ke authority, task contract, owner,
+    excluded owner, dependency, milestone, diagnostic, evidence, acceptance,
+    prerequisite, dan status live. Jika salah satu belum jelas, sesi berikutnya
+    tetap tertutup dan hasilnya harus dicatat sebagai gap atau blocker.
+13. Setiap sesi lanjutan wajib membaca laporan PREP sesi sebelumnya dan tabel
+    rekonsiliasinya. Jangan menganggap desain sebelumnya sudah dialokasikan ke
+    task hanya karena ada istilah, file, atau kontrak yang mirip.
 
 Sebelum mengakhiri sesi, tampilkan:
 - keputusan normatif yang dibuat;
@@ -86,6 +108,17 @@ Sebelum mengakhiri sesi, tampilkan:
 - pemeriksaan yang dijalankan;
 - dampak terhadap roadmap dan task contract.
 ```
+
+## Gate penerusan wajib untuk setiap sesi
+
+Pada akhir setiap sesi, selain isi desain utama, hasil wajib memuat tabel
+rekonsiliasi singkat dengan kolom: keputusan, authority, task/owner, excluded
+owner, dependency, milestone, diagnostic/response, evidence, acceptance,
+prerequisite, status live, dan unresolved gap. Bila sebuah keputusan belum punya
+owner atau task yang sah, tandai `UNALLOCATED`; bila bergantung pada keputusan
+bisnis atau konflik semantik, tandai `BLOCKED` atau `OPEN`. Jangan meneruskan ke
+sesi berikutnya hanya karena dokumen desain telah selesai ditulis. Sesi berikutnya
+harus membaca tabel ini dan memperbaiki gap sebelum menambah desain baru.
 
 ## Sesi 1 — Audit total dan konstitusi produk
 
@@ -317,9 +350,71 @@ memerlukan invariant. Rancang mekanisme structured proof obligation yang dapat
 dihasilkan agent dan diverifikasi mesin.
 ```
 
+## Sesi 5A — Reconciliation roadmap sebelum Sesi 6
+
+```text
+Rekonsiliasikan roadmap dan task contract berdasarkan hasil Sesi 1–5 sebelum
+merancang checked IR, proof artifact, trusted kernel, atau pekerjaan formal
+lainnya pada Sesi 6.
+
+Baca seluruh laporan PREP Sesi 1–5, baseline V1/V2/V3, task-index,
+EXECUTION_CONTRACTS, setiap task contract yang terdampak, dan task-status.
+
+Buat matriks rekonsiliasi yang memetakan setiap keputusan Sesi 1–5 ke:
+- authority atau spesifikasi pemilik;
+- task contract yang sudah ada;
+- owner behavior dan excluded owner;
+- milestone dan versi V1/V2/V3;
+- dependency dan urutan eksekusi;
+- diagnostic atau response;
+- evidence dan acceptance fixture;
+- prerequisite eksternal;
+- status live saat ini;
+- gap, konflik, atau keputusan yang masih terbuka.
+
+Secara eksplisit audit lima task kandidat yang belum memiliki baris status live:
+T025, T035, T036, T046, dan T047. Tentukan apakah masing-masing tetap menjadi
+task kandidat, perlu disahkan melalui amendemen roadmap, atau perlu digabungkan
+dengan task lain. Jangan menganggap keberadaan file kontrak sebagai READY.
+
+Untuk proof artifact, trusted verifier/kernel, model checking, deductive proof,
+dan translation validation, tentukan apakah:
+- sudah tercakup secara sah oleh task yang ada;
+- hanya menjadi handoff desain untuk task berikutnya; atau
+- membutuhkan task baru dengan ID, owner, dependency, acceptance, evidence,
+  diagnostic, dan prerequisite yang dialokasikan secara eksplisit.
+
+Tentukan juga dampak ke baseline, milestone, task-index, milestone summaries,
+REVISION-3-MIGRATION, acceptance matrix, diagnostic registry, evidence model,
+dan execution rules. Pertahankan semua ID historis; jangan mendaur ulang ID,
+menghapus sejarah, atau memindahkan status secara diam-diam.
+
+Aturan keluaran:
+- dokumentasi saja; jangan membuat compiler, runtime, verifier, solver,
+  adapter, database, benchmark, atau aplikasi;
+- jangan mengubah status Tnnn dan jangan menyatakan baseline accepted;
+- jangan menyatakan task READY hanya karena kontraknya sudah lengkap;
+- jika ada konflik, catat sumber dan usulan resolusi tanpa memilih semantik
+  pengganti secara diam-diam;
+- hasil akhir harus menyebutkan apakah roadmap sudah cukup konsisten untuk
+  membuka Sesi 6, atau daftar blocker yang harus diselesaikan lebih dahulu.
+
+Buat laporan PREP baru dengan nomor berikutnya yang ditemukan dari repository,
+perbarui current-state secara append-only, dan ubah prompt ini hanya bila
+perubahan urutan sesi memang diperlukan. Jangan mengubah task-status selain
+menambahkan baris laporan PREP dokumentasi.
+```
+
 ## Sesi 6 — Checked IR, proof artifact, dan trusted kernel
 
 ```text
+Prasyarat wajib sebelum mulai: Session 5A harus menyatakan roadmap cukup
+konsisten untuk membuka Sesi 6, dan owner-reviewed amendment harus sudah
+menetapkan disposition untuk T025/T035/T036/T046/T047 serta alokasi pekerjaan
+formal yang relevan. Jika PREP-0034 atau amendemen penggantinya masih menyatakan
+`BLOCKED`, `OPEN`, atau `UNALLOCATED`, jangan menjalankan desain Sesi 6; buat
+rekonsiliasi lanjutan sebagai dokumentasi saja.
+
 Rancang arsitektur compiler dan assurance kernel Wolio.
 
 Definisikan:
@@ -357,6 +452,11 @@ soundness atau translation validation.
 ## Sesi 7 — Runtime industri, financial semantics, dan external world
 
 ```text
+Prasyarat wajib: baca laporan Sesi 6 dan tabel exit-reconciliation-nya. Jika
+ada keputusan Sesi 6 yang masih `UNALLOCATED`, `BLOCKED`, atau `OPEN` dan
+berdampak pada runtime, adapter, database, atau owner policy, selesaikan gate
+tersebut sebelum menambah desain Sesi 7.
+
 Rancang ulang boundary runtime Wolio untuk penggunaan industrial.
 
 Fokus pada:
@@ -403,6 +503,10 @@ retention rule, isolation rule, dan independent oracle.
 ## Sesi 8 — Agent protocol dan business-only human interaction
 
 ```text
+Prasyarat wajib: baca laporan Sesi 7 dan exit-reconciliation-nya. Jangan
+menambah protocol, approval, atau workflow design untuk keputusan yang belum
+memiliki owner, authority, dependency, acceptance, evidence, dan prerequisite.
+
 Rancang ulang workflow agent Wolio untuk kondisi tanpa human code review.
 
 Agent harus mampu:
@@ -440,6 +544,10 @@ repair loop agar model ini benar-benar machine-enforced.
 ## Sesi 9 — Evidence, release, dan industrial acceptance
 
 ```text
+Prasyarat wajib: baca laporan Sesi 8 dan exit-reconciliation-nya. Jika evidence
+producer, oracle, policy authority, invalidation rule, atau release owner belum
+dialokasikan, tandai `BLOCKED` dan lakukan rekonsiliasi sebelum menambah gate.
+
 Rancang ulang evidence model dan release criteria.
 
 Buat evidence envelope yang memuat minimal:
@@ -494,6 +602,10 @@ Tambahkan acceptance fixtures untuk:
 ## Sesi 10 — Benchmark dan ukuran keberhasilan
 
 ```text
+Prasyarat wajib: baca laporan Sesi 9 dan exit-reconciliation-nya. Dataset,
+oracle, held-out protocol, runner, budget, provenance, dan analysis owner harus
+terpetakan sebelum benchmark design dilanjutkan.
+
 Rancang ulang benchmark Wolio agar mengukur professional vibe coding,
 bukan hanya kecepatan menghasilkan source code.
 
@@ -529,6 +641,11 @@ dan evidence provenance dibekukan.
 ## Sesi 11 — Roadmap, task contract, dan migrasi
 
 ```text
+Prasyarat wajib: baca seluruh laporan Sesi 1–10 dan tabel rekonsiliasi terakhir.
+Sesi ini hanya boleh memfinalkan migrasi setelah semua keputusan memiliki owner,
+dependency, acceptance, evidence, prerequisite, dan disposition status yang
+eksplisit.
+
 Migrasikan blueprint lama ke arsitektur baru tanpa menghapus sejarah.
 
 Tentukan:
@@ -565,6 +682,10 @@ Pastikan baseline acceptance tetap terpisah dari dokumentasi preparation.
 ## Sesi 12 — Adversarial audit dan owner review package
 
 ```text
+Prasyarat wajib: baca hasil Sesi 11. Jangan menyatakan owner review package
+lengkap bila masih ada task `UNALLOCATED`, konflik `OPEN`, baseline yang belum
+diterima, atau acceptance/evidence yang belum memiliki owner.
+
 Lakukan audit adversarial terakhir terhadap blueprint hasil rombak.
 
 Simulasikan setidaknya:

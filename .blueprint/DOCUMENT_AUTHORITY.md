@@ -312,3 +312,17 @@ invalidation. This is a candidate semantic design only: no syntax, wire schema,
 formal encoding, proof kernel, compiler/runtime/adapter/database implementation,
 or task/status change follows. ADR-016 formal support remains unallocated;
 C28-01/02 and D12-02 remain open.
+
+## 19. Session 5 language assurance amendment (2026-12-12)
+
+[ADR-018](01-architecture/decisions/ADR-018-language-assurance-surface.md) and
+[LANGUAGE_ASSURANCE_MODEL](02-specifications/LANGUAGE_ASSURANCE_MODEL.md)
+define the candidate language allocation for agent-generated assurance. Existing
+V1 refinement/contracts, V2 pure predicates and finite streams, and V3 resource,
+transaction, capability, WASI/WIT, actor, property, and provenance constructs
+remain the semantic surface. A compiler-derived structured proof obligation is
+introduced as semantic design output; no general proof or loop-invariant syntax is
+introduced. Static, runtime, adapter/database, and business-policy enforcers
+remain distinct. Exact SPO encoding, proof artifacts, trusted kernel, and task
+allocation remain open. No task status, baseline acceptance, implementation, or
+release claim changes.

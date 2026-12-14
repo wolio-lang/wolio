@@ -108,3 +108,11 @@ protocol/mutation 4; source snapshot/API hash/Context Spine 2 meanings are retai
 All registered task identities persist. Owner review of roadmap option B and
 production workload/policy/delegation/target remains open; no acceptance, status,
 implementation evidence or deployment authority is recorded here.
+
+The Session 5 language-assurance handoff assigns V3 resource ownership,
+transactions, capability/WASI boundaries, actor protocols, property fuzzing, and
+validation provenance to structured obligations whose discharge combines static
+checks with runtime or adapter evidence. Commit-unknown, rollback-failure,
+restart, external-system, and business-policy claims remain outside language-only
+proof and require their named enforcer. No new V3 syntax or implementation task
+is allocated by this handoff.

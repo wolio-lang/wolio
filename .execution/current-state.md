@@ -1,3 +1,31 @@
+2026-12-12: [PREP-0036](reports/PREP-0036.md) makes continuation sessions safe
+to copy-paste from Sesi 6 onward. The prompt now requires copying the global
+prompt with each session block, reading the preceding PREP reconciliation, and
+stopping on unresolved allocation. Sessions 6–12 each have explicit prerequisites;
+Sesi 1 need not be repeated. No implementation or Tnnn state changed.
+
+2026-12-12: [PREP-0035](reports/PREP-0035.md) audits the later-session prompt
+gates and adds a mandatory exit-reconciliation table after every session. Each
+new decision must have an authority, owner, excluded owner, dependency,
+milestone, diagnostic, evidence, acceptance, prerequisite and live-status
+disposition before the next session. This closes the process gap that allowed a
+design to advance without complete roadmap allocation; no implementation or
+Tnnn state changed.
+
+2026-12-12: [PREP-0034](reports/PREP-0034.md) completes the mandatory Session 5A
+roadmap reconciliation. Existing task ownership remains coherent, but T025/T035/
+T036/T046/T047 still lack live status rows and formal proof/model-checking/
+translation-validation work has no explicitly allocated implementation owner.
+Session 6 is therefore gated on an owner-reviewed roadmap amendment; no task
+status, baseline acceptance, dependency, implementation or validation run changed.
+
+2026-12-12: [PREP-0033](reports/PREP-0033.md) adds the mandatory Session 5A
+roadmap reconciliation gate. The reusable session prompt now requires mapping
+Sessions 1–5 to task owners, dependencies, acceptance, evidence and external
+prerequisites before Session 6. This is documentation-only; no compiler,
+runtime, verifier, solver, task status, baseline acceptance or implementation
+was changed. Session 6 remains pending until the reconciliation is completed.
+
 2026-12-11: [PREP-0031](reports/PREP-0031.md) completes Session 4 semantic obligation design as a revision-3.0 candidate documentation amendment. [ADR-017](../.blueprint/01-architecture/decisions/ADR-017-semantic-obligation-model.md) and [SEMANTIC_OBLIGATION_MODEL](../.blueprint/02-specifications/SEMANTIC_OBLIGATION_MODEL.md) define thirteen categories, protected `obl_` revisions, checked-IR discharge edges, static/runtime/adapter boundaries, and business-intent-to-release traceability. Deletion, replacement, package/policy/toolchain/adapter/schema changes invalidate affected mappings and evidence; unknown/not_run/blocked remain gate-ineligible. No syntax, wire schema, proof encoding, compiler/runtime/adapter/database implementation, task status, or baseline acceptance changed. Formal correspondence and implementation allocation remain open; C28-01/02 and D12-02 remain unresolved. Session 5 is next.
 
 # Current state
@@ -349,3 +377,13 @@ Revision 1.5 (`PREP-0004`) completed:
 
 Next: owner review/acceptance of the Revision 2.1 baseline in
 `.execution/baseline-acceptance.md`, then `T001`.
+
+2026-12-12: [PREP-0032](reports/PREP-0032.md) completes Session 5 language
+assurance design as a revision-3.0 candidate documentation amendment. ADR-018 and
+LANGUAGE_ASSURANCE_MODEL allocate existing V1–V3 constructs to a compiler-derived
+structured proof obligation (SPO): V1 refinements/contracts/effects, V2 pure
+predicates and finite streams, and V3 resources/transactions/capabilities/WASI,
+actors, properties and provenance. No general proof or loop-invariant syntax is
+added. Exact encoding, proof artifacts, trusted kernel and implementation task
+allocation remain open; D12-02, C28-01/02, owner acceptance and all Tnnn states
+remain unchanged. Session 6 is next.
