@@ -109,3 +109,13 @@ translation proof. S3-03 requires scoped reporting with obligation/enforcer/meth
 scope/TCB/snapshot/evidence. T053 differential parity remains empirical. No source-
 to-VC, solver, proof kernel or verified-lowering implementation is assigned here;
 unsupported formal requirements stay unknown/not_run at the consuming gate.
+
+## Revision 3.0 Session 6 handoff
+
+T050 owns the structural `VerifiedWolioIr` boundary used by the V1 native
+pipeline. It does not own the canonical assurance `CheckedWolioIr`, proof
+artifact admission, trusted-kernel replay, bounded model checking, or
+translation validation. T075 consumes the semantic/obligation output and
+produces the separate assurance representation; T079 consumes T050/T053
+artifacts for per-lowering validation. Structural validity and parity remain
+distinct from formal semantic-preservation claims.

@@ -62,3 +62,15 @@ results. Actors/adapter roots are typed extension points, not V3 execution here.
 T046 is not needed: test with authentic provisioned event fixtures, then let it
 consume this evaluator. A10-01/02/04/05 and A11-02–06 cover disappearance,
 unknown/default/conflict, no-main roots and overblocking without future runtime.
+
+## Revision 3.0 Session 5A disposition
+
+This contract is adopted as the live M03 requirement/decision evaluator and is
+recorded as `PLANNED`; it is not READY until T035, the accepted baseline and
+protected input prerequisites are satisfied. T036 owns deterministic required
+set derivation and applicability/decision reasons. T032 owns resulting evidence
+aggregation; T046 owns authenticated adoption; T036 cannot self-approve either.
+Every retained root must carry an identity, revision, enforcer, method, stage,
+and gate requirement, including when its source implementation is deleted or
+replaced. T075 may consume these semantic/obligation outputs for assurance
+admission but does not change T036's evaluator semantics.

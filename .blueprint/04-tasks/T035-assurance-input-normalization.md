@@ -63,3 +63,13 @@ as trusted input. Apply ASSURANCE_INPUTS limits (16 MiB closure, rule depth 32,
 Hash/duplicate/path/size/unsupported-feature fixtures are A10-03/A11-05. Keep
 legacy language-only absence distinct from missing required anchored policy;
 no future Git resolver or T046 endpoint is needed to validate provisioned inputs.
+
+## Revision 3.0 Session 5A disposition
+
+This contract is adopted as the live M03 assurance-input owner and is recorded
+as `PLANNED`; it is not READY until the baseline and host prerequisites are
+accepted. T035 owns closed-schema decoding, canonicalization, closure and
+anchor validation. T036 consumes only T035's typed validated output. T035 does
+not decide applicability, adopt policy, aggregate evidence, or publish a
+business pass. Missing anchors, unsupported schema, or incomplete closure must
+remain explicit configuration/`not_run` outcomes for downstream gates.

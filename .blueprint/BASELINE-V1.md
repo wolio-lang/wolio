@@ -74,6 +74,7 @@ release/drop, errors, capabilities, and quotas are explicit adapter obligations.
 | Native | M05 | T050–T053 | typed IR, `VerifiedWolioIr` verifier, textual LLVM lowering, bounded internal runtime ABI, interpreter/native parity | interpreter/native differential corpus |
 | Evaluation | M06 | T060–T063 | 10-task workflow benchmark across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript (250 runs; 24-task algorithmic benchmark in V2 T215) | reproducible bootstrap report, including negative findings |
 | Toolchain | M07 | T070–T074 | Git packages, SHA-256 cache/offline lock, canonical formatter, LSP, Linux x86_64 archive | offline locked build, format idempotence, editor diagnostics |
+| Optional assurance lane | M07-F | T075–T079 | checked-IR/artifact admission, independent verifier, bounded model checking, deductive replay, translation validation | method-specific ASSURANCE fixtures; does not change core V1 release gate |
 
 `M03` is a legitimate standalone trial checkpoint. `M04` and `M05` independently
 depend on `M03`. `M06` requires `M04`. `M07` depends on `M04` and `M05`. Full V1
@@ -104,7 +105,8 @@ transactions, WASI components, actors, and contract fuzzing belong to [BASELINE-
 - Financial semantics and failure boundaries inherited across profiles:
   [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md)
   and [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md).
-- Standalone task contracts (`T001`–`T074`):
+- Standalone V1 core task contracts (`T001`–`T074`) plus optional formal-assurance
+  contracts (`T075`–`T079`):
   [task-index.md](04-tasks/task-index.md) and [V1-TASKS.md](04-tasks/V1-TASKS.md).
 - Toolchain, architecture edges, and delivery gates:
   [IMPLEMENTATION_SPECIFICATION_V1.md](03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md),
@@ -216,3 +218,14 @@ capability/WASI, actor, property, and provenance boundaries. Cross-record and
 external business correctness remain named adapter/database/runtime or owner-policy
 obligations. This is a documentation handoff only; exact proof encoding, trusted
 verifier, task allocation, baseline acceptance, and implementation remain open.
+
+## Session 6 checked-IR and assurance-kernel allocation
+
+The owner amendment allocates an optional formal-assurance lane, T075–T079,
+without changing CORE_V1 language semantics or existing release dependencies.
+T075 admits canonical CheckedWolioIr and bound artifacts; T076 verifies them with
+an independent method-specific TCB; T077 handles bounded model checking; T078
+handles deductive proof replay; T079 handles per-artifact translation validation.
+These tasks do not claim a verified compiler, do not replace runtime/adapter/
+database enforcers, and do not authorize deployment. Baseline acceptance remains
+an independent prerequisite.

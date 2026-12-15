@@ -1,11 +1,11 @@
 `.blueprint/04-tasks/V1-TASKS.md`
-# V1 Task Contracts (`M01`–`M07`: `T001`–`T074`)
+# V1 Task Contracts (`M01`–`M07`: core `T001`–`T074`; optional assurance `T075`–`T079`)
 
 Non-normative overview and quick-reference index for [BASELINE-V1.md](../BASELINE-V1.md),
 [CORE_V1.md](../02-specifications/language/CORE_V1.md), and
 [IMPLEMENTATION_SPECIFICATION_V1.md](../03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md).
-Every V1 task (`T001`–`T074`) has its own complete, standalone self-contained
-contract file linked below:
+Every V1 core task (`T001`–`T074`) and optional formal-assurance task (`T075`–`T079`)
+has its own complete, standalone self-contained contract file linked below:
 
 - **M01 (`T001`–`T004`):** [T001-workspace-skeleton.md](T001-workspace-skeleton.md), [T002-minimal-lexer.md](T002-minimal-lexer.md), [T003-minimal-parser-ast.md](T003-minimal-parser-ast.md), [T004-diagnostics-cli.md](T004-diagnostics-cli.md)
 - **M02 (`T020`–`T025`):** [T020-resolver-visibility.md](T020-resolver-visibility.md), [T021-nominal-record-enum-types.md](T021-nominal-record-enum-types.md), [T022-generics-match-result.md](T022-generics-match-result.md), [T023-semantic-identity-graph.md](T023-semantic-identity-graph.md), [T024-interpreter-run.md](T024-interpreter-run.md)
@@ -275,7 +275,7 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
 
 ---
 
-## M07 — Toolchain (`T070`–`T074`)
+## M07 — Toolchain core (`T070`–`T074`)
 
 ### T070: Implement Git package resolution, `wolio.lock` and package CLI
 - **Depends on:** `T044`, `T053` | **Blocks:** `T071`
@@ -317,6 +317,12 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
   - Build reproducible Linux x86_64 `.tar.gz` distribution archive with SHA-256 checksums, toolchain/lock metadata, license, and release notes.
   - Enforce release eligibility gate (zero failing checks, zero pending/rejected `POST_REVIEW` records) and verify clean-machine installation.
 
+### M07-F — Optional formal assurance (`T075`–`T079`)
+
+See the individual contracts and the M07-F section in `task-index.md`. This
+lane has distinct owners and method-specific acceptance; it does not extend the
+core T070→T074 release chain implicitly.
+
 ## Revision 3.0 candidate additions
 
 M02 adds [T025](T025-host-execution-admission.md) before T024. M03 adds
@@ -326,3 +332,12 @@ M02 adds [T025](T025-host-execution-admission.md) before T024. M03 adds
 [T047](T047-assurance-business-dialogue.md) after T043/before T044. Exact task
 contracts/task-index own scope/allocation; no status, T045 or version-feature move
 is asserted by this non-normative summary.
+
+## Session 6 formal-assurance allocation (owner amendment)
+
+T075–T079 provide bounded assurance services and do not silently expand T032,
+T050, T053, T309, T312, or T320. They are optional claim producers; missing tools
+remain `unknown`/`not_run` and do not change release or deployment authority.
+The existing T032, T050, T053, and T074 contracts carry the explicit handoff and
+exclusion text for this lane. This is why the lane adds distinct contracts while
+also amending the affected existing contracts in place.

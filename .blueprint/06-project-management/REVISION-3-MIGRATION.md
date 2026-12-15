@@ -253,7 +253,7 @@ All wire/schema axes remain unchanged: policy/contract/evaluator 1, profile/muta
 4 closed shapes, evidence 2, CLI/diagnostic 2, Spine 2, lock 2, languages and runtime
 ABI/persisted data/targets. The added negotiation feature prevents older consumers
 claiming strict trust semantics without support; no automatic event interchange
-or schema migration is defined. Proof verifier remains an unallocated future role;
+or schema migration is defined. Proof verifier is allocated to T076; execution remains prerequisite-gated;
 T050 remains structural, T312 remains fuzzing. T032 and T074/T216/T315 consume their
 amended evidence/release authorities without new task implementation scope.
 
@@ -268,7 +268,7 @@ PREP-0029 records actual document checks; it supplies no executable assurance.
 | Changed source | Disposition / compatibility / consumer |
 |---|---|
 | ADR-016 (new), DOCUMENT_AUTHORITY | Explicit S3-01–06 decisions; register assurance design separately from encoded evidence; no wholesale constitution adoption |
-| verification/ASSURANCE_MODEL (new) | A01–A10, nine logical statuses, proof-obligation/artifact/verifier admission, TCB/soundness and method-specific gate vector; formal support remains unallocated |
+| verification/ASSURANCE_MODEL (new) | A01–A10, nine logical statuses, proof-obligation/artifact/verifier admission, TCB/soundness and method-specific gate vector; formal support was unallocated in the pre-Session-6 state; ADR-019/PREP-0039 now allocate T075–T079 |
 | EVIDENCE_MODEL | Preserve schema-2 execution enums; distinguish logical assessment, exact proof binding, invalid-certificate versus disproven and unsupported proof behavior |
 | CONTRACT_DESIGN | Existing optional clauses stay fuzz-only; no new production guard, transition relation or SMT meaning |
 | ASSURANCE_PROTOCOL_V4 | Closed keys/versions unchanged; formal results cannot masquerade as legacy pass; no weaker-claim retry or new feature string |

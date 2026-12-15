@@ -1,8 +1,8 @@
 `.blueprint/04-tasks/EXECUTION_CONTRACTS.md`
 # V1–V3 task execution rules
 
-Shared rules for every registered Wolio task across V1 (`T001`–`T074`), V2
-(`T201`–`T216`), and V3 (`T301`–`T320`). Every V1 (`T001`–`T074`), V2
+Shared rules for every registered Wolio task across V1 (`T001`–`T079`), V2
+(`T201`–`T216`), and V3 (`T301`–`T320`). Every V1 (`T001`–`T079`), V2
 (`T201`–`T216`), and V3 (`T301`–`T320`) task's complete contract lives in its
 own self-contained file registered in [task-index.md](task-index.md) (with
 milestones also summarized in [V1-TASKS.md](V1-TASKS.md), [V2-TASKS.md](V2-TASKS.md), and
@@ -53,6 +53,20 @@ T309 is the schema/sandbox contract despite its historical mock filename; T316�
 are the WASI/WIT contracts despite their historical foreign/mock filenames. Every behavior has exactly one
   implementing task. When a later task needs an earlier task's analysis, it
   consumes that analysis instead of reimplementing it.
+
+### Existing-task amendment rule
+
+Adding a task is allowed only when the behavior has a distinct implementation
+owner, boundary, dependency, acceptance family, or lifecycle that cannot be
+expressed by an existing contract. A later design must amend the existing task
+in place when it only clarifies, narrows, extends, or hands off that task's
+already-owned behavior. Every such amendment must add an explicit `Revision`
+section to the affected contract naming the old boundary, new boundary, owner,
+excluded owner, dependency, acceptance/evidence impact, and compatibility rule.
+The index, baseline, milestone summary, authority register, and live preparation
+report must then be updated together. A new task must never be used as a silent
+replacement for an existing task, and a task contract must never be expanded by
+implication from an ADR or a session report.
 
 ## 4. Common gates
 

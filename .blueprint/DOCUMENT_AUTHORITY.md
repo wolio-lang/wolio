@@ -19,11 +19,12 @@ Those historical sections do not define executable task requirements.
    - This register (`DOCUMENT_AUTHORITY.md`)
    - [ADR-014](01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md): current revision-3.0 candidate changes and compatibility, before retained earlier decisions.
    - [ADR-015](01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md) and [ADR-016](01-architecture/decisions/ADR-016-assurance-ladder-and-formal-claims.md): subsequent candidate trust, assurance-ladder and formal-claim amendments.
+   - [ADR-020](01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md): rule for amending existing task contracts versus allocating a genuinely new behavior owner.
    - [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md): Product Scope and Assurance Boundaries
    - [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md): Financial Semantics and Failure Boundaries
    - [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md): Systems and AI Extension Boundaries
    - [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md): Vibe-Native Zero-Code Inspection Architecture (7 pillars, Context Spine, and anti-pathology mechanics).
-   - [BASELINE-V1.md](BASELINE-V1.md): V1 scope (`M01`–`M07`, `T001`–`T074`)
+   - [BASELINE-V1.md](BASELINE-V1.md): V1 scope (`M01`–`M07`, core `T001`–`T074` plus optional formal-assurance lane `T075`–`T079`)
    - [BASELINE-V2.md](BASELINE-V2.md): V2 scope (`M08`–`M11`, `T201`–`T216`)
    - [BASELINE-V3.md](BASELINE-V3.md): V3 scope (`M12`–`M15`, `T301`–`T320`)
    - [00-product/PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md): complete V1/V2/V3 capability matrix.
@@ -48,7 +49,7 @@ Those historical sections do not define executable task requirements.
    - [06-project-management/DELIVERY_PLAN.md](06-project-management/DELIVERY_PLAN.md), [06-project-management/POST_V1_PLAN.md](06-project-management/POST_V1_PLAN.md), [06-project-management/AI_BUG_TAXONOMY.md](06-project-management/AI_BUG_TAXONOMY.md)
    - [04-tasks/EXECUTION_CONTRACTS.md](04-tasks/EXECUTION_CONTRACTS.md), [04-tasks/task-index.md](04-tasks/task-index.md)
 4. **Self-Contained Task Contracts (`04-tasks/`):**
-   - Every V1 task (`T001`–`T074`), every V2 task (`T201`–`T216`), and every V3 task (`T301`–`T320`) has its own standalone, self-contained task file (`Tnnn-*.md`) embedding its required crate boundaries, rules, and diagnostic codes.
+   - Every V1 core task (`T001`–`T074`), optional V1 formal-assurance task (`T075`–`T079`), every V2 task (`T201`–`T216`), and every V3 task (`T301`–`T320`) has its own standalone, self-contained task file (`Tnnn-*.md`) embedding its required crate boundaries, rules, and diagnostic codes.
 5. **Informational & Navigation Registers (Non-normative Overviews):**
    - [README.md](README.md): Repository landing page and fast context.
    - [MAP.md](MAP.md): High-level directory and task navigation map.
@@ -212,6 +213,8 @@ The [migration register](06-project-management/REVISION-3-MIGRATION.md) owns
 candidate dispositions and lists the authoritative tree, changed authorities,
 all old/new task IDs and unresolved product choices. It is not a status ledger.
 
+Session 6 checked-IR and proof architecture is owned by [ADR-019](01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md) and [CHECKED_IR_PROOF_ARCHITECTURE](02-specifications/verification/CHECKED_IR_PROOF_ARCHITECTURE.md), with implementation scope allocated to the optional formal-assurance lane T075–T079. Existing T032/T050/T053/T074 contracts are amended in place with explicit handoffs and exclusions; they are not silently replaced. These records do not claim a verified compiler, proof soundness, or deployment authority.
+
 Additional normative owners delegated within the existing tree:
 
 - [ASSURANCE_INPUTS_V1](02-specifications/ASSURANCE_INPUTS_V1.md) owns closed
@@ -310,8 +313,9 @@ thirteen obligation categories, protected `obl_` revisions, checked-IR discharge
 edges, enforcer boundaries, intent-to-gate traceability, and deletion/replacement
 invalidation. This is a candidate semantic design only: no syntax, wire schema,
 formal encoding, proof kernel, compiler/runtime/adapter/database implementation,
-or task/status change follows. ADR-016 formal support remains unallocated;
-C28-01/02 and D12-02 remain open.
+or task/status change follows. The pre-allocation deferral in ADR-016 is superseded
+for formal ownership by ADR-019/PREP-0039, which allocate T075–T079; no implementation
+or baseline acceptance follows. C28-01/02 and D12-02 remain open.
 
 ## 19. Session 5 language assurance amendment (2026-12-12)
 
@@ -323,6 +327,18 @@ transaction, capability, WASI/WIT, actor, property, and provenance constructs
 remain the semantic surface. A compiler-derived structured proof obligation is
 introduced as semantic design output; no general proof or loop-invariant syntax is
 introduced. Static, runtime, adapter/database, and business-policy enforcers
-remain distinct. Exact SPO encoding, proof artifacts, trusted kernel, and task
-allocation remain open. No task status, baseline acceptance, implementation, or
+remain distinct. Exact SPO encoding and implementation compatibility remain open within the
+allocated T075–T079 lane. No task status, baseline acceptance, implementation, or
 release claim changes.
+
+## 20. Session 6 task-amendment clarification (2026-12-15)
+
+[ADR-020](01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md)
+is the governing rule for session-driven roadmap changes. Existing contracts are
+amended in place when their owned behavior is clarified or handed off. A new task
+requires a distinct owner/boundary/lifecycle and must be reconciled across the
+authority register, baseline or milestone plan, task index, contract, and PREP
+report. Applying this rule, T075–T079 remain a separate optional formal-assurance
+lane, while T032/T050/T053/T074 receive explicit in-place handoffs. No status,
+baseline acceptance, language meaning, release dependency, or deployment authority
+changes follow from this clarification.

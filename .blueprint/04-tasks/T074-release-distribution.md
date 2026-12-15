@@ -97,3 +97,12 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Revision 3.0 Session 6 boundary
+
+T074 remains the V1 toolchain/release packaging owner and does not implicitly
+make T075–T079 release prerequisites. The formal-assurance lane is optional
+unless a named obligation's release policy explicitly requires one of its
+methods; in that case the required method's own status and evidence must be
+available before the affected gate opens. T074 still cannot convert
+`unknown`, `not_run`, or failed formal evidence into a pass.

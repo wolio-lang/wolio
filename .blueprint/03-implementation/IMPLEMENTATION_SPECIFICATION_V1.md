@@ -4,7 +4,7 @@
 Status: revision 3.0 documentation candidate. This document is the authoritative
 reference for workspace crate boundaries, dependency direction, and compiler
 pipeline staging for Wolio V1 (`[language] version = "1"`, milestones `M01`–`M07`,
-tasks `T001`–`T074`). For V2 (`M08`–`M11`, `T201`–`T216`) and V3 (`M12`–`M15`,
+core tasks `T001`–`T074`; optional formal-assurance tasks `T075`–`T079`). For V2 (`M08`–`M11`, `T201`–`T216`) and V3 (`M12`–`M15`,
 `T301`–`T320`) crate extensions, data representations, and runtime ABI additions,
 see [IMPLEMENTATION_SPECIFICATION_V2.md](IMPLEMENTATION_SPECIFICATION_V2.md) and
 [IMPLEMENTATION_SPECIFICATION_V3.md](IMPLEMENTATION_SPECIFICATION_V3.md).

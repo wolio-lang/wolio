@@ -62,3 +62,14 @@ T032 later consumes those receipts. Test launch/quota/crash/collector-isolation
 fixtures before T024 using a controlled host fixture executable; no Wolio
 interpreter or T309 container dependency. Unsupported host controls deny before
 spawn. A10-09/A11-12 require actual isolation and cleanup, never a mock pass.
+
+## Revision 3.0 Session 5A disposition
+
+This contract is adopted as the live M02 host-admission owner and is recorded
+as `PLANNED` in `.execution/task-status.md`; the status does not mean READY.
+T025 owns admission, isolation, invocation and cleanup receipts only. T024
+consumes the admission decision before interpretation; T032 consumes receipts
+as provenance. T025 does not own business adoption, assurance-input validation,
+evidence aggregation, proof verification, or production effects. Its acceptance
+requires the provisioned host/principal controls named above; unavailable
+controls produce `blocked`/`not_run`, never a simulated pass.

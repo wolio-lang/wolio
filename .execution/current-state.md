@@ -1,3 +1,27 @@
+2026-12-15: [PREP-0040](reports/PREP-0040.md) completes Session 6 as a
+documentation-only architecture design. ADR-019 and
+[CHECKED_IR_PROOF_ARCHITECTURE](../.blueprint/02-specifications/verification/CHECKED_IR_PROOF_ARCHITECTURE.md)
+define the AST→typed graph→obligation graph→CheckedWolioIr→artifact→independent
+verifier pipeline, method-specific TCB, replay/invalidation rules, and explicit
+lowering rejection. T075–T079 own bounded formal services; no proof, verifier,
+solver, runtime, compiler, release, deployment, or baseline acceptance exists.
+
+2026-12-15: [PREP-0039](reports/PREP-0039.md) records the owner-directed
+roadmap amendment: T025/T035/T036/T046/T047 are adopted as `PLANNED` live rows,
+and T075–T079 allocate formal assurance to `wolio-assurance`. ADR-019 and the
+checked-IR/proof architecture specification define bounded ownership without
+claiming a verified compiler or deployment authority. Baseline acceptance remains
+pending; implementation and readiness are not asserted.
+
+2026-12-15: [PREP-0038](reports/PREP-0038.md) performs the mandatory
+Session 6 gate reconciliation after PREP-0037. No owner-reviewed amendment was
+found for T025/T035/T036/T046/T047, and formal-assurance implementation work
+still has no allocated owner/task contract. The revision-2.1 baseline acceptance
+record remains pending while the active documentation candidate is revision 3.0.
+Session 6 therefore remains closed; no Checked IR, proof artifact, trusted kernel,
+model checker, deductive proof, translation validation, implementation, or Tnnn
+state change occurred.
+
 2026-12-12: [PREP-0036](reports/PREP-0036.md) makes continuation sessions safe
 to copy-paste from Sesi 6 onward. The prompt now requires copying the global
 prompt with each session block, reading the preceding PREP reconciliation, and
@@ -396,3 +420,24 @@ deductive-proof, or translation-validation owners. Session 6 remains blocked unt
 an owner-reviewed amendment disposes of the five rows and formally allocates or
 excludes those assurance methods. Documentation only; no Tnnn state, baseline
 acceptance, dependency, implementation, or validation result changed.
+
+2026-12-15: [PREP-0041](reports/PREP-0041.md) clarifies the Session 6 roadmap
+amendment. T075–T079 remain a distinct optional formal-assurance lane because
+they own new behavior boundaries; T032, T050, T053, and T074 were amended in
+place with explicit handoffs and exclusions. The core V1 M07 chain remains
+T070→T074, while M07-F is the optional assurance lane. No Tnnn status, baseline
+acceptance, language meaning, release dependency, or deployment authority changed.
+
+2026-12-15: [PREP-0042](reports/PREP-0042.md) closes the Session 5A
+reconciliation gap in the current authority tree. PREP-0039's disposition is now
+reflected consistently: T025/T035/T036/T046/T047 are PLANNED, T075–T079 are the
+optional formal-assurance lane, and T032/T050/T053/T074 contain explicit handoffs.
+Earlier PREP-0037/0038 blocked results remain historical and unchanged. Session 6
+is open for documentation design under ADR-019, while baseline acceptance,
+implementation readiness, and all Tnnn statuses remain unchanged.
+
+2026-12-15: [PREP-0043](reports/PREP-0043.md) corrects the earlier status-only
+5A disposition. T025/T035/T036/T046/T047 now contain substantive contract
+amendments covering owned behavior, exclusions, downstream handoffs, evidence and
+prerequisites. Their statuses remain PLANNED, not READY; no baseline acceptance or
+implementation evidence is asserted.

@@ -79,3 +79,14 @@ Authority: [ADR-015](../01-architecture/decisions/ADR-015-business-authority-and
 [APPROVAL_MATRIX](../02-specifications/protocol/APPROVAL_MATRIX_V1.md),
 [ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) S2 designs, not executed checks.
 No task ID, dependency, milestone or live status change.
+
+## Revision 3.0 Session 5A disposition
+
+This contract is adopted as the live M04 business-dialogue owner and is recorded
+as `PLANNED`; it is not READY until T043/T046, baseline acceptance and the
+profile-4 transport prerequisites are available. T047 owns business-only
+question presentation, typed choices, consequence explanation, redaction and
+receipt transport. T046 owns adoption and authority lifecycle; T032 owns
+evidence; T044 owns final gate consumption. T047 must never ask a human to
+inspect source, diff, test output, or implementation, and must leave ambiguous
+business meaning unresolved rather than inventing a default.

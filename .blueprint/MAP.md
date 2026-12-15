@@ -13,7 +13,7 @@ Revision 2.1 freeze candidate; zero conflicting historical documents remain.
 6. [V3 baseline (`M12`–`M15`: `std::*`, WASI FFI, actors, ephemeral sandboxes)](BASELINE-V3.md)
 7. [Whole-project coverage](00-product/PROJECT_COVERAGE.md)
 8. [Delivery plan](06-project-management/DELIVERY_PLAN.md)
-9. [Task index (`T001`–`T074`, `T201`–`T216`, `T301`–`T320`)](04-tasks/task-index.md)
+9. [Task index (V1 core `T001`–`T074`, optional assurance `T075`–`T079`, `T201`–`T216`, `T301`–`T320`)](04-tasks/task-index.md)
 10. [Acceptance matrix](05-quality/ACCEPTANCE_MATRIX.md)
 11. [Ubuntu and agent quickstart](07-ai-context/GETTING_STARTED.md)
 

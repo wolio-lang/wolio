@@ -1,6 +1,6 @@
 `.blueprint/README.md`
 
-# Wolio Blueprint (Revision 2.1)
+# Wolio Blueprint (Revision 3.0 documentation candidate)
 
 This directory is the authoritative engineering specification for **Wolio**, an
 industrial contract-first programming language and AI software construction
@@ -13,7 +13,7 @@ system designed to prevent AI reward-hacking and workarounds.
 every file in `.blueprint/` is current and non-contradictory.
 
 1. **Baselines:**
-   - [BASELINE-V1.md](BASELINE-V1.md): V1 Immutable Contract Core, Local Agent Protocol, Verified LLVM Backend, Benchmark & Toolchain (`M01`–`M07`, `T001`–`T074`).
+   - [BASELINE-V1.md](BASELINE-V1.md): V1 Immutable Contract Core, Local Agent Protocol, Verified LLVM Backend, Benchmark & Toolchain (`M01`–`M07`, core `T001`–`T074`; optional assurance `T075`–`T079`).
    - [BASELINE-V2.md](BASELINE-V2.md): V2 V1-Bugfix Gate, Total Finite Streams, `List`/`Map`, Exact `Decimal`, Reusable Pure `predicate`s & `[architecture]` Policy (`M08`–`M11`, `T201`–`T216`).
    - [BASELINE-V3.md](BASELINE-V3.md): V3 V2-Bugfix Gate, Industrial Standard Library `std::*`, `Secret<T>`, Schema Unit/Integration Sandboxes, WASI Component FFI and Actors, Fixed-Width Integers, `transaction` Frames & Contract Property Fuzzing (`M12`–`M15`, `T301`–`T320`).
 2. **Layers:**
@@ -21,7 +21,7 @@ every file in `.blueprint/` is current and non-contradictory.
    - `01-architecture/`: Architecture Decision Records (`ADR-005`..`ADR-013`, including product, financial, and systems/AI extension boundaries).
    - `02-specifications/`: Normative language (`CORE_V1`, `CORE_V2`, `CORE_V3`), contract, semantic, protocol, package, and diagnostic specifications.
    - `03-implementation/`: Self-contained crate boundaries (`IMPLEMENTATION_SPECIFICATION_V1.md`, `IMPLEMENTATION_SPECIFICATION_V2.md`, `IMPLEMENTATION_SPECIFICATION_V3.md`) and delivery/bug-fix policies (`DELIVERY_POLICY.md`).
-   - `04-tasks/`: Self-contained task contracts (`T001`–`T074` in `V1-TASKS.md`, `T201`–`T216` in `V2-TASKS.md`, `T301`–`T320` in `V3-TASKS.md`).
+   - `04-tasks/`: Self-contained task contracts (V1 core `T001`–`T074` plus optional assurance `T075`–`T079`, V2 `T201`–`T216`, V3 `T301`–`T320`).
    - `05-quality/`: Acceptance matrix, Definition of Done, and Release Criteria.
    - `06-project-management/`: Delivery plan, Post-V1 map, and `AI_BUG_TAXONOMY.md` (`W01`–`W15`).
    - `07-ai-context/`: Agent execution rules and Ubuntu quickstart.

@@ -40,17 +40,22 @@
 | T021 | PLANNED | T020 |
 | T022 | PLANNED | T021 |
 | T023 | PLANNED | T022 |
-| T024 | PLANNED | T023 |
+| T025 | PLANNED | T023 | owner-amended candidate adopted; host admission |
+| T024 | PLANNED | T025 |
 | T030 | PLANNED | T024 |
 | T031 | PLANNED | T030 |
-| T032 | PLANNED | T031 |
+| T035 | PLANNED | T031 | owner-amended candidate adopted; assurance input normalization |
+| T036 | PLANNED | T035 | owner-amended candidate adopted; requirement/decision evaluation |
+| T032 | PLANNED | T036 |
 | T033 | PLANNED | T032 |
 | T034 | PLANNED | T033 |
 | T040 | PLANNED | T034 |
 | T041 | PLANNED | T040 |
-| T042 | PLANNED | T041 |
+| T046 | PLANNED | T041, T036 | owner-amended candidate adopted; protected authority controller |
+| T042 | PLANNED | T046 |
 | T043 | PLANNED | T042 |
-| T044 | PLANNED | T043 |
+| T047 | PLANNED | T043, T046 | owner-amended candidate adopted; business dialogue |
+| T044 | PLANNED | T047 |
 | T050 | PLANNED | T034 |
 | T051 | PLANNED | T050 |
 | T052 | PLANNED | T051 |
@@ -64,6 +69,11 @@
 | T072 | PLANNED | T071 |
 | T073 | PLANNED | T072 |
 | T074 | PLANNED | T073 |
+| T075 | PLANNED | T023, T036, T050 | checked-IR and assurance-artifact admission; baseline/tool prerequisites |
+| T076 | PLANNED | T075 | independent trusted verifier; verifier/tool prerequisites |
+| T077 | PLANNED | T075, T076 | bounded model checking; solver/model prerequisites |
+| T078 | PLANNED | T075, T076 | deductive proof replay; proof-kernel prerequisites |
+| T079 | PLANNED | T050, T053, T076 | translation validation; target/toolchain prerequisites |
 | T201 | PLANNED | T063, T074 (V2 M08 Bug-Fix Gate) |
 | T202 | PLANNED | T201 |
 | T203 | PLANNED | T202 |
@@ -106,10 +116,16 @@
 | PREP-0035 Audit later-session prompt gates | DONE | reports/PREP-0035.md; added session-exit reconciliation rule; no Tnnn state or baseline acceptance change |
 | PREP-0036 Copy-paste safety for continuation sessions | DONE | reports/PREP-0036.md; explicit global-prompt and Sesi 6–12 prerequisites; no Tnnn state or baseline acceptance change |
 | PREP-0037 Session 5A roadmap/task reconciliation refresh | DONE | reports/PREP-0037.md; complete exit-reconciliation; Session 6 remains blocked; no Tnnn state or baseline acceptance change |
+| PREP-0038 Session 6 gate reconciliation after unresolved Session 5A disposition | DONE | reports/PREP-0038.md; documentation-only gate audit; Session 6 remains blocked; no Tnnn state or baseline acceptance change |
+| PREP-0039 Session 5A owner-directed roadmap amendment for Session 6 | DONE | reports/PREP-0039.md; five candidate tasks adopted as PLANNED; T075–T079 formal assurance allocated; no baseline acceptance |
+| PREP-0040 Session 6 checked-IR, proof artifact, and trusted-kernel architecture | DONE | reports/PREP-0040.md; documentation-only design; T075–T079 remain PLANNED; no implementation or baseline acceptance |
 
-The 68 Tnnn rows preserve predecessor execution states and dependency notes.
-Revision-3.0 candidate contracts/index contain 73 tasks, including proposed
-T025/T035/T036/T046/T047 without live status rows. Their absence is not READY;
-candidate dependency/acceptance edits do not silently upgrade this execution
-record. Owner acceptance and an explicit readiness reconciliation are required
-before implementation. PREP rows record documentation work only.
+The Tnnn rows preserve predecessor execution states and dependency notes; the owner-amended candidate rows remain PLANNED and are not READY.
+Revision-3.0 candidate contracts/index now contain the owner-amended T025/T035/
+T036/T046/T047 rows as PLANNED, plus allocated formal-assurance contracts
+T075–T079. PLANNED is not READY: owner baseline acceptance, dependencies, and
+external prerequisites remain required before implementation. PREP rows record
+documentation work only.
+| PREP-0041 Existing-task amendment and formal-assurance lane clarification | DONE | reports/PREP-0041.md; documentation-only; existing T032/T050/T053/T074 amended in place, T075–T079 remain optional lane; no Tnnn status or baseline acceptance change |
+| PREP-0042 Session 5A closure and authority reconciliation | DONE | reports/PREP-0042.md; stale pre-allocation prose reconciled; five candidate tasks and T075–T079 dispositions confirmed; no baseline acceptance or Tnnn readiness promotion |
+| PREP-0043 Substantive Session 5A contract amendments | DONE | reports/PREP-0043.md; T025/T035/T036/T046/T047 amended with ownership/handoff/readiness semantics; no implementation or baseline acceptance |

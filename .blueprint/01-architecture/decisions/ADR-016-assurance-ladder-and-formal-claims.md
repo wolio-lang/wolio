@@ -14,7 +14,7 @@ baseline acceptance, freeze or implementation**. Basis: owner Session 3 request,
 | S3-03 | Future proof-verifier role without artifact admission → obligation/semantics/premise closure, bound proof artifact, actual trusted verifier replay and checked theorem comparison are required | ASSURANCE_MODEL §§3–4. Kernel/solver/VC-generator soundness and model adequacy are explicit conditional TCB. A solver success string is not a proof certificate. |
 | S3-04 | General scoped claims → reject unqualified verified/certified/proven wording without obligation, enforcer, method, scope, TCB, input snapshot and evidence | ASSURANCE_MODEL §§1/6; retained verify/VerifiedWolioIr names have only their specified scope. No language keyword or production guard change. |
 | S3-05 | Required evidence pass aggregation → require method-compatible complete child vector, assumption closure, current production enforcer and authority | Existing G1–G5 roles retained. Unsupported proof stays not_run/unknown and blocks affected claims; no human code-review fallback or deployment authority from compiler exit. |
-| S3-06 | Formal support deferred broadly → explicit admission boundary and prerequisites before formal task allocation | A05–A09 support remains unallocated. Exact method/artifact/input/CLI/protocol schemas and negotiation need a coordinated future amendment; no new key, version, feature flag, solver dependency or task ID is introduced now. |
+| S3-06 | Formal support deferred broadly → explicit admission boundary and prerequisites before formal task allocation | A05–A09 support was unallocated at this ADR revision. Exact method/artifact/input/CLI/protocol schemas and negotiation still need coordinated implementation amendments; no new key, version, feature flag, solver dependency or task ID is introduced now. |
 
 ## Compatibility tension and explicit resolution
 
@@ -43,6 +43,10 @@ production database enforcement or business intent. A03/A10 obligations remain
 even when a formal proof exists. Assumption cycles, vacuous domains, stale input,
 incomplete exploration or unknown coverage cannot manufacture eligibility.
 
+## Supersession note
+
+The broad deferral in S3-06 governed the pre-allocation state only. ADR-019 and PREP-0039 supersede that allocation outcome by assigning T075–T079 to the optional formal-assurance lane. The closed wire compatibility rules remain: these tasks do not imply a schema migration, release prerequisite, or baseline acceptance.
+
 ## Affected surfaces and roadmap
 
 ASSURANCE_MODEL is registered under verification specifications; EVIDENCE_MODEL,
@@ -55,7 +59,7 @@ edges, ABI/Spine/lock/persisted-data/target axes remain unchanged.
 
 Detailed category semantics are Session 4 work; formal encoding, prover/kernel
 selection/evaluation, source-to-VC correspondence and future task allocation remain
-technical design decisions. Human authority remains business policy, risk,
+technical design decisions for any work outside the T075–T079 optional lane. Human authority remains business policy, risk,
 operating limits and adoption, never source inspection. C28-01 (transition claim),
 C28-02 (reservation count) and D12-02 (clamp mode) remain open; this amendment
 does not choose their disputed semantics. Dependent implementation still stops.

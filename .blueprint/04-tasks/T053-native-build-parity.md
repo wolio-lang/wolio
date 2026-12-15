@@ -93,3 +93,11 @@ input tuple and trusted collector. T032 records parity as a child result; it doe
 not turn structural IR or a passing differential corpus into universal business
 proof. Unsupported target, missing runtime, sandbox or cleanup remains explicit
 not_run/unknown and T314 retains full V3 parity ownership.
+
+## Revision 3.0 Session 6 handoff
+
+T053 owns empirical interpreter/native parity for the V1 corpus. A passing
+parity run is not a verified lowering claim. When formal translation validation
+is requested, T079 independently checks the exact `CheckedWolioIr` to target
+artifact relation using T053's produced artifact and snapshot; T053 does not
+absorb that verifier or its proof status.

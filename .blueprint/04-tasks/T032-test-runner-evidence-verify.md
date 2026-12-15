@@ -138,3 +138,12 @@ and immutable child history rules apply; do not remove a requirement to fit a
 consumer. S3-01/02/05/09/10/12/13/15 acceptance designs exercise these boundaries
 through current input rejection, scoped reporting and aggregation. Future formal
 positive runs require separately allocated methods/schemas/tools, not mock proof.
+
+## Revision 3.0 Session 6 handoff
+
+T032 remains the single evidence aggregation and invalidation owner. It admits
+formal results only after their method-specific producer has supplied a valid
+result through the formal-assurance boundary; it does not parse certificates,
+run a proof kernel, perform model checking, or validate lowering. T075–T079 own
+those producers. This is an explicit handoff, not an expansion of T032 and not
+a second evidence engine.

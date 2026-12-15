@@ -1,7 +1,8 @@
 `.blueprint/04-tasks/task-index.md`
 # Task index (V1, V2, and V3)
 
-Register of every allocated Wolio task ID across V1 (`M01`–`M07`), V2
+Register of every allocated Wolio task ID across V1 (`M01`–`M07`, including the
+optional formal-assurance lane), V2
 (`M08`–`M11`), and V3 (`M12`–`M15`). Read [DOCUMENT_AUTHORITY.md](../DOCUMENT_AUTHORITY.md)
 and [BASELINE-V1.md](../BASELINE-V1.md) first, then
 [EXECUTION_CONTRACTS.md](EXECUTION_CONTRACTS.md) for shared rules. Live task
@@ -75,7 +76,7 @@ Milestone summary: [V1-TASKS.md](V1-TASKS.md). Individual task contract files be
 | T062 | [T062-paired-benchmark-runs.md](T062-paired-benchmark-runs.md) | T061 | BENCH complete runs |
 | T063 | [T063-benchmark-analysis-report.md](T063-benchmark-analysis-report.md) | T062 | BENCH intervals/negative findings; all M06 |
 
-### M07 — Toolchain (entry: M04 and M05)
+### M07 — Toolchain core (entry: M04 and M05)
 
 | ID | Task file | Depends on | Acceptance |
 |---|---|---|---|
@@ -84,6 +85,19 @@ Milestone summary: [V1-TASKS.md](V1-TASKS.md). Individual task contract files be
 | T072 | [T072-formatter.md](T072-formatter.md) | T071 | TOOL formatting |
 | T073 | [T073-language-server.md](T073-language-server.md) | T072 | TOOL editor |
 | T074 | [T074-release-distribution.md](T074-release-distribution.md) | T073 | TOOL clean install; all M07 |
+
+### M07-F — Optional formal assurance lane (entry: applicable V1 semantic/native outputs)
+
+The lane is part of the V1 blueprint but is not on the core T070→T074 release
+chain. Each method is independently gated; a required assurance method blocks
+only the obligation/release gate that names it. T032, T050, T053, and T074 retain
+their existing owners and consume the explicit handoffs in their contracts.
+
+| T075 | [T075-checked-ir-artifact-admission.md](T075-checked-ir-artifact-admission.md) | T023, T036, T050 | canonical CheckedWolioIr and assurance-artifact admission |
+| T076 | [T076-independent-trusted-verifier.md](T076-independent-trusted-verifier.md) | T075 | independent verifier and method-specific TCB declaration |
+| T077 | [T077-bounded-model-checking.md](T077-bounded-model-checking.md) | T075, T076 | bounded state/actor/transaction model-check artifacts |
+| T078 | [T078-deductive-proof-replay.md](T078-deductive-proof-replay.md) | T075, T076 | deductive obligations and replayable proof certificates |
+| T079 | [T079-translation-validation.md](T079-translation-validation.md) | T050, T053, T076 | per-artifact source-to-target translation validation |
 
 ---
 
@@ -176,7 +190,8 @@ Milestone summary: [V3-TASKS.md](V3-TASKS.md). Individual task contract files be
 ## Revision 3.0 candidate allocation
 
 ADR-014 adds T025 (M02), T035/T036 (M03), T046/T047 (M04) in previously
-unallocated legal blocks. There is no T045. Rows are dependency mirrors, not live
+unallocated legal blocks. ADR-019 allocates T075–T079 to optional formal assurance
+without making them release or deployment prerequisites. There is no T045. Rows are dependency mirrors, not live
 status. [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md)
 covers every old task and changed authority. No milestone/version feature is
 moved and no task ID is recycled.
@@ -195,6 +210,11 @@ flowchart TD
   T001 --> T002 --> T003 --> T004 --> T020 --> T021 --> T022 --> T023 --> T025 --> T024
   T024 --> T030 --> T031 --> T035 --> T036 --> T032 --> T033 --> T034
   T034 --> T040 --> T041 --> T046 --> T042 --> T043 --> T047 --> T044
+  T023 --> T075 --> T076
+  T075 --> T077
+  T075 --> T078
+  T050 --> T079
+  T053 --> T079
   T036 --> T046
   T046 --> T047
   T043 --> T044
@@ -215,3 +235,7 @@ no actual Depends-on edge, task ID, milestone or version is moved in Session 11.
 T001's contract names pending revision-3.0 owner acceptance; predecessor execution
 records are not silently upgraded. BENCHMARK_PLAN delegates corpus/harness/runs/
 analysis to T060/T061/T062/T063 and later dataset extensions to T215/T315.
+
+## Session 6 formal-assurance allocation
+
+T075–T079 are allocated to `wolio-assurance` as optional claim producers. They do not block existing language/toolchain/release tasks and do not grant deployment authority. Their contracts require the accepted baseline, exact semantic snapshots, independent verifier inputs, and method-specific tools.
