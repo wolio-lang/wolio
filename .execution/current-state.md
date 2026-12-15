@@ -387,3 +387,12 @@ actors, properties and provenance. No general proof or loop-invariant syntax is
 added. Exact encoding, proof artifacts, trusted kernel and implementation task
 allocation remain open; D12-02, C28-01/02, owner acceptance and all Tnnn states
 remain unchanged. Session 6 is next.
+2026-12-14: [PREP-0037](reports/PREP-0037.md) refreshes Session 5A against the
+current Revision 3.0 candidate tree. The complete reconciliation preserves the
+existing candidate DAG and confirms T025/T035/T036/T046/T047 remain contract
+candidates without live status rows; they are not READY. T032/T050/T053/T309/T312/
+T320 are not silently expanded into proof-artifact, trusted-kernel, model-checking,
+deductive-proof, or translation-validation owners. Session 6 remains blocked until
+an owner-reviewed amendment disposes of the five rows and formally allocates or
+excludes those assurance methods. Documentation only; no Tnnn state, baseline
+acceptance, dependency, implementation, or validation result changed.

@@ -105,6 +105,7 @@
 | PREP-0034 Session 5A roadmap reconciliation | DONE | reports/PREP-0034.md; candidate ownership audit; Session 6 gated; no Tnnn state or baseline acceptance change |
 | PREP-0035 Audit later-session prompt gates | DONE | reports/PREP-0035.md; added session-exit reconciliation rule; no Tnnn state or baseline acceptance change |
 | PREP-0036 Copy-paste safety for continuation sessions | DONE | reports/PREP-0036.md; explicit global-prompt and Sesi 6–12 prerequisites; no Tnnn state or baseline acceptance change |
+| PREP-0037 Session 5A roadmap/task reconciliation refresh | DONE | reports/PREP-0037.md; complete exit-reconciliation; Session 6 remains blocked; no Tnnn state or baseline acceptance change |
 
 The 68 Tnnn rows preserve predecessor execution states and dependency notes.
 Revision-3.0 candidate contracts/index contain 73 tasks, including proposed
