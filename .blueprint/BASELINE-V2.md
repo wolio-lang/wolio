@@ -145,4 +145,4 @@ The Session 5 language-assurance handoff assigns V2 pure predicates and finite
 stream termination to derived structured proof obligations. Predicate purity,
 acyclicity, finite source, order, short-circuiting, effects, and faults remain
 checked semantics; no manual loop-invariant syntax or universal proof claim is
-added. Formal discharge beyond structural or bounded methods remains unallocated.
+added. Formal discharge beyond the allocated T075–T079 V1 assurance lane remains unallocated.

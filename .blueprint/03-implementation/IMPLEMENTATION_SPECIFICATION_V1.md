@@ -4,7 +4,7 @@
 Status: revision 3.0 documentation candidate. This document is the authoritative
 reference for workspace crate boundaries, dependency direction, and compiler
 pipeline staging for Wolio V1 (`[language] version = "1"`, milestones `M01`–`M07`,
-tasks `T001`–`T074`). For V2 (`M08`–`M11`, `T201`–`T216`) and V3 (`M12`–`M15`,
+core tasks `T001`–`T074`; optional formal-assurance tasks `T075`–`T079`). For V2 (`M08`–`M11`, `T201`–`T216`) and V3 (`M12`–`M15`,
 `T301`–`T320`) crate extensions, data representations, and runtime ABI additions,
 see [IMPLEMENTATION_SPECIFICATION_V2.md](IMPLEMENTATION_SPECIFICATION_V2.md) and
 [IMPLEMENTATION_SPECIFICATION_V3.md](IMPLEMENTATION_SPECIFICATION_V3.md).
@@ -21,6 +21,11 @@ source (.wol)
   -> wolio-runtime (interpreter execution, checked math, refinement boundaries and fuzz-only optional clauses, native C ABI)
   -> wolio-ir (typed SSA-like IR + structural verifier -> opaque VerifiedWolioIr)
   -> wolio-codegen (verified textual LLVM IR .ll emission + pinned clang compilation)
+
+Optional formal-assurance lane (`M07-F`, `T075`–`T079`, not on core `T070`→`T074` release chain):
+  wolio-semantic + wolio-ir (+ read-only target/lowering metadata from wolio-codegen for T079)
+  -> wolio-assurance (canonical ObligationGraph/SPO projection, CheckedWolioIr admission, independent verifier boundary, bounded model checking, deductive proof replay, per-artifact translation validation)
+  -> shared typed receipt DTO boundary in wolio-diagnostics -> consumed by wolio-verify (T032) after coordinated wire-schema amendment
 ```
 
 Tooling consumers of the shared semantic model:
@@ -41,7 +46,7 @@ Create crates only when their milestone begins (`T001` creates only the `M01` cr
 |---|---|---|---|
 | `crates/wolio-diagnostics` | `M01` (`T001`) | Shared `Span`, `Diagnostic`, `EvidenceRecord`, code registry, canonical JSON helpers | none (leaf data crate) |
 | `crates/wolio-ast` | `M01` (`T001`) | Spanned AST nodes for declarations (including nominal `where` refinements), optional contracts, expressions, types, patterns | `wolio-diagnostics` |
-| `crates/wolio-lexer` | `M01` (`T001`/`T002`) | UTF-8 validation, tokenization, V1 active (23) + V2/V3 forward-reserved keywords (35), string escape validation | `wolio-diagnostics` |
+| `crates/wolio-lexer` | `M01` (`T001`/`T002`) | UTF-8 validation, tokenization, V1 active (23) + V2/V3/retired forward-reserved keywords (35 active V2/V3 + 3 retired = 38 per `CORE_V1.md`), string escape validation | `wolio-diagnostics` |
 | `crates/wolio-parser` | `M01` (`T001`/`T003`) | Recursive-descent/Pratt parser for `CORE_V1` (and `CORE_V2`/`CORE_V3` by version) | `wolio-lexer`, `wolio-ast`, `wolio-diagnostics` |
 | `crates/wolio-semantic` | `M02` (`T020`–`T023`; later `T030`/`T031`/`T035`/`T036`/`T044`) | Unified compiler middle-end: `resolver` (`T020`, anti-orphan `WOLIO-MODULE-001`), `types` (`T021`–`T022`, First-Class Nominal Refinement Types `PositiveInt`/`NonNegativeInt`/`NonEmptyString`/`SanitizedString` & `where` bounds), `graph` (`T023`), `contracts` (`T030`), `effects` (`T031`), and `analyzer` (`T044`) | `wolio-parser`, `wolio-ast`, `wolio-diagnostics` |
 | `crates/wolio-runtime` | `M02` (`T025` host admission before `T024` interpreter) | Interpreter evaluator, checked arithmetic, nominal refinement smart constructors (`try_from`), optional contract evaluators (`T030`), native C ABI (`T052`) | `wolio-ast`, `wolio-semantic`, `wolio-diagnostics` (NEVER `wolio-codegen` or LLVM) |
@@ -52,7 +57,8 @@ Create crates only when their milestone begins (`T001` creates only the `M01` cr
 | `crates/wolio-package` | `M07` (`T070`–`T071`) | Git SemVer resolver, `wolio.lock`, SHA-256 content-addressed `~/.wolio/cache/`, offline install | `wolio-semantic`, `wolio-diagnostics` |
 | `crates/wolio-format` | `M07` (`T072`) | Comment-preserving 4-space LF canonical formatter with post-format `sym_` ID check | `wolio-lexer`, `wolio-parser`, `wolio-ast`, `wolio-semantic`, `wolio-diagnostics` |
 | `crates/wolio-lsp` | `M07` (`T073`) | Incremental stdio LSP server with in-memory buffer isolation and safe workspace rename | `wolio-parser`, `wolio-semantic`, `wolio-verify`, `wolio-format`, `wolio-diagnostics` |
-| `crates/wolio-cli` | `M01` (`T001`/`T004`) | CLI entrypoint composing active milestone crates and emitting human / `--json` envelopes | All active milestone service crates |
+| `crates/wolio-assurance` *(optional `M07-F`)* | `M07-F` (`T075`–`T079`) | Optional formal-assurance lane: canonical `CheckedWolioIr` / `ObligationGraph` (`obl_`) / `SPO` (`wolio.spo.v1`) admission (`T075`), independent verifier & TCB manifest (`T076`), bounded model checking (`T077`), deductive proof replay (`T078`), per-artifact translation validation (`T079`) | `wolio-semantic`, `wolio-ir`, `wolio-diagnostics` (plus read-only target/lowering capability metadata from `wolio-codegen` strictly for `T079`; NEVER `wolio-agent`, `wolio-verify`, or C++ LLVM FFI) |
+| `crates/wolio-cli` | `M01` (`T001`/`T004`) | CLI entrypoint composing active milestone crates and emitting human / `--json` envelopes | All active milestone service crates (optional `wolio-assurance` only when `M07-F` is built) |
 
 ## 3. Hard architectural invariants
 
@@ -105,19 +111,33 @@ Testcontainers/Docker lifecycle; T312 adds independent property generation and
 shrinking. Missing runtime/oracle/stage evidence never becomes pass. Detailed
 ownership and required fixtures are embedded in the amended individual tasks.
 
-## Revision 3.0 candidate services (same crate DAG)
+## Revision 3.0 candidate services (14 core crates + 1 optional `M07-F` crate)
 
-No new crate is introduced. T025 adds host admission/collector service in
+Core V1 (`M01`–`M07`, `T001`–`T074`) introduces no new crate beyond the 14-crate
+DAG above. T025 adds host admission/collector service in
 wolio-runtime before T024 (AST/semantic/diagnostics dependencies only), shared
 receipt DTO in diagnostics, and thin CLI composition. Runtime has no dependency
 on verify/agent. T035 adds closed input DTO/canonical codec to diagnostics and
 validated input service to semantic, with CLI supplying local bytes; T036 owns
-requirement graph normalization/applicability/composition/required-set derivation
-in semantic contracts/graph submodules. Semantic never imports package/agent or
-runs executable descriptors. T023 graph storage is reused, not reimplemented.
+requirement/obligation graph normalization (`req_`/`root_`/`dec_`/`obl_`),
+applicability/composition, and required-set derivation in semantic contracts/graph
+submodules. Semantic never imports package/agent or runs executable descriptors.
+T023 graph storage is reused, not reimplemented.
 T032 consumes this data and trusted invocation receipts, owning schema-2 evidence
 aggregation/invalidation/reuse. T046 protected controller and T047 dialogue live
 in wolio-agent with existing allowed dependencies; no reverse dependency is added.
+
+Optional formal-assurance lane (`M07-F`, `T075`–`T079`, allocated by `ADR-019`
+and `PREP-0039`) adds one optional workspace crate, `crates/wolio-assurance`,
+keeping the Cargo crate graph a strict acyclic DAG. `wolio-verify` (`T032`)
+never imports `wolio-assurance` and never links a solver or proof kernel; formal
+receipts cross the independent verifier/collector boundary via typed DTOs in
+`crates/wolio-diagnostics` once the coordinated formal wire-schema amendment
+(Session 9) is adopted. `T050` (`crates/wolio-ir`) retains structural
+`VerifiedWolioIr` for core `T051`–`T053` native builds; `T075` constructs the
+canonical assurance `CheckedWolioIr` projection from `T023` + `T036` + `T050`
+snapshots without altering core V1 lowering or creating a `wolio-ir -> wolio-assurance`
+cycle. M01–M07 core builds remain 14 crates with zero solver/kernel dependencies.
 
 T040 owns profile-4 negotiation/transport, T041 mutation-4 language-1 bodies,
 T042 approval/tier, T043 CAS publication/recovery, T044 finalize/MCTS/review

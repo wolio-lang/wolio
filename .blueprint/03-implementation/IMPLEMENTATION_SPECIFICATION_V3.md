@@ -135,9 +135,14 @@ ownership and required fixtures are embedded in the amended individual tasks.
 
 ## Revision 3.0 inherited assurance services
 
-Inherit the unchanged crate DAG and T025 admission, T035/T036 input/evaluator,
+Inherit the V1 core 14-crate DAG (plus optional `M07-F` `crates/wolio-assurance`
+isolation) and T025 admission, T035/T036 input/evaluator,
 T032 evidence, T046 controller and T047 dialogue services from V1. T313 enables language-3 typed bodies
-under negotiated protocol/mutation 4 alongside the legacy profile. This does not
+under negotiated protocol/mutation 4 alongside the legacy profile. V3 provenance
+(`T306`), linear resources (`T310`), transactions (`T311`), WASI (`T316`–`T319`),
+and actors (`T320`) expose typed semantic metadata for optional `SPO` / bounded
+model extensions without expanding those V3 language/runtime tasks into proof
+kernels. This does not
 change source grammar, callback purity, ownership, runtime ABI or target support.
 T309 extends minimum host admission with pinned schema/real sandbox lifecycle; T311 needs same-state guard/isolation/durable-identity coverage, T314 still owns full native parity.
 Consume EVIDENCE_MODEL schema 2 and EXECUTION_TRUST_V1; producer or adapter names

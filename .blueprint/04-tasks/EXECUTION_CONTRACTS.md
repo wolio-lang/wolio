@@ -1,8 +1,8 @@
 `.blueprint/04-tasks/EXECUTION_CONTRACTS.md`
 # V1–V3 task execution rules
 
-Shared rules for every registered Wolio task across V1 (`T001`–`T074`), V2
-(`T201`–`T216`), and V3 (`T301`–`T320`). Every V1 (`T001`–`T074`), V2
+Shared rules for every registered Wolio task across V1 (`T001`–`T079`), V2
+(`T201`–`T216`), and V3 (`T301`–`T320`). Every V1 (`T001`–`T079`), V2
 (`T201`–`T216`), and V3 (`T301`–`T320`) task's complete contract lives in its
 own self-contained file registered in [task-index.md](task-index.md) (with
 milestones also summarized in [V1-TASKS.md](V1-TASKS.md), [V2-TASKS.md](V2-TASKS.md), and
@@ -53,6 +53,20 @@ T309 is the schema/sandbox contract despite its historical mock filename; T316�
 are the WASI/WIT contracts despite their historical foreign/mock filenames. Every behavior has exactly one
   implementing task. When a later task needs an earlier task's analysis, it
   consumes that analysis instead of reimplementing it.
+
+### Existing-task amendment rule
+
+Adding a task is allowed only when the behavior has a distinct implementation
+owner, boundary, dependency, acceptance family, or lifecycle that cannot be
+expressed by an existing contract. A later design must amend the existing task
+in place when it only clarifies, narrows, extends, or hands off that task's
+already-owned behavior. Every such amendment must add an explicit `Revision`
+section to the affected contract naming the old boundary, new boundary, owner,
+excluded owner, dependency, acceptance/evidence impact, and compatibility rule.
+The index, baseline, milestone summary, authority register, and live preparation
+report must then be updated together. A new task must never be used as a silent
+replacement for an existing task, and a task contract must never be expanded by
+implication from an ADR or a session report.
 
 ## 4. Common gates
 
@@ -112,23 +126,32 @@ tasks become ready; no task status changes follow from them.
 
 ## Revision 3.0 candidate execution ownership
 
-Additional allocated IDs are T025 (M02), T035/T036 (M03), T046/T047 (M04).
-No T045, task move, recycled ID or execution status is introduced. Individual
-contracts and task-index name exact dependencies; REVISION-3-MIGRATION records
-old/new lineage and all dispositions. T001 and every new task still require
-owner baseline acceptance and actual external prerequisites. Absence of a status
-row is not READY. Preparation does not update Tnnn status.
+Additional allocated IDs are `T025` (`M02`), `T035`/`T036` (`M03`), `T046`/`T047`
+(`M04`), and optional formal-assurance lane `T075`–`T079` (`M07-F`). All ten are
+adopted as `PLANNED` (not `READY`) in `.execution/task-status.md` per `PREP-0039`
+and `PREP-0043`. No `T045`, task move, recycled ID, or `READY` promotion is
+introduced. Individual contracts and `task-index.md` name exact dependencies;
+`REVISION-3-MIGRATION` records old/new lineage and all dispositions. `T001` and
+every task still require owner baseline acceptance and actual external
+prerequisites. Preparation does not promote `Tnnn` status to `READY`.
 
-One owner per implementation behavior: T025 host admission/receipts; T035 input
-validation/local closure; T036 graph requirement/decision normalization and
-required-set derivation; T032 evidence normalization/aggregation/invalidation/reuse;
-T040 transport/negotiation/replay; T041 typed plan/diff; T046 protected authority/
-adoption/review state; T042 tier/approval; T043 source publication; T047 business
-question presentation/transport; T044 finalize/MCTS/review consumption. Producers
-cannot self-approve policy/oracle or replace trusted harnesses. Common Cargo gates
-validate toolchain implementation only; no such check is production adapter or
-application deployment evidence. Every generated invocation needs T025 admission;
-missing host/runtime/service remains blocked/not_run and cleanup failure is not pass.
+One owner per implementation behavior: `T023` semantic identity and typed graph
+storage (including `req_`/`root_`/`dec_`/`obl_` storage); `T025` host admission/receipts;
+`T035` input validation/local closure; `T036` graph requirement/decision/protected
+`obl_` normalization and required-set derivation; `T032` evidence normalization/
+aggregation/invalidation/reuse; `T040` transport/negotiation/replay; `T041` typed
+plan/diff; `T046` protected authority/adoption/review state; `T042` tier/approval;
+`T043` source publication; `T047` business question presentation/transport; `T044`
+finalize/MCTS/review consumption; `T050` structural `VerifiedWolioIr`; `T053`
+empirical differential parity; `T074` core V1 release packaging; and optional
+`M07-F` `T075`–`T079` (`crates/wolio-assurance`) for canonical `CheckedWolioIr`/
+`SPO` (`wolio.spo.v1`)/artifact admission (`T075`), independent verifier (`T076`),
+bounded model checking (`T077`), deductive proof replay (`T078`), and per-artifact
+translation validation (`T079`). Producers cannot self-approve policy/oracle or
+replace trusted harnesses. Common Cargo gates validate toolchain implementation
+only; no such check is production adapter or application deployment evidence.
+Every generated invocation needs `T025` admission; missing host/runtime/service
+remains `blocked`/`not_run` and cleanup failure is not pass.
 
 ## Session 11 task handoff and evaluation rules
 
@@ -156,15 +179,19 @@ denial fixture is not evidence for an absent positive integration. No routine
 internal generated-code review is introduced; business adoption, POST_REVIEW
 disposition, dataset labeling and technical implementation checks remain distinct.
 
-## Session 3 assurance claim handoff
+## Session 3 assurance claim handoff (updated Session 6 / PREP-0044)
 
-[ASSURANCE_MODEL](../02-specifications/verification/ASSURANCE_MODEL.md) and ADR-016
-define method-specific assurance, formal status meaning and proof admission design.
-All claims name obligation, enforcer, method, scope, TCB, input snapshot and
-evidence. Existing methods/statuses/closed schemas remain unchanged; unsupported
-formal requirements cannot be encoded as static/review pass. Required unknown or
-not_run blocks the affected gate. T032 keeps aggregation ownership; T050 remains
-structural and T053 remains differential parity, not semantic-preservation proof;
-T312 remains property fuzzing. Formal implementation scope, exact encoding and
-checker/kernel dependencies need later coordinated task/schema allocation.
-No Tnnn readiness or owner baseline acceptance follows from this design.
+[ASSURANCE_MODEL](../02-specifications/verification/ASSURANCE_MODEL.md), `ADR-016`,
+and `ADR-019` define method-specific assurance, formal status meaning, and proof
+admission design. All claims name obligation, enforcer, method, scope, TCB, input
+snapshot, and evidence. Existing schema-2 methods/statuses/closed schemas remain
+unchanged; unsupported formal requirements cannot be encoded as `static`/`review`
+pass. Required `unknown` or `not_run` blocks the affected gate. `T032` keeps sole
+aggregation ownership (consuming formal receipts only via shared `crates/wolio-diagnostics`
+DTOs after the coordinated Session 9 wire-schema amendment); `T050` remains
+structural `VerifiedWolioIr` and `T053` remains empirical differential parity, not
+semantic-preservation proof; `T312` remains property fuzzing. Formal implementation
+scope is allocated to optional `M07-F` (`T075`–`T079`, `crates/wolio-assurance`);
+exact serialized wire schemas (Session 9) and pinned checker/kernel dependencies
+remain prerequisites before coding. No `Tnnn` readiness or owner baseline
+acceptance follows from this design.

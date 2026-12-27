@@ -98,3 +98,25 @@ fixtures, not executed evidence. No automatic delegated review clearance is adde
 This resolves C28-03's product ambiguity at candidate-design level without claiming
 owner baseline acceptance or deleting this discovery history. C28-01, C28-02 and
 inherited D12-02 remain unresolved and dependent decisions still stop.
+
+## Session 6 reconciliation addendum — C28-01 and C28-02 (PREP-0044, 2026-12-27)
+
+- **C28-01 (RESOLVED at candidate-design level):** Added an explicit scope
+  clarification to [ADR-010](../../.blueprint/01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md)
+  Safeguard #4 aligning it with `CORE_V1`, `EXTENSION_BOUNDARIES`,
+  `ASSURANCE_MODEL` §6, and `SEMANTIC_OBLIGATION_MODEL` §2: closed algebraic
+  variants and `WOLIO-TYPE-001` statically enforce variant/type membership only;
+  domain state-transition legality requires an explicit `state-transition`
+  obligation (`obl_`) and its named enforcer. No new `WOLIO-TYPE-001` language
+  rule or silent semantic invention was introduced.
+- **C28-02 (RESOLVED at candidate-design level):** Updated
+  [IMPLEMENTATION_SPECIFICATION_V1](../../.blueprint/03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md)
+  (`crates/wolio-lexer` row) from `(35)` to `(35 active V2/V3 + 3 retired = 38 per CORE_V1.md)`,
+  matching the canonical list in `CORE_V1.md` and `T002`.
+- **D12-02 (REMAINS OPEN):** The `T304` `std::math::clamp` ordinary-mode fault
+  versus fuzz-only `WOLIO-CONTRACT-002` conflict in
+  [PREP-0027-final-audit-conflicts.md](PREP-0027-final-audit-conflicts.md) is
+  intentionally left `OPEN` because resolving it requires a coordinated V3
+  language/standard-library semantic choice rather than summary cleanup.
+  Dependent V3 `T304` implementation decisions remain stopped; V1 design and
+  Session 7 runtime-boundary design are not silently inventing `clamp` behavior.

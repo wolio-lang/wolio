@@ -5,7 +5,7 @@
 | Milestone | `M03` |
 | Priority | `P0` |
 | Depends on | T035 |
-| Blocks | T032, T046 |
+| Blocks | T032, T046, T075 |
 | Acceptance families | ASSURANCE |
 | Bounded areas | crates/wolio-semantic (graph/contracts services), crates/wolio-diagnostics, crates/wolio-cli |
 | Execution status | `.execution/task-status.md` (sole source; no status asserted here) |
@@ -62,3 +62,16 @@ results. Actors/adapter roots are typed extension points, not V3 execution here.
 T046 is not needed: test with authentic provisioned event fixtures, then let it
 consume this evaluator. A10-01/02/04/05 and A11-02–06 cover disappearance,
 unknown/default/conflict, no-main roots and overblocking without future runtime.
+
+## Revision 3.0 Session 5A disposition and Session 4–6 obligation handoff (`ADR-020`)
+
+- **Prior boundary:** Candidate M03 evaluator without a live ledger row, mapping `req_`/`root_`/`dec_` nodes and deriving required coverage for `T032`/`T046`.
+- **New boundary:** Adopted as live `PLANNED` (not `READY`) M03 evaluator owning deterministic required-set derivation, applicability/decision reasons, and protected `obl_` obligation identity/revision mapping (`SEMANTIC_OBLIGATION_MODEL`) over `T023`'s graph storage. Every retained root carries identity, revision, category, enforcer, method, stage, and gate requirements even when its source declaration, test, package, or manifest pointer is deleted or replaced.
+- **Owner:** `T036` (`crates/wolio-semantic::{graph,contracts}`, `crates/wolio-diagnostics`, `crates/wolio-cli`).
+- **Excluded owner:** `T032` owns evidence aggregation; `T046` owns authenticated adoption/revocation; `T075` owns canonical `CheckedWolioIr`/`SPO` (`wolio.spo.v1`)/artifact admission; `T076`–`T079` own formal verification. `T036` cannot self-approve policy or certify proofs.
+- **Dependency:** Depends on `T035`; blocks `T032`, `T046`, and optional `T075` (`M07-F`).
+- **Diagnostic/response:** Owns `WOLIO-ASSURANCE-001` and `WOLIO-ASSURANCE-002`; consumes `WOLIO-ASSURANCE-003` (`T035`); no new closed wire code invented.
+- **Evidence:** Deterministic required-set, applicability-reason, and protected `obl_` revision references consumed by `T032` and `T075`.
+- **Acceptance impact:** Existing `ASSURANCE` (`A10-01`/`02`/`04`/`05`, `A11-02`–`06`, `S2-01`/`03`, `S3-12`) plus protected `obl_` survival across declaration/test/package deletion.
+- **Prerequisites:** Accepted revision-3.0 baseline, `T035`, and provisioned protected input/anchor fixtures.
+- **Compatibility rule:** Retains schema-1 assurance inputs, schema-2 diagnostic/evidence views, and zero dependency on `crates/wolio-assurance`. Authority: [ADR-017](../01-architecture/decisions/ADR-017-semantic-obligation-model.md), [ADR-019](../01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [SEMANTIC_OBLIGATION_MODEL](../02-specifications/SEMANTIC_OBLIGATION_MODEL.md).

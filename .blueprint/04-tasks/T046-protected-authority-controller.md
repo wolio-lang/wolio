@@ -37,7 +37,7 @@ or external runtime features are not provided by this task.
 
 ## Acceptance and evidence
 
-Generator cannot write protected policy/oracle/harness/disposition; valid delegation reuses exact default without re-prompt; wrong tenant/role/epoch/expired/revoked answer denied; conflicting answers need supersession; crash at each pending activation recovers old or new consistent generation; ambiguous state denies gates. Reserved approval cannot publish another plan; key/clock rollback cannot restore revoked authority. Pending/rejected review blocks release but does not require code review for AUTO.
+Generator cannot write protected policy/oracle/harness/disposition; valid delegation reuses exact default without re-prompt; wrong tenant/role/epoch/expired/revoked answer denied; conflicting answers need supersession; crash at each pending activation recovers old or new consistent generation; ambiguous state denies gates. Reserved approval cannot publish another plan; key/clock rollback cannot restore revoked authority. Pending/rejected business-only `POST_REVIEW` disposition blocks release; no tier (`AUTO`, `POST_REVIEW`, or `HUMAN_REQUIRED`) requires or admits human source/diff/implementation code review (`ADR-015`).
 Record actual commands, positive/negative fixture inputs, protected producer and
 input digests, result and limitation. Missing tool/host/runtime remains blocked or
 not_run, never simulated pass. Static/host fixture tests are not production
@@ -80,3 +80,14 @@ Authority: [ADR-015](../01-architecture/decisions/ADR-015-business-authority-and
 [APPROVAL_MATRIX](../02-specifications/protocol/APPROVAL_MATRIX_V1.md),
 [ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) S2 designs, not executed checks.
 No task ID, dependency, milestone or live status change.
+
+## Revision 3.0 Session 5A disposition
+
+This contract is adopted as the live M04 protected-authority owner and is
+recorded as `PLANNED`; it is not READY until T041/T036, baseline acceptance and
+provisioned principal/key/epoch controls are available. T046 alone owns
+authenticated adoption, delegation, revocation, protected policy/oracle state,
+and review/approval reservations. T047 may present questions and receipts but
+cannot adopt; T044 may consume the resulting state but cannot rewrite it. Agent,
+compiler, Critic, evidence, and release producers remain excluded from protected
+authority writes. Ambiguous or stale authority state denies the affected gate.

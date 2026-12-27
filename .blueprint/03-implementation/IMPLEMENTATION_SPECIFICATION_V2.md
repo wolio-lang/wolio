@@ -36,7 +36,9 @@ Tooling extensions in V2:
 ## 2. Crate-by-crate V2 implementation responsibilities (`T201`–`T216`)
 
 No new Cargo crates are created in V2; all V2 functionality extends the existing
-14-crate DAG established in V1 (`IMPLEMENTATION_SPECIFICATION_V1.md`):
+14 core crates established in V1 (`IMPLEMENTATION_SPECIFICATION_V1.md`, with
+optional `crates/wolio-assurance` remaining isolated in V1 `M07-F` for future
+V2 predicate/stream SPO extensions):
 
 | Crate | V2 Tasks | V2 Data Structures & Responsibilities | Allowed Workspace Dependencies |
 |---|---|---|---|
@@ -96,9 +98,13 @@ ownership and required fixtures are embedded in the amended individual tasks.
 
 ## Revision 3.0 inherited assurance services
 
-Inherit the unchanged crate DAG and T025 admission, T035/T036 input/evaluator,
+Inherit the V1 core 14-crate DAG (plus optional `M07-F` `crates/wolio-assurance`
+isolation) and T025 admission, T035/T036 input/evaluator,
 T032 evidence, T046 controller and T047 dialogue services from V1. T211 enables language-2 typed bodies
-under negotiated protocol/mutation 4 alongside the legacy profile. This does not
+under negotiated protocol/mutation 4 alongside the legacy profile. V2 pure
+predicates (`T209`) and finite streams (`T206`) expose semantic metadata for
+optional `SPO` (`wolio.spo.v1`) projection without turning V2 language tasks into
+proof kernels. This does not
 change source grammar, callback purity, ownership, runtime ABI or target support.
 Exact Decimal policy remains explicit and schema-2 evidence does not supply absent financial/oracle decisions.
 Consume EVIDENCE_MODEL schema 2 and EXECUTION_TRUST_V1; producer or adapter names

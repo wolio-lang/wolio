@@ -8,10 +8,12 @@ and [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundari
 
 ## 0. Product scope boundary
 
-Banking and fintech applications are the immediate product priority. The intended
-industrial vibe-coding workflow does not require routine manual inspection of
-generated code, but its guarantees are limited to named obligations and evidence
-methods. Services running above a supported operating system are a future systems
+Banking and fintech applications are the immediate product priority. Under
+[ADR-015](../01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md),
+the industrial vibe-coding product acceptance workflow excludes human review of
+generated source, diffs, or implementations (humans supply business policy, risk,
+and authorization only), while guarantees remain limited to named obligations and
+evidence methods. Services running above a supported operating system are a future systems
 direction. Kernel, driver, and bare-metal targets are outside the V1–V3 claim.
 Using an AI service from an application is distinct from compiling tensor/GPU
 workloads; the latter requires a separate target, representation, determinism,

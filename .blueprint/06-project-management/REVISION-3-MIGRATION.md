@@ -253,7 +253,7 @@ All wire/schema axes remain unchanged: policy/contract/evaluator 1, profile/muta
 4 closed shapes, evidence 2, CLI/diagnostic 2, Spine 2, lock 2, languages and runtime
 ABI/persisted data/targets. The added negotiation feature prevents older consumers
 claiming strict trust semantics without support; no automatic event interchange
-or schema migration is defined. Proof verifier remains an unallocated future role;
+or schema migration is defined. Proof verifier is allocated to T076; execution remains prerequisite-gated;
 T050 remains structural, T312 remains fuzzing. T032 and T074/T216/T315 consume their
 amended evidence/release authorities without new task implementation scope.
 
@@ -268,7 +268,7 @@ PREP-0029 records actual document checks; it supplies no executable assurance.
 | Changed source | Disposition / compatibility / consumer |
 |---|---|
 | ADR-016 (new), DOCUMENT_AUTHORITY | Explicit S3-01–06 decisions; register assurance design separately from encoded evidence; no wholesale constitution adoption |
-| verification/ASSURANCE_MODEL (new) | A01–A10, nine logical statuses, proof-obligation/artifact/verifier admission, TCB/soundness and method-specific gate vector; formal support remains unallocated |
+| verification/ASSURANCE_MODEL (new) | A01–A10, nine logical statuses, proof-obligation/artifact/verifier admission, TCB/soundness and method-specific gate vector; formal support was unallocated in the pre-Session-6 state; ADR-019/PREP-0039 now allocate T075–T079 |
 | EVIDENCE_MODEL | Preserve schema-2 execution enums; distinguish logical assessment, exact proof binding, invalid-certificate versus disproven and unsupported proof behavior |
 | CONTRACT_DESIGN | Existing optional clauses stay fuzz-only; no new production guard, transition relation or SMT meaning |
 | ASSURANCE_PROTOCOL_V4 | Closed keys/versions unchanged; formal results cannot masquerade as legacy pass; no weaker-claim retry or new feature string |
@@ -313,7 +313,28 @@ remain open for coordinated owner review.
 ADR-018 and LANGUAGE_ASSURANCE_MODEL add a candidate language/assurance boundary:
 existing V1–V3 constructs emit semantic structured proof obligations, while no
 new general proof or loop-invariant syntax is introduced. SEMANTIC_MODEL and the
-three baselines record the projection and version allocation. This addendum does
-not allocate a Tnnn task, change a dependency, or alter a compatibility schema;
-exact SPO encoding, proof artifact, verifier, and implementation ownership remain
-open for a later coordinated amendment.
+three baselines record the projection and version allocation. The pre-Session-6
+allocation deferral below is superseded by the Session 6 addendum (`ADR-019`,
+`PREP-0039`, `PREP-0044`); exact wire encoding, pinned tools, and implementation
+remain open prerequisites.
+
+## Session 6 checked-IR, proof architecture, and pre-Session-7 reconciliation addendum (ADR-019/ADR-020, PREP-0039–0044)
+
+| Changed / new source | Disposition / compatibility / consumers |
+|---|---|
+| [ADR-019](../01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md), [CHECKED_IR_PROOF_ARCHITECTURE](../02-specifications/verification/CHECKED_IR_PROOF_ARCHITECTURE.md) | New checked-IR, assurance artifact envelope, independent verifier, TCB, and lowering-rejection architecture; clarifies `VerifiedWolioIr` (`T050`) vs `CheckedWolioIr` (`T075`) and V1-vs-V2/V3 staging |
+| [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md) | Governs in-place task amendment (10-element `Revision` section) vs genuinely new task allocation |
+| [T025](../04-tasks/T025-host-execution-admission.md), [T035](../04-tasks/T035-assurance-input-normalization.md), [T036](../04-tasks/T036-requirement-decision-evaluator.md), [T046](../04-tasks/T046-protected-authority-controller.md), [T047](../04-tasks/T047-assurance-business-dialogue.md) | Adopted from unallocated candidate contracts into `.execution/task-status.md` as `PLANNED` (not `READY`) per `PREP-0039`/`PREP-0043`; `T036` additionally maps protected `obl_` identities/revisions and hands off to `T075`; `T046`/`T047` remove remaining weaker "routine code review" phrasing |
+| [T075](../04-tasks/T075-checked-ir-artifact-admission.md)–[T079](../04-tasks/T079-translation-validation.md) | New optional `M07-F` formal-assurance lane (`PLANNED`, not `READY`) in optional crate `crates/wolio-assurance`; upgraded to full self-contained `TASK_TEMPLATE` contracts (`PREP-0044`) with explicit V1-core vs version-gated V2/V3 staging and Session 9 wire-schema prerequisite |
+| [T023](../04-tasks/T023-semantic-identity-graph.md), [T032](../04-tasks/T032-test-runner-evidence-verify.md), [T050](../04-tasks/T050-typed-ir-verifier.md), [T053](../04-tasks/T053-native-build-parity.md), [T074](../04-tasks/T074-release-distribution.md) | Amended in place per `ADR-020` with explicit boundaries, excluded owners, `Blocks` mirrors, and `M07-F` handoffs; `T032` retains sole schema-2 aggregation ownership without importing `wolio-assurance` |
+| [T060](../04-tasks/T060-benchmark-corpus.md)–[T063](../04-tasks/T063-benchmark-analysis-report.md), [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md), [EXTENSION_BOUNDARIES](../02-specifications/EXTENSION_BOUNDARIES.md), [PROJECT_COVERAGE](../00-product/PROJECT_COVERAGE.md) | Aligned to `ADR-015` strict zero human source/diff/implementation review; `PROJECT_COVERAGE` maps optional `M07-F` |
+| [IMPLEMENTATION_SPECIFICATION_V1](../03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md) (plus V2/V3) | Registers optional 15th crate `crates/wolio-assurance` (`M07-F`, strict acyclic DAG; core `M01`–`M07` stays 14 crates); resolves `C28-02` (`35 active + 3 retired = 38` reserved keywords per `CORE_V1`) |
+| [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md) | Resolves `C28-01` via explicit scope clarification narrowing closed-variant `WOLIO-TYPE-001` to variant/type membership, separate from domain state-transition legality |
+| [DOCUMENT_AUTHORITY](../DOCUMENT_AUTHORITY.md), [BASELINE-V1](../BASELINE-V1.md), [EXECUTION_CONTRACTS](../04-tasks/EXECUTION_CONTRACTS.md), [task-index](../04-tasks/task-index.md), [V1-TASKS](../04-tasks/V1-TASKS.md), [README](../README.md), [MAP](../MAP.md) | Reconciled pre-Session-6 stale prose, 5 missing Mermaid edges, `V1-TASKS` links, and revision headers; `.execution/task-status.md` repaired to valid 3-column rows and `T044` dependency mirror without changing any `Tnnn` status |
+
+Live candidate totals are now **78 registered tasks** (core V1 `T001`–`T074` including
+`T025`/`T035`/`T036`/`T046`/`T047`, optional V1 `M07-F` `T075`–`T079`, V2 `T201`–`T216`,
+V3 `T301`–`T320`; no `T045`). `C28-01`, `C28-02`, and `C28-03` are resolved at
+candidate-design level; `D12-02` (`T304` `std::math::clamp`) remains explicitly `OPEN`.
+Formal wire schemas (Session 9), pinned formal tools, and owner baseline acceptance
+remain open prerequisites; no `Tnnn` status promotion or implementation is asserted.

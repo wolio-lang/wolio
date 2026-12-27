@@ -4,12 +4,14 @@
 Every capability of the Wolio language and AI construction system is assigned to
 exactly one non-colliding release baseline (`V1`, `V2`, or `V3`).
 
-The product priority is banking and fintech. The intended workflow removes
-routine manual review of generated implementation code, while release assurance
-remains limited to named obligations and recorded evidence. Services above an OS
-are a future systems direction; kernel, driver, and bare-metal targets are not
-claimed. Applications using AI services are separate from future tensor/GPU
-compilation, which is outside V1–V3.
+The product priority is banking and fintech. Under
+[ADR-015](../01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md),
+the product acceptance workflow excludes human review of generated source, diffs,
+or implementation code (humans decide business policy, risk, and authorization only),
+while release assurance remains limited to named obligations and recorded evidence.
+Services above an OS are a future systems direction; kernel, driver, and bare-metal
+targets are not claimed. Applications using AI services are separate from future
+tensor/GPU compilation, which is outside V1–V3.
 
 | Capability Area | Version & Milestone | Normative Authority | Acceptance Family / Gate |
 |---|---|---|---|
@@ -24,6 +26,7 @@ compilation, which is outside V1–V3.
 | Typed SSA-like IR, `VerifiedWolioIr` verifier, pinned LLVM lowering, C/runtime ABI, `build` parity | **V1** `M05` (`T050`–`T053`) | [DELIVERY_POLICY.md](../03-implementation/DELIVERY_POLICY.md) | `NATIVE` |
 | Contract-and-protocol benchmark (10 tasks across Wolio core, Wolio domain-contract, Go, Rust, and TS evaluating requirements, decisions, repair safety, and agent workflow) | **V1** `M06` (`T060`–`T063`) | [DELIVERY_PLAN.md](../06-project-management/DELIVERY_PLAN.md) | `BENCH` |
 | Git package resolution, `wolio.lock`, SHA-256 content-addressed cache, `--locked --offline`, `fmt`, `lsp`, Linux x86_64 archive | **V1** `M07` (`T070`–`T074`) | [PACKAGE_MANAGER_SPEC.md](../02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md), [DELIVERY_POLICY.md](../03-implementation/DELIVERY_POLICY.md) | `PKG`, `TOOL` |
+| Optional formal-assurance lane: canonical `CheckedWolioIr`/`ObligationGraph` (`obl_`)/`SPO` (`wolio.spo.v1`) admission, independent verifier & TCB manifest, bounded model checking, deductive proof replay, per-artifact translation validation (`crates/wolio-assurance`) | **V1** `M07-F` (`T075`–`T079`, optional) | [ADR-019](../01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md), [ASSURANCE_MODEL.md](../02-specifications/verification/ASSURANCE_MODEL.md), [SEMANTIC_OBLIGATION_MODEL.md](../02-specifications/SEMANTIC_OBLIGATION_MODEL.md), [LANGUAGE_ASSURANCE_MODEL.md](../02-specifications/LANGUAGE_ASSURANCE_MODEL.md), [CHECKED_IR_PROOF_ARCHITECTURE.md](../02-specifications/verification/CHECKED_IR_PROOF_ARCHITECTURE.md) | `ASSURANCE`, `NATIVE` (optional; gates only obligations naming that method) |
 | **V1 Bug-Fix & Regression Gate** (fix all V1 compiler/protocol/benchmark defects with `BUG-*` conformance fixtures) | **V2** `M08` (`T201`–`T203`) | [BASELINE-V2.md](../BASELINE-V2.md), [DELIVERY_POLICY.md](../03-implementation/DELIVERY_POLICY.md) | `V2-REGRESSION` |
 | Functional Stream Combinators (`map`, `filter`, `fold`, `chunk`, `paginate`, `zip`, `take`, `flat_map`) with pure `fn` lambdas & termination-by-construction; lowering preserves declared semantics, `NonEmptyList<T>`, turbofish `List<T>`, `Map<K,V>` & `Set<T>`, exact `Decimal` with `RoundingMode`, checked bitwise ops, `UInt`, `Bytes`, `format(...)` | **V2** `M09` (`T204`–`T208`) | [CORE_V2.md](../02-specifications/language/CORE_V2.md), [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md), [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md) | `V2-STREAM`, `V2-DATA` |
 | Reusable pure `predicate` declarations (callable in nominal refinements & stream filters), `[architecture]` module allow/deny rules (`WOLIO-ARCH-001`), multi-module Agent Protocol v2 (`create_module`, `add_import`) | **V2** `M10` (`T209`–`T212`) | [CORE_V2.md](../02-specifications/language/CORE_V2.md), [BASELINE-V2.md](../BASELINE-V2.md) | `V2-PRED`, `V2-ARCH`, `V2-AGENT` |
@@ -37,7 +40,7 @@ compilation, which is outside V1–V3.
 ## Completion definitions
 
 - **M03 Trial:** Frontend + executable core + nominal refinement boundaries & adversarial fuzzing + runnable examples + 6-task pilot evidence; no dependency on LLVM or agent automation.
-- **V1 Complete:** All `M01`–`M07` (`T001`–`T074`) accepted.
+- **V1 Complete:** All core `M01`–`M07` (`T001`–`T074`) accepted; optional formal-assurance lane `M07-F` (`T075`–`T079`) gates only releases/obligations whose policy explicitly names a formal method.
 - **V2 Complete:** All `M08`–`M11` (`T201`–`T216`) accepted after V1 bug-fix gate.
 - **V3 Complete:** All `M12`–`M15` (`T301`–`T320`) accepted after V2 bug-fix gate.
 

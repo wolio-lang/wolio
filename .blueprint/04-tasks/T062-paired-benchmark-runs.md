@@ -49,7 +49,7 @@ persisted-data change. Compare strict Go/Rust/TypeScript, Wolio core and Wolio w
 equivalent domain contracts; all receive the same requirements, oracle, decisions,
 tool access and budget. Compiler diagnostics or Critic success are not business
 correctness. V1 planning/denial tests do not execute live payments, Decimal, Git
-package management or V3 services. No routine code review or deployment authority.
+package management or V3 services. Human source/diff/implementation code review and deployment authority are strictly excluded (`ADR-015`).
 
 ## Verification
 For changed Rust runner/validator code run common fmt/clippy/workspace tests.

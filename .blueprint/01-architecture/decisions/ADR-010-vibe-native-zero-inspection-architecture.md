@@ -160,6 +160,8 @@ To systematically prevent the multi-session "script akal-akalan" breakdown in la
 - **Closing the Fake-Data Loophole:** Agents often bypass enum checks by introducing loose string sentinels (e.g., `status = "DONE_HACK"` or `status = "OVERRIDE"`).
 - **Closed Algebraic Variants & Refinements:** Wolio types are strictly closed nominal sum types and refinement wrappers. It is impossible to manufacture fake variants or bypass state-machine transitions without triggering an immediate compile-time type rejection (`WOLIO-TYPE-001`).
 
+> **Scope clarification (`C28-01` resolution, PREP-0044, 2026-12-27):** Per [CORE_V1](../../02-specifications/language/CORE_V1.md), [EXTENSION_BOUNDARIES](../../02-specifications/EXTENSION_BOUNDARIES.md), [ASSURANCE_MODEL](../../02-specifications/verification/ASSURANCE_MODEL.md) §6, and [SEMANTIC_OBLIGATION_MODEL](../../02-specifications/SEMANTIC_OBLIGATION_MODEL.md) §2, closed algebraic variants and `WOLIO-TYPE-001` statically enforce **variant and type membership only** (preventing forged or undeclared variant values). They do **not** statically establish domain state-transition legality between two valid variants; state-transition legality requires an explicit `state-transition` obligation (`obl_`) and its named enforcer (e.g., runtime transition guard, bounded model check, deductive proof, or database/adapter constraint). No new `WOLIO-TYPE-001` language rule is inferred from the historical sentence above.
+
 ---
 
 ## Session 5 Context Spine and compatibility amendment (2026-12-04)

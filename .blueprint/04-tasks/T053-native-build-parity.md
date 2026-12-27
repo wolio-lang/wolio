@@ -6,7 +6,7 @@
 | Milestone | `M05` |
 | Priority | `P0` |
 | Depends on | T052 |
-| Blocks | T070 |
+| Blocks | T070, T079 |
 | Acceptance families | NATIVE (all); completes M05 |
 | Bounded areas | CLI (`crates/wolio-cli`), `tests/native` |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -76,7 +76,7 @@ identities.
 Evidence: `.execution/reports/T053.md` with differential parity matrix and binary reproducibility notes.
 
 ## Dependencies and open items
-- Depends on: T052; blocks: T070.
+- Depends on: T052; blocks: T070, T079.
 - Execution prerequisites: pinned LLVM and Linux x86_64 linker toolchain.
 - Open: none.
 
@@ -93,3 +93,16 @@ input tuple and trusted collector. T032 records parity as a child result; it doe
 not turn structural IR or a passing differential corpus into universal business
 proof. Unsupported target, missing runtime, sandbox or cleanup remains explicit
 not_run/unknown and T314 retains full V3 parity ownership.
+
+## Revision 3.0 Session 6 handoff (`ADR-020`)
+
+- **Prior boundary:** Exposing `wolio build` and proving empirical interpreter/native differential parity across the V1 conformance corpus under `T025` admission and `T032` child recording.
+- **New boundary:** Retains empirical V1 interpreter/native parity ownership unchanged, and explicitly hands off the exact emitted `.ll`/native artifact, target capability declaration, and snapshot digest to optional `T079` whenever formal per-lowering translation validation (`A09`) is required.
+- **Owner:** `T053` (`crates/wolio-cli`, `tests/native`) for `wolio build` and empirical differential parity.
+- **Excluded owner:** `T079` (`crates/wolio-assurance`) owns independent per-artifact translation validation against `CheckedWolioIr`; `T314` owns full V3 native parity. `T053` never self-certifies lowering soundness or imports `wolio-assurance`.
+- **Dependency:** Depends on `T052`; blocks `T070` (core M07) and optional `T079` (`M07-F`).
+- **Diagnostic/response:** Retains existing `wolio build` and target-rejection diagnostics; no new code.
+- **Evidence:** Empirical differential parity matrix (`test` method) bound to snapshot/target/toolchain; never promoted to `A09` `proven`.
+- **Acceptance impact:** Retains `NATIVE` (`S3-03`) parity fixtures; formal lowering validation fixtures belong to `T079` (`S3-16`).
+- **Prerequisites:** Accepted revision-3.0 baseline, `T052`, pinned LLVM and Linux x86_64 linker toolchain.
+- **Compatibility rule:** Core `M05` build/parity workflow and CLI `--json` contract remain unchanged; `M07-F` is not a prerequisite of `T053`. Authority: [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md), [ADR-019](../01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md).

@@ -6,7 +6,7 @@
 | Milestone | `M02` |
 | Priority | `P0` |
 | Depends on | T022 |
-| Blocks | T025 |
+| Blocks | T025, T075 |
 | Acceptance families | ID |
 | Bounded areas | `crates/wolio-semantic` (graph submodule), CLI (diagnostic targets) |
 | Execution status | `.execution/task-status.md` (sole source) |
@@ -90,7 +90,7 @@ cargo test --workspace
 Evidence: `.execution/reports/T023.md` with ID fixtures and hash vectors.
 
 ## Dependencies and open items
-- Depends on: T022; blocks: T025.
+- Depends on: T022; blocks: T025, T075.
 - Hand-off: the "package identity change without impact" and evidence
   invalidation cases are completed by T033 and T032 using these identities.
 - Open: none.
@@ -105,3 +105,16 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Revision 3.0 Session 4–6 obligation and assurance handoff (`ADR-020`)
+
+- **Prior boundary:** Exposed typed semantic graph storage for `sym_` declaration identities plus `req_`/`root_`/`dec_` requirement/decision nodes consumed by `T036`.
+- **New boundary:** Retains `sym_` identity and graph storage ownership unchanged, and exposes typed extension storage for protected `obl_` obligation nodes and discharge edges (`SEMANTIC_OBLIGATION_MODEL`) consumed by `T036` and optional `T075`.
+- **Owner:** `T023` (`crates/wolio-semantic::graph`) for deterministic identity hashing, snapshot graph storage, and sorted query interfaces.
+- **Excluded owner:** Does not derive requirement/obligation applicability (`T036`), emit `SPO` (`wolio.spo.v1`) or `CheckedWolioIr` (`T075`), or run formal verifiers (`T076`–`T079`).
+- **Dependency:** Depends on `T022`; blocks `T025` (core M02) and optional `T075` (`M07-F`).
+- **Diagnostic/response:** No new diagnostic code; retains existing duplicate-key and hash-collision rejections (`WOLIO-RESOLVE-001`).
+- **Evidence:** Deterministic snapshot/graph digests; graph storage never asserts test execution or proof discharge.
+- **Acceptance impact:** Retains `ID` fixtures plus typed storage stability for protected `obl_` nodes across formatting and declaration deletion.
+- **Prerequisites:** Accepted revision-3.0 baseline and `T022`.
+- **Compatibility rule:** `sym_` hashing (`wolio.symbol.v1`), snapshot hashing, and Context Spine schema 2 remain unchanged; `T023` adds no dependency on `crates/wolio-assurance`. Authority: [ADR-017](../01-architecture/decisions/ADR-017-semantic-obligation-model.md), [ADR-019](../01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [SEMANTIC_OBLIGATION_MODEL](../02-specifications/SEMANTIC_OBLIGATION_MODEL.md).

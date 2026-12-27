@@ -34,7 +34,7 @@ No new compiler diagnostic code; invalid archive/unsupported claim fails report 
   seeds/variants clustered within task, across all ten tasks and five arms.
 - [ ] Publish acceptance/limitations, safe versus unsafe repairs, FP/FN confusion
   counts/denominators on resolved labels, necessary/repeated questions, business
-  decisions, routine code reviews and POST_REVIEW dispositions separately.
+  decisions, zero-code-review compliance (recording any non-zero human source/diff inspection as a workflow violation per `ADR-015`), and business-only `POST_REVIEW` dispositions separately.
 - [ ] Report latency/cost including translation/harness/cleanup and owner-wait
   separately, trusted evidence coverage against independent expected requirements,
   missing/stale/failed/unknown/not_run records and uncertain label counts.
@@ -54,7 +54,7 @@ persisted-data change. Compare strict Go/Rust/TypeScript, Wolio core and Wolio w
 equivalent domain contracts; all receive the same requirements, oracle, decisions,
 tool access and budget. Compiler diagnostics or Critic success are not business
 correctness. V1 planning/denial tests do not execute live payments, Decimal, Git
-package management or V3 services. No routine code review or deployment authority.
+package management or V3 services. Human source/diff/implementation code review and deployment authority are strictly excluded (`ADR-015`).
 
 ## Verification
 For changed Rust runner/validator code run common fmt/clippy/workspace tests.

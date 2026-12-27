@@ -74,6 +74,7 @@ release/drop, errors, capabilities, and quotas are explicit adapter obligations.
 | Native | M05 | T050–T053 | typed IR, `VerifiedWolioIr` verifier, textual LLVM lowering, bounded internal runtime ABI, interpreter/native parity | interpreter/native differential corpus |
 | Evaluation | M06 | T060–T063 | 10-task workflow benchmark across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript (250 runs; 24-task algorithmic benchmark in V2 T215) | reproducible bootstrap report, including negative findings |
 | Toolchain | M07 | T070–T074 | Git packages, SHA-256 cache/offline lock, canonical formatter, LSP, Linux x86_64 archive | offline locked build, format idempotence, editor diagnostics |
+| Optional assurance lane | M07-F | T075–T079 | checked-IR/artifact admission, independent verifier, bounded model checking, deductive replay, translation validation | method-specific ASSURANCE fixtures; does not change core V1 release gate |
 
 `M03` is a legitimate standalone trial checkpoint. `M04` and `M05` independently
 depend on `M03`. `M06` requires `M04`. `M07` depends on `M04` and `M05`. Full V1
@@ -104,7 +105,8 @@ transactions, WASI components, actors, and contract fuzzing belong to [BASELINE-
 - Financial semantics and failure boundaries inherited across profiles:
   [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md)
   and [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md).
-- Standalone task contracts (`T001`–`T074`):
+- Standalone V1 core task contracts (`T001`–`T074`) plus optional formal-assurance
+  contracts (`T075`–`T079`):
   [task-index.md](04-tasks/task-index.md) and [V1-TASKS.md](04-tasks/V1-TASKS.md).
 - Toolchain, architecture edges, and delivery gates:
   [IMPLEMENTATION_SPECIFICATION_V1.md](03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md),
@@ -208,11 +210,31 @@ implementation evidence or deployment authority is recorded here.
 ## Session 5 language assurance handoff
 
 The candidate [LANGUAGE_ASSURANCE_MODEL](02-specifications/LANGUAGE_ASSURANCE_MODEL.md)
-maps existing V1 constructs to structured proof obligations without adding proof
-or loop-invariant syntax. V1 owns refinement, checked arithmetic, explicit errors,
-effects, immutable state, and fuzz-only optional relational clauses. V2 owns pure
-predicates and finite-stream termination; V3 owns resource/transaction,
-capability/WASI, actor, property, and provenance boundaries. Cross-record and
-external business correctness remain named adapter/database/runtime or owner-policy
-obligations. This is a documentation handoff only; exact proof encoding, trusted
-verifier, task allocation, baseline acceptance, and implementation remain open.
+maps existing V1–V3 constructs to compiler-derived structured proof obligations
+(`SPO`, `wolio.spo.v1`) without adding general proof or loop-invariant syntax. V1
+owns refinement, checked arithmetic, explicit errors, effects, immutable state,
+and fuzz-only optional relational clauses. V2 owns pure predicates and finite-stream
+termination; V3 owns resource/transaction, capability/WASI, actor, property, and
+provenance boundaries. Cross-record and external business correctness remain named
+adapter/database/runtime or owner-policy obligations. Per `ADR-019`, `PREP-0039`,
+and `PREP-0044`, `SPO` derivation and formal-assurance admission are allocated to
+optional lane `M07-F` (`T075`–`T079`, `crates/wolio-assurance`), while exact
+serialized wire schemas (Session 9), pinned verifier/kernel selection, baseline
+acceptance, and implementation remain open prerequisites.
+
+## Session 6 checked-IR and assurance-kernel allocation
+
+The owner amendment (`ADR-019`, `PREP-0039`, reconciled by `PREP-0041`–`PREP-0044`)
+allocates an optional formal-assurance lane, `M07-F` (`T075`–`T079`), inside one
+optional crate (`crates/wolio-assurance`, outside the core 14-crate `M01`–`M07`
+build) without changing `CORE_V1` language semantics or existing core `T070`→`T074`
+release dependencies. `T075` projects canonical `CheckedWolioIr`, `ObligationGraph`
+(`obl_`), and `SPO` (`wolio.spo.v1`) from `T023`/`T036`/`T050` snapshots and admits
+bound artifacts (covering V1 constructs in `M07-F` with version-gated V2/V3
+extension slots); `T076` verifies them through an independent method-specific TCB;
+`T077` handles bounded finite state-transition model checking (with version-gated
+V3 actor/transaction model extensions); `T078` handles deductive proof replay;
+`T079` handles per-artifact translation validation against `T050`/`T053` outputs.
+These tasks do not claim a verified compiler, do not replace runtime/adapter/
+database enforcers, and do not authorize deployment. Baseline acceptance and
+coordinated wire schemas (Session 9) remain independent prerequisites.

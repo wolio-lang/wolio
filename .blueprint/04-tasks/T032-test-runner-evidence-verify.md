@@ -138,3 +138,16 @@ and immutable child history rules apply; do not remove a requirement to fit a
 consumer. S3-01/02/05/09/10/12/13/15 acceptance designs exercise these boundaries
 through current input rejection, scoped reporting and aggregation. Future formal
 positive runs require separately allocated methods/schemas/tools, not mock proof.
+
+## Revision 3.0 Session 6 handoff (`ADR-020`)
+
+- **Prior boundary:** Single M03 evidence aggregation and invalidation engine over schema-2's five legacy methods (`static`, `runtime_guard`, `test`, `property_fuzz`, `review`) and four execution statuses (`pass`, `fail`, `not_run`, `unknown`), rejecting unallocated formal claims disguised as legacy passes.
+- **New boundary:** Remains the sole evidence aggregation and invalidation engine; clarifies that optional formal-assurance producers are now allocated to `T075`–`T079` (`M07-F`) and hand off verified receipts across the shared `crates/wolio-diagnostics` DTO and trusted collector boundary once the coordinated formal wire-schema amendment (Session 9) is adopted. Until that wire amendment exists, required unsupported formal children remain `not_run` with `unknown` adequacy and ineligible gates.
+- **Owner:** `T032` (`crates/wolio-verify`, `crates/wolio-cli`) for test/fuzz execution, evidence normalization, invalidation, reuse, and gate aggregation.
+- **Excluded owner:** `T075`–`T079` (`crates/wolio-assurance`) own canonical `CheckedWolioIr`/`SPO` admission, certificate/proof-term parsing, independent kernel replay, bounded model checking, and translation validation. `T032` creates no second evidence engine and never imports `crates/wolio-assurance` or solver/kernel dependencies.
+- **Dependency:** Depends on `T036`; blocks `T033` (unchanged; `M03` never depends on `M07-F`).
+- **Diagnostic/response:** Retains existing `EVIDENCE_MODEL` codes (`WOLIO-VERIFY-002`, consuming `WOLIO-ASSURANCE-001`..`003`); no new schema-2 status or method enum added here.
+- **Evidence:** Schema-2 bound evidence records and aggregate receipts; admits formal producer receipts only after independent `T076` replay and coordinated wire-schema support.
+- **Acceptance impact:** Retains `EVID` plus `S3-01`/`02`/`05`/`09`/`10`/`12`/`13`/`15` non-promotion and unsupported-formal rejection fixtures.
+- **Prerequisites:** Accepted revision-3.0 baseline, `T036`, `T025` trusted invocation receipts; positive formal receipt ingestion additionally requires the coordinated Session 9 wire-schema amendment and `T075`–`T079` producer availability.
+- **Compatibility rule:** Schema-2 execution enums and closed profile-4 payloads remain strictly unchanged in `T032`; no silent mapping of `pass` to `proven` or of formal methods into `static`/`review`. Authority: [ADR-016](../01-architecture/decisions/ADR-016-assurance-ladder-and-formal-claims.md), [ADR-019](../01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md).

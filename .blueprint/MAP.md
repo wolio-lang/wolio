@@ -1,7 +1,7 @@
 `.blueprint/MAP.md`
-# Blueprint map (Revision 2.1 — V1, V2, and V3)
+# Blueprint map (Revision 3.0 documentation candidate — V1, V2, and V3)
 
-Revision 2.1 freeze candidate; zero conflicting historical documents remain.
+Revision 3.0 documentation candidate; owner acceptance pending. Zero conflicting historical documents remain.
 
 ## 1. Master baselines and authority
 
@@ -13,7 +13,7 @@ Revision 2.1 freeze candidate; zero conflicting historical documents remain.
 6. [V3 baseline (`M12`–`M15`: `std::*`, WASI FFI, actors, ephemeral sandboxes)](BASELINE-V3.md)
 7. [Whole-project coverage](00-product/PROJECT_COVERAGE.md)
 8. [Delivery plan](06-project-management/DELIVERY_PLAN.md)
-9. [Task index (`T001`–`T074`, `T201`–`T216`, `T301`–`T320`)](04-tasks/task-index.md)
+9. [Task index (V1 core `T001`–`T074`, optional assurance `T075`–`T079`, `T201`–`T216`, `T301`–`T320`)](04-tasks/task-index.md)
 10. [Acceptance matrix](05-quality/ACCEPTANCE_MATRIX.md)
 11. [Ubuntu and agent quickstart](07-ai-context/GETTING_STARTED.md)
 
@@ -30,8 +30,9 @@ the normative reference below if an implementation detail needs deeper context:
 | V2 Finite streams, collections, `Decimal`, `predicate`, `[architecture]` | [02-specifications/language/CORE_V2.md](02-specifications/language/CORE_V2.md) + [BASELINE-V2.md](BASELINE-V2.md) |
 | V3 Standard library `std::*`, `Secret<T>`, mocks, `transaction`, `property` fuzzing | [02-specifications/language/CORE_V3.md](02-specifications/language/CORE_V3.md) + [BASELINE-V3.md](BASELINE-V3.md) |
 | Contracts, errors, effects, dependencies | [02-specifications/CONTRACT_DESIGN.md](02-specifications/CONTRACT_DESIGN.md) |
-| Graph, `sym_` identity, impact, provenance | [02-specifications/SEMANTIC_MODEL.md](02-specifications/SEMANTIC_MODEL.md) |
-| Diagnostics, analyzer `001`–`005`, evidence | [02-specifications/verification/DIAGNOSTIC_SPEC.md](02-specifications/verification/DIAGNOSTIC_SPEC.md) + [02-specifications/verification/EVIDENCE_MODEL.md](02-specifications/verification/EVIDENCE_MODEL.md) |
+| Graph, `sym_`/`req_`/`root_`/`dec_`/`obl_` identity, impact, provenance | [02-specifications/SEMANTIC_MODEL.md](02-specifications/SEMANTIC_MODEL.md) + [02-specifications/SEMANTIC_OBLIGATION_MODEL.md](02-specifications/SEMANTIC_OBLIGATION_MODEL.md) |
+| Assurance ladder, SPO projection, checked-IR & proof architecture | [02-specifications/verification/ASSURANCE_MODEL.md](02-specifications/verification/ASSURANCE_MODEL.md) + [02-specifications/LANGUAGE_ASSURANCE_MODEL.md](02-specifications/LANGUAGE_ASSURANCE_MODEL.md) + [02-specifications/verification/CHECKED_IR_PROOF_ARCHITECTURE.md](02-specifications/verification/CHECKED_IR_PROOF_ARCHITECTURE.md) |
+| Diagnostics, analyzer `001`–`005`, evidence, execution trust | [02-specifications/verification/DIAGNOSTIC_SPEC.md](02-specifications/verification/DIAGNOSTIC_SPEC.md) + [02-specifications/verification/EVIDENCE_MODEL.md](02-specifications/verification/EVIDENCE_MODEL.md) + [03-implementation/EXECUTION_TRUST_V1.md](03-implementation/EXECUTION_TRUST_V1.md) |
 | Local agent protocol, AST mutations, risk tiers | [02-specifications/protocol/LOCAL_PROTOCOL_V1.md](02-specifications/protocol/LOCAL_PROTOCOL_V1.md) + [MUTATION_SCHEMA_V1.md](02-specifications/protocol/MUTATION_SCHEMA_V1.md) + [APPROVAL_MATRIX_V1.md](02-specifications/protocol/APPROVAL_MATRIX_V1.md) |
 | Git packages, lockfile, SHA-256 cache | [02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md](02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md) |
 | Crates, IR/LLVM, formatter, LSP, bug-fix gates | [03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md](03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md) + [03-implementation/DELIVERY_POLICY.md](03-implementation/DELIVERY_POLICY.md) |
