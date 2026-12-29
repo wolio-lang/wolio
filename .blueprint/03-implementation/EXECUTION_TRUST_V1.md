@@ -180,3 +180,44 @@ choice within the adopted options for one tenant. No duration is invented here.
 P records the exact choice/revision/scope/lifecycle. Agent implements and tests
 reconciliation; absent real adapter/enforcer/integration still blocks that claim,
 even with a valid answer. The human never certifies the deduplication code.
+
+## Session 7 industrial runtime and external-world integration (ADR-021)
+
+[INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
+and [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+extend these actor and host-admission controls across twenty-one industrial
+runtime domains and six financial claim areas:
+- Pre-effect admission (`T025`), opened-root filesystem confinement, default-deny
+  networking, credential scrubbing, positive parent-inclusive quotas, and bounded
+  `finally` teardown + crash recovery janitor belong to Plane 2 (`R` + launcher);
+  cleanup failure is always `fail` and ambiguous cleanup is `unknown`.
+- Cross-record ledger conservation, concurrent database isolation (`Serializable`/
+  row-lock or same-snapshot `CAS`), durable `(tenant, namespace, operation_id,
+  payload_digest)` idempotency with in-flight session fencing, `commit_unknown` /
+  `rollback_failed` durable lookup, and schema-versioned persisted migration/replay
+  belong to Plane 3 (`D` + `X` + `O`) and are never inferred from Plane 1 static/
+  formal checks (`K`/`I`/`V`) or Plane 2 local runtime isolation (`R`).
+- All six financial claim areas (`saldo ledger`, `exactly-once`, `payment success`,
+  `rollback external effect`, `currency policy`, `reconciliation`) require the
+  conjunction of `policy` (`H`/`P`), `adapter` (`D`/`X`), `durable identity`,
+  `retention rule`, `isolation rule`, and `independent oracle` (`O`).
+
+## Session 8 protocol firewall and untrusted proof-attempt isolation (ADR-022)
+
+[ADR-022](../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
+operationalize the thirteen actor trust boundaries across the `M04` agent loop:
+- **Plane-4 endpoint firewall (`P` / `T046` & `T047`):** The generator-facing
+  dialogue service (`T047`) and authenticated human/delegated authority endpoint
+  (`T046`) reject any request containing source code, diffs, patch options,
+  failing-test waivers, or technical code-safety sign-offs, admitting only the
+  seven Plane-4 business categories (`policy`, `business intent`, `jurisdiction`,
+  `risk appetite`, `supported capability`, `approval/deployment authority`, and
+  `business ambiguity resolution`).
+- **MCTS and formal proof-attempt confinement (`A`, `C`, `V`):** Every MCTS
+  exploration branch (`T044`) and optional `M07-F` proof verifier replay (`T076`)
+  executes inside `T025` host isolation under parent-inclusive positive quotas
+  and `finally` janitor cleanup. Untrusted proof attempts authored by `A` or an
+  external prover carry zero authority until admitted by `T075` and independently
+  replayed by `T076` after Session 9 formal wire-schema adoption; unavailable
+  formal tools remain `not_run`/`unknown` (`Response.class = "unsupported"`).

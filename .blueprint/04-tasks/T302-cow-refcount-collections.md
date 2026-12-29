@@ -79,5 +79,23 @@ Evidence: `.execution/reports/T302.md` with CoW copy-count measurements (`10,000
 
 ## Dependencies and open items
 - Depends on: T301; blocks: T303.
-- Open: none.
+- Open: [PREP-0045 C45-01](../../.execution/blockers/PREP-0045-runtime-boundary-conflicts.md)
+  records the stale `for (item in src with acc...)` / `bounded for loop` prose
+  above versus `CORE_V2` §2 and `T204`, which removed `for` loops (`WOLIO-SYNTAX-001`)
+  in favor of finite `Stream::fold` combinators. Do not invent loop parser support;
+  stop accumulator-syntax fixture choices depending on that wording until the
+  coordinated `Stream::fold` contract cleanup is adopted.
+
+## Revision 3.0 Session 7 runtime memory, ownership, and cleanup boundary (`ADR-020` / `ADR-021`)
+
+- **Prior boundary:** Reference-counted Copy-on-Write (`rc == 1` in-place mutation, `rc > 1` value clone) for `List<T>` and `Map<K, V>` across interpreter, `VerifiedWolioIr`, and native C ABI with `wolio_rt_live_allocations() == 0` leak verification.
+- **New boundary:** Embeds Plane 2 (`Runtime & Host Execution Boundary`) ownership, quota, and cleanup rules from `ADR-013` and `ADR-021`: `wolio_rt_*_cow` and `retain`/`release` guarantee pure immutable value observables and deterministic zero-leak deallocation across normal return, `Result::Err`, and runtime/contract fault unwinds within `T025` memory quotas, while explicitly excluding physical-layout guarantees, pointer-identity exposure, or hard-real-time / bounded worst-case pause claims. Exposes conflict `C45-01` transparently without silently rewriting historical prose.
+- **Owner:** `T302` (`crates/wolio-runtime`, `crates/wolio-ir`, `crates/wolio-codegen`) for CoW collection reference-count optimization and zero-leak tracking.
+- **Excluded owner:** Does not own V2 finite `Stream` semantics (`T204`/`T206`), `std::collections` helpers (`T305`), linear external `resource` handles (`T310`), or WASI linear memory (`T318`).
+- **Dependency:** Depends on `T301`; blocks `T303` (unchanged).
+- **Diagnostic/response:** Retains `VerifiedWolioIr` structural ownership rejection and `V3-REGRESSION` leak failure; no new diagnostic code.
+- **Evidence:** Alias-preservation, `O(N)` copy-count, and normal/error/fault `wolio_rt_live_allocations() == 0` cleanup fixtures (`S7-01`, `S7-13`).
+- **Acceptance impact:** Adds fault-unwind zero-leak cleanup verification; flags `C45-01` for `Stream::fold` fixture alignment before coding.
+- **Prerequisites:** Accepted revision-3.0 baseline, V3 `M12` entry gate, `T301`, and coordinated resolution of `C45-01`.
+- **Compatibility rule:** Language value equality, canonical `Map`/`Set` iteration, and internal C ABI separation remain unchanged. Authority: [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).
 

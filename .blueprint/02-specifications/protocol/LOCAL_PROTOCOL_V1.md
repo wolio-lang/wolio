@@ -278,3 +278,33 @@ timing remain mandatory. POST_REVIEW accepted clears only protected business
 disposition, not technical eligibility. The strict assurance workflow uses the
 additional profile-4 feature defined in ASSURANCE_PROTOCOL_V4; no legacy wire
 extension or downgrade may satisfy it.
+
+## Session 8 machine-enforced workflow, Context Spine boundary, and MCTS repair loop (ADR-022)
+
+[ADR-022](../../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
+delegate the end-to-end zero-code-review agent state machine across this protocol,
+`MUTATION_SCHEMA_V1`, `APPROVAL_MATRIX_V1`, and `ASSURANCE_PROTOCOL_V4` without
+altering closed wire keys or schema numbers:
+
+1. **Context Spine non-authority invariant (§3):** Context Spine schema 2
+   (`.wolio/context-spine.json` + `.wolio/context/modules/m-<sha256>.json`) is
+   strictly a deterministic, rebuildable compiler projection of technical graph
+   facts (`T023`/`T044`), excluded from `project_snapshot`. It never stores or
+   certifies `fact`/`policy`/`assumption`/`default`/`unresolved` states, proof
+   status, or test execution (`WOLIO-SPINE-001` on tamper/malformed content;
+   `WOLIO-STALE-001` on older snapshots; see `C46-01` in
+   [PREP-0046-agent-protocol-conflicts.md](../../../.execution/blockers/PREP-0046-agent-protocol-conflicts.md)
+   regarding `MUTATION_SCHEMA_V1` §7's illustrative string).
+2. **Counterexample- and `root_cause`-driven MCTS repair (§5):** All candidate
+   repair branches stage under `T025` parent-inclusive CPU/wall/memory/disk quotas
+   and `max_exploration_nodes` (default 16; see benchmark-harness wording
+   conflict `C46-02` in `PREP-0046-agent-protocol-conflicts.md`). Mechanical
+   Auto-Prune (`WOLIO-ANALYZER-003` `info`) runs before `plan_hash`, `ast_diff_hash`,
+   tier, and `assurance_binding` derivation. Failed branches (shrunk counterexamples
+   `WOLIO-VERIFY-002` / `WOLIO-FUZZ-001`, optional `M07-F` refutations, analyzer/lint
+   errors, or old+new reverse-closure Global Regression Gate failures) roll back
+   staged source, staged Context Spine, and candidate evidence atomically while
+   reusing valid `T046` business decisions. Upon budget exhaustion, repair stops
+   fail-closed with a Semantic Root-Cause Diagnostic Tree and residual uncertainty,
+   never escalating to human code, diff, or patch review.

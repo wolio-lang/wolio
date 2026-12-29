@@ -252,3 +252,52 @@ formal runs are allocated to T075–T079 only when their method-specific semanti
 | S3-14 claim wording | Reject unqualified verified/certified wording; scoped claim supplies all seven dimensions, limitations and exact admitted evidence | Producing tasks under shared EXECUTION_CONTRACTS; T075–T079 producers; positive claims remain conditional on prerequisites |
 | S3-15 gate vector | Proof child satisfied but required runtime/external/integration child unknown/not_run remains ineligible; compiler exit 0 or business disposition cannot override | T032/T044 G3, T074/T216/T315 G4; operator G5 separate |
 | S3-16 lowering chain | Exact before/after semantics/artifacts plus admitted preservation derivation can satisfy A09 only for covered boundaries; unchecked clang/link/runtime remains TCB, stale/wrong target rejects | T079 validator; unavailable support remains not_run/unknown; T051/T053 retain structural/empirical support |
+
+## Session 7 industrial runtime and financial boundary acceptance designs (ADR-021)
+
+These `S7` entries are expected conformance and adversarial fixture designs defined
+by [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
+§6, not executed test runs or new task IDs. Missing host controls, container
+runtimes, supporting database adapters, or business policies remain `not_run`/
+`unknown`/`blocked`.
+
+| ID | Scenario and required mechanical outcome | Primary owner / boundary |
+|---|---|---|
+| `S7-01` resource & WIT ownership | Reject handle aliasing, composite/message escape, or missing `modifies` (`WOLIO-RESOURCE-001` / `WOLIO-WASI-002`); verify deterministic lexical drop/release across `Ok`, `Err`, trap, and fault unwind (`live_allocations == 0`) | `T310`, `T317`, `T318`, `T302` |
+| `S7-02` transaction scope isolation | Reject direct `Net::Http`, `Fs::*`, `Clock::Read`, `Wasi::Call`, and `Actor::Send` inside `transaction(handle)` unless an adapter explicitly contracts deferred/compensating behavior | `T311` (`T308`/`T318`/`T320`) |
+| `S7-03` rollback vs `rollback_failed` | Clean `Err`/fault rollback yields `rolled_back` and restored snapshot; failing or unconfirmed `tx_rollback` yields `rollback_failed`, fences the handle against further writes, and blocks `G3`/`G5` (`fail`/`unknown`, never `pass`) | `T311` |
+| `S7-04` `commit` vs `commit_unknown` | Post-commit-attempt timeout, disconnect, or crash preserves `commit_unknown` and original `operation_id`; rewriting timeout to payment failure or inventing a random retry UUID fails verification | `T311`, `T320` |
+| `S7-05` retry identity & idempotency fencing | `(tenant, namespace, operation_id, payload_digest)` deduplicates exact retries within retention `H`, fences or awaits in-flight attempts (row absence != rollback), rejects same-ID payload mismatch, and enforces post-`H` expiry rule | `T311` |
+| `S7-06` database isolation race | Concurrent locally-balanced debits (`80` and `30` from `100`) under declared `Serializable`/row-lock or same-snapshot `CAS` allow at most one commit; undeclared or weak isolation yields `unknown` or `fail` | `T311`, `T309` (`A10-13`) |
+| `S7-07` actor restart & message delivery | Faulting actor resets to initial checkpoint under `OneForOne`/`AllForOne`/`RestForOne`, drops queued messages, invalidates pending `Reply<R>`, discards late replies after `ask` `Timeout`, and claims zero external rollback or `exactly-once` | `T320` (`A11-08`) |
+| `S7-08` persisted schema migration | Reader/replay binds `(schema_id, schema_version, canonical_encoding_hash, migration_rule)`; stable field names without matching version/migration reject or stay `unknown`; historical replay is read-only | `T309`, `T311` |
+| `S7-09` secrets & host credential scrubbing | Forbidden `Secret<T>` production literals, `.value`, equality, or logging/JSON/FS sinks fail `WOLIO-SECURITY-001`; runtime faults print `"<REDACTED:Secret>"`, drop zeroizes bytes, and `T025` blocks ambient env/SSH/cloud secrets | `T306`, `T307`, `T025` |
+| `S7-10` network/FS confinement & provenance | `T025` default-deny net and opened-root FS block loopback/metadata/redirect/symlink escapes; unsandboxed test I/O fails `WOLIO-EFFECT-002`; unvalidated `Net`/`Fs`/`Json`/`WIT` output into domain nominal fails `WOLIO-SECURITY-001` | `T025`, `T306`, `T308`, `T309` |
+| `S7-11` four-clock separation | Pure/tx scopes reject `Clock::Read`; NTP wall-clock jump does not alter monotonic supervision `window_ms` or `ask` timeout; virtual clock replays actor traces deterministically; uncertain `T046` clock freshness denies authority | `T308`, `T320`, `T046` |
+| `S7-12` WASI/WIT sandbox & decode guards | Unpinned/mismatched component fails `WOLIO-WASI-001`; bad refinement decode returns `WitError::DecodeError`; trap/fuel/memory exhaustion returns `WitError` and runs `[resource-drop]` with zero native `-l`/`dlopen` fallback | `T316`–`T319` |
+| `S7-13` mandatory quotas & cleanup janitor | Missing required host/WASI/actor/sandbox quota denies execution; exhaustion stops deterministically (MCTS parent bounds all branches); teardown error -> `fail` and ambiguous cleanup -> `unknown` | `T025`, `T309`, `T318`, `T320` |
+| `S7-14` six-pillar financial gate | Financial claim missing any of `policy`, `adapter`, `durable identity`, `retention rule`, `isolation rule`, or `independent oracle` remains `unknown`/`not_run`/`blocked` even if pure proofs/fuzz pass; zero human code review requested | `T036`, `T032`, `T046`, `T047`, `T205`, `T311` |
+
+## Session 8 agent protocol and business-only interaction acceptance designs (ADR-022)
+
+These `S8` entries are expected conformance and adversarial fixture designs
+defined by [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
+§8, not executed test runs or new task IDs. Missing host controls, formal tools,
+or external workload adapters remain `not_run`/`unknown`/`blocked`.
+
+| ID | Scenario and required mechanical outcome | Primary owner / boundary |
+|---|---|---|
+| `S8-01` brief ingestion without domain guessing | `Hello World` and generic pure modules trigger zero financial/auth questions (`LINT-005` public intent still enforced); domain brief maps only declared/reachable/expected `root_` nodes | `T036`, `T047` (`A10-01`) |
+| `S8-02` missing requirement & deleted-symbol discovery | Deleting an operation, test, or `[assurance]` manifest pointer leaves anchored `req_`/`root_`/`obl_` in required set as `WOLIO-ASSURANCE-001` and blocks `G3` | `T036`, `T032`, `T044` (`A10-02`, `S2-03`) |
+| `S8-03` bounded typed-option question & consequence projection | Unresolved business choice outside delegation emits deduplicated `ask_owner` with finite typed `Scalar` options, consequences, `Origin`, and `Scope`; valid answer reused across repairs | `T047`, `T046` (`A10-06`, `S2-06`) |
+| `S8-04` five-way epistemic separation | `closed: false` fact -> `applicability_undetermined`; `unsafe_to_default` / `explicit_required` -> forbids default; competing defaults -> `WOLIO-ASSURANCE-002` `default_conflict`; active delegation -> `safe_default`; undischarged `SPO` assumption -> conditional/`unknown` | `T035`, `T036`, `T046`, `T075` (`A10-04`/`05`) |
+| `S8-05` forbidden diff/source/patch prompt firewall | Proposal or remediation attempting to send `{code: string}`, unified diffs, AST hunks, or `"inspect_source"` to `H` is rejected before prompt emission (`WOLIO-ASSURANCE-003` / `WOLIO-ANALYZER-001`) | `T047`, `T046`, `T041` |
+| `S8-06` forbidden failing-test waiver & test deletion | Deleting a required test fails at every tier; `HUMAN_REQUIRED` approval + `POST_REVIEW` `accepted` cannot allow `apply`/`finalize`/`G4` when any required test/check is `fail`/`unknown`/`not_run` | `T042`, `T043`, `T044`, `T046` (`S2-09`, `S3-15`) |
+| `S8-07` forbidden `"does code look safe?"` technical escalation | Missing verifier/Docker/sandbox, type/refinement failure, or solver timeout emits `repair` / `verification_failure` / `configuration_failure` / `unsupported`, never `ask_owner` | `T047`, `T046` (`S2-08`) |
+| `S8-08` permitted 7-category business & capability authority | Policy/intent/jurisdiction/risk adoption (`T046`), `HUMAN_REQUIRED` capability/public-schema/quota approval (`T042` single-use `<=24h` Ed25519), and `POST_REVIEW` business disposition (`G4`) bind exact hashes/epochs while presenting business consequences only | `T046`, `T042`, `T047`, `T044` (`A10-07`) |
+| `S8-09` structured plan, Auto-Prune & raw-patch rejection | Raw line/regex/byte-offset patches rejected; unused imports/deps deterministically auto-pruned (`ANALYZER-003` `info`) before `plan_hash`, `ast_diff_hash`, tier, and `assurance_binding` computation | `T041`, `T044`, `T211`, `T313` |
+| `S8-10` Context Spine technical-only & integrity gate | Tampered/malformed Spine fails `WOLIO-SPINE-001`; older snapshot fails `WOLIO-STALE-001`; Spine presence never counts as policy authority or executed test/proof evidence | `T040`, `T043`, `T044` |
+| `S8-11` untrusted proof attempt non-self-certification | Generator/compiler proof attempt cannot self-certify or map to `static`/`review` `pass`; requires `T075` admission + `T076` isolated replay (once S9 wire schema & kernel exist) or yields `not_run`/`unknown` + `unsupported` | `T047`, `T032`, `T075`, `T076` (`S3-02`/`08`/`13`) |
+| `S8-12` counterexample & `root_cause` MCTS repair loop | Hardcoded/swallowed-error branch caught by `VERIFY-002`/`FUZZ-001`/`ANALYZER-002`/`004` or downstream regression; failed branch rolls back source/Spine/evidence cleanly; valid repaired branch passes global closure; budget exhaustion stops fail-closed without code review | `T044`, `T032`, `T312`, `T025` |
+| `S8-13` mandatory residual uncertainty & anti-overclaim wording | Finalized and blocked responses both report sampling/model/TCB/stage/6-pillar/gate-separation limitations; unqualified `"verified"`/`"certified"` claims rejected (`S3-14`) | `T047`, `T044`, `T032` |
+| `S8-14` explicit `unsupported` capability/target rejection | Requesting GPU/tensor/bare-metal/native-C-FFI, `X9-01`–`X9-06` deferred features, unnegotiated profile-4 downgrade, or unallocated vendor payment adapter fails closed with `unsupported`/`configuration_failure` and zero meaning-changing fallback | `T040`, `T047`, `T035`, `T036`, `T050`–`T053` (`A10-10`/`15`, `A11-09`) |

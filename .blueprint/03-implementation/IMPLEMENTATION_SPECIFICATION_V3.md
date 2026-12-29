@@ -147,3 +147,26 @@ change source grammar, callback purity, ownership, runtime ABI or target support
 T309 extends minimum host admission with pinned schema/real sandbox lifecycle; T311 needs same-state guard/isolation/durable-identity coverage, T314 still owns full native parity.
 Consume EVIDENCE_MODEL schema 2 and EXECUTION_TRUST_V1; producer or adapter names
 without installed path coverage/readiness do not constitute evidence.
+
+## Session 7 industrial runtime and financial enforcement boundary (ADR-021)
+
+[INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md](INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
+and [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+define the normative four-plane boundary across `wolio-semantic` (Plane 1),
+`wolio-runtime` (Plane 2), V3 adapters/sandboxes/databases (`T309`/`T311` Plane 3),
+and `wolio-agent` business-only policy authority (`T046`/`T047` Plane 4):
+- `wolio-runtime` fences transactional handles on `rollback_failed`, preserves
+  `commit_unknown` on post-commit timeout/disconnect without fabricating retry
+  UUIDs, separates wall-clock `Clock::Read` from the monotonic supervision/lease
+  clock and deterministic verification virtual clock, isolates WASI component
+  instances per actor with `[resource-drop]` on every exit/unwind path, and marks
+  teardown errors `fail` and ambiguous teardown `unknown`.
+- No V3 crate claims universal ledger balance, `exactly-once`, payment settlement,
+  external-effect rollback, currency policy, or reconciliation without all six
+  bound pillars (`policy`, `adapter`, `durable identity`, `retention rule`,
+  `isolation rule`, and `independent oracle`).
+- Open task-vs-spec conflicts `C45-01` (`T302` stale `for` prose), `C45-02`
+  (`T308` vs `CORE_V3` `Actor::Spawn`/`Actor::Send` in `allowed_effects`), and
+  `C45-03` (`T306` `std::secret::to_bytes` vs `CORE_V3` §3 table), plus `D12-02`
+  (`T304` `clamp`), are recorded in `.execution/blockers/` for coordinated
+  resolution without adding crates or changing the 14-core + 1-optional crate DAG.

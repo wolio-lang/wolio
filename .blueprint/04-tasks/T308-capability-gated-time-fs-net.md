@@ -86,5 +86,26 @@ Evidence: `.execution/reports/T308.md` with `V3-IO` capability-gating and `std::
 
 ## Dependencies and open items
 - Depends on: T307; blocks: T309.
-- Open: none.
+- Open: [PREP-0045 C45-02](../../.execution/blockers/PREP-0045-runtime-boundary-conflicts.md)
+  records the 9-effect `[capabilities].allowed_effects` list above versus
+  `CORE_V3.md` §5's 11 external effects (which also include `Actor::Spawn` and
+  `Actor::Send`). Settle whether `T308` recognizes all 11 identifiers up front
+  or `T320` stages the two actor identifiers in one coordinated amendment before
+  implementing `[capabilities]` validation.
+
+## Revision 3.0 Session 7 network, filesystem, and four-clock runtime boundary (`ADR-020` / `ADR-021`)
+
+- **Prior boundary:** `wolio.toml` `[capabilities]` static gating (`WOLIO-EFFECT-001`, `HUMAN_REQUIRED` on escalation) and `std::time`, `std::fs`, `std::net` resolution, typing, `UntrustedOrigin` tagging, and runtime execution.
+- **New boundary:** Aligns `std::time`, `std::fs`, and `std::net` with Planes 1–4 of `INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY` §2 (`Domains 16–18`):
+  1. **HTTP/network (`Domain 16`):** Executes strictly within `T025` default-deny network namespaces (Stage 1 offline, Stage 2 `T309` sandbox or broker-validated endpoint/TLS/post-redirect bounds); surfaces `NetError::Timeout`/`ConnectionFailed` without silent retry and never treats an HTTP timeout on a non-idempotent request as proof of remote non-execution (`commit_unknown` when financial).
+  2. **Filesystem (`Domain 17`):** Confines `read_text`/`write_text` to `T025` opened-root directory FDs (blocking `..`/symlink/hardlink/mount escapes), rejects `Secret<T>` writes (`WOLIO-SECURITY-001`), and tags read strings `Provenance::Untrusted`.
+  3. **Time (`Domain 18`):** Separates `std::time::now()` (`Clock::Read` wall-clock UTC ms, rejected in pure contexts and inside `transaction(handle)` by default) from the runtime's monotonic clock (supervision windows, `ask` timeouts, leases), verification's deterministic virtual clock, and `T046`'s trusted authority-freshness clock.
+- **Owner:** `T308` (`crates/wolio-semantic`, `crates/wolio-runtime`, `crates/wolio-codegen`) for `[capabilities]` effect checking and `std::time`/`std::fs`/`std::net` primitives.
+- **Excluded owner:** Does not own `T025` OS namespace setup, `T309` schema/OCI sandbox orchestration (`WOLIO-EFFECT-002`), `T311` transaction rollback/fencing, `T320` actor supervision clock, or `X9-01`/`X9-02` data-sized batch/retry engines (deferred).
+- **Dependency:** Depends on `T307`; blocks `T309` (unchanged).
+- **Diagnostic/response:** Retains `WOLIO-EFFECT-001`, `WOLIO-SECURITY-001`, `WOLIO-RUNTIME-001`, and typed `FsError`/`NetError`; no new diagnostic code.
+- **Evidence:** `V3-IO` (`S7-10`, `S7-11`) capability-denial, opened-root path-escape rejection, timeout classification, clock-role separation, and `UntrustedOrigin` fixtures.
+- **Acceptance impact:** Adds post-redirect/opened-root confinement, non-idempotent timeout non-assumption, and transaction-inner effect rejection checks (`S7-02`, `S7-10`, `S7-11`).
+- **Prerequisites:** Accepted revision-3.0 baseline, `T307`, `T025` host confinement, and coordinated resolution of `C45-02`.
+- **Compatibility rule:** Default `["Console::Write"]` when `[capabilities]` is omitted and `APPROVAL_MATRIX_V1` `HUMAN_REQUIRED` escalation triggers remain unchanged. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).
 

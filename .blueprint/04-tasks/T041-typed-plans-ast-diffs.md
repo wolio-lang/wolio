@@ -114,3 +114,16 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Revision 3.0 Session 8 structured plan boundary, post-prune binding, and patch-prompt exclusion (`ADR-020` / `ADR-022`)
+
+- **Prior boundary:** `MUTATION_SCHEMA_V1` and `wolio.mutation.v4` (language-1) typed AST / server-parsed `{code: string}` plan validation, comment-preserving source rendering, canonical `wolio.ast-diff.v1` hashing, and `sym_` rename/move provenance links.
+- **New boundary:** Enforces Stage 5 and §5.1 of `AGENT_WORKFLOW_AND_BUSINESS_INTERACTION` (`S8-02`, `S8-03`): restricts typed AST nodes and server-parsed canonical `{code: string}` payloads strictly to machine `plan` requests (rejecting raw whole-file strings, unified line/regex diffs, byte offsets, unallocated formal-proof keys, and any attempt to embed `{code: string}` or AST hunks as human-selectable patch options); computes `plan_hash`, `ast_diff_hash`, and `wolio.mutation.v4` `assurance_binding` (`{policy_ref, contract_set_digest, required_set_digest, input_digest, authority_epoch}`) strictly over the post-normalization candidate while excluding generated Context Spine files; and preserves protected `req_`/`root_`/`obl_` requirements when `delete_symbol` removes a source declaration or test.
+- **Owner:** `T041` (`crates/wolio-agent` plan/diff/renderer service, consuming `wolio-parser` and `wolio-semantic`).
+- **Excluded owner:** Does not classify approval tiers or validate tokens (`T042`), host protected policy/adoption (`T046`), present business questions (`T047`), publish CAS transactions (`T043`), run MCTS repair (`T044`), or enable V2/V3 AST mutation bodies (`T211`/`T313`).
+- **Dependency:** Depends on `T040`; blocks `T046` (unchanged).
+- **Diagnostic/response:** `WOLIO-SYNTAX-001` on malformed JSON, non-canonical keys, raw patch strings, >256 operations, >128 AST depth, or unparsed code; `WOLIO-RESOLVE-001`/`WOLIO-TYPE-001` on invalid rendered graph; `WOLIO-FEATURE-001` on higher-version syntax in language-1 mode.
+- **Evidence:** Deterministic `plan_hash`, `wolio.ast-diff.v1` vectors, old/new `sym_` provenance pairs, and normalized `assurance_binding` digests.
+- **Acceptance impact:** Adds `S8-05` (code/AST patch payload exclusion outside `plan`) and `S8-09` (structured AST/`{code: string}` parity, raw-patch rejection, and normalized binding determinism) to `AGENT`.
+- **Prerequisites:** Accepted revision-3.0 baseline and `T040`.
+- **Compatibility rule:** Closed `wolio.mutation.v1` and `wolio.mutation.v4` language-1 schemas, `CORE_V1`, and `sym_` hashing remain unchanged. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-022](../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md), [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md).

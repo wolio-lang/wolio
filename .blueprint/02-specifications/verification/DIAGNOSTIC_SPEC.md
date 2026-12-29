@@ -275,3 +275,29 @@ weakening and capability escalation as repair shortcuts. Ask grouped/deduplicate
 business questions only outside valid policy/delegation; unsupported tools/features
 are technical responses. Schema 1 keeps legacy meaning; old consumers cannot
 approve schema-2 claims from diagnostics-empty output.
+
+## Session 8 counterexample repair, epistemic views, and zero-code-review firewall (ADR-022)
+
+Under [ADR-022](../../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md),
+diagnostic schema 1 and schema 2 keep their closed shapes while enforcing three
+machine-repair and human-firewall invariants:
+
+1. **Machine-only source coordinates and repair hints:** `source` byte spans,
+   `root_cause` dependency paths, `repair.classes`, and shrunk counterexamples
+   (`WOLIO-VERIFY-002`, `WOLIO-FUZZ-001`, and optional `M07-F` refutations) are
+   machine inputs for autonomous MCTS repair (`T044`) and editor navigation
+   (`T073`). `ai_question` is non-null strictly when `response.class == "ask_owner"`
+   for an unresolved Plane-4 business choice (`WOLIO-ASSURANCE-001`), never for
+   syntax, type, refinement, fuzz, proof, sandbox, quota, or tool-availability
+   errors, and never carries diffs, patches, or code-safety sign-off prompts.
+2. **Epistemic transparency in schema-2 `assessment`:** Schema-2 `assessment`
+   views keep `fact` (`applicability.facts` + `closed` status), `policy`
+   (`selection: "explicit"` + `authority`), `assumption` (conditional premises and
+   provider coverage bounds), `default` (`selection: "defaulted"` + `default`/
+   `delegation` refs), and `unresolved` (`selection: "unresolved"`) distinct so
+   agents never invent magic fallback literals (`WOLIO-LINT-004` / `WOLIO-ANALYZER-004`).
+3. **Mandatory residual uncertainty & redaction:** `assessment.evidence.limitations`
+   and `response.limitation` state explicit sampling, model, TCB, unrun-stage,
+   and Session 7 six-pillar financial limits without leaking `Secret<T>`, PII, or
+   untrusted publisher injection text.

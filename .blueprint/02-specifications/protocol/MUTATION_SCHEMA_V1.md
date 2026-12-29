@@ -312,3 +312,29 @@ payloads receive no unknown assurance fields. T041 supports language 1, T211
 adds 2 and T313 adds 3 under profile 4; negotiation never enables future AST
 features early. Context Spine schema 2 is unchanged, including required closed
 fields and atomic generation integrity. Source policy proposals cannot self-adopt.
+
+## Session 8 mutation protection, proof-attempt separation, and `C46-01` conflict pointer (ADR-022)
+
+Under [ADR-022](../../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md):
+
+1. **Zero patch-selection or protected-input mutation:** Typed AST payloads and
+   server-parsed `{code: string}` operations are valid strictly inside `plan`
+   (`T041`/`T211`/`T313`), never as human-selectable patch options in
+   `assurance.propose` or `assurance.adopt` (`T047`/`T046`). Protected `T046`
+   policy anchors, assurance descriptors, independent oracles, review ledgers,
+   and verification harnesses are unaddressable by source/manifest mutations
+   (`WOLIO-SCOPE-001` / `WOLIO-ANALYZER-001`); deleting a `sym_` declaration,
+   `test`, or manifest pointer leaves protected `req_`/`root_`/`obl_` obligations
+   active and unresolved (`T036`).
+2. **Untrusted proof attempts stay outside closed `v1`–`v4` mutation keys:**
+   Closed `wolio.mutation.v1`–`v4` envelopes add zero unallocated formal proof
+   keys. Candidate `M07-F` proof attempts (`A05`–`A09`) never self-certify and
+   cross only the `T075`→`T076` admission/replay boundary after the coordinated
+   Session 9 formal wire-schema amendment (remaining `not_run`/`unknown` with
+   `Response.class = "unsupported"` until available).
+3. **Open documentation example conflict `C46-01`:** The illustrative JSON example
+   value in §7 line 199 (`local%3Aecommerce_core--orders--<hash>.json`) predates
+   the collision-resistant `m-` + SHA-256 hex formula in §7 lines 223–225 and
+   `LOCAL_PROTOCOL_V1` §3; this discrepancy is recorded without silent historical
+   erasure in [PREP-0046-agent-protocol-conflicts.md](../../../.execution/blockers/PREP-0046-agent-protocol-conflicts.md).

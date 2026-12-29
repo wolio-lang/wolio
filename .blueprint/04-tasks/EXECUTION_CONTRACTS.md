@@ -195,3 +195,52 @@ scope is allocated to optional `M07-F` (`T075`–`T079`, `crates/wolio-assurance
 exact serialized wire schemas (Session 9) and pinned checker/kernel dependencies
 remain prerequisites before coding. No `Tnnn` readiness or owner baseline
 acceptance follows from this design.
+
+## Session 7 four-plane runtime and financial execution rules (`ADR-021`)
+
+[INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
+and [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+bind every runtime, adapter, and financial task to four non-substitutable planes:
+(1) static compiler and optional `M07-F` formal checks, (2) `T025`/`wolio-runtime`
+host isolation, quotas, guards, handle fencing, four-clock separation, and
+`finally` cleanup (`fail` on error, `unknown` on ambiguity), (3) `A10` adapter/
+database enforcement and independent oracles, and (4) `T046`/`T047` human business
+authority (zero human code review). Universal claims on `saldo ledger`,
+`exactly-once`, `payment success`, `rollback external effect`, `currency policy`,
+and `reconciliation` are forbidden; any financial claim requires all six pillars
+(`policy`, `adapter`, `durable identity`, `retention rule`, `isolation rule`, and
+`independent oracle`) or remains `unknown`/`not_run`/`blocked`. Concrete vendor
+payment/database/chain adapters remain external workload prerequisites and must
+never be hardcoded into generic compiler/runtime tasks. Newly recorded task-vs-spec
+conflicts `C45-01` (`T302`), `C45-02` (`T308`), and `C45-03` (`T306`), alongside
+`D12-02` (`T304`), stop only the disputed syntax/registration sub-choices until
+coordinated amendment.
+
+## Session 8 agent workflow and human-firewall execution rules (`ADR-022`)
+
+[AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
+and [ADR-022](../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+govern all protocol, dialogue, authority, analyzer, and repair tasks (`T035`,
+`T036`, `T040`–`T044`, `T046`, `T047`, `T075`, `T211`, `T212`, `T312`, `T313`):
+- **Five-way epistemic discipline:** `fact` (`closed` provenance-bound inputs),
+  `policy` (authenticated `H` rules/explicit decisions surviving deletion),
+  `assumption` (explicit conditional `SPO`/provider premises), `default`
+  (`delegated_candidate` active solely under exact active `T046` delegation;
+  forbidden for `explicit_required`/`unsafe_to_default`), and `unresolved decision`
+  (`WOLIO-ASSURANCE-001` `decision_unresolved`) are never conflated or replaced
+  by hardcoded fallback literals.
+- **Human interaction firewall:** Implementations of `T047`, `T046`, `T042`, and
+  `T044` must mechanically reject prompts asking `H` to read diffs, inspect
+  source, pick code patches, waive failing tests, or judge code safety, admitting
+  only the seven Plane-4 categories (`policy`, `business intent`, `jurisdiction`,
+  `risk appetite`, `supported capability`, `approval/deployment authority`,
+  `business ambiguity resolution`).
+- **Context Spine, proof attempts & MCTS repair:** Context Spine schema 2 is
+  technical navigation output only; untrusted proof attempts never self-certify
+  (requiring `T075`→`T076` after Session 9 wire schemas or returning `unsupported`/
+  `not_run`/`unknown`); MCTS branch failures roll back source/Spine/candidate
+  evidence atomically under `T025` parent quotas and disclose residual uncertainty
+  on `finalize` or budget exhaustion. Newly recorded conflicts `C46-01`
+  (`MUTATION_SCHEMA_V1` §7 illustrative `detail_path`) and `C46-02` (MCTS
+  `max_exploration_nodes` vs benchmark 3-repair wording) are preserved in
+  `.execution/blockers/PREP-0046-agent-protocol-conflicts.md` for Session 10/11.

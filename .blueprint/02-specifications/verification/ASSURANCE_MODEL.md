@@ -224,3 +224,26 @@ later coordinated roadmap/contracts must allocate formal support before it can
 open any real gate. Existing C28-01/02 and D12-02 conflicts remain open per the
 execution blocker register. This model limits claims; it does not silently settle
 the disputed transition, reserved-word or clamp semantics.
+
+## 8. Session 7 runtime, financial, and external-world claim limits (ADR-021)
+
+*(Note: `PREP-0039`/`PREP-0044` allocated optional formal support to `T075`–`T079`
+and resolved `C28-01`/`C28-02` at candidate level; `D12-02` and `C45-01`–`03`
+remain open.)*
+
+Per [ADR-021](../../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+and [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md):
+
+- **Cross-plane non-substitution:** Plane 1 static/formal results (`A01`, `A02`,
+  `A05`–`A09`, including `T077` bounded actor/transaction model checks and `T078`
+  pure deductive proofs) never discharge Plane 2 mandatory runtime enforcement
+  (`A03`: host admission, quotas, dynamic `try_from`/WIT decode guards, handle
+  fencing, monotonic supervision windows, `finally` cleanup) or Plane 3 external
+  enforcement (`A10`: real database isolation, all-path ledger constraints, durable
+  operation identity, session fencing, schema-versioned migration, reconciliation).
+- **Prohibited universal financial claims:** Unqualified claims of ledger balance,
+  `exactly-once`, payment success, rollback of external effects, universal currency
+  policy, or automatic reconciliation are invalid under §6 and rejected. An
+  admissible financial claim must name all seven §1 claim dimensions plus all six
+  financial pillars (`policy`, `adapter`, `durable identity`, `retention rule`,
+  `isolation rule`, `independent oracle`), or remain `unknown`/`not_run`/`blocked`.

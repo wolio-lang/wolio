@@ -73,3 +73,16 @@ anchor validation. T036 consumes only T035's typed validated output. T035 does
 not decide applicability, adopt policy, aggregate evidence, or publish a
 business pass. Missing anchors, unsupported schema, or incomplete closure must
 remain explicit configuration/`not_run` outcomes for downstream gates.
+
+## Revision 3.0 Session 8 epistemic input decoding and unsupported boundary (`ADR-020` / `ADR-022`)
+
+- **Prior boundary:** Closed schema-1 decoding, canonicalization, local descriptor/source/schema closure loading, and provisioned anchor reference validation for `T036`.
+- **New boundary:** Retains `M03` input normalization ownership while enforcing the schema-1 input side of `AGENT_WORKFLOW_AND_BUSINESS_INTERACTION` §3 (`S8-01`): decodes descriptive `facts` (`{key, value: Scalar, origin, closed}` without trusting unverified self-declared `closed: true` bytes from untrusted inputs), `requirements` (`choices`, `default_rule`), `decisions` (`explicit | defaulted | unresolved`), `adoptions`, `delegations`, `providers`, `oracles`, and `claims` as distinct typed structures, and rejects unknown schema versions, unnegotiated features, or candidate assessment/code payloads injected into policy/descriptor files before `T036` evaluation.
+- **Owner:** `T035` (`crates/wolio-diagnostics` shared schema-1 DTO/codec, `crates/wolio-semantic` validated input service, `crates/wolio-cli`).
+- **Excluded owner:** Does not evaluate three-valued applicability or required sets (`T036`), adopt or sign business authority (`T046`), present business questions (`T047`), aggregate evidence (`T032`), or resolve Git packages (`T070`).
+- **Dependency:** Depends on `T031`; blocks `T036` (unchanged).
+- **Diagnostic/response:** Owns `WOLIO-ASSURANCE-003` (`input_missing`, `input_malformed`, `schema_unsupported`, `feature_unsupported`, `reference_unresolved`, `configuration_limit`, configuration exit `2`), mapping downstream profile-4 dialogue to `Response.class = "configuration_failure"` or `"unsupported"` (never `ask_owner`).
+- **Evidence:** Canonical schema-1 input digests, anchor verification records, and explicit `missing`/`not_run` closure bindings consumed by `T036` and `T032`.
+- **Acceptance impact:** Adds `S8-04` (distinct `fact`/`policy`/`default`/`unresolved` schema-1 decoding and untrusted `closed` provenance check) and `S8-14` (closed-schema / unsupported-feature fail-closed rejection) alongside `ASSURANCE-INPUT` (`A10-03`, `A11-05`, `S3-13`).
+- **Prerequisites:** Accepted revision-3.0 baseline, `T031`, and operator-provisioned local anchor/input fixtures.
+- **Compatibility rule:** Closed `ASSURANCE_INPUTS_V1` schema 1, `CORE_V1`–`V3`, Context Spine schema 2, and crate DAG remain unchanged. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-022](../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md), [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md).

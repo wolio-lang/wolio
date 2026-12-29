@@ -116,3 +116,47 @@ checks with runtime or adapter evidence. Commit-unknown, rollback-failure,
 restart, external-system, and business-policy claims remain outside language-only
 proof and require their named enforcer. No new V3 syntax or implementation task
 is allocated by this handoff.
+
+## Session 7 industrial runtime, financial, and external-world boundary
+
+[ADR-021](01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+and [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
+govern V3's twenty-one operational domains (`T302`, `T306`–`T311`, `T316`–`T320`)
+across four strict planes (Compiler/Language, Runtime/Host, Adapter/Database/Oracle,
+and Human Business Policy):
+- `transaction(handle)` (`T311`) is resource-local, statically rejects direct
+  `Net`/`Fs`/`Clock`/`Wasi`/`Actor::Send` effects by default, fences handles on
+  `rollback_failed`, and preserves `commit_unknown` on post-commit timeout/crash
+  for durable-identity reconciliation.
+- Actor supervision (`T320`) resets private state from its initial checkpoint on
+  restart, drops queued messages, invalidates pending `Reply<R>`, uses a monotonic
+  runtime clock for restart windows (virtual clock in verification), and makes zero
+  claim of external-effect rollback, cancellation, or `exactly-once`.
+- Universal claims on `saldo ledger`, `exactly-once`, `payment success`,
+  `rollback external effect`, `currency policy`, and `reconciliation` are
+  prohibited; every claim in those six areas requires all six bound pillars
+  (`policy`, `adapter`, `durable identity`, `retention rule`, `isolation rule`,
+  and `independent oracle`) or remains `unknown`/`not_run`/`blocked`.
+- Newly recorded documentation conflicts `C45-01` (`T302`), `C45-02` (`T308`), and
+  `C45-03` (`T306`), alongside `D12-02` (`T304`), remain explicitly open for
+  coordinated resolution without silent semantic invention.
+
+## Session 8 agent protocol v3 and business-only interaction handoff
+
+Under [ADR-022](01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md),
+V3's `M15` property-fuzzing counterexample shrinker (`T312`) and `protocol_version: 3`
+/ profile-4 language-3 mutation surface (`T313`: `resource`, `modifies`/`old`/
+`transaction`, `wit`, `actor`/`supervise`, `property` with `schema`/`sandbox`
+`TestEnv`) operate strictly inside the Session 8 zero-code-review loop:
+- Shrunk `WOLIO-FUZZ-001` counterexamples (with `Secret<T>` redacted as
+  `"<REDACTED:Secret>"`), Stage 1/Stage 2 integration failures (`T309`), and
+  transaction/actor outcomes (`T311`/`T320`) drive autonomous MCTS branch repair
+  (`T044`) without human source/diff/patch review or failing-test waivers.
+- Capability/WASI/quota escalations (`HUMAN_REQUIRED`) and additive public module/
+  operation dispositions (`POST_REVIEW`) project business consequences only (`T047`/
+  `T046`), while unallocated vendor banking/chain adapters, unavailable Docker/WASI
+  engines, and unsupported targets (`GPU`/tensor/bare-metal/native-C-FFI/`X9-*`)
+  fail closed as `unsupported` / `configuration_failure` with explicit residual
+  uncertainty. Open conflict `C46-02` (MCTS `max_exploration_nodes` vs `T315`
+  3-repair wording) is tracked alongside `D12-02` and `C45-01`–`C45-03`.

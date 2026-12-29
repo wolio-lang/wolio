@@ -85,3 +85,22 @@ any required formal claim remains not_run/unknown and blocks its affected gate
 until coordinated support exists. No status renaming, business disposition,
 compiler exit code or human code inspection clears that condition. This design
 amendment does not run or install a release controller; G5 remains separate.
+
+## Session 7 runtime cleanup, quota, and financial six-pillar release boundary
+
+Under [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+and [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md):
+
+1. **Operational quotas and cleanup eligibility:** Every generated test, fuzz,
+   native-parity, WASI, actor, or sandbox run contributing to `G3`/`G4`/`G5` must
+   execute under positive quotas and complete deterministic cleanup. Any cleanup
+   failure (`fail`), ambiguous teardown (`unknown`), poisoned `rollback_failed`
+   handle, or unresolved `commit_unknown` record blocks the affected gate.
+2. **Six-pillar financial deployment/claim gate:** No application acceptance (`G3`),
+   package/toolchain claim (`G4`), or financial deployment (`G5`) may claim
+   `saldo ledger`, bounded idempotency (universal `exactly-once` is forbidden),
+   `payment success`, `rollback external effect` (or compensation), `currency policy`,
+   or `reconciliation` unless all six pillars—`policy`, `adapter`,
+   `durable identity`, `retention rule`, `isolation rule`, and `independent oracle`—
+   are bound, current, and verified for the target environment. Missing pillars
+   block the gate as `unknown`/`not_run`/`blocked`, never via human code review.

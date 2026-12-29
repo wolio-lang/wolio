@@ -190,3 +190,34 @@ requirements. Generator/Critic findings, test/fuzz pass and valid IR cannot be
 adopted as proof. Agent writes to protected results, oracle or authority are
 rejected through existing scope/bypass rules. Missing technical support goes to
 repair/unsupported/blocked handling; human code review is never a fallback.
+
+## Session 8 human interaction firewall and business-consequence projection (ADR-022)
+
+[ADR-022](../../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
+make the Plane-4 authority boundary mechanically non-bypassable across `T042`,
+`T044`, `T046`, and `T047`:
+
+1. **Five forbidden human asks (hard protocol rejections):** No tier (`AUTO`,
+   `POST_REVIEW`, `HUMAN_REQUIRED`), dialogue question, or failure recovery path
+   may ask a human to **(a) read a diff**, **(b) inspect source code**,
+   **(c) choose between code patches**, **(d) approve or waive a failing test**,
+   or **(e) judge whether generated code looks safe**. Any payload or remediation
+   attempting to emit such a prompt is rejected (`WOLIO-ASSURANCE-003` /
+   `WOLIO-ANALYZER-001` / `WOLIO-SCOPE-001`).
+2. **Seven exclusively permitted human asks:** Human authority prompts are
+   restricted to **(1) `policy`**, **(2) `business intent`**,
+   **(3) `jurisdiction`** (`Scope` project/root/tenant/claim, where `tenant: null`
+   never grants cross-tenant wildcard authority), **(4) `risk appetite`**,
+   **(5) `supported capability`** (the three `HUMAN_REQUIRED` macro-capability,
+   breaking-public-contract, and resource-quota triggers), **(6) `approval or
+   deployment authority`** (`wolio.mutation-approval.v4` single-use `<=24h` Ed25519
+   grants, `POST_REVIEW` business distribution disposition for `G4`, delegation/
+   revocation, and separate operator `G5` deployment), and **(7) `business
+   ambiguity resolution`** (finite typed `Scalar` choices with explicit operational
+   consequences).
+3. **Cryptographic integrity without diff inspection:** `wolio.mutation-approval.v4`
+   and `POST_REVIEW` records continue to sign exact `plan_hash`, `diff_hash`,
+   `base_snapshot`, `input_digest`, and `authority_epoch` internally to defeat
+   TOCTOU candidate swapping while projecting strictly the structured capability,
+   compatibility, quota, exposure, and cost delta to `H`.

@@ -20,6 +20,8 @@ Those historical sections do not define executable task requirements.
    - [ADR-014](01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md): current revision-3.0 candidate changes and compatibility, before retained earlier decisions.
    - [ADR-015](01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md) and [ADR-016](01-architecture/decisions/ADR-016-assurance-ladder-and-formal-claims.md): subsequent candidate trust, assurance-ladder and formal-claim amendments.
    - [ADR-020](01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md): rule for amending existing task contracts versus allocating a genuinely new behavior owner.
+   - [ADR-021](01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md): Session 7 four-plane runtime/adapter/business partition, twenty-one operational domain boundaries, and six-pillar financial anti-overclaim rules.
+   - [ADR-022](01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md): Session 8 machine-enforced zero-code-review agent workflow, five-way epistemic partition, human interaction firewall, Context Spine boundary, and counterexample MCTS repair loop.
    - [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md): Product Scope and Assurance Boundaries
    - [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md): Financial Semantics and Failure Boundaries
    - [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md): Systems and AI Extension Boundaries
@@ -35,7 +37,7 @@ Those historical sections do not define executable task requirements.
    - Behavioral Contracts: [02-specifications/CONTRACT_DESIGN.md](02-specifications/CONTRACT_DESIGN.md)
    - Semantic Identity & Graph: [02-specifications/SEMANTIC_MODEL.md](02-specifications/SEMANTIC_MODEL.md)
    - Shared CLI, Manifest & Hash Contracts: [02-specifications/INTERFACE_CONTRACTS.md](02-specifications/INTERFACE_CONTRACTS.md)
-   - Agent Protocol & Mutation Schema: [02-specifications/protocol/LOCAL_PROTOCOL_V1.md](02-specifications/protocol/LOCAL_PROTOCOL_V1.md), [02-specifications/protocol/MUTATION_SCHEMA_V1.md](02-specifications/protocol/MUTATION_SCHEMA_V1.md), [02-specifications/protocol/APPROVAL_MATRIX_V1.md](02-specifications/protocol/APPROVAL_MATRIX_V1.md)
+   - Agent Protocol & Mutation Schema: [02-specifications/protocol/LOCAL_PROTOCOL_V1.md](02-specifications/protocol/LOCAL_PROTOCOL_V1.md), [02-specifications/protocol/MUTATION_SCHEMA_V1.md](02-specifications/protocol/MUTATION_SCHEMA_V1.md), [02-specifications/protocol/APPROVAL_MATRIX_V1.md](02-specifications/protocol/APPROVAL_MATRIX_V1.md), [02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md](02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md), [02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md](02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
    - Package Manager: [02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md](02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md)
    - Diagnostics & Evidence: [02-specifications/verification/DIAGNOSTIC_SPEC.md](02-specifications/verification/DIAGNOSTIC_SPEC.md), [02-specifications/verification/EVIDENCE_MODEL.md](02-specifications/verification/EVIDENCE_MODEL.md)
    - Assurance levels, formal assessment and proof admission design: [02-specifications/verification/ASSURANCE_MODEL.md](02-specifications/verification/ASSURANCE_MODEL.md)
@@ -44,6 +46,7 @@ Those historical sections do not define executable task requirements.
    - [03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md](03-implementation/IMPLEMENTATION_SPECIFICATION_V1.md)
    - [03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md](03-implementation/IMPLEMENTATION_SPECIFICATION_V2.md)
    - [03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md](03-implementation/IMPLEMENTATION_SPECIFICATION_V3.md)
+   - [03-implementation/EXECUTION_TRUST_V1.md](03-implementation/EXECUTION_TRUST_V1.md) and [03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md](03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
    - [03-implementation/DELIVERY_POLICY.md](03-implementation/DELIVERY_POLICY.md)
    - [05-quality/ACCEPTANCE_MATRIX.md](05-quality/ACCEPTANCE_MATRIX.md), [05-quality/DEFINITION_OF_DONE.md](05-quality/DEFINITION_OF_DONE.md), [05-quality/RELEASE_CRITERIA.md](05-quality/RELEASE_CRITERIA.md)
    - [06-project-management/DELIVERY_PLAN.md](06-project-management/DELIVERY_PLAN.md), [06-project-management/POST_V1_PLAN.md](06-project-management/POST_V1_PLAN.md), [06-project-management/AI_BUG_TAXONOMY.md](06-project-management/AI_BUG_TAXONOMY.md)
@@ -375,3 +378,90 @@ implementation:
 With these reconciliations recorded, the documentation gate to Session 7 is open;
 Session 9 wire schemas, pinned formal tools, `D12-02`, and owner baseline
 acceptance remain explicit open prerequisites.
+
+## 22. Session 7 industrial runtime, financial semantics, and external-world amendment (PREP-0045, 2026-12-28)
+
+[ADR-021](01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+and [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
+consolidate the industrial operational boundary without adding source syntax,
+wire keys, task IDs, crates, or dependency edges:
+
+- **Four-plane separation (`S7-01`):** Strictly partitions **(1) Language/Compiler**
+  (and optional `M07-F` formal checks within declared models), **(2) Runtime &
+  Host Admission** (`T025`, `wolio-runtime`), **(3) Adapter / Database / External
+  Service & Independent Oracle** (`A10`), and **(4) Human Business Authority**
+  (`T046`/`T047`, zero human code review).
+- **Twenty-one operational domain contracts (`S7-02`):** Defines non-bypassable
+  static, runtime, adapter/database, and business-policy boundaries for resource
+  ownership, transaction scope, `rollback`, `rollback_failed` (handle fencing,
+  non-pass), `commit`, `commit_unknown` (identity preservation, no failure
+  rewrite), retry identity, idempotency (in-flight fencing + retention `H`),
+  crash recovery, actor restart, message delivery, supervision, database
+  isolation, schema migration, secrets, HTTP/network, filesystem, time (four
+  distinct clock roles), WASI/WIT, quotas, and cleanup (`fail` on error, `unknown`
+  on ambiguity).
+- **Six-pillar financial anti-overclaim contract (`S7-03`):** Prohibits universal
+  claims on ledger balance (`saldo ledger`), `exactly-once`, `payment success`,
+  `rollback external effect`, `currency policy`, and `reconciliation`. Every
+  admissible financial claim requires all six bound pillars—`policy`, `adapter`,
+  `durable identity`, `retention rule`, `isolation rule`, and `independent oracle`—
+  or remains `unknown`/`not_run`/`blocked`.
+- **In-place task synchronization & conflict transparency (`S7-04`):** Existing
+  owners `T025`, `T052`, `T205`, `T302`, `T306`, `T308`–`T311`, `T318`, and `T320`
+  are amended in place per `ADR-020`. Newly audited documentation conflicts
+  `C45-01` (`T302` stale `bounded for loop` prose vs `CORE_V2` finite streams),
+  `C45-02` (`T308` vs `CORE_V3` `Actor::Spawn`/`Actor::Send` staging in
+  `allowed_effects`), and `C45-03` (`T306` `std::secret::to_bytes` vs `CORE_V3` §3
+  module table) are recorded in
+  [PREP-0045-runtime-boundary-conflicts](../.execution/blockers/PREP-0045-runtime-boundary-conflicts.md)
+  alongside open `D12-02` without silent semantic invention. All `Tnnn` live
+  statuses and pending owner baseline acceptance remain unchanged.
+
+## 23. Session 8 agent protocol and business-only human interaction amendment (PREP-0046, 2026-12-28)
+
+[ADR-022](01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
+consolidate the machine-enforced zero-code-review agent workflow across
+`LOCAL_PROTOCOL_V1`, `MUTATION_SCHEMA_V1`, `APPROVAL_MATRIX_V1`,
+`ASSURANCE_PROTOCOL_V4`, `DIAGNOSTIC_SPEC`, and `EXECUTION_TRUST_V1` without
+adding source syntax, closed wire keys, crates, task IDs, or DAG edges:
+
+- **Ten-stage workflow & five-way epistemic partition (`S8-01`):** Formalizes
+  brief ingestion without domain guessing, missing-requirement discovery,
+  bounded typed-`Scalar` business questioning with operational consequences, and
+  strict separation of `fact` (provenance-bound `closed` inputs), `policy`
+  (authenticated `H` requirements/explicit decisions surviving deletion),
+  `assumption` (explicit conditional `SPO`/provider premises), `default`
+  (`delegated_candidate` active solely under exact active `T046` delegation;
+  forbidden for `explicit_required`/`unsafe_to_default`), and `unresolved decision`
+  (`WOLIO-ASSURANCE-001` `decision_unresolved`, gate-blocking, zero invented
+  fallback constants).
+- **Human interaction firewall (`S8-02`):** Mechanically rejects all five
+  forbidden asks to humans (reading diffs, inspecting source, choosing code
+  patches, approving/waiving failing tests, judging whether code looks safe) and
+  restricts `ask_owner`, `assurance.adopt`, `HUMAN_REQUIRED`, `POST_REVIEW`, and
+  `G5` prompts strictly to seven Plane-4 categories (`policy`, `business intent`,
+  `jurisdiction`, `risk appetite`, `supported capability`, `approval/deployment
+  authority`, `business ambiguity resolution`), binding `plan_hash`/`diff_hash`/
+  `base_snapshot`/`input_digest`/`authority_epoch` internally while projecting
+  business consequences only.
+- **Context Spine technical boundary, untrusted proof attempts & MCTS repair (`S8-03`, `S8-04`):**
+  Keeps Context Spine schema 2 strictly as rebuildable technical navigation
+  output (`WOLIO-SPINE-001` on tamper, `WOLIO-STALE-001` on old snapshot); keeps
+  protected policy/oracle/harness stores unaddressable by `wolio.mutation.v1`–`v4`;
+  routes untrusted `A` proof attempts either across `crates/wolio-diagnostics`
+  DTOs into `T075`→`T076` (once Session 9 formal wire schemas and pinned kernels
+  exist) or to `not_run`/`unknown` (`Response.class = "unsupported"`); enforces
+  atomic rollback of source/Spine/candidate evidence across counterexample- and
+  `root_cause`-driven MCTS repair under `T025` parent quotas; and mandates
+  residual-uncertainty disclosure and fail-closed `unsupported` rejection.
+- **In-place task synchronization & conflict transparency (`S8-05`):** Existing
+  owners `T035`, `T036`, `T040`, `T041`, `T042`, `T043`, `T044`, `T046`, `T047`,
+  `T075`, `T211`, and `T313` are amended in place per `ADR-020`. Newly discovered
+  documentation conflicts `C46-01` (`MUTATION_SCHEMA_V1` §7 illustrative
+  `detail_path` string vs `m-<sha256>.json` rule) and `C46-02` (`LOCAL_PROTOCOL_V1`/
+  `T044` MCTS `max_exploration_nodes` default 16 vs `BENCHMARK_PLAN`/`T060`/`T061`/
+  `T215`/`T315` `"maximum three repair attempts"` ceiling) are recorded in
+  [PREP-0046-agent-protocol-conflicts](../.execution/blockers/PREP-0046-agent-protocol-conflicts.md)
+  alongside open `D12-02` and `C45-01`–`C45-03`. All `Tnnn` live statuses and
+  pending owner baseline acceptance remain unchanged.

@@ -73,3 +73,16 @@ as provenance. T025 does not own business adoption, assurance-input validation,
 evidence aggregation, proof verification, or production effects. Its acceptance
 requires the provisioned host/principal controls named above; unavailable
 controls produce `blocked`/`not_run`, never a simulated pass.
+
+## Revision 3.0 Session 7 industrial runtime boundary handoff (`ADR-020` / `ADR-021`)
+
+- **Prior boundary:** Pre-effect host admission, console-stage Linux process isolation, positive quotas, trusted collector channel, and bounded teardown receipts before `T024`.
+- **New boundary:** Retains `M02` console-stage admission ownership and anchors Plane 2 (`Runtime & Host Execution Boundary`) in `INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY`: enforces opened-root directory FD confinement against `..`/symlink/hardlink/mount escapes, default-deny network namespaces (blocking loopback/metadata/DNS/redirect), scrubbed environment/FD/credential inheritance, parent-inclusive positive CPU/wall/memory/disk/FD/output quotas (including MCTS repair branches), and `finally` process-tree teardown backed by a durable run inventory and crash recovery janitor where cleanup error is strictly `fail` and ambiguous cleanup is `unknown` (never `pass`).
+- **Owner:** `T025` (`crates/wolio-runtime`, `crates/wolio-diagnostics`, `crates/wolio-cli`) for host admission, isolation, quota enforcement, and teardown/janitor receipts.
+- **Excluded owner:** Does not own Stage 2 container orchestration (`T309`), resource/transaction semantics (`T310`/`T311`), WASI component execution (`T318`), actor scheduling (`T320`), evidence aggregation (`T032`), or business authority (`T046`).
+- **Dependency:** Depends on `T023`; blocks `T024` (unchanged).
+- **Diagnostic/response:** Retains `WOLIO-FEATURE-001` for unsupported target, configuration exit `2` for invalid envelope/missing quota, `fail` on cleanup error, `unknown` on ambiguous cleanup, and `not_run`/`blocked` on unavailable host controls.
+- **Evidence:** Immutable admission, quota, invocation, and teardown/janitor receipts via trusted collector DTOs (`crates/wolio-diagnostics`) consumed by `T032`.
+- **Acceptance impact:** Adds `S7-09`, `S7-10`, and `S7-13` host credential-scrubbing, opened-root confinement, parent-inclusive quota, and cleanup-failure/ambiguity non-pass checks to `EXECUTION` (`A10-09`).
+- **Prerequisites:** Accepted revision-3.0 baseline, `T023`, and operator-provisioned Linux namespace/cgroup/principal controls.
+- **Compatibility rule:** Language 1/2/3, schema-2 evidence fields, runtime ABI, and `crates/wolio-runtime` crate DAG remain unchanged. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).

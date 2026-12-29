@@ -103,3 +103,16 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Revision 3.0 Session 8 atomic Spine publication and non-waiver `apply` gate (`ADR-020` / `ADR-022`)
+
+- **Prior boundary:** Isolated staging verification under `T025`, exclusive mutation lock, CAS snapshot/epoch check, atomic source/Context-Spine/`POST_REVIEW`/approval-consumption journal publication, and crash recovery preserving concurrent user edits.
+- **New boundary:** Anchors Stage 7 and Stage 9 of `AGENT_WORKFLOW_AND_BUSINESS_INTERACTION` §§2 & 5 (`S8-02`–`S8-04`): requires `apply` to recompute and satisfy the full applicable `T032` required-set conjunction on the normalized post-prune staged candidate independently of any `HUMAN_REQUIRED` approval token or `POST_REVIEW` record (preventing any human consent from waiving a `fail`, `unknown`, or `not_run` required check); publishes normalized source, complete schema-2 Context Spine root + `m-<sha256>.json` module details, `T046` single-use token consumption, and `POST_REVIEW` `pending` reservation in one recoverable CAS journal transaction; and rolls back all staged artifacts cleanly on verification, cleanup (`fail`/`unknown`), or `WOLIO-STALE-001` failure without touching concurrent user edits.
+- **Owner:** `T043` (`crates/wolio-agent` staging, lock, CAS publication, and write-ahead crash recovery service).
+- **Excluded owner:** Does not classify tiers (`T042`), host protected policy/review dispositions (`T046`), present business dialogue (`T047`), compute Context Spine contents or run MCTS multi-branch search (`T044`), or aggregate evidence (`T032`).
+- **Dependency:** Depends on `T042`; blocks `T044`, `T047` (unchanged).
+- **Diagnostic/response:** `WOLIO-STALE-001` on `base_snapshot`, `input_digest`, or `authority_epoch` drift; `WOLIO-SCOPE-001` on consumed/invalid approval reservation; original failing `T032`/`T025` diagnostics on staged verification or cleanup failure.
+- **Evidence:** Write-ahead CAS recovery journals, atomic source + Context Spine generation receipts, and concurrent-edit preservation traces.
+- **Acceptance impact:** Adds `S8-06` (valid `HUMAN_REQUIRED` token still blocked at `apply` when any required check is `fail`/`unknown`/`not_run`) and `S8-10` (atomic complete Spine v2 CAS publication vs clean rollback on staged failure) to `AGENT` (`A10-11`).
+- **Prerequisites:** Accepted revision-3.0 baseline, `T042`, and `T025` host admission controls.
+- **Compatibility rule:** Preserves Context Spine schema 2, local filesystem CAS journal semantics (no cross-filesystem rename assumption), and separation between `G2` `apply` and `G3` `finalize`. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [ADR-022](../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md), [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md).

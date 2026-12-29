@@ -179,3 +179,37 @@ ineligible gates and the appropriate unsupported response; do not remove the
 requirement, retry a weaker claim or ask for human code review. A later coordinated
 versioned schema/negotiation amendment must precede real formal-result transport.
 No new negotiation feature string or version is allocated in Session 3.
+
+## Session 8 epistemic partition, deterministic `Response.class` routing, and residual uncertainty (ADR-022)
+
+[ADR-022](../../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
+bind profile-4 execution without adding closed wire keys or changing schema
+versions (`command:2, diagnostic:2, policy:1, contract:1, evaluator:1, evidence:2,
+mutation:4, spine:2`):
+
+1. **Five-way epistemic discipline (`T035`/`T036`/`T046`/`T047`):** Profile-4
+   assessments and proposals keep `fact` (provenance-bound `closed` descriptive
+   inputs), `policy` (authenticated `H` requirements/explicit decisions),
+   `assumption` (conditional `SPO`/provider premises requiring independent
+   formal or `A10` discharge), `default` (`delegated_candidate` active solely
+   under exact unexpired/unrevoked `T046` delegation; forbidden for
+   `explicit_required`/`unsafe_to_default`), and `unresolved decision`
+   (`WOLIO-ASSURANCE-001` `decision_unresolved`) strictly distinct.
+2. **Firewall routing over the eight closed `Response.class` values (`T047`):**
+   `ask_owner` (`question_ref != null`) is emitted if and only if an applicable
+   Plane-4 business decision or capability/distribution consent lacks valid
+   adopted policy and active delegation, presenting finite typed `Scalar`
+   `options:[{value, consequence}]` (never `{code: string}`, diffs, patches,
+   failing-test waivers, or code-safety checks). Active delegated defaults emit
+   `safe_default`; repairable code/counterexample failures within MCTS budget
+   emit `repair`; exhausted repair budgets, oracle refutations, `WOLIO-ASSURANCE-002`
+   conflicts, or `rollback_failed`/`commit_unknown` emit `verification_failure`;
+   missing host/OCI/anchor configs emit `configuration_failure`; higher-version
+   syntax, unsupported targets, `X9-01`–`X9-06` gaps, unallocated vendor adapters,
+   or unavailable `M07-F`/Session-9 formal methods emit `unsupported`.
+3. **Mandatory residual uncertainty (`Response.limitation` & `Gate.reasons`):**
+   Every passing or blocked profile-4 response reports explicit operational bounds
+   (finite `tested` sampling, finite `model_checked` bounds, conditional `proven`
+   TCB/premises, `not_run` stages, Session 7 six-pillar financial status, and
+   `G2`/`G3` != `G4` != `G5`), rejecting unqualified `"verified"` claims (`S3-14`).

@@ -102,3 +102,16 @@ Evidence: `.execution/reports/T205.md` with `V2-DATA` scalar and `Decimal` bound
 - Depends on: T204; blocks: T206.
 - Open: none.
 
+## Revision 3.0 Session 7 financial scalar boundary (`ADR-020` / `ADR-021`)
+
+- **Prior boundary:** V2 `UInt`, `Bytes`, checked bitwise primitives, and signed 128-bit fixed-scale-6 `Decimal` with trapping `*`/`/` and explicit `RoundingMode` (`mul_round`, `div_round`), excluding implicit currency or ledger balancing (`ADR-012`).
+- **New boundary:** Anchors `T205` strictly inside Plane 1 (type/scale checking) and Plane 2 (checked runtime trapping and deterministic rounding) under `INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY` §3 (`S7-03`): `Decimal` never establishes `currency policy`, `saldo ledger`, `exactly-once`, `payment success`, `rollback external effect`, or `reconciliation`. Scales exceeding `6` (e.g., scale-18 crypto atomic units `X9-05`) fault deterministically (`WOLIO-RUNTIME-001`) rather than rounding silently to zero, and any financial workload claim over `Decimal` values remains `unknown` unless all six financial pillars (`policy`, `adapter`, `durable identity`, `retention rule`, `isolation rule`, `independent oracle`) are bound downstream.
+- **Owner:** `T205` (`crates/wolio-semantic`, `crates/wolio-runtime`) for V2 scalar typing and checked fixed-scale-6 evaluation.
+- **Excluded owner:** Does not own business currency/FX/rounding policy adoption (`T046`), evidence tuple aggregation (`T032`), V2 native LLVM lowering (`T213`), V3 transactional/ledger adapter enforcement (`T311`), or >scale-6 crypto codecs (`X9-05`, deferred).
+- **Dependency:** Depends on `T204`; blocks `T206` (unchanged).
+- **Diagnostic/response:** Retains `WOLIO-TYPE-001`, `WOLIO-FEATURE-001`, `WOLIO-RUNTIME-001`, and fuzz-clause `WOLIO-CONTRACT-004`; no new code.
+- **Evidence:** Deterministic `V2-DATA` scalar/rounding/fault fixtures; pure `Decimal` pass never satisfies an `A10` financial adapter child.
+- **Acceptance impact:** Aligns `V2-DATA` with `S7-14` financial claim non-overclaim rules (`HalfEven` vs `HalfUp` explicit mode selection, scale >6 rejection, no inferred currency).
+- **Prerequisites:** Accepted revision-3.0 baseline, V2 gate acceptance (`M08`), and `T204`.
+- **Compatibility rule:** `CORE_V2` `Decimal` scale 6, `RoundingMode`, and closed schema-2 evidence formats remain unchanged. Authority: [ADR-012](../01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).
+

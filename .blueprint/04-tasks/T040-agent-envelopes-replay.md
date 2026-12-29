@@ -107,3 +107,16 @@ Authority: [ADR-015](../01-architecture/decisions/ADR-015-business-authority-and
 [APPROVAL_MATRIX](../02-specifications/protocol/APPROVAL_MATRIX_V1.md),
 [ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) S2 designs, not executed checks.
 No task ID, dependency, milestone or live status change.
+
+## Revision 3.0 Session 8 strict negotiation, Context Spine query boundary, and `C46-01` pointer (`ADR-020` / `ADR-022`)
+
+- **Prior boundary:** Local stdin/stdout JSONL transport (`protocol_version: 1` and profile-4 `negotiate` with `business-authority-only-v1`), snapshot-checked `inspect`/`impact`/`verify` queries (including `inspect(context_spine)`), and idempotent `.wolio-log/` replay.
+- **New boundary:** Anchors Stage 1–2 of `AGENT_WORKFLOW_AND_BUSINESS_INTERACTION` §§2 & 5.3 (`S8-03`, `S8-04`): enforces fail-closed rejection (`Response.class = "unsupported"`) on unnegotiated profile-4 features, weaker-profile downgrade retries, or unknown protocol/schema versions before any staging; serves `inspect` (`kind: "context_spine"`) strictly as a technical schema-2 compiler projection (`.wolio/context-spine.json` + `.wolio/context/modules/m-<sha256>.json`, never business policy, epistemic authority, or test/proof pass evidence); and keeps `.wolio-log/` replay strictly historical without re-executing effects or asserting current gate eligibility. Preserves open documentation example conflict `C46-01` (`MUTATION_SCHEMA_V1` §7 illustrative `detail_path` string vs normative `m-<sha256>.json` rule) in `.execution/blockers/PREP-0046-agent-protocol-conflicts.md` without silent historical erasure.
+- **Owner:** `T040` (`crates/wolio-agent` transport/negotiation/replay loop, `crates/wolio-cli`).
+- **Excluded owner:** Does not parse/diff mutation plans (`T041`), host protected authority/adoption (`T046`), classify risk tiers (`T042`), stage/publish CAS transactions (`T043`), present business dialogue (`T047`), or generate Context Spine files / run MCTS repair (`T044`).
+- **Dependency:** Depends on `T034`; blocks `T041` (unchanged).
+- **Diagnostic/response:** `WOLIO-STALE-001` on `base_snapshot` mismatch; `WOLIO-SPINE-001` on malformed/tampered consumed Context Spine; schema/envelope rejection and `Response.class = "unsupported"` on unnegotiated features or version mismatch.
+- **Evidence:** Deterministic JSONL request/response and replay audit entries in `.wolio-log/` (secret-redacted and excluded from `project_snapshot`).
+- **Acceptance impact:** Adds `S8-10` (Context Spine technical-only query & `SPINE-001`/`STALE-001` separation) and `S8-14` (fail-closed `unsupported` negotiation/downgrade rejection) to `AGENT` (`S2-10`, `S3-13`).
+- **Prerequisites:** Accepted revision-3.0 baseline and completed `M03` (`T034`).
+- **Compatibility rule:** Legacy `protocol_version: 1`, profile 4, and Context Spine schema 2 remain closed and unchanged. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-022](../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md), [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md), [PREP-0046-agent-protocol-conflicts](../../.execution/blockers/PREP-0046-agent-protocol-conflicts.md).

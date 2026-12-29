@@ -146,3 +146,36 @@ stream termination to derived structured proof obligations. Predicate purity,
 acyclicity, finite source, order, short-circuiting, effects, and faults remain
 checked semantics; no manual loop-invariant syntax or universal proof claim is
 added. Formal discharge beyond the allocated T075–T079 V1 assurance lane remains unallocated.
+
+## Session 7 financial scalar and runtime boundary handoff
+
+Under [ADR-021](01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+and [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md),
+V2 `Decimal` (`T205`) belongs strictly to Planes 1 and 2 as a unitless 128-bit
+fixed-scale-6 numeric primitive with checked arithmetic and explicit
+`RoundingMode`. It makes no universal claim on `currency policy`, `saldo ledger`,
+`exactly-once`, `payment success`, `rollback external effect`, or `reconciliation`;
+any financial claim in those six areas requires all six bound pillars (`policy`,
+`adapter`, `durable identity`, `retention rule`, `isolation rule`, and
+`independent oracle`) and remains `unknown`/`not_run`/`blocked` in pure V2 scope
+whenever external adapter/database enforcement (`V3`) is absent.
+
+## Session 8 agent protocol v2 and business-only interaction handoff
+
+Under [ADR-022](01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md),
+V2 multi-module mutations (`T211`: `protocol_version: 2` and profile-4 language-2
+bodies for `create_module`, `delete_module`, `add_import`, `remove_import`,
+`predicate`, finite `Stream`, `Decimal`) and V2 analyzer extensions (`T212`)
+inherit the full zero-code-review firewall:
+- Finite-by-construction `Stream` combinators eliminate manual loop-invariant
+  writing for general V2 agent code while `[architecture]` violations fail
+  statically (`WOLIO-ARCH-001`, never converted into a fourth approval trigger or
+  human code review).
+- Missing pure financial policy choices (currency set, scale, `RoundingMode`)
+  route strictly through `T047`/`T046` bounded `Scalar` business questions with
+  operational consequences, while absent external ledger/database adapters remain
+  `unknown`/`not_run`/`blocked` technical limits (`Response.class = "unsupported"`
+  or `"configuration_failure"`). Open benchmark repair-budget alignment conflict
+  `C46-02` (`max_exploration_nodes` vs `T215` 3-repair wording) is tracked in
+  `.execution/blockers/PREP-0046-agent-protocol-conflicts.md` for Session 10/11.

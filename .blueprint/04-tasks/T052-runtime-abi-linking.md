@@ -83,3 +83,16 @@ Execution-mode rule: production run/test/build retain arithmetic and nominal
 refinement boundary checks. Optional requires/ensures are executed only by the
 adversarial verification harness; any contract-guard IR or parity case above is
 scoped to that harness, never production native instrumentation.
+
+## Revision 3.0 Session 7 runtime ABI ownership and cleanup boundary (`ADR-020` / `ADR-021`)
+
+- **Prior boundary:** V1 native C/runtime ABI specification, reference-counted heap value representations, `console::print`, and mandatory arithmetic/refinement plus fuzz-only contract fault entrypoints.
+- **New boundary:** Clarifies Plane 2 (`Runtime & Host Execution Boundary`) ABI obligations under `ADR-013` and `ADR-021`: every `wolio_rt_*` entrypoint explicitly documents value ownership, lexical lifetime, deterministic refcount release across normal return, `Result::Err`, and `WOLIO-RUNTIME-001` / `WOLIO-CONTRACT-002`..`004` aborts, quota honoring under `T025` admission, and zero exposed pointer identity, while explicitly excluding physical-layout stability, hard-real-time latency guarantees, or external adapter/database persistence.
+- **Owner:** `T052` (`crates/wolio-runtime`, `crates/wolio-codegen`) for V1 internal native C/runtime ABI and static linking.
+- **Excluded owner:** Does not own `wolio build` parity gate (`T053`), V3 CoW collection optimization (`T302`), WASI/actor/transaction V3 ABIs (`T314`/`T319`/`T320`), or per-lowering translation validation (`T079`).
+- **Dependency:** Depends on `T051`; blocks `T053` (unchanged).
+- **Diagnostic/response:** Retains `WOLIO-RUNTIME-001` and fuzz-only `WOLIO-CONTRACT-002`..`004`; no new diagnostic code.
+- **Evidence:** Documented internal ABI contract and zero-leak/zero-UAF lifecycle fixtures across normal and fault exits.
+- **Acceptance impact:** Reinforces `NATIVE` (`S3-04`, `S7-01`) mandatory runtime guard preservation and leak-free abort cleanup.
+- **Prerequisites:** Accepted revision-3.0 baseline, `T051`, and pinned LLVM/`clang` Linux x86_64 linker toolchain.
+- **Compatibility rule:** Runtime ABI remains an internal target-scoped compatibility axis separate from language, protocol, Spine, and persisted-data schemas. Authority: [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).

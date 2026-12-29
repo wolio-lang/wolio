@@ -88,3 +88,18 @@ contract; missing runtimes/services are blocked evidence, never a simulated pass
 ## Dependencies and open items
 
 Depends on: T317; blocks: T319. No owner baseline acceptance is implied.
+
+## Revision 3.0 Session 7 WASI/WIT sandbox, quota, and cleanup boundary (`ADR-020` / `ADR-021`)
+
+- **Prior boundary:** Digest-verified Component Model instantiation, default-deny host imports, WIT Canonical ABI marshalling with nominal refinement decode validation (`WitError::DecodeError`), trap/fuel/memory-to-`WitError` conversion, and instance-scoped WIT resource drop.
+- **New boundary:** Anchors `Domain 19` (`WASI/WIT`), `Domain 20` (`Quotas`), and `Domain 21` (`Cleanup`) in `INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY`:
+  1. **Plane 2 runtime isolation & quotas:** Verifies both `.wasm` and `.wit` SHA-256 digests before instantiation (`WOLIO-WASI-001`), enforces positive `max_memory_mb` and `fuel_limit` within the `T025` parent resource envelope, isolates component instances per actor (`T320`) with zero shared host pointers and zero `-l`/`dlopen` native library fallback, tags decoded external payloads for checked nominal refinement validation (`WitError::DecodeError`), and executes `[resource-drop]` deterministically once across `Ok`, `Err`, trap, quota exhaustion, and unwind (`fail` if drop/cleanup fails).
+  2. **Plane 3 & financial exclusions:** Intersects any allowed host import strictly with manifest network/filesystem/sandbox limits (`Stage 1` offline, `Stage 2` `T309` ephemeral services only), rejects `Wasi::Call` inside `transaction(handle)` by default (`T311`), and explicitly records that WASI linear-memory isolation never proves component business correctness, cryptographic key custody, ledger conservation, or absence of in-quota algorithmic DoS.
+- **Owner:** `T318` (`crates/wolio-semantic`, `crates/wolio-runtime`, `crates/wolio-verify`) for WASI Component Model sandboxed execution, Canonical ABI decode validation, quotas, and `[resource-drop]` cleanup.
+- **Excluded owner:** Does not own WIT manifest parsing/lock pinning (`T316`), static WIT linearity & fixed-width integer typing (`T317`), native LLVM WASI lowering (`T319`), native OS/GPU FFI (`ADR-013`, unsupported), or component business oracles (`T046`/`O`).
+- **Dependency:** Depends on `T317`; blocks `T319` (unchanged).
+- **Diagnostic/response:** Retains `WOLIO-WASI-001`, `WOLIO-WASI-002` (`T317`), `WOLIO-EFFECT-001`/`002`, and closed `Result::Err(WitError::{Trap, DecodeError, FuelExhausted, MemoryLimit})`.
+- **Evidence:** Component/WIT/engine digests, configured `max_memory_mb`/`fuel_limit`, trap/decode/quota outcomes, and `[resource-drop]` cleanup receipts bound to `EVIDENCE_MODEL` schema 2 (`stage: wasi`).
+- **Acceptance impact:** Embeds `S7-01`, `S7-02`, `S7-12`, and `S7-13` decode-refinement, quota-exhaustion, transaction-exclusion, and unwind `[resource-drop]` fixtures into `V3-FFI`.
+- **Prerequisites:** Accepted revision-3.0 baseline, `T317`, `T025` host admission, and pinned embedded WASI Component Model runtime.
+- **Compatibility rule:** `Decimal`, `Stream`, `Secret`, `ActorRef`, and `Reply` retain no implicit WIT mapping (`WOLIO-TYPE-001`); closed wire schemas remain unchanged. Authority: [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).

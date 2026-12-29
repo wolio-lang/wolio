@@ -422,3 +422,31 @@ a validated in-scope counterexample can disprove it. Runtime or integration
 infrastructure failure blocks its run without refuting an unrelated proposition.
 No schema validity, AI Critic, pure proof or refinement substitutes for A10 ledger
 enforcement. Source acceptance, finalize, release and deployment remain separate.
+
+## Session 7 financial six-pillar and runtime-cleanup evidence rules (ADR-021)
+
+Under [ADR-021](../../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+and [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md),
+schema-2 wire fields and closed enums remain unchanged (formal wire extensions stay
+deferred to Session 9), while financial and operational evidence evaluation enforces
+two strict invariants:
+
+1. **Six-pillar financial claim conjunction:** Any claim covering `saldo ledger`,
+   bounded idempotency (never universal `exactly-once`), `payment success`,
+   `rollback external effect` (or declared compensation), `currency policy`, or
+   `reconciliation` is `unknown`, `not_run`, or `blocked` unless the active
+   13-group schema-2 input tuple and `financial` sub-record bind all six pillars:
+   - `policy` (`manifest_decision` / `requirement_scope` authenticated business choice),
+   - `adapter` (`adapter_enforcer` artifact + all-path dominance coverage + DDL/ACL),
+   - `durable identity` (`(tenant, operation_namespace, operation_id, payload_digest)`),
+   - `retention rule` (explicit dedup window `H`, in-flight session fencing, and
+     post-expiry rule separated from PII/audit retention),
+   - `isolation rule` (declared `Serializable`/row-lock or same-snapshot `CAS`
+     verified on concurrent Stage 2 traces), and
+   - `independent oracle` (`policy_oracle` non-generator expectation artifact).
+2. **Non-collapse of uncertain/cleanup outcomes:** `rollback_failed` (fenced
+   handle), `commit_unknown` (post-commit timeout/disconnect awaiting durable
+   lookup), quota exhaustion, and teardown/janitor failures preserve their exact
+   causal records: cleanup failure is `fail`, ambiguous cleanup or unresolved
+   `commit_unknown` is `unknown`, and missing host/container/database prerequisites
+   are `not_run`/`blocked`—never collapsed into `pass`.

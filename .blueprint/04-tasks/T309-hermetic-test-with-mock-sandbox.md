@@ -134,3 +134,19 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Revision 3.0 Session 7 sandbox, schema-migration, and cleanup boundary (`ADR-020` / `ADR-021`)
+
+- **Prior boundary:** Stage 1 offline schema-driven unit fuzzing (`with schema(...)`), Stage 2 digest-pinned ephemeral container sandboxes (`with sandbox(...)`), `WOLIO-ANALYZER-006` / `WOLIO-EFFECT-002` enforcement, and persisted schema/version replay bindings.
+- **New boundary:** Formalizes Plane 2/Plane 3 integration boundaries under `INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY` §2 (`Domains 9, 13, 14, 15, 20, 21`):
+  1. **Quotas & cleanup (`Domains 20–21`):** Enforces positive `startup_timeout_ms`, `execution_timeout_ms`, and `teardown_timeout_ms` within the `T025` parent envelope using synthetic per-run credentials only; `finally` container/network/volume teardown backed by the `T025` recovery janitor marks cleanup failure strictly `fail` and ambiguous cleanup `unknown` (never `pass`).
+  2. **Schema migration & persisted replay (`Domain 14`):** Validates `(schema_id, schema_version, canonical_encoding_hash, explicit_migration_rule)` independently of language/protocol/Spine/ABI versions; rejects field-name-only migration assumptions and executes historical replay strictly read-only without re-emitting live external effects.
+  3. **Oracle & database isolation boundary (`Domain 13`, `S7-03`):** Structural OpenAPI/JSON Schema/Protobuf/SQL DDL validity never substitutes for an independent behavioral oracle (`O`) or declared concurrent database isolation (`Serializable`/row-lock or same-snapshot `CAS` tested in `T311`).
+- **Owner:** `T309` (`crates/wolio-ast`, `crates/wolio-parser`, `crates/wolio-semantic`, `crates/wolio-verify`, `crates/wolio-runtime`) for two-stage test environments, ephemeral OCI lifecycle, and schema-closure/replay verification.
+- **Excluded owner:** Does not own `T025` base OS process launcher, `T310`/`T311` resource/transaction semantics, `T312` `property` shrinking, `T032` global evidence engine, or production `G5` deployment credentials.
+- **Dependency:** Depends on `T308`; blocks `T310` (unchanged).
+- **Diagnostic/response:** Retains `WOLIO-ANALYZER-006`, `WOLIO-EFFECT-002`, configuration exit `2` on unpinned/invalid schema/sandbox entries, `not_run` on unavailable Docker/image, `fail` on cleanup error, and `unknown` on missing oracle/migration or ambiguous teardown.
+- **Evidence:** Stage 1 (`hermetic_schema`) and Stage 2 (`ephemeral_integration`) provenance, image/schema-closure digests, readiness, and teardown receipts consumed by `T032`.
+- **Acceptance impact:** Adds `S7-08`, `S7-10`, and `S7-13` read-only migration replay, synthetic-credential isolation, and ambiguous/failed teardown non-pass checks to `V3-IO`.
+- **Prerequisites:** Accepted revision-3.0 baseline, `T308`, `T025` host admission, and local Docker/OCI runtime with digest-pinned images for Stage 2 execution.
+- **Compatibility rule:** All five compatibility axes (language, protocol, Spine, ABI, persisted data) and closed schema-2 evidence envelopes remain independent and unchanged. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).

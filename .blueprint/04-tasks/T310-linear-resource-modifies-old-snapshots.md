@@ -95,3 +95,16 @@ Evidence: `.execution/reports/T310.md` with `V3-TX` linear resource, `modifies`,
 - Depends on: T309; blocks: T311.
 - Open: none.
 
+## Revision 3.0 Session 7 linear resource ownership and lifecycle boundary (`ADR-020` / `ADR-021`)
+
+- **Prior boundary:** Linear `resource` declarations/parameters, lexical `Resource::acquire::<T>`, static non-aliasing/non-escape and transitive `modifies [handle]` frame verification (`WOLIO-RESOURCE-001`), and fuzz-only `old(expr)` entry snapshots.
+- **New boundary:** Separates Plane 1, Plane 2, and Plane 3 responsibilities for `Domain 1` (`Resource ownership`) in `INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY`: Plane 1 statically proves intra-process handle linearity, non-aliasing, non-embedding (including actor messages and closures), and `modifies` frame containment; Plane 2 enforces lexical scope lifetime, deterministic adapter drop/close across `Ok`, `Err`, and fault unwinds, and pool/lease quota tracking; Plane 3 (`adapter_enforcer`) owns actual external connection/session validity, server-side lock release, and cross-record durability. Neither `modifies [db]` nor fuzz-only `old(AccountBalance(...))` proves concurrent database isolation or production ledger conservation (`S7-03`).
+- **Owner:** `T310` (`crates/wolio-ast`, `crates/wolio-parser`, `crates/wolio-semantic`, `crates/wolio-runtime`) for linear `resource` handles, `modifies` frames, and `old(expr)` snapshots.
+- **Excluded owner:** Does not own `transaction(handle)` checkpoint/commit/rollback (`T311`), WIT component resource handles (`T317`/`T318`, `WOLIO-WASI-002`), V3 native LLVM lowering (`T314`), long-lived cross-supervisor resource pools (`X9-04`, deferred), or concrete vendor database drivers.
+- **Dependency:** Depends on `T309`; blocks `T311` (unchanged).
+- **Diagnostic/response:** Retains `WOLIO-RESOURCE-001`, `WOLIO-EFFECT-001`, and `WOLIO-CONTRACT-001`; deterministic `fail` if an adapter handle leaks or fails lexical release.
+- **Evidence:** Static ownership/frame verification plus runtime lifecycle/release traces bound to `adapter_enforcer` metadata (`S7-01`).
+- **Acceptance impact:** Adds explicit `S7-01` actor-message embedding rejection and `Ok`/`Err`/fault lexical release checks to `V3-TX`.
+- **Prerequisites:** Accepted revision-3.0 baseline and `T309`.
+- **Compatibility rule:** Preserves `CORE_V3` syntax, `sym_` `"resource"` identity, Context Spine schema 2, and fuzz-only `old(expr)` execution mode. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).
+

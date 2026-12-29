@@ -116,3 +116,16 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Revision 3.0 Session 8 protected-store scope firewall and non-waiver tier enforcement (`ADR-020` / `ADR-022`)
+
+- **Prior boundary:** Deny-by-default path/symbol/capability scope checks, deterministic `AUTO` / `POST_REVIEW` / `HUMAN_REQUIRED` tier derivation over the three triggers, and single-use `<=24h` `T046` approval token validation.
+- **New boundary:** Enforces §§4–5.2 of `AGENT_WORKFLOW_AND_BUSINESS_INTERACTION` (`S8-02`, `S8-03`): guarantees protected `T046` policy anchors, assurance descriptors, independent oracles, review ledgers, and verification harnesses remain completely unaddressable by any `scope.paths` / `scope.symbols` mutation (`WOLIO-SCOPE-001` / `WOLIO-ANALYZER-001`); computes `HUMAN_REQUIRED > POST_REVIEW > AUTO` strictly over the post-Auto-Prune AST diff and transitive `T033` impact closure without adding a fourth trigger; validates cryptographic `wolio.mutation-approval.v4` tokens binding `plan_hash`, `diff_hash`, `base_snapshot`, capability/schema/quota delta, `Scope`, `input_digest`, `policy_ref`, and `authority_epoch` (where `H` approved business consequences only, never diffs/code); and unconditionally rejects required-test deletion or failing-test waivers across every tier.
+- **Owner:** `T042` (`crates/wolio-agent` scope, macro-capability, tier-derivation, and approval-validation service).
+- **Excluded owner:** Does not mint or sign approvals/policies (`T046`), render business prompts (`T047`), publish CAS workspace commits (`T043`), aggregate evidence (`T032`), or manage `POST_REVIEW` disposition consumption and MCTS repair (`T044`).
+- **Dependency:** Depends on `T046`; blocks `T043` (unchanged).
+- **Diagnostic/response:** `WOLIO-SCOPE-001` on out-of-scope/protected-store targets, `..`/symlink escapes, required-test deletion, or missing/expired/revoked/reused/wrong-scope approvals; `WOLIO-STALE-001` on snapshot/hash/epoch drift.
+- **Evidence:** Deterministic tier-classification receipts, capability/schema/quota delta bindings, and single-use token validation logs.
+- **Acceptance impact:** Adds `S8-06` (unconditional rejection of required-test deletion and failing-test waiver tokens) and `S8-08` (business-consequence-bound `HUMAN_REQUIRED` token verification over exact hashes/epochs) to `AGENT` (`A10-07`, `S2-09`).
+- **Prerequisites:** Accepted revision-3.0 baseline and `T046`.
+- **Compatibility rule:** Preserves `APPROVAL_MATRIX_V1` three-trigger hierarchy, `<=24h` single-use mutation-approval TTL (separate from business decision lifetimes), and closed profile-4 approval bindings. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-022](../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md), [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md).

@@ -96,10 +96,12 @@ transactions, WASI components, actors, and contract fuzzing belong to [BASELINE-
 - Diagnostics, anti-workaround analyzer rules (`001`–`005`), and evidence model:
   [DIAGNOSTIC_SPEC.md](02-specifications/verification/DIAGNOSTIC_SPEC.md),
   [EVIDENCE_MODEL.md](02-specifications/verification/EVIDENCE_MODEL.md).
-- Local agent protocol, mutation schema, and risk tiers:
+- Local agent protocol, mutation schema, risk tiers, and business-only workflow:
   [LOCAL_PROTOCOL_V1.md](02-specifications/protocol/LOCAL_PROTOCOL_V1.md),
   [MUTATION_SCHEMA_V1.md](02-specifications/protocol/MUTATION_SCHEMA_V1.md),
-  [APPROVAL_MATRIX_V1.md](02-specifications/protocol/APPROVAL_MATRIX_V1.md).
+  [APPROVAL_MATRIX_V1.md](02-specifications/protocol/APPROVAL_MATRIX_V1.md),
+  [ASSURANCE_PROTOCOL_V4.md](02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md),
+  [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md](02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md).
 - Package manager:
   [PACKAGE_MANAGER_SPEC.md](02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md).
 - Financial semantics and failure boundaries inherited across profiles:
@@ -238,3 +240,48 @@ V3 actor/transaction model extensions); `T078` handles deductive proof replay;
 These tasks do not claim a verified compiler, do not replace runtime/adapter/
 database enforcers, and do not authorize deployment. Baseline acceptance and
 coordinated wire schemas (Session 9) remain independent prerequisites.
+
+## Session 7 runtime and external boundary handoff
+
+[ADR-021](01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md)
+and [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md)
+bind V1's host execution (`T025`) and native runtime ABI (`T052`) into the
+four-plane partition (Compiler/Language vs Runtime/Host vs Adapter/Database vs
+Human Business Authority). In V1, `T025` enforces pre-effect OS isolation,
+opened-root filesystem confinement, default-deny networking, scrubbed credentials,
+positive parent-inclusive quotas (including MCTS branches), and bounded `finally`
+cleanup with a durable recovery janitor (`fail` on cleanup error, `unknown` on
+ambiguous cleanup); `T052` enforces deterministic reference-count drop, checked
+arithmetic traps (`WOLIO-RUNTIME-001`), and mandatory dynamic nominal refinement
+guards without claiming hard-real-time latency, external database isolation, or
+six-pillar financial guarantees (which require V2 `Decimal` and V3 supporting
+adapters, policies, durable identities, retention/isolation rules, and independent
+oracles).
+
+## Session 8 agent protocol and business-only human interaction handoff
+
+[ADR-022](01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md)
+and [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md)
+consolidate V1's `M03` input/evaluator feeds (`T035`–`T036`), `M04` agent protocol,
+authority controller, dialogue, and MCTS repair loop (`T040`–`T044`, `T046`–`T047`),
+and optional `M07-F` proof-attempt handoff (`T075`–`T079`) into one machine-enforced
+zero-code-review state machine:
+- Enforces the five-way epistemic partition (`fact`, `policy`, `assumption`,
+  `default` active solely under exact `T046` delegation, and `unresolved decision`),
+  zero domain guessing on briefs, and bounded typed-`Scalar` business questions
+  with explicit operational consequences (`T035`, `T036`, `T046`, `T047`).
+- Mechanically rejects all five forbidden human asks (reading diffs, inspecting
+  source, choosing code patches, approving/waiving failing tests, judging whether
+  code looks safe) while restricting `ask_owner`, `assurance.adopt`,
+  `HUMAN_REQUIRED`, and `POST_REVIEW` strictly to the seven Plane-4 business
+  categories (`T042`, `T044`, `T046`, `T047`).
+- Keeps Context Spine schema 2 strictly as technical compiler navigation output
+  (`T040`/`T043`/`T044`, `WOLIO-SPINE-001` on tamper, `WOLIO-STALE-001` on older
+  snapshots; open example conflict `C46-01` recorded in
+  `.execution/blockers/PREP-0046-agent-protocol-conflicts.md`), routes untrusted
+  formal proof attempts either to `T075`→`T076` (after Session 9 formal wire
+  schemas and pinned kernels exist) or to `not_run`/`unknown` (`unsupported`),
+  runs counterexample- and `root_cause`-driven MCTS repair under `T025` parent
+  quotas (`max_exploration_nodes` default 16; open benchmark-budget alignment
+  conflict `C46-02` recorded for Session 10/11), and mandates residual-uncertainty
+  disclosure and fail-closed `unsupported` rejection.
