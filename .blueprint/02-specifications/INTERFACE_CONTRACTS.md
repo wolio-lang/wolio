@@ -322,3 +322,24 @@ result; production effects have separate authority. No metadata is required mere
 because a library lacks a pack. Standalone check has no invented project assessment.
 Profiles 1/2/3 do not receive new unknown fields; negotiated profile 4 is owned by
 [ASSURANCE_PROTOCOL_V4](protocol/ASSURANCE_PROTOCOL_V4.md).
+
+## Session 9 CLI evidence envelope nesting and release-CLI boundary (`ADR-023`)
+
+Per [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md):
+
+- **CLI `--json` envelope vs inner `evidence[]` schema axis:**
+  - Under CLI `schema_version: 1` (legacy language-only scope, e.g., `M01` `T004`
+    `wolio check --json`), `evidence[]` carries legacy un-enveloped schema-1
+    obligation objects.
+  - Under CLI `schema_version: 2` (`result.assurance` present), `evidence[]`
+    carries `EVIDENCE_MODEL` schema-2 envelopes when `[assurance] consumer_schema = 1`
+    (`evidence: 2`) and `wolio.evidence-envelope` (`schema_version: 3`) 18-field
+    envelopes when `[assurance] consumer_schema = 2` (`evidence: 3`), while
+    `result.assurance.gates` emits the closed 6-role (`evidence: 2`) or 9-role
+    (`evidence: 3`) gate evaluations.
+- **No `wolio release` or `wolio publish` CLI:** Session 9 introduces zero new CLI
+  subcommands. Toolchain archive packaging (`G4-TOOLCHAIN`) remains `T074`/`T216`/`T315`,
+  Git-native package release/lock verification (`G4-PACKAGE`) remains `T032`/`T044`/`T046` +
+  `T070`/`T071`, and production adapter activation (`G5-ADAPTER`) and financial
+  deployment (`G5-FINANCIAL`) remain external operator/environment gates.

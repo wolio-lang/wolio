@@ -94,3 +94,17 @@ Execution-mode rule: production run/test/build retain arithmetic and nominal
 refinement boundary checks. Optional requires/ensures are executed only by the
 adversarial verification harness; any contract-guard IR or parity case above is
 scoped to that harness, never production native instrumentation.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T213` (`crates/wolio-ir`, `crates/wolio-codegen`, `crates/wolio-runtime`).
+- **Excluded owner:** V2 formatter/LSP (`T214`), 24-task V2 benchmark (`T215`), V2 release packaging (`T216`), V3 CoW refcount optimization (`T302`), and formal `A09` translation validation (`T079`).
+- **Semantic scope:** Lowering V2 finite `Stream`s (`StructuredStreamRegion`, preserving order/short-circuiting/first-fault; optional fusion/SIMD solely with preservation evidence), collections, 128-bit `Decimal` + `RoundingMode`, checked bitwise ops, `format`, and pure `predicate`s to `VerifiedWolioIr` and textual LLVM `.ll` + pinned `clang`, passing 100% interpreter/native differential parity.
+- **Diagnostic/response:** Preserves `WOLIO-RUNTIME-001` and fuzz-mode `WOLIO-CONTRACT-002`/`004` parity across interpreter and release-optimized native builds; rejects unverified IR or unsupported targets (`ADR-013`).
+- **Evidence:** `V2-NATIVE` interpreter-vs-release-native differential parity matrix and IR verification transcripts recorded in `.execution/reports/T213.md`.
+- **Positive acceptance:** 100% of V2 `V2-STREAM`, `V2-DATA`, and `V2-PRED` conformance fixtures compile via `wolio build` and match interpreter outputs, rounding results, short-circuit order, and fault categories.
+- **Negative acceptance:** Any stream fault-reordering, precision drift, missing dynamic refinement check, unverified IR, or interpreter/native divergence fails `V2-NATIVE` parity.
+- **Limitations:** Empirical differential parity (`A04`) on Linux x86_64 only; does not prove universal compiler soundness (`T079`), include tensor/GPU IR (`ADR-013`), or optimize CoW mutability (`T302`).
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T212`, and pinned LLVM/`clang` + Linux x86_64 linker toolchain from M05.
+- **Dependency:** Depends on: `T212`; blocks: `T214`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

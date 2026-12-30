@@ -80,3 +80,16 @@ Evidence: `.execution/reports/T301.md` with the complete V2 `BUG-nnnn` inventory
 - Depends on: T216, and owner acceptance of the V3 M12 gate; blocks: T302.
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T301` (`tests/conformance/regressions/`, `.execution/reports/BUG-*.md`, `crates/wolio-*` V2 defect remediation).
+- **Excluded owner:** Copy-on-Write collection optimization (`T302`), V3 manifest gating & LSP profiling (`T303`), and all V3 language/std features (`T304`–`T320`).
+- **Semantic scope:** Triaging, reproducing as `BUG-nnnn` conformance fixtures, and fixing all open V2 compiler, stream, `Decimal`, protocol-v2, and native-codegen defects without weakening V1/V2 guarantees.
+- **Diagnostic/response:** Preserves all V1/V2 diagnostic codes (`WOLIO-ANALYZER-001`, `WOLIO-CONTRACT-002`, `WOLIO-RUNTIME-001`, etc.); introduces no new diagnostic code.
+- **Evidence:** Complete V2 `BUG-nnnn` fixture reports and 100% passing V1 + V2 interpreter/native regression runs recorded in `.execution/reports/T301.md`.
+- **Positive acceptance:** Every triaged V2 P0/P1 defect is reproduced and fixed across interpreter and native builds with zero regression across V1 and V2 families.
+- **Negative acceptance:** Weakening V1/V2 contracts/analyzer rules (`WOLIO-ANALYZER-001`), leaving open V2 P0/P1 defects, or omitting interpreter/native parity fails M12 entry.
+- **Limitations:** V2 bug-fix gate only; does not activate `[language] version = "3"` or introduce CoW mutability optimizations (`T302`).
+- **External prerequisites:** Accepted Revision 3.0 baseline, completed V2 (`T216`), explicit owner V3 M12 gate acceptance, and pinned Rust + LLVM/`clang` toolchain.
+- **Dependency:** Depends on: `T216` (and owner acceptance of the V3 M12 gate); blocks: `T302`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

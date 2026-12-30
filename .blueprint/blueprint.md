@@ -8,12 +8,13 @@
 ## 1. Core thesis: Industrial Vibe Coding and Eliminating AI "Akal-Akalan"
 
 Wolio is a purpose-built programming language designed from first principles for
-**Industrial Vibe Coding**—a software engineering paradigm where routine generated
-code review is not part of the intended workflow:
-1. **The Human is the High-Level Specifier & Architect:** The human defines domain schemas,
-   high-level `intent` specifications, macro-capability envelopes, and integration policies.
-   The human specifies policy, architecture, and boundaries rather than routinely
-   reading generated implementation code or inspecting micro-AST mutation diffs.
+**Industrial Vibe Coding**—a software engineering paradigm with **zero human code
+review** of generated source, diffs, ASTs, or patches (`ADR-015`, `ADR-022`):
+1. **The Human is the Business Authority & Specifier:** The human decides business
+   goals, facts, policy, risk appetite, operating boundaries, supported capabilities,
+   and deployment authorization. Humans are never asked to inspect generated
+   implementation code, diffs, or patches, waive failing tests, or judge whether
+   code looks safe.
 2. **The Machine is the Autonomous Coder and Adversarial Verifier:** Implementation is
    generated, mutated, and maintained by autonomous AI agents under rigorous compiler mechanics.
    Verification is conducted via **Adversarial Dual-Agent Property Synthesis** (Generator vs.
@@ -88,7 +89,9 @@ V1 (M01–M07: Immutable Nominal Core, Context Spine & Autonomous Agent Protocol
   - Macro-Capability Envelopes in wolio.toml (AUTO internal evolutions; HUMAN_REQUIRED on boundary escalation)
   - MCTS search-tree with branch rollback and mechanical compiler auto-pruning for trivial bloat
   - VerifiedWolioIr -> textual LLVM IR (.ll) lowering + clang native parity, Git package manager, fmt, LSP
-  - Forward-reserves all V2 and V3 keywords from T002 (including stream, actor, spawn, send, wit, foreign)
+  - Revision 3.0 assurance additions: T025 host admission, T035/T036 policy/obligation evaluation, T046/T047 protected authority & business dialogue, plus optional M07-F formal-assurance lane (T075–T079, crates/wolio-assurance)
+  - Unified 18-field wolio.evidence-envelope v3, 5 industrial release gates, 7-arm 19-metric benchmark (BENCHMARK_PLAN r4)
+  - Forward-reserves all V2 and V3 keywords from T002 (35 active V2/V3 + 3 retired = 38 reserved per CORE_V1)
         │
         ▼
 V2 (M08–M11: V1 Bug-Fix Gate + Structural Vectorized Streams & Relational Collections)

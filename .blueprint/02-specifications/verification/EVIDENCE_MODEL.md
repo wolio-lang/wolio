@@ -450,3 +450,43 @@ two strict invariants:
    causal records: cleanup failure is `fail`, ambiguous cleanup or unresolved
    `commit_unknown` is `unknown`, and missing host/container/database prerequisites
    are `not_run`/`blocked`—never collapsed into `pass`.
+
+## Session 9 unified evidence envelope v3, formal wire schemas, and 24-trigger invalidation (ADR-023)
+
+[ADR-023](../../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](EVIDENCE_AND_RELEASE_ACCEPTANCE.md) supply
+the coordinated versioned formal and industrial wire amendment promised in
+Session 3 (`ADR-016`), Session 6 (`ADR-019`), and Session 8 (`ADR-022`) without
+altering closed Schema 1 or Schema 2:
+
+1. **Schema-1 and Schema-2 backward preservation (`S3-13`, `C47-01`):**
+   Schema 1 (legacy language-only records) and Schema 2 (`evidence: 2`, 13 input
+   groups, 5 legacy methods, 4 execution statuses, and the 6 closed `Gate.role`
+   tokens `before_effect`, `source_acceptance`, `claim_verification`, `finalize`,
+   `toolchain_release`, `application_deployment`) remain untouched. Under
+   `evidence: 2`, `"proven"` in `record.status` or `A05`–`A09` disguised as
+   `static`/`review` is hard-rejected (`S3-13`).
+2. **Evidence Envelope Schema 3 (`wolio.evidence-envelope`, `schema_version: 3`):**
+   Negotiated via `ASSURANCE_PROTOCOL_V4` (`evidence: 3`, `"evidence-envelope-v3"`,
+   plus `"formal-assurance-v1"` when `A05`–`A09` are required) and implemented as
+   pure leaf DTOs in `crates/wolio-diagnostics` (`T035`) normalized solely by
+   `T032` (`crates/wolio-verify` never imports `crates/wolio-assurance`). Every
+   record binds 18 closed fields: `envelope_id`, `obligation_identity` (`obl_` +
+   `spo_ref`), `requirement_identity`, `decision_identity`, `contract_identity`,
+   `enforcer` (Plane 1–4 + installed all-path dominance `Ref`), `method` (`A01`–`A10`
+   1-to-1 with execution `kind` and `stage`), `producer` (isolated role `!= A` +
+   `T025` receipt), `toolchain` (zero floating versions), `target`, `adapter`
+   (including 6-pillar financial binding), `input_snapshot` (16-group
+   `wolio.assurance-input.v3`), `policy_oracle_digest` (`O != A`),
+   `source_ir_digest` (`source`, `semantic_graph`, `obligation_graph`,
+   `verified_ir`, `checked_ir`, `target_artifact`), discriminated `artifact`
+   (`proof_artifact` requiring `T076` `wolio.verifier-receipt.v1` vs `test_artifact`
+   requiring `valid > 0` & `cleanup_receipt_ref` vs `guard_or_static_artifact` vs
+   `none`), structured `status` (`{execution, assessment, static_check}` keeping
+   `A01`/`A02` `static_check: "checked"` with `assessment: null` and restricting
+   `"proven"` strictly to `T076`-replayed `A07`/`A08`/`A09`), mandatory non-empty
+   `limitations`, and 24-trigger `invalidation_causes`.
+3. **Immutable history & strict precedence:** Failed, `disproven`, `unknown`,
+   `blocked`, and `not_run` envelopes are never mutated in place; aggregation
+   enforces `fail/disproven > unknown > blocked > not_run/missing > all_required_satisfied`
+   across all five industrial release/activation gates (`wolio.release-gate-receipt.v1`).

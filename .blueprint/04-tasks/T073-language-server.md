@@ -84,3 +84,17 @@ preservation. No human source/diff/implementation review is an acceptance step.
 [ACCEPTANCE_MATRIX](../05-quality/ACCEPTANCE_MATRIX.md) S2-11 checks that boundary;
 public compatibility/capability changes retain APPROVAL_MATRIX business authority
 and technical gates. Rename behavior, dependencies and live status are unchanged.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T073` (`crates/wolio-lsp`, `crates/wolio-semantic` query layer, `crates/wolio-cli` `wolio lsp`).
+- **Excluded owner:** Formatter (`T072`), V1 release packaging (`T074`), agent JSONL mutation protocol (`T040`–`T044`), and V2/V3 LSP parity (`T214`, `T314`).
+- **Semantic scope:** Stdio Language Server Protocol (`wolio lsp`) supporting incremental document sync, live diagnostics, hover, go-to-definition, references, and mechanically validated versioned workspace rename with explicit old/new `sym_` identity mappings (`C28-03` / `ADR-015`: zero human source/diff review).
+- **Diagnostic/response:** Surfaces compiler diagnostics from `T002`–`T044` without introducing new `WOLIO-*` codes; rejects stale document versions and invalid rename targets cleanly via LSP error responses.
+- **Evidence:** LSP integration test logs covering incremental sync, hover/def/refs, mechanically validated versioned rename (`S2-11`), and stale-version rejection in `.execution/reports/T073.md`.
+- **Positive acceptance:** Incremental edits isolate unsaved buffers from disk, report exact diagnostics/hover/definitions/references, and compute mechanically validated versioned rename edits preserving `sym_` provenance.
+- **Negative acceptance:** Stale document versions, invalid/colliding rename targets, and attempts to leak unsaved buffer state to disk or require human code-review approval for rename (`S2-11`) are rejected.
+- **Limitations:** Editor/IDE query and mechanical-rename boundary only; LSP diagnostics never replace `T032` evidence aggregation, `T044` `finalize`, or `G4`/`G5` release gates.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T072`.
+- **Dependency:** Depends on: `T072`; blocks: `T074`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

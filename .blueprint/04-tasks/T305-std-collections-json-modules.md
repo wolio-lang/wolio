@@ -84,3 +84,16 @@ Evidence: `.execution/reports/T305.md` with `V3-STD` (`std::collections`, `std::
 - Depends on: T304; blocks: T306.
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T305` (`crates/wolio-semantic::{resolver,types}`, `crates/wolio-runtime`, `crates/wolio-codegen`).
+- **Excluded owner:** `Secret<T>` rejection in `std::json` and `UntrustedOrigin` provenance (`T306`), `std::crypto` (`T307`), and external I/O modules (`T308`).
+- **Semantic scope:** Explicitly imported pure `std::collections` (`sort_int`, `dedup_int`, `reverse`, `zip`, `take`, `drop`) and `std::json` (`Value` enum, deterministic `parse(String) -> Result<Value, JsonError>`, canonical `stringify(Value) -> String`).
+- **Diagnostic/response:** Emits `WOLIO-RESOLVE-001` (missing import) and `WOLIO-DEPENDENCY-001` (missing dependency); `WOLIO-SECURITY-001` hooks for `std::json` taint/secret-sink enforcement belong to `T306`.
+- **Evidence:** `V3-STD` (`std::collections`, `std::json`) conformance fixtures verifying deterministic parsing/canonical key ordering in `.execution/reports/T305.md`.
+- **Positive acceptance:** Pure collection helpers preserve immutable values and canonical order; `std::json::parse` and `stringify` handle valid UTF-8 JSON round-trips deterministically.
+- **Negative acceptance:** Missing `import`/`dependencies`, malformed JSON/unpaired surrogates/trailing bytes (`Result::Err(JsonError)`), and unsupported float/NaN payloads fail cleanly.
+- **Limitations:** Pure in-memory JSON and collection helpers only; parsed JSON values are structurally valid, never trusted domain nominals or business oracles (`T306`).
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T304`.
+- **Dependency:** Depends on: `T304`; blocks: `T306`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

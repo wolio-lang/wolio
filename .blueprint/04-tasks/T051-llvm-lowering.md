@@ -91,3 +91,16 @@ Evidence: `.execution/reports/T051.md` with pinned LLVM metadata and NATIVE arit
   unavailable).
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T051` (`crates/wolio-codegen` pure-Rust textual `.ll` emitter, pinned LLVM/`clang` toolchain & CI configuration).
+- **Excluded owner:** SSA IR construction/verification (`T050`), heap/record/enum/string/console C ABI (`T052`), `wolio build` parity (`T053`), and formal translation validation (`T079`).
+- **Semantic scope:** Pinning exact LLVM/`clang` major version and digest on Linux x86_64, accepting strictly `VerifiedWolioIr`, emitting canonical textual LLVM IR (`.ll`), and invoking pinned `clang` for V1 scalar arithmetic, checked traps, and branches (zero `llvm-sys`/`inkwell` C++ FFI).
+- **Diagnostic/response:** Preserves `WOLIO-RUNTIME-001` checked arithmetic trap behavior and `WOLIO-FEATURE-001` on unsupported targets/operations; zero meaning-changing fallback.
+- **Evidence:** Pinned `clang`/LLVM version & digest records plus `NATIVE` scalar arithmetic/branch/target-rejection fixtures in `.execution/reports/T051.md`.
+- **Positive acceptance:** Scalar `CORE_V1` `VerifiedWolioIr` lowers deterministically to `.ll` and compiles via pinned `clang` to Linux x86_64 object code matching checked arithmetic and branching.
+- **Negative acceptance:** Unverified IR cannot enter codegen; unsupported targets/operations fail closed before codegen (`S9-08`); signed overflow, `/ 0`, and `MIN / -1` trap cleanly (`WOLIO-RUNTIME-001`).
+- **Limitations:** Linux x86_64 scalar/control-flow backend slice only; `clang` and host linker remain in the unchecked TCB unless separately validated (`T079`).
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T050`, and pinned LLVM/`clang` toolchain on Linux x86_64 (record blocker if absent).
+- **Dependency:** Depends on: `T050`; blocks: `T052`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

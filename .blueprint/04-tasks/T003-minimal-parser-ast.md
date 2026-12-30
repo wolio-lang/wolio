@@ -72,3 +72,17 @@ Evidence: `.execution/reports/T003.md`
 ## Dependencies and open items
 - Depends on: T002; blocks: T004.
 - Open: none.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T003` (`crates/wolio-parser`, `crates/wolio-ast`).
+- **Excluded owner:** Lexing (`T002`), CLI commands and JSON envelopes (`T004`), name resolution/orphan checks (`T020`), typing/`Unit`-statement enforcement (`T021`–`T022`), canonical formatting (`T072`), and V2/V3 grammar (`T204`, `T309`–`T320`).
+- **Semantic scope:** Complete `CORE_V1` EBNF grammar (version 1) including nominal `where` refinements, optional `requires`/`ensures`, statement expressions, mandatory `if`/`match` parentheses, non-associative comparisons, unary `-` precedence over `.field`, and `i64` literal bounds.
+- **Diagnostic/response:** Emits Tier 0 fatal `WOLIO-SYNTAX-001` on malformed grammar, trailing commas, chained comparisons, out-of-range literals, or reserved keywords used as identifiers; `WOLIO-TYPE-001`/`WOLIO-LINT-006` remain downstream (`T021`).
+- **Evidence:** Parser/AST unit tests and `FRONT` grammar fixture transcripts recorded in `.execution/reports/T003.md`.
+- **Positive acceptance:** Empty modules, hello-world, every `CORE_V1` declaration/clause/pattern/expression, `-x.value`, `9223372036854775807`, and `-9223372036854775808` parse deterministically into spanned ASTs.
+- **Negative acceptance:** Malformed declarations, trailing commas, chained comparisons (`a == b == c`, `a < b < c`), bare `9223372036854775808`, missing `if`/`match` parentheses, and reserved keywords fail with `WOLIO-SYNTAX-001`.
+- **Limitations:** Syntactic well-formedness only (`A01`); does not resolve imports, check types/refinement purity, or verify behavioral correctness.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T002` (no external runtime or solver prerequisites).
+- **Dependency:** Depends on: `T002`; blocks: `T004`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

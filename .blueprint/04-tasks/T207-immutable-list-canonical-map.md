@@ -113,3 +113,16 @@ Evidence: `.execution/reports/T207.md` with `V2-DATA` collection and `V2-STREAM`
 - Depends on: T206; blocks: T208.
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T207` (`crates/wolio-semantic::{resolver,types}`, `crates/wolio-runtime`).
+- **Excluded owner:** Deterministic `format(...)` (`T208`), `predicate` (`T209`), native collection ABI (`T213`), V3 CoW reference-counting optimization (`T302`), and `std::collections` helpers (`T305`).
+- **Semantic scope:** Immutable value-semantic `List<T>`, `NonEmptyList<T>` (`try_from`/`head`/`tail`/`singleton`), canonical-order `Map<K, V>`, canonical `Set<T>` (`K`/`T` restricted to `Int`, `UInt`, `String`, `Bool`, or nominals over them), turbofish/target-inferred constructors, and `Stream::from_list`/`from_non_empty`/`from_set`/`from_map`.
+- **Diagnostic/response:** Emits `WOLIO-TYPE-001` (unorderable `Map`/`Set` key/element type or missing type arguments) and `WOLIO-FEATURE-001` under `version = "1"`.
+- **Evidence:** `V2-DATA` collection and `V2-STREAM` collection-adapter conformance fixture transcripts in `.execution/reports/T207.md`.
+- **Positive acceptance:** Immutable value equality, canonical deterministic `Map::keys`/`Set::items` ordering, `NonEmptyList::try_from` empty-list rejection (`RefinementError`), and `Stream::from_*` adapters pass deterministically.
+- **Negative acceptance:** Using records/enums/collections as `Map` keys or `Set` elements (`WOLIO-TYPE-001`), constructing `NonEmptyList` from an empty `List`, or violating immutable value semantics fails.
+- **Limitations:** Pure semantic value collections only; physical memory layout and allocator/CoW performance strategy (`T302`) are intentionally separated from language equality/order (`ADR-013`).
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T206`.
+- **Dependency:** Depends on: `T206`; blocks: `T208`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

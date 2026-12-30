@@ -84,3 +84,17 @@ contract; missing runtimes/services are blocked evidence, never a simulated pass
 ## Dependencies and open items
 
 Depends on: T318; blocks: T320. No owner baseline acceptance is implied.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T319` (`crates/wolio-ir`, `crates/wolio-codegen`, `crates/wolio-verify`; legacy filename retained per `ADR-010`).
+- **Excluded owner:** WIT manifest validation (`T316`), static linearity (`T317`), interpreter WASI sandbox runtime (`T318`), actor runtime (`T320`), full V3 tool parity (`T314`), and formal `A09` lowering validation (`T079`).
+- **Semantic scope:** Lowering `WitComponentCall`, `WitResourceDrop`, opaque WIT handles, and fixed-width `i8`/`i16`/`i32` arithmetic into `VerifiedWolioIr` and textual LLVM `.ll` linked against pinned `wolio_rt_wasi_*` + embedded WASI runtime (zero `-l`/`extern C` component fallbacks), achieving interpreter/native differential parity.
+- **Diagnostic/response:** No new source diagnostic code; preserves `WitError` trap/decode/fuel/memory categories, `WOLIO-RUNTIME-001` fixed-width traps, `WOLIO-FEATURE-001` on unsupported targets, and `VerifiedWolioIr` structural rejection.
+- **Evidence:** `V3-FFI` and `NATIVE` differential parity matrix across identical pinned components, seeds, quotas, traps, invalid payloads, and `[resource-drop]` unwinds recorded in `.execution/reports/T319.md`.
+- **Positive acceptance:** Pinned WASI components and fixed-width checked integer operations execute identically in interpreter and release-optimized Linux x86_64 native binaries with matching `[resource-drop]` cleanup.
+- **Negative acceptance:** Unverified IR, arbitrary `-l`/native C-FFI component imports, unsupported target capability fallback (`S9-08`), or any interpreter-vs-native trap/quota/decode mismatch fails parity.
+- **Limitations:** Empirical WASI/fixed-width native parity (`A04`) on Linux x86_64 only; does not prove universal LLVM/Wasm-engine soundness (`T079` `A09`) or lower `transaction`/`actor` blocks (`T314`, `T320`).
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T318`, pinned LLVM/`clang` toolchain, and pinned embedded WASI Component Model runtime.
+- **Dependency:** Depends on: `T318`; blocks: `T320`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

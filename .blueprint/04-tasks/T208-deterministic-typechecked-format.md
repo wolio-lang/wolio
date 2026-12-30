@@ -81,3 +81,16 @@ Evidence: `.execution/reports/T208.md` with `V2-DATA` `format` fixtures and full
 - Depends on: T207; blocks: T209 (and therefore M10).
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T208` (`crates/wolio-semantic::{types,contracts}`, `crates/wolio-runtime`).
+- **Excluded owner:** Analyzer constant-folding over `format(...)` (`T212`), native LLVM lowering (`T213`), and V3 `Secret<T>` rejection in `format` (`T306`, `WOLIO-SECURITY-001`).
+- **Semantic scope:** Compile-time-checked deterministic `format(template, ...)` requiring a string-literal template whose `{}` placeholder count matches arguments restricted strictly to `Int`, `UInt`, `Decimal`, `Bool`, and `String`.
+- **Diagnostic/response:** Emits `WOLIO-TYPE-001` on non-literal templates, placeholder/arity mismatch, or unextracted nominal/record/enum/collection arguments (`WOLIO-SECURITY-001` added later in `T306`).
+- **Evidence:** `V2-DATA` (`format`) conformance fixtures covering all 5 scalar types, escaping, and mismatch rejections in `.execution/reports/T208.md`.
+- **Positive acceptance:** Literal templates with exact `{}` counts format `Int`, `UInt`, `Decimal` (canonical scale-6 representation), `Bool`, and `String` identically across runs.
+- **Negative acceptance:** Dynamic runtime template strings, placeholder count mismatches, and passing nominal wrappers (without `.value`), records, enums, or collections fail `WOLIO-TYPE-001`.
+- **Limitations:** Deterministic scalar string formatting only; not a general `Display`/reflection trait system and never bypasses `T306` `Secret<T>` opacity.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T207`.
+- **Dependency:** Depends on: `T207`; blocks: `T209` (M10 entry).
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

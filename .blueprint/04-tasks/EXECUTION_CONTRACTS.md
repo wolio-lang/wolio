@@ -244,3 +244,73 @@ govern all protocol, dialogue, authority, analyzer, and repair tasks (`T035`,
   (`MUTATION_SCHEMA_V1` §7 illustrative `detail_path`) and `C46-02` (MCTS
   `max_exploration_nodes` vs benchmark 3-repair wording) are preserved in
   `.execution/blockers/PREP-0046-agent-protocol-conflicts.md` for Session 10/11.
+
+## Session 9 unified evidence envelope, formal wire DTOs, and five-gate execution rules (`ADR-023`)
+
+[EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md)
+and [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+close the Session 6 / Session 8 formal wire-schema prerequisite across all
+evidence, formal-assurance, package, and release tasks (`T032`, `T035`, `T036`,
+`T040`, `T043`, `T044`, `T046`, `T070`, `T071`, `T074`, `T075`–`T079`, `T216`,
+`T309`–`T320`):
+- **Single leaf DTO boundary & schema preservation:** All closed wire types for
+  `wolio.evidence-envelope` (`schema_version: 3`), 16-group `wolio.assurance-input.v3`,
+  `policy: 2` / `contract: 2`, `wolio.checked-ir.v1`, `wolio.spo.v1`,
+  `wolio.assurance-artifact.v1`, `wolio.verifier-receipt.v1`, and
+  `wolio.release-gate-receipt.v1` reside in leaf crate `crates/wolio-diagnostics`
+  (`T035`) while `T032` (`crates/wolio-verify`) remains the sole normalization,
+  24-trigger invalidation, and gate-aggregation engine (never importing
+  `crates/wolio-assurance`). Closed `policy: 1, contract: 1, evidence: 2`
+  compatibility (`S3-13`, `C47-01`) remains unchanged.
+- **Five separate industrial gates & six-signal firewall:** Implementations must
+  keep `toolchain_release` (`G4-TOOLCHAIN`), `package_release` (`G4-PACKAGE`,
+  zero `wolio publish` CLI), `generated_application_acceptance` (`G2`/`G3`),
+  `production_adapter_activation` (`G5-ADAPTER`), and `financial_deployment`
+  (`G5-FINANCIAL`) strictly non-substitutable; verify `POST_REVIEW` dispositions
+  exclusively from the protected `T046` controller (`C47-02`); require non-empty
+  `limitations` on every positive envelope; and enforce adversarial acceptance
+  cases `S9-01`–`S9-12` without opening any gate merely on `cargo test`, compiler
+  pass, fuzz pass, schema pass, Critic agreement, or plausible code.
+
+## Session 10 professional vibe-coding benchmark and anti-gaming rules (`ADR-024`)
+
+[BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md) (`r4`) and
+[ADR-024](../01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md)
+govern all evaluation tasks (`T034`, `T060`–`T063`, `T215`, `T315`, plus `T044`
+MCTS telemetry handoff) with zero new task IDs, crates, wire schemas, or DAG
+edges:
+- **Seven-arm anti-strawman parity & `C46-02` resolution:** `T034` (`M03`
+  descriptive pilot) retains `3` linear CLI repairs before `M04` MCTS exists.
+  `M06` (`350`), `M11` (`1,680`), and `M15` (`2,100`) compare 7 primary arms
+  (`WC`, `WD`, `GO`, `RUST`, `TS`, `SPARK` [pinned `GNAT`/`GNATprove`], and
+  `OAC` [ordinary best-practice agent coding on strict Rust]) plus optional
+  non-blocking `formal-r4` (`WF` consuming `M07-F` via `T032`) and `OAC-TS`
+  strata under identical `max_candidate_evaluations = 16` (harmonized with
+  `T044` `max_exploration_nodes = 16`), `600s` active wall-clock budget, frozen
+  numeric `max_tokens`/`max_tool_calls`, and `T025` parent-inclusive quotas.
+- **Nineteen metrics & two hard anti-gaming rules:** Measure all `M01`–`M19`
+  over pre-frozen independent denominators (`S10-01`–`S10-12`). Raw diagnostic,
+  warning, lint, or Critic counts are **strictly forbidden as correctness
+  metrics** (`B-RULE-01`). Zero victory or improvement claim is valid before all
+  five SHA-256 freeze manifests (`corpus`, `oracle`, `held-out`, `budget`, and
+  `evidence provenance`) are verified (`B-RULE-02`), 100% of scheduled cells
+  complete, and the conjunctive non-regression + `<= 2×` time/cost + 10,000-
+  resample bootstrap threshold (`C48-02`) passes across all predeclared contrasts
+  with full publication of baseline wins and negative findings.
+
+## Session 11 12-element task-contract completeness and migration rule (`ADR-025`)
+
+Under [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md),
+every registered standalone task contract (`78/78`: V1 core `T001`–`T074`,
+optional `M07-F` `T075`–`T079`, V2 `T201`–`T216`, V3 `T301`–`T320`) must
+explicitly state twelve non-optional elements: **(1) objective**,
+**(2) implementing owner**, **(3) excluded owner**, **(4) authority**,
+**(5) semantic scope**, **(6) diagnostic/response**, **(7) evidence**,
+**(8) positive acceptance**, **(9) negative acceptance**, **(10) limitations**,
+**(11) external prerequisites**, and **(12) exact dependency (`Depends on` /
+`Blocks`)**. Writing or normalizing a task contract never promotes its live
+status to `READY` or records owner baseline acceptance. Open V3 semantic
+conflicts `D12-02` (`T304`) and `C45-03` (`T306`) stop only their disputed
+sub-behaviors until coordinated V3 semantic amendment (`C45-01`, `C45-02`, and
+`C46-01` are reconciled at candidate-design level by `ADR-025`).

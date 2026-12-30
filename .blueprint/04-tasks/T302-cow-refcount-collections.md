@@ -99,3 +99,29 @@ Evidence: `.execution/reports/T302.md` with CoW copy-count measurements (`10,000
 - **Prerequisites:** Accepted revision-3.0 baseline, V3 `M12` entry gate, `T301`, and coordinated resolution of `C45-01`.
 - **Compatibility rule:** Language value equality, canonical `Map`/`Set` iteration, and internal C ABI separation remain unchanged. Authority: [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).
 
+## Revision 3.0 Session 11 `C45-01` finite `Stream::fold` reconciliation (`ADR-020` / `ADR-025`)
+
+- **Prior boundary:** Historical `T302` body text referenced `for (item in src with acc: List<T> = init)` and `bounded for loop` for `10,000`-element CoW benchmarks (`C45-01`), contradicting `CORE_V2` §2 / `T204` (`WOLIO-SYNTAX-001` on `for` loops).
+- **New boundary:** Supersedes the stale `for` accumulator fixture wording in place (preserving historical body lines per Rule 5) strictly per existing `CORE_V2` §2 and `ADR-010` (`C45-01` resolved at candidate-design level, matching `ADR-014 C12-01` on `T216`): last-use unique-owner transfer (`rc == 1` in-place `Arc::make_mut` and `*_cow` native C ABI) applies to `Stream::fold` accumulators (`Stream::range(0, 10000).fold(List::empty::<Int>(), fn(acc, x) => List::push(acc, x))`) and last-use local bindings, verifying `O(N)` copies and `wolio_rt_live_allocations() == 0` across normal, `Err`, and fault exits.
+- **Owner:** `T302` (`crates/wolio-runtime`, `crates/wolio-ir`, `crates/wolio-codegen`).
+- **Excluded owner:** Does not reintroduce `for` loop syntax (`T204`/`CORE_V2`), own `Stream` semantics (`T206`), or own `std::collections` helpers (`T305`).
+- **Dependency:** Depends on `T301`; blocks `T303` (unchanged).
+- **Diagnostic/response:** Retains `WOLIO-SYNTAX-001` rejection of legacy `for` loops and `VerifiedWolioIr` structural ownership rejection; no new diagnostic code.
+- **Evidence:** `Stream::fold` 10,000-element `O(N)` CoW copy-count benchmark, branching-alias preservation, and `wolio_rt_live_allocations() == 0` fault-unwind fixtures (`S7-01`, `S7-13`) in `.execution/reports/T302.md`.
+- **Acceptance impact:** Aligns `V3-REGRESSION` CoW fixtures with legal `CORE_V2` `Stream::fold` syntax and closes `C45-01`.
+- **Prerequisites:** Accepted Revision 3.0 baseline, owner V3 M12 gate acceptance, `T301`, and pinned LLVM/`clang` toolchain.
+- **Compatibility rule:** Zero language syntax change; preserves pure value semantics, canonical `Map`/`Set` ordering, and internal non-stable C ABI separation. Authority: [CORE_V2](../02-specifications/language/CORE_V2.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md), [PREP-0045-runtime-boundary-conflicts](../../.execution/blockers/PREP-0045-runtime-boundary-conflicts.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T302` (`crates/wolio-runtime`, `crates/wolio-ir`, `crates/wolio-codegen`).
+- **Excluded owner:** V2 finite `Stream` semantics (`T204`/`T206`), V3 manifest gating & LSP profiling (`T303`), `std::collections` (`T305`), linear `resource`s (`T310`), and WASI linear memory (`T318`).
+- **Semantic scope:** Unique-owner (`rc == 1`) Copy-on-Write in-place mutation (`Arc::make_mut` & `*_cow` native ABI) for `List::push` and `Map::insert`/`remove` on `Stream::fold` accumulators (`C45-01` resolved) and last-use local bindings, preserving immutable value semantics on shared (`rc > 1`) aliases and zero leaks (`wolio_rt_live_allocations() == 0`).
+- **Diagnostic/response:** Retains `WOLIO-SYNTAX-001` on legacy `for` loops and `wolio_ir::verify_ir` structural ownership errors; no new diagnostic code.
+- **Evidence:** 10,000-element `Stream::fold` `O(N)` copy-count measurements, branching-alias tests, and normal/error/fault zero-leak receipts (`S7-01`, `S7-13`) in `.execution/reports/T302.md`.
+- **Positive acceptance:** 10,000-element `Stream::fold` accumulation runs in-place (`rc == 1`, `O(N)` allocations) while branching aliases remain strictly distinct and `live_allocations == 0` at exit.
+- **Negative acceptance:** Any alias corruption, memory leak (`live_allocations != 0`), pointer/refcount exposure to source, or invalid IR mutation fails `V3-REGRESSION`.
+- **Limitations:** Internal Plane-2 optimization only; makes zero hard-real-time latency, bounded-pause, or physical-layout guarantees (`ADR-013`, `ADR-021`).
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T301`, and pinned LLVM/`clang` toolchain.
+- **Dependency:** Depends on: `T301`; blocks: `T303`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

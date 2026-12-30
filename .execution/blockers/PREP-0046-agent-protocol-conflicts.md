@@ -33,6 +33,16 @@ replacement rule or erasing historical prose.
   `".wolio/context/modules/m-<64-lowercase-hex-sha256>.json"` with an explicit
   revision note.
 
+### Session 11 candidate resolution addendum (`ADR-025`, `PREP-0049`, 2026-12-29)
+
+Resolved at candidate-design level by
+[ADR-025](../../.blueprint/01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+(`S11-02`): `MUTATION_SCHEMA_V1.md` §7 line 199 now matches the sole normative
+formula `".wolio/context/modules/m-<64-lowercase-hex-sha256>.json"` already
+defined in `LOCAL_PROTOCOL_V1.md` §3 and `MUTATION_SCHEMA_V1.md` §7, with
+synchronized Session 11 contract summaries on `T040` and `T044`. Original
+discovery text above is preserved as audit history.
+
 ---
 
 ## C46-02 — MCTS `max_exploration_nodes` (default 16) in `LOCAL_PROTOCOL_V1` / `T044` versus `"maximum three repair attempts"` in `BENCHMARK_PLAN` / `T060` / `T061` / `T215` / `T315`
@@ -69,6 +79,21 @@ replacement rule or erasing historical prose.
      freely use the same 16 candidate evaluations / branching script budget). Do
      not silently alter `BENCHMARK_PLAN.md` or `T060`/`T061`/`T215`/`T315` until
      Session 10 / Session 11 coordinated amendment.
+
+### Session 10 candidate resolution addendum (`ADR-024`, `PREP-0048`, 2026-12-29)
+
+Resolved at candidate-design level by
+[ADR-024](../../.blueprint/01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md)
+(`S10-03`), [BENCHMARK_PLAN.md](../../.blueprint/06-project-management/BENCHMARK_PLAN.md)
+(`r4` §2.3), [PREP-0048-benchmark-conflicts.md](PREP-0048-benchmark-conflicts.md),
+and coordinated 10-element `ADR-020` `Revision` sections on `T034`, `T044`,
+`T060`–`T063`, `T215`, and `T315`: `T034` (`M03` pre-MCTS descriptive pilot)
+stays at `3` linear CLI repairs; `M06`/`M11`/`M15` comparative `r4` benchmarks
+enforce arm-equivalent `max_candidate_evaluations = 16` (matching `T044` MCTS
+`max_exploration_nodes = 16`), `600s` active wall-clock ceiling, frozen numeric
+`max_tokens`/`max_tool_calls`, and `T025` parent-inclusive quotas across all 7
+primary arms. Original `C46-02` prose above is preserved as audit history;
+`C46-01` remains `OPEN` for Session 11 cleanup.
 
 ---
 

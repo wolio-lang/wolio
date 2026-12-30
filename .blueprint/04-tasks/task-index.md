@@ -252,3 +252,50 @@ version-gated extensions for V2/V3 constructs once those semantic tasks exist.
 Their contracts require the accepted revision-3.0 baseline, exact semantic
 snapshots, coordinated formal wire schemas (Session 9), independent verifier
 inputs, and pinned method-specific tools.
+
+## Session 9 unified evidence envelope, formal wire DTOs, and five industrial release gates
+
+[ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md)
+fulfill the coordinated Session 9 wire-schema specification prerequisite above
+without adding task IDs, crates, CLI subcommands, or DAG edges: leaf crate
+`crates/wolio-diagnostics` (`T035`) hosts closed DTOs for `wolio.evidence-envelope`
+(`schema_version: 3`), 16-group `wolio.assurance-input.v3`, `policy: 2` /
+`contract: 2`, `wolio.checked-ir.v1`, `wolio.spo.v1`, `wolio.assurance-artifact.v1`,
+`wolio.verifier-receipt.v1`, and `wolio.release-gate-receipt.v1` (preserving
+closed `policy: 1, contract: 1, evidence: 2`), while 24 existing producer,
+authority, aggregator, package, formal, and release task contracts (`T025`,
+`T032`, `T035`, `T036`, `T040`, `T043`, `T044`, `T046`, `T053`, `T070`, `T071`,
+`T074`, `T075`–`T079`, `T216`, `T309`, `T311`, `T312`, `T315`, `T318`, `T320`)
+are amended in place per `ADR-020`. Pinned `M07-F` formal verifier/solver
+binaries, owner distribution license, external vendor adapters, and owner
+baseline acceptance remain independent readiness prerequisites.
+
+## Session 10 professional vibe-coding benchmark (`BENCHMARK_PLAN` `r4`, `ADR-024`)
+
+[ADR-024](../01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md)
+and [BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md) (`r4`) amend
+`T034`, `T044`, `T060`–`T063`, `T215`, and `T315` in place per `ADR-020` with
+zero task ID, crate, wire-schema, or DAG changes: `M06` (`350`), `M11` (`1,680`),
+and `M15` (`2,100`) compare 7 primary arms (`WC`, `WD`, `GO`, `RUST`, `TS`,
+`SPARK`, `OAC`) plus optional non-blocking `formal-r4` (`WF` consuming `T075`–`T079`
+via `T032` without adding any `M06`→`M07-F` edge) and `OAC-TS` strata across all
+19 metrics (`M01`–`M19`) under `max_candidate_evaluations = 16` (`C46-02`
+resolved), `B-RULE-01` (no diagnostic-count correctness proxy), and `B-RULE-02`
+(Five-Artifact Pre-Claim Freeze Gate). Pinned `GNAT`/`GNATprove` provisioning,
+owner budget approval for the 7-arm `r4` matrices, independent corpus labeling,
+and owner baseline acceptance remain open readiness prerequisites.
+
+## Session 11 consolidated migration and 12-element contract completeness (`ADR-025`)
+
+[ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md)
+confirm the complete Revision 3.0 DAG (**78 registered tasks**, **88 immediate
+dependency edges**, **0 cycles**, **0 `Depends on`/`Blocks` mismatches**, **0
+invalidated tasks**, **0 recycled IDs**, no `T045`) and normalize all `78/78`
+standalone contracts to explicit 12-element completeness while preserving
+`T001` `BLOCKED`, `T002`–`T320` `PLANNED`, and pending owner baseline
+acceptance. Non-semantic conflicts `C45-01` (`T302`), `C45-02` (`T308`/`T320`),
+`C46-01` (`MUTATION_SCHEMA_V1`), and `C49-01` (mirrors) are reconciled at
+candidate design; V3 semantic conflicts `D12-02` (`T304`) and `C45-03` (`T306`)
+remain explicitly `OPEN`.

@@ -122,3 +122,17 @@ unsupported formal requirements stay unknown/not_run at the consuming gate.
 - **Acceptance impact:** Retains `NATIVE` (`S3-03`) structural validity and mutated-IR rejection fixtures.
 - **Prerequisites:** Accepted revision-3.0 baseline and `T034`.
 - **Compatibility rule:** `VerifiedWolioIr` API and core `M05` pipeline remain unchanged; `T051`–`T053` do not require `M07-F`. Authority: [ADR-019](../01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [CHECKED_IR_PROOF_ARCHITECTURE](../02-specifications/verification/CHECKED_IR_PROOF_ARCHITECTURE.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T050` (`crates/wolio-ir` SSA-like typed IR lowering and structural `VerifiedWolioIr` verifier).
+- **Excluded owner:** Textual LLVM `.ll` emission (`T051`), C/runtime ABI (`T052`), `wolio build` differential parity (`T053`), canonical `CheckedWolioIr`/`SPO` admission (`T075`), and translation validation (`T079`).
+- **Semantic scope:** Deterministic lowering of checked `CORE_V1` ASTs into typed SSA-like IR with explicit arithmetic/nominal-refinement guards (and fuzz-mode-only optional clause hooks), plus structural verifier emitting opaque `VerifiedWolioIr`.
+- **Diagnostic/response:** No new `WOLIO-*` source diagnostic code; structural IR verification returns typed internal verifier errors and rejects unsupported target/operation IR before `wolio-codegen`.
+- **Evidence:** IR structural-verifier unit tests, mutated-IR rejection fixtures (`NATIVE`, `S3-03`), and deterministic `verified_ir_digest` records in `.execution/reports/T050.md`.
+- **Positive acceptance:** All valid `CORE_V1` constructs lower to well-typed SSA IR passing `verify_ir` and emitting `VerifiedWolioIr` with explicit arithmetic and dynamic refinement checks.
+- **Negative acceptance:** Hand-crafted/mutated ill-typed IR, malformed CFG terminators, missing arithmetic/refinement guard blocks, and attempts to treat `VerifiedWolioIr` as semantic-preservation proof (`S3-03`, `S9-01`) are rejected.
+- **Limitations:** Structural IR validity only (`A02`/shape evidence); does not prove lowering semantics preservation (`T079` `A09`), does not depend on LLVM/MLIR (`ADR-013`), and never imports `crates/wolio-assurance`.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T034` (no LLVM binary required yet at `T050`).
+- **Dependency:** Depends on: `T034`; blocks: `T051`, `T075`, `T079`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

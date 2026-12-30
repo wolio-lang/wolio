@@ -117,3 +117,17 @@ Evidence: `.execution/reports/T204.md` with `V2-STREAM` syntax fixture list.
 
 ## Dependencies and open items
 - Depends on: T203; blocks: T205.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T204` (`crates/wolio-lexer`, `crates/wolio-ast`, `crates/wolio-parser`; legacy filename retained per `ADR-010`).
+- **Excluded owner:** Type checking and runtime execution of `UInt`/`Bytes`/`Decimal`/bitwise (`T205`), `Stream` combinators (`T206`), collections (`T207`), `format` (`T208`), and `predicate` (`T209`).
+- **Semantic scope:** Promoting V2 reserved tokens (`stream`, `Stream`, `NonEmptyList`, `Page`, `Pair`, `predicate`, `List`, `Map`, `Set`, `Decimal`, `UInt`, `Bytes`, `format`, `fn`) under `version = "2"`, parsing `predicate`, pure `fn` lambdas, fluent `Stream` pipelines, and Pratt turbofish constructors (`List::empty::<T>()`, etc.), while permanently rejecting legacy `for`/`bound`/`invariant`/`while`/`break` loops.
+- **Diagnostic/response:** Emits `WOLIO-SYNTAX-001` on malformed V2 syntax or legacy `for`/`bound`/`invariant`/`while`/`break` loops, and `WOLIO-FEATURE-001` on V2 syntax under `version = "1"` or V3 keywords under `version = "2"`.
+- **Evidence:** `V2-STREAM` syntax conformance and legacy-loop rejection fixture transcripts recorded in `.execution/reports/T204.md`.
+- **Positive acceptance:** All `CORE_V2` `predicate`, `fn` lambda, fluent `Stream`, and turbofish (`List::empty::<T>()`, `Map::empty::<K, V>()`, `Set::empty::<T>()`, `Stream::empty::<T>()`) expressions parse unambiguously without `<` comparison conflicts.
+- **Negative acceptance:** Legacy `for (item in xs with acc...) { bound ...; invariant ...; }`, `while`/`break`, V2 tokens under `version = "1"` (`WOLIO-FEATURE-001`), and malformed turbofish fail cleanly.
+- **Limitations:** V2 lexical/syntactic layer (`A01`) only; does not type-check lambdas, check purity/acyclicity, or execute streams.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T203`.
+- **Dependency:** Depends on: `T203`; blocks: `T205`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

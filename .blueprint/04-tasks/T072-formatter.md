@@ -71,3 +71,16 @@ Evidence: `.execution/reports/T072.md` with idempotence, comment-preservation an
 - Depends on: T071; blocks: T073.
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T072` (`crates/wolio-format`, `crates/wolio-parser` trivia/comment hooks, `crates/wolio-cli` `wolio fmt`).
+- **Excluded owner:** LSP editor protocol (`T073`), V1 release packaging (`T074`), and V2/V3 construct formatting (`T214`, `T314`).
+- **Semantic scope:** Canonical, idempotent, comment-preserving `CORE_V1` source formatter (4-space indentation, LF line endings) preserving AST structure, `sym_` IDs, and clause identities, plus read-only `wolio fmt --check`.
+- **Diagnostic/response:** Surfaces `WOLIO-SYNTAX-001` on unparseable input without modifying disk files; no new diagnostic code.
+- **Evidence:** `TOOL` formatting idempotence, comment preservation, `sym_`-invariance, and `fmt --check` read-only fixtures recorded in `.execution/reports/T072.md`.
+- **Positive acceptance:** Formatting any valid `CORE_V1` file is idempotent (`fmt(fmt(x)) == fmt(x)`), preserves all `//` comments, and produces bit-identical ASTs and `sym_` IDs.
+- **Negative acceptance:** Invalid syntax fails `WOLIO-SYNTAX-001` without partial writes; `wolio fmt --check` exits non-zero on unformatted input while leaving files unmodified.
+- **Limitations:** V1 syntactic formatting only; never alters semantics, waives diagnostics, or formats V2/V3 constructs (`T214`, `T314`).
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T071`.
+- **Dependency:** Depends on: `T071`; blocks: `T073`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

@@ -127,3 +127,17 @@ in `.execution/task-status.md`.
 - **Acceptance impact:** Adds `S8-05` (code/AST patch payload exclusion outside `plan`) and `S8-09` (structured AST/`{code: string}` parity, raw-patch rejection, and normalized binding determinism) to `AGENT`.
 - **Prerequisites:** Accepted revision-3.0 baseline and `T040`.
 - **Compatibility rule:** Closed `wolio.mutation.v1` and `wolio.mutation.v4` language-1 schemas, `CORE_V1`, and `sym_` hashing remain unchanged. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-022](../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md), [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T041` (`crates/wolio-agent` typed plan/AST-diff validator, `crates/wolio-semantic` identity/type resolution).
+- **Excluded owner:** JSONL transport (`T040`), protected authority signing (`T046`), scope/tier approval checks (`T042`), CAS staging/publication (`T043`), MCTS/Auto-Prune (`T044`), and V2/V3 protocol extensions (`T211`, `T313`).
+- **Semantic scope:** Validation of closed `wolio.mutation.v1` and `wolio.mutation.v4` plans (`1..256` typed AST or server-parsed `{code: string}` operations, depth `<= 128`), canonical `plan_hash` / `wolio.ast-diff.v1` computation, atomic reference updates, and old/new `sym_` provenance pairs.
+- **Diagnostic/response:** Emits `WOLIO-SYNTAX-001` (invalid `{code: string}`/raw patch), `WOLIO-RESOLVE-001`/`WOLIO-TYPE-001` (invalid target/AST), and `WOLIO-FEATURE-001` (higher-version nodes); rejects raw patches and code-bearing `assurance.propose` payloads (`S8-05`).
+- **Evidence:** Canonical `plan_hash`, `wolio.ast-diff.v1`, and `sym_` provenance fixture transcripts in `.execution/reports/T041.md`.
+- **Positive acceptance:** Equivalent AST and `{code: string}` payloads produce bit-identical `plan_hash` and `wolio.ast-diff.v1` with atomic rename/move reference updates and `sym_` lineage.
+- **Negative acceptance:** Raw line/regex/byte-offset patches, unallocated proof keys inside closed `v1`/`v4`, depth/operation limit breaches, and `{code: string}` sent into human dialogue proposals (`S8-05`, `S8-09`) are rejected before staging.
+- **Limitations:** Pure plan/diff validation only; computing a valid `plan_hash` never authorizes scope access, modifies files, or waives tests.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T040`.
+- **Dependency:** Depends on: `T040`; blocks: `T046`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

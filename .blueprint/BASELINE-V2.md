@@ -54,8 +54,8 @@ domain architectures without opening the door to AI workarounds:
    `crates/wolio-codegen`. LLVM is not the language semantic authority; MLIR is not
    a dependency.
 9. **Full Algorithmic Comparative Benchmark Matrix (`T215`):** Execute a full 24-task
-   × 10-seed × 5-arm (1,200 runs) comparative evaluation across Wolio V2 core, Wolio V2 domain-contract, Go, Rust,
-   and TypeScript, evaluating streams, collections, Decimal, and architecture rules.
+   × 10-seed × 7-arm (1,680 primary runs, `algorithm-v2-r4`) comparative evaluation across Wolio V2 core, Wolio V2 domain-contract, Go, Rust,
+   TypeScript, Ada/SPARK, and ordinary agent coding (`OAC`), evaluating streams, collections, Decimal, architecture rules, and all 19 professional vibe-coding metrics (`M01`–`M19`).
 
 ## 2. Non-collision guarantees with V1 and V3
 
@@ -74,7 +74,7 @@ domain architectures without opening the door to AI workarounds:
 | `M08` — V1 Bug-Fix & Regression Gate | `T201`–`T203` | Resolve all open V1 compiler/protocol/codegen defects; convert M06 benchmark failure patterns into regression tests; bump language gate for V2 | Zero open V1 P0/P1 bugs; all `BUG-*` fixtures pass in interpreter and native builds |
 | `M09` — Finite Streams, Collections, Bitwise & Decimal | `T204`–`T208` | Parse pure lambdas and stream combinators; implement finite iteration, List/NonEmptyList/Map/Set, checked scalars and formatting | V2-STREAM and V2-DATA conformance, empty/short-circuit/cardinality faults |
 | `M10` — Pure Predicates, Architecture Policy & Agent Protocol v2 | `T209`–`T212` | Implement `predicate` declarations and calls inside contracts, `[architecture]` module allow/deny rules (`WOLIO-ARCH-001`), and `protocol_version: 2` (`create_module`, `add_import`, canonical code snippet strings / stream/lambda/predicate AST payloads, purity checks) | Predicate cycle/purity rejection, architecture layer rejection, multi-module agent mutation fixtures |
-| `M11` — V2 Native Parity, Tooling & Algorithmic Benchmark | `T213`–`T216` | Lower finite streams, collections, bitwise ops, and `Decimal` to `VerifiedWolioIr` and textual LLVM IR (`.ll`); update `wolio fmt` and `wolio lsp` for V2; run 24-task algorithmic/collection/policy benchmark (`W04`, `W07`, `W08`, 1,200 runs) | Interpreter/native differential parity on all V2 fixtures; published 1,200-run V2 comparative benchmark report |
+| `M11` — V2 Native Parity, Tooling & Algorithmic Benchmark | `T213`–`T216` | Lower finite streams, collections, bitwise ops, and `Decimal` to `VerifiedWolioIr` and textual LLVM IR (`.ll`); update `wolio fmt` and `wolio lsp` for V2; run 24-task algorithmic/collection/policy benchmark (`W04`, `W07`, `W08`, 7 arms, 1,680 runs `r4`) | Interpreter/native differential parity on all V2 fixtures; published 1,680-run 19-metric V2 comparative benchmark report after 5-artifact freeze |
 
 ## 4. Normative V2 documents
 
@@ -179,3 +179,38 @@ inherit the full zero-code-review firewall:
   or `"configuration_failure"`). Open benchmark repair-budget alignment conflict
   `C46-02` (`max_exploration_nodes` vs `T215` 3-repair wording) is tracked in
   `.execution/blockers/PREP-0046-agent-protocol-conflicts.md` for Session 10/11.
+
+## Session 9 V2 evidence envelope and release-gate handoff
+
+Under [ADR-023](01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md),
+V2 (`M08`–`M11`) inherits the 18-field `wolio.evidence-envelope` (`schema_version: 3`,
+alongside backward-compatible `evidence: 2`), `G4-PACKAGE` Git-native package
+release/lock-2 integrity checks (`T070`/`T071` exercised across V2 multi-module
+packages), and V2 `G4-TOOLCHAIN` (`T216`) emitting `RELEASE_EVIDENCE.json`
+(`wolio.release-gate-receipt.v1`) bound to V1 `BUG-*` regression pass, V1 upward
+version isolation, V2 interpreter/native differential parity (`T213`), and
+protected `T046` `POST_REVIEW` dispositions—without claiming `G5-ADAPTER` or
+`G5-FINANCIAL` live banking deployment authority.
+
+## Session 10 V2 benchmark redesign (`algorithm-v2-r4`)
+
+Under [ADR-024](01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md)
+and [BENCHMARK_PLAN](06-project-management/BENCHMARK_PLAN.md) (`r4`), `T215`
+supersedes 5-arm `algorithm-v2-r3` (`1,200` runs) with 7-arm `algorithm-v2-r4`
+(`24 × 10 × 7 = 1,680` primary runs across `WC`, `WD`, `GO`, `RUST`, `TS`,
+`SPARK` [Ada fixed-point/`GNATprove`], and `OAC` [strict Rust], plus optional
+`formal-r4` and `OAC-TS` strata), resolves `C46-02` via equal
+`max_candidate_evaluations = 16` and `600s` active ceilings, permits pinned
+industrial decimal/validation libraries in baseline arms, measures all 19
+metrics (`M01`–`M19`) across `LW-01`/`LW-02` and the four V2 strata, and
+enforces `B-RULE-01`, `B-RULE-02`, `C48-02`, and `S10-01`–`S10-12`.
+
+## Session 11 roadmap migration and 12-element V2 contract completeness (`ADR-025`)
+
+Under [ADR-025](01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](06-project-management/REVISION-3-MIGRATION.md), all
+16 V2 task contracts (`T201`–`T216`) carry explicit 12-element completeness
+summaries without moving any V2 feature milestone, recycling any ID, or
+changing live `PLANNED` statuses; `V2-TASKS.md` non-immediate `Blocks` mirrors
+on `T204`/`T205` (`C49-01`) are synchronized with the sole normative task files.

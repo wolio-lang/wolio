@@ -120,3 +120,17 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T030` (`crates/wolio-semantic`, `contracts` submodule; `crates/wolio-runtime` fuzz-mode clause evaluator).
+- **Excluded owner:** Nominal refinement typing/construction (`T021`), static error/effect/dependency sets (`T031`), test discovery/evidence aggregation/scalar fuzz loop (`T032`), V2 `predicate`s (`T209`), and deductive proof (`T078`).
+- **Semantic scope:** Purity and `Bool` validation of nominal `where` refinements and optional `requires`/`ensures` clauses, tautology rejection (`WOLIO-LINT-003`), and adversarial fuzz-mode evaluation of optional clauses (kept strictly `not_run` in ordinary `run`/`test`/`build`).
+- **Diagnostic/response:** Emits `WOLIO-CONTRACT-001` (malformed/impure/literal-`false` predicate), `WOLIO-LINT-003` (tautological `ensures true`), and fuzz-mode-only `WOLIO-CONTRACT-002`/`003`/`004`.
+- **Evidence:** `CONTRACT` conformance fixture results distinguishing ordinary-mode dynamic refinements from fuzz-mode optional clauses in `.execution/reports/T030.md`.
+- **Positive acceptance:** Operations omitting optional clauses pass cleanly; nominal refinements enforce in every mode; valid conjunction `requires`/`ensures` evaluate deterministically in adversarial fuzz mode.
+- **Negative acceptance:** `result` in `requires`, operation calls in predicates, literal `false` `requires` (`WOLIO-CONTRACT-001`), tautological `ensures true` (`WOLIO-LINT-003`), and fuzz-mode nested `requires`/`ensures`/overflow faults (`002`/`003`/`004`) fail.
+- **Limitations:** Optional `requires`/`ensures` are fuzz-only (`A04`), never production runtime guards (`A03`) or deductive proofs (`A07`/`A08`, `S3-01`/`S3-04`); agent-written predicates never self-certify business correctness.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T024`.
+- **Dependency:** Depends on: `T024`; blocks: `T031`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

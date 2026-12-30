@@ -88,3 +88,16 @@ Evidence: `.execution/reports/T303.md` with V1/V2/V3 hash isolation proofs and 1
 - Depends on: T302; blocks: T304 (and therefore M13).
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T303` (`crates/wolio-diagnostics`, `crates/wolio-ast`, `crates/wolio-parser`, `crates/wolio-semantic`, `crates/wolio-lsp`, `crates/wolio-cli`).
+- **Excluded owner:** Implementing `std::*` modules (`T304`–`T308`), `Secret<T>` (`T306`), schema/container sandboxes (`T309`), `resource`/`transaction` (`T310`–`T311`), WASI/WIT (`T316`–`T319`), actors (`T320`), and `property` fuzzing (`T312`).
+- **Semantic scope:** Enabling `[language] version = "3"` manifest gating, pre-registering V3 diagnostic codes (`WOLIO-SECURITY-001`, `WOLIO-EFFECT-002`, `WOLIO-RESOURCE-001`, `WOLIO-FUZZ-001`, `WOLIO-WASI-001`/`002`, `WOLIO-ACTOR-001`, `WOLIO-ANALYZER-006`), guaranteeing V1/V2 upward isolation, and profiling large-workspace LSP/formatter performance.
+- **Diagnostic/response:** Emits `WOLIO-FEATURE-001` on V3 constructs under `version = "1"` or `"2"`; pre-registers all active V3 diagnostic codes in `wolio-diagnostics`.
+- **Evidence:** `V3-REGRESSION` V1/V2 isolation diffs and large-workspace LSP/formatter profiling benchmarks recorded in `.execution/reports/T303.md`.
+- **Positive acceptance:** V1 and V2 projects retain bit-identical `sym_` hashes, snapshots, and diagnostics; `version = "3"` activates cleanly; large-workspace LSP/formatter profiling targets pass.
+- **Negative acceptance:** Leaking V3 syntax/types into `version = "1"` or `"2"` without `WOLIO-FEATURE-001` or regressing V1/V2 outputs fails M12.
+- **Limitations:** Version gate and performance baseline only; actual V3 runtime/std semantics are delivered in `T304`–`T320`.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T302`.
+- **Dependency:** Depends on: `T302`; blocks: `T304` (M13 entry).
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

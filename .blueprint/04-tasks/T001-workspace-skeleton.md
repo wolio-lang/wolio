@@ -73,3 +73,17 @@ Evidence: `.execution/reports/T001.md`
 - Depends on: owner acceptance recorded in `.execution/baseline-acceptance.md`; blocks: T002.
 - Execution prerequisites: Rust toolchain installation on the host.
 - Open: none.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T001` (repository root `Cargo.toml`, `rust-toolchain.toml`, `Cargo.lock`, `.github/workflows/ci.yml`, `tests/conformance/` layout, and M01 crate skeletons `crates/wolio-diagnostics`, `crates/wolio-ast`, `crates/wolio-lexer`, `crates/wolio-parser`, `crates/wolio-cli`).
+- **Excluded owner:** Tokenization (`T002`), grammar/AST parsing (`T003`), CLI commands/diagnostics (`T004`), M02–M07 core crates (`T020`–`T074`), optional `crates/wolio-assurance` (`T075`–`T079`), and LLVM codegen (`T051`).
+- **Semantic scope:** Minimal compilable M01 Rust workspace skeleton enforcing the acyclic crate DAG (`wolio-diagnostics` leaf, `wolio-parser -> wolio-lexer/wolio-ast`, zero LLVM dependency) and pinned Linux x86_64 CI gates.
+- **Diagnostic/response:** No new `WOLIO-*` diagnostic code is emitted; `crates/wolio-diagnostics` defines only the leaf skeleton types (`Span`, `Diagnostic`, `EvidenceRecord`, envelope stubs).
+- **Evidence:** Common Rust gate transcripts (`cargo check`, `fmt`, `clippy`, `test`), pinned toolchain version, crate-DAG verification, and `Cargo.lock` summary recorded in `.execution/reports/T001.md`.
+- **Positive acceptance:** `cargo check --workspace` and `cargo test --workspace` succeed on the pinned Linux x86_64 toolchain; `rustfmt`/`clippy` components installed; `Cargo.lock` tracked; `tests/conformance/` initialized.
+- **Negative acceptance:** Rejects cyclic crate dependencies, premature M02–M07/LLVM crate stubs, floating Rust toolchain versions, or unrelated repository modifications.
+- **Limitations:** Workspace scaffolding only—provides zero language lexing, parsing, execution, formal proof, or deployment authority; does not record owner baseline acceptance.
+- **External prerequisites:** Owner acceptance of the Revision 3.0 candidate baseline recorded in `.execution/baseline-acceptance.md`, plus stable Rust toolchain installation on Linux x86_64.
+- **Dependency:** Depends on: owner acceptance of the revision 3.0 candidate baseline; blocks: `T002`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

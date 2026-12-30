@@ -221,3 +221,27 @@ operationalize the thirteen actor trust boundaries across the `M04` agent loop:
   external prover carry zero authority until admitted by `T075` and independently
   replayed by `T076` after Session 9 formal wire-schema adoption; unavailable
   formal tools remain `not_run`/`unknown` (`Response.class = "unsupported"`).
+
+## Session 9 collector admission, verifier receipts, and `G5` activation boundaries (ADR-023)
+
+[ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md)
+bind the thirteen actor roles (`H`, `A`, `C`, `P`, `K`, `I`, `V`, `R`, `D`, `X`,
+`O`, `E`, `L`) directly into `wolio.evidence-envelope` (`schema_version: 3`) and
+`wolio.release-gate-receipt.v1`:
+
+- **Producer & verifier admission (`E` / `T032` & `V` / `T076`):** `producer.actor_role`
+  in an admitted envelope is restricted to allowlisted installed roles (`K`, `I`,
+  `V`, `R`, `D`, `O`, `E`) paired with a valid `T025` `host_admission_receipt_ref`
+  and `collector_channel_id`; self-reported `A` or unexecuted `C` outputs and guest
+  stdout JSON are rejected (`S9-01`, `S9-07`). Role `V` (`T076`) runs in an isolated
+  process under `T025` quotas with zero write access to `P`/`O`/`E`/`L` stores and
+  emits `wolio.verifier-receipt.v1` enumerating its exact method-specific TCB and
+  excluding `A`, `C`, `K`, `E`, and `L`.
+- **Separate `L` / external operator release & activation gates:** Role `L`
+  evaluates `G4-TOOLCHAIN` (`T074`/`T216`/`T315`) and `G4-PACKAGE` (`T044`/`T070`/`T071`)
+  from `E` (`T032`) aggregates and `P` (`T046`) protected dispositions, while
+  `G5-ADAPTER` (`production_adapter_activation`) and `G5-FINANCIAL`
+  (`financial_deployment`) require separate authenticated external operator/
+  environment grants binding live endpoint/TLS/ACL/DDL/KMS state, all six financial
+  pillars, and monotonic revocation leases.

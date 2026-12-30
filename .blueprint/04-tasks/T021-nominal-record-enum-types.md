@@ -110,3 +110,17 @@ false or faulting constraints return RefinementError::ConstraintViolated.
 Malformed constraints fail static checking (WOLIO-CONTRACT-001); invalid direct
 constant construction fails WOLIO-TYPE-001. Distinct nominal wrappers with equal
 base representations/refinement bounds remain distinct valid domain identities.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T021` (`crates/wolio-semantic`, `types` submodule).
+- **Excluded owner:** `Option`/`Result`/`unit()`/exhaustive `match` (`T022`), persistent `sym_` graph (`T023`), runtime `try_from` execution (`T024`), optional `requires`/`ensures` fuzzing (`T030`), and state-transition legality proofs (`T077`/`T078`, per `C28-01`).
+- **Semantic scope:** Static typing of `CORE_V1` scalars, nominal types, First-Class Nominal Refinement Types (`PositiveInt`, `NonNegativeInt`, `NonEmptyString`, `SanitizedString`, user `where`, `R::try_from`, static constant validation), records, closed enums, operators, lets, blocks, and non-`Unit` statement discard checks.
+- **Diagnostic/response:** Emits `WOLIO-TYPE-001` (type/nominal/arity/constant-refinement/recursive-value errors), `WOLIO-CONTRACT-001` (malformed/non-pure refinement predicates), and `WOLIO-LINT-006` (non-`Unit` statement discard).
+- **Evidence:** Type-checker tests and `SEM` nominal/refinement/record/enum fixture results recorded in `.execution/reports/T021.md`.
+- **Positive acceptance:** Valid nominal constructors, `.value`, built-in and user `where` refinements on valid constants, `R::try_from(...) -> Result<R, RefinementError>`, records, and closed enum variants type-check deterministically.
+- **Negative acceptance:** Nominal mismatches, invalid constant refinements (`PositiveInt(0)`), direct non-constant `R(expr)` without `try_from`, malformed/impure `where` predicates (`WOLIO-CONTRACT-001`), recursive value types (`WOLIO-TYPE-001`), and discarded non-`Unit` statements (`WOLIO-LINT-006`) fail.
+- **Limitations:** Static type and variant membership only (`A02`); closed enums do not automatically prove domain state-transition legality (`C28-01`), and refinements do not enforce cross-record ledger invariants (`S3-11`).
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T020`.
+- **Dependency:** Depends on: `T020`; blocks: `T022`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

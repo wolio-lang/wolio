@@ -76,3 +76,16 @@ Evidence: `.execution/reports/T201.md` with the complete `BUG-nnnn` inventory ta
 - Depends on: T063, T074, and owner acceptance of V2 M08 gate; blocks: T202.
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T201` (`tests/conformance/regressions/`, `.execution/reports/BUG-*.md`, `crates/wolio-verify` regression fixture execution).
+- **Excluded owner:** Fixing the underlying compiler/runtime/codegen bugs (`T202`), V2 manifest version gating (`T203`), and all V2 language features (`T204`–`T216`).
+- **Semantic scope:** Triaging all open V1 compiler, protocol, runtime, native-codegen, and M06 benchmark defects into minimal reproducible failing conformance fixtures (`tests/conformance/regressions/BUG-nnnn/`).
+- **Diagnostic/response:** No new `WOLIO-*` diagnostic code; fixtures assert exact existing V1 diagnostic codes or runtime outputs for each reproduced defect.
+- **Evidence:** Complete `BUG-nnnn` triage reports and deterministic failing-fixture reproduction transcripts recorded in `.execution/reports/T201.md`.
+- **Positive acceptance:** Every triaged V1 P0/P1 defect has an isolated deterministic `BUG-nnnn` conformance fixture executed cleanly by the test runner.
+- **Negative acceptance:** Missing reproductions for reported P0/P1 defects, non-deterministic flaky fixtures, or silently waiving/hiding V1 defects fails the M08 triage gate.
+- **Limitations:** Defect triage and reproduction only—fixes belong strictly to `T202`; does not enable `[language] version = "2"`.
+- **External prerequisites:** Accepted Revision 3.0 baseline, completed V1 (`T063`, `T074`), and explicit owner V2 M08 gate acceptance.
+- **Dependency:** Depends on: `T063`, `T074` (and owner acceptance of the V2 M08 gate); blocks: `T202`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

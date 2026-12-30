@@ -101,3 +101,29 @@ schema 2; the protected launcher also rejects old consumer evidence for an adopt
 assurance claim even if an old executable ignored manifest fields. Removal/upgrade
 must preserve protected adopted requirements; retirement is policy authority,
 not package deletion.
+
+## Session 9 package release gate (`G4-PACKAGE`) and lock-2 schema-version binding (`ADR-023`)
+
+Under [ADR-023](../../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](../verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md) §5:
+
+- **Git-native `package_release` (`G4-PACKAGE`) gate without a central registry or `wolio publish` CLI:**
+  - *Producer readiness (`T035`, `T036`, `T033`, `T032`, `T044`, `T046`):* Before a
+    SemVer tag is eligible as a verified Wolio package release, `[package]`
+    (`name`, exact SemVer `version`, `license`), `[language] version`, explicit
+    `[module] path` matching `<lowercase-host>/<owner>/<repo>`, and explicit
+    `[modules]` (zero orphan files, build scripts, submodules, escaping symlinks,
+    or embedded tokens) must validate; all `pub` exports are evaluated as `export`
+    roots (`WOLIO-LINT-005` `intent` enforced, `T033` `impact` compatibility
+    checked, `T046` `POST_REVIEW` `accepted` + any breaking `HUMAN_REQUIRED`
+    approval recorded); any `[assurance] contracts` descriptors (`schema_version: 1`
+    or `2`) validate closed bindings and acyclic `requires_contracts`; and 100% of
+    exported-root obligations pass `T032` (`fail = 0, unknown = 0, not_run = 0`).
+  - *Consumer lock-2 & offline integrity gate (`T070`, `T071`):* `wolio.lock`
+    schema 2 records exact `schema_version` (`1` or `2`) and `evaluator_version`
+    (`1` or `2`) per `assurance_contracts` entry alongside `commit`, `source_hash`,
+    `contract_hash`, `dependency_hash`, and `assurance_hash`. Moved tags or altered
+    cache/descriptor bytes fail `WOLIO-PACKAGE-INTEGRITY-001`; `--locked --offline`
+    never touches the network; installing a package never auto-adopts
+    `delegated_candidate` defaults or escalates `[capabilities]`; and removing or
+    upgrading a dependency never retires an adopted owner requirement (`S9-04`).

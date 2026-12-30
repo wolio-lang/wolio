@@ -213,3 +213,33 @@ mutation:4, spine:2`):
    (finite `tested` sampling, finite `model_checked` bounds, conditional `proven`
    TCB/premises, `not_run` stages, Session 7 six-pillar financial status, and
    `G2`/`G3` != `G4` != `G5`), rejecting unqualified `"verified"` claims (`S3-14`).
+
+## Session 9 coordinated `evidence: 3` and `formal-assurance-v1` negotiation (ADR-023)
+
+[ADR-023](../../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](../verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md)
+complete the coordinated formal/industrial transport negotiation promised above
+without changing `protocol_version: 4` or adding closed request/response keys:
+
+1. **Two valid coordinated `schemas` profiles in `negotiate` (`T040`):**
+   - **Core non-formal profile (retained unchanged):**
+     `{command:2, diagnostic:2, policy:1, contract:1, evaluator:1, evidence:2, mutation:4, spine:2}`
+     with `business-authority-only-v1`, closed 6-string `Gate.role`, and `S3-13`
+     rejection of formal statuses/methods.
+   - **Industrial Envelope v3 & optional `M07-F` formal profile:**
+     `{command:2, diagnostic:2, policy:2, contract:2, evaluator:2, evidence:3, mutation:4, spine:2}`
+     requiring `"business-authority-only-v1"` and `"evidence-envelope-v3"` (plus
+     `"formal-assurance-v1"` whenever any obligation or claim names `A05`–`A09`
+     formal methods), enabling the 18-field `wolio.evidence-envelope` (`schema_version: 3`),
+     16-group `wolio.assurance-input.v3`, 9-role `Gate.role` taxonomy
+     (`before_effect`, `source_acceptance`, `claim_verification`, `finalize`,
+     `package_release`, `toolchain_release`, `production_adapter_activation`,
+     `financial_deployment`, `application_deployment`), and `wolio.release-gate-receipt.v1`.
+2. **Fail-closed non-downgrade:** Mixed `schemas` tuples (e.g., `policy: 2` with
+   `evidence: 2`), unnegotiated `"formal-assurance-v1"`, unavailable installed
+   producer support on the trusted launcher allowlist, or client retry dropping
+   required features/versions is rejected before staging (`WOLIO-ASSURANCE-003`,
+   `Response.class = "unsupported"`). `Gate.status` retains `EVIDENCE_MODEL`
+   execution statuses (`pass | fail | not_run | unknown`) while per-obligation
+   9-value formal assessments reside strictly in `wolio.evidence-envelope.v3`
+   `status.assessment`.

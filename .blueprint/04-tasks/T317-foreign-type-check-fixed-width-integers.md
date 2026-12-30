@@ -86,3 +86,17 @@ contract; missing runtimes/services are blocked evidence, never a simulated pass
 ## Dependencies and open items
 
 Depends on: T316; blocks: T318. No owner baseline acceptance is implied.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T317` (`crates/wolio-semantic`, `crates/wolio-runtime`; legacy filename retained per `ADR-010`).
+- **Excluded owner:** WIT manifest/digest validation (`T316`), WASI Canonical ABI marshalling & sandbox execution (`T318`), native WASI LLVM lowering (`T319`), and ordinary non-WIT `resource` handles (`T310`).
+- **Semantic scope:** Opaque `Type::WitResource(instance, resource_id)` linearity (immediate exhaustive match of owned `Result<Handle, WitError>`, single lexical/unwind drop, non-aliasing, cross-instance rejection), recursive `CORE_V3` §11 WIT type-mapping validation, `Wasi::Call`/dependency checks, and checked fixed-width integers (`UInt8`..`UInt32`, `Int8`..`Int32`) with explicit narrowing/widening.
+- **Diagnostic/response:** Owns `WOLIO-WASI-002` (WIT handle alias/embed/capture/cross-instance/unconsumed owned result); emits `WOLIO-TYPE-001` (unsupported `Stream`/`Secret`/`ActorRef`/`Reply`/`Decimal` WIT mapping or implicit cast), `WOLIO-RUNTIME-001` (fixed-width overflow/shift), `WOLIO-EFFECT-001`, and `WOLIO-DEPENDENCY-001`.
+- **Evidence:** `V3-FFI` and `V3-DATA` WIT linearity, fixed-width boundary (`255`/`256`, `-128`/`-129`, `MIN / -1`), and type-mapping rejection fixtures (`S7-01`, `S7-12`) in `.execution/reports/T317.md`.
+- **Positive acceptance:** Owned WIT `Result<Handle, WitError>` immediately matched and dropped once passes; all 8/16/32-bit unsigned/signed checked arithmetic and explicit `from_*`/`to_*` conversions satisfy exact bounds.
+- **Negative acceptance:** WIT resource aliasing/embedding/lambda-capture/actor-send/cross-instance use (`WOLIO-WASI-002`), implicit integer casts or forbidden WIT types (`WOLIO-TYPE-001`), and fixed-width overflow/invalid shifts (`WOLIO-RUNTIME-001`) fail.
+- **Limitations:** Static WIT ownership and fixed-width scalar rules only; actual Wasm runtime isolation and Canonical ABI decoding belong to `T318`.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T316`.
+- **Dependency:** Depends on: `T316`; blocks: `T318`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

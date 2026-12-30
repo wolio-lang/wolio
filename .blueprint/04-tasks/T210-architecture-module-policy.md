@@ -90,3 +90,16 @@ Evidence: `.execution/reports/T210.md` with `V2-ARCH` direct and transitive viol
 - Depends on: T209; blocks: T211.
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T210` (`crates/wolio-semantic::{effects,graph}`, `crates/wolio-verify`).
+- **Excluded owner:** Agent Protocol v2 module/import mutations consuming `[architecture]` (`T211`), V2 analyzer rules (`T212`), and V3 `[capabilities]` external effect policies (`T308`).
+- **Semantic scope:** Parsing `[architecture]` `allow_imports` and `deny_imports` rules in `wolio.toml`, hashing them into the project policy snapshot, and checking direct and transitive module import edges.
+- **Diagnostic/response:** Owns Tier 1 error `WOLIO-ARCH-001` on any denied direct/transitive import edge or edge omitted from an active allowlist; never escalates to a 4th `HUMAN_REQUIRED` trigger.
+- **Evidence:** `V2-ARCH` direct/transitive allowlist/denylist and snapshot-hash invalidation fixture transcripts in `.execution/reports/T210.md`.
+- **Positive acceptance:** Valid layered module graphs satisfying `[architecture]` rules pass and bind `[architecture]` into the project policy snapshot hash.
+- **Negative acceptance:** Direct or transitive forbidden imports (e.g., domain importing infrastructure) fail statically with `WOLIO-ARCH-001` and invalidate prior evidence on policy edits.
+- **Limitations:** Static module-graph layering (`A02`) only; does not enforce runtime network/database isolation (`T025`/`T309`) or replace protected business policy (`T046`).
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T209`.
+- **Dependency:** Depends on: `T209`; blocks: `T211`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

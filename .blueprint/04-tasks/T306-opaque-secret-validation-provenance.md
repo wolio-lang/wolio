@@ -98,3 +98,16 @@ Evidence: `.execution/reports/T306.md` with `V3-SECRET` secret-leak, redaction, 
 - **Prerequisites:** Accepted revision-3.0 baseline, `T305`, and coordinated resolution of `C45-03`.
 - **Compatibility rule:** `CORE_V3` `Secret<T>` has no WIT mapping (`WOLIO-TYPE-001`) and adds no closed wire keys. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T306` (`crates/wolio-diagnostics`, `crates/wolio-semantic::{types,effects,analyzer}`, `crates/wolio-runtime`).
+- **Excluded owner:** `T025` OS env/FD scrubbing, `std::crypto` (`T307`), `std::fs`/`std::net` runtime I/O (`T308`), external HSM/key custody (`X9-05` deferred), and PII classification policy (`T046`).
+- **Semantic scope:** Opaque `Secret<String>`/`Secret<Bytes>` typing, compile-time forbidden literal/accessor/equality/sink rules, `std::env::read_secret`, external `UntrustedOrigin` refinement-constructor provenance (`std::json`/`fs`/`net`/`wit`), runtime `"<REDACTED:Secret>"` formatting, and drop zeroization.
+- **Diagnostic/response:** Owns `WOLIO-SECURITY-001` (secret literal/leak/sink/unvalidated provenance) and `WOLIO-TYPE-001` (invalid `Secret<T>` arg or WIT mapping). **OPEN CONFLICT `C45-03`:** canonical module/function path for `Secret<String> -> Secret<Bytes>` (`std::secret::to_bytes` vs `std::env` / `Secret::to_bytes`) remains explicitly `OPEN`.
+- **Evidence:** Redacted `V3-SECRET` (`S7-09`, `S7-10`) compile-time rejection, fault-redaction, drop-zeroization, and provenance fixture logs in `.execution/reports/T306.md`.
+- **Positive acceptance:** `Secret<String>`/`Secret<Bytes>` flow cleanly through `effects [Secret::Use]` operations and test-only `Secret::for_test`; untrusted JSON/FS/Net/WIT data passes after checked `R::try_from` refinement construction; faults emit `"<REDACTED:Secret>"`.
+- **Negative acceptance:** Production secret literals, `.value`, `==`/`!=`, printing/formatting/JSON/FS sinks (including nested composites), unvalidated untrusted data into nominals (`WOLIO-SECURITY-001`), and `Secret<Int>` (`WOLIO-TYPE-001`) fail.
+- **Limitations:** Syntactic/taint opacity and buffer zeroization only—does not prove timing-channel noninterference, hardware/OS memory-dump immunity, or external HSM custody; **module path for `Secret<String> -> Secret<Bytes>` remains stopped by open conflict `C45-03` (`PREP-0045-runtime-boundary-conflicts.md`) until coordinated V3 stdlib amendment.**
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T305`, and coordinated V3 stdlib resolution of open conflict `C45-03` before finalizing `Secret<Bytes>` conversion path.
+- **Dependency:** Depends on: `T305`; blocks: `T307`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

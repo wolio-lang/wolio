@@ -72,3 +72,17 @@ Additional future builtin names reserved against redeclaration from V1 (14):
 is WOLIO-RESOLVE-001. Retired in/bound/invariant remain reserved without loop
 grammar. The canonical inventory is CORE_V1; active uses in grammar reference
 positions do not permit binding these names.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T002` (`crates/wolio-lexer`, consuming leaf types in `crates/wolio-diagnostics`).
+- **Excluded owner:** Grammar/precedence/integer-range parsing (`T003`), CLI envelopes (`T004`), semantic resolution/redeclaration checks (`T020`), and V2/V3 syntax activation (`T204`, `T303`).
+- **Semantic scope:** Deterministic UTF-8 lexing of all `CORE_V1` tokens, 23 active V1 keywords, 38 forward-reserved V2/V3/retired keywords (`C28-02` reconciled: 14 V2 + 21 V3 + 3 retired), 14 future builtin names, JSON string escapes/surrogate pairs, and zero-based UTF-8 byte spans.
+- **Diagnostic/response:** Emits Tier 0 fatal `WOLIO-SYNTAX-001` on lexical errors; `WOLIO-FEATURE-001` and `WOLIO-RESOLVE-001` apply downstream for higher-version use or redeclaration.
+- **Evidence:** Lexer unit tests and `FRONT` lexical conformance fixture results with exact byte-span transcripts recorded in `.execution/reports/T002.md`.
+- **Positive acceptance:** Valid `CORE_V1` tokens, Unicode strings, UTF-16 surrogate pairs, and CRLF/LF inputs yield identical deterministic token streams and zero-based UTF-8 byte spans.
+- **Negative acceptance:** Invalid UTF-8, invalid characters/escapes, unescaped control chars (`U+0000`..`U+001F`), unpaired surrogates, unfinished strings, and reserved keywords in identifier positions fail with `WOLIO-SYNTAX-001`.
+- **Limitations:** Lexical tokenization only (`A01`); does not validate AST grammar, integer magnitude under unary `-`, type/contract safety, or runtime execution.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T001` workspace skeleton (no external runtime or solver prerequisites).
+- **Dependency:** Depends on: `T001`; blocks: `T003`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

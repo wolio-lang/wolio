@@ -134,3 +134,28 @@ Toolchain packaging is G4; application deployment is G5 with separate operator
 policy/environment authority. T074/T216/T315 do not become deployment controllers.
 The new requirement/contract schemas cannot enable unsupported targets or hidden
 host loops, and missing prerequisites never become simulated evidence.
+
+## Session 9 unified evidence envelope and five industrial release gates (`ADR-023`)
+
+Under [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md):
+
+1. **Coordinated schema axis preservation:** Closed `policy: 1, contract: 1,
+   evaluator: 1, evidence: 2` remains intact for core non-formal claims
+   (`S3-13`, `C47-01`), while coordinated `policy: 2, contract: 2, evaluator: 2,
+   evidence: 3` (`[assurance] consumer_schema = 2`, negotiated via
+   `ASSURANCE_PROTOCOL_V4`) serializes the 18-field `wolio.evidence-envelope`
+   (`schema_version: 3`), 24-cause `invalidation_causes`, mandatory non-empty
+   `limitations`, and `M07-F` formal receipts (`wolio.checked-ir.v1`,
+   `wolio.spo.v1`, `wolio.assurance-artifact.v1`, `wolio.verifier-receipt.v1`).
+2. **Standardized release bundle & five non-substitutable gates:** V1 (`T074`),
+   V2 (`T216`), and V3 (`T315`) `toolchain_release` (`G4-TOOLCHAIN`) archives
+   include `RELEASE_EVIDENCE.json` (`wolio.release-gate-receipt.v1`) alongside
+   the Linux x86_64 `.tar.gz`, `SHA256SUMS`, `TOOLCHAIN.json` (zero floating
+   versions), `LICENSE`, and `RELEASE_NOTES_Vn.md`, validating `POST_REVIEW`
+   dispositions exclusively from the protected `T046` controller (`C47-02`).
+   `G4-TOOLCHAIN`, Git-native `G4-PACKAGE` (zero `wolio publish` CLI),
+   `generated_application_acceptance` (`G2`/`G3`), `production_adapter_activation`
+   (`G5-ADAPTER`), and `financial_deployment` (`G5-FINANCIAL`) remain strictly
+   non-substitutable, and none ever opens solely on `cargo test`, compiler pass,
+   fuzz pass, schema pass, Critic agreement, or plausible-looking code.

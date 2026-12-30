@@ -83,3 +83,17 @@ Evidence: `.execution/reports/T214.md` with V2 formatter idempotence and LSP pro
 ## Dependencies and open items
 - Depends on: T213; blocks: T215.
 - Open: none.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T214` (`crates/wolio-format`, `crates/wolio-lsp`).
+- **Excluded owner:** V2 native codegen (`T213`), 24-task V2 benchmark (`T215`), V2 release distribution (`T216`), and V3 LSP profiling/constructs (`T303`, `T314`).
+- **Semantic scope:** Canonical idempotent comment-preserving `wolio fmt` and incremental `wolio lsp` (hover, definition, references, mechanically validated rename, `WOLIO-ARCH-001` diagnostics) for all `CORE_V2` constructs (`predicate`, `Stream` chains, `fn` lambdas, `NonEmptyList`, turbofish).
+- **Diagnostic/response:** Surfaces `WOLIO-ARCH-001` and all V1/V2 diagnostics in LSP without introducing new `WOLIO-*` codes; rejects stale editor versions and invalid syntax.
+- **Evidence:** `V2-NATIVE` and `TOOL` formatting-idempotence, `sym_`-invariance, and LSP session fixture logs in `.execution/reports/T214.md`.
+- **Positive acceptance:** `wolio fmt` formats all V2 constructs idempotently preserving comments and `sym_` IDs; `wolio lsp` resolves hover/def/refs/mechanical rename across V2 modules.
+- **Negative acceptance:** Unformatted files fail `fmt --check` without disk writes; stale LSP versions and invalid cross-module renames are rejected.
+- **Limitations:** V2 editor/formatting ergonomics only; LSP checks never replace `T032` evidence aggregation or release gates.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T213`.
+- **Dependency:** Depends on: `T213`; blocks: `T215`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

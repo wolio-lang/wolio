@@ -4,12 +4,17 @@
 ## Before code
 
 Review [../DOCUMENT_AUTHORITY.md](../DOCUMENT_AUTHORITY.md),
-[../00-product/PROJECT_COVERAGE.md](../00-product/PROJECT_COVERAGE.md), and
-Revision 1.4 ([../BASELINE-V1.md](../BASELINE-V1.md),
+[../00-product/PROJECT_COVERAGE.md](../00-product/PROJECT_COVERAGE.md),
+[../06-project-management/REVISION-3-MIGRATION.md](../06-project-management/REVISION-3-MIGRATION.md),
+and the Revision 3.0 documentation candidate baselines
+([../BASELINE-V1.md](../BASELINE-V1.md),
 [../BASELINE-V2.md](../BASELINE-V2.md), [../BASELINE-V3.md](../BASELINE-V3.md)).
 When ready to freeze, commit the reviewed documentation if desired and record
 owner acceptance in `.execution/baseline-acceptance.md`. Implementation tasks
-(`T001` onward) remain unstarted until that owner decision.
+(`T001` onward, including core workflow tasks `T025`/`T035`/`T036`/`T046`/`T047`
+and optional `M07-F` formal lane `T075`–`T079`) remain unstarted until that
+owner decision. Note that open V3 semantic conflicts `D12-02` (`T304`) and
+`C45-03` (`T306`) remain explicitly quarantined pending coordinated V3 amendment.
 
 ## Ubuntu toolchain
 

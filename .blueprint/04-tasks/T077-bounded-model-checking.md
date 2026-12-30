@@ -114,3 +114,16 @@ bound-exhaustion, missing-fairness, and invalidation `ASSURANCE` fixtures.
   and coordinated formal wire schema (Session 9).
 - Open: pinned model checker selection and V3 actor/transaction correspondence
   rules (V3 extraction activates after `T310`/`T311`/`T320`).
+
+## Revision 3.0 Session 9 `bounded_model_trace` wire schema, `model_checked` ceiling, and concurrency-race detection (`ADR-020` / `ADR-023`)
+
+- **Prior boundary:** Finite state-transition extraction and bounded model checking (`A05`/`A06`, V1 state machines plus version-gated V3 actor/transaction extensions) replayed via `T076`, awaiting Session 9 wire serialization.
+- **New boundary:** Serializes model-check proposals and traces using `wolio.assurance-artifact.v1` (`payload.format = "bounded_model_trace"`, `model_bounds_fairness != null`) and `T076` `wolio.verifier-receipt.v1` into `wolio.evidence-envelope` (`schema_version: 3`, `EVIDENCE_AND_RELEASE_ACCEPTANCE` §§2.2–3, `S9-01`, `S9-02`, `S9-04`): enforces the strict `A05`/`A06` status ceiling (completed finite exploration emits at most `status.assessment = "model_checked"` with mandatory `finite_model_bound` entry in `limitations`, **never** `"proven"`); keeps bound cutoff, timeout, missing fairness (for liveness), or spurious abstraction traces `"unknown"`; and models bounded concurrency/isolation/actor-restart race counterexamples (`S9-11`) without claiming live `A10` database isolation or `T320` runtime execution.
+- **Owner:** `T077` (`crates/wolio-assurance` bounded model-checking service).
+- **Excluded owner:** Does not own `CheckedWolioIr`/`SPO` admission (`T075`), isolated verifier kernel (`T076`), deductive proof (`T078`), translation validation (`T079`), live V3 sandbox/transaction/actor runtimes (`T309`, `T311`, `T320`), or `T032` aggregation.
+- **Dependency:** Depends on `T075`, `T076`; blocks: none (unchanged).
+- **Diagnostic/response:** Emits `bounded_model_trace` artifacts and `unknown`/`disproven`/`model_checked` outcomes via `T076` receipts; unavailable checker stays `not_run`/`blocked`.
+- **Evidence:** `wolio.assurance-artifact.v1` (`bounded_model_trace`) + `T076` `wolio.verifier-receipt.v1` bound to `wolio.assurance-input.v3` groups `15`–`16`.
+- **Acceptance impact:** Adds `S9-01` (`model_checked` cannot promote to `proven`), `S9-02` (changed bounds/fairness/IR/solver invalidates `vc_or_model_bounds_changed`), `S9-07` (missing solver stays `not_run`), and `S9-11` (bounded finite race refutation vs `unknown` cutoff) to `ASSURANCE` (`S3-05`/`06`/`09`/`10`/`14`).
+- **Prerequisites:** Accepted revision-3.0 baseline, `T075`, `T076`, and pinned finite model checker/solver (V3 actor/transaction extraction additionally requires `T310`/`T311`/`T320`).
+- **Compatibility rule:** Preserves closed `evidence: 2` (`S3-13`) and keeps `M07-F` optional outside core `T070`→`T074` release. Authority: [ADR-019](../01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md).

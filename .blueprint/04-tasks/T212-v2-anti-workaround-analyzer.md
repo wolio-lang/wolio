@@ -86,3 +86,17 @@ checks from T044, without introducing a second analyzer or approval category.
 
 Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
 [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T212` (`crates/wolio-semantic::analyzer`, `crates/wolio-verify`).
+- **Excluded owner:** V1 analyzer core (`T044`), V2 native lowering (`T213`), and V3 `with_mock` rejection (`T309`, `WOLIO-ANALYZER-006`).
+- **Semantic scope:** Extending anti-workaround analyzer rules to V2 constructs: rejecting vacuous `predicate`/refinement `where` bodies (`true`, `1 == 1`, ignored params) with `WOLIO-ANALYZER-001` and extending `WOLIO-ANALYZER-004` constant folding and `WOLIO-ANALYZER-005` test-literal mirroring to `Decimal`, `UInt`, `Stream`, and `format(...)`.
+- **Diagnostic/response:** Extends `WOLIO-ANALYZER-001` (`error`), `WOLIO-ANALYZER-004` (`error`), and `WOLIO-ANALYZER-005` (`warning`, `certainty: suspected`) with `root_cause`; introduces no new code.
+- **Evidence:** `V2-AGENT` and `ANALYZER` positive/negative V2 analyzer fixture results recorded in `.execution/reports/T212.md`.
+- **Positive acceptance:** Legitimate `Decimal`, `UInt`, `Stream`, `predicate`, and `format` implementations pass without false blocking; `ANALYZER-005` warnings do not block valid code.
+- **Negative acceptance:** Vacuous `predicate`s (`WOLIO-ANALYZER-001`), constant-folded forbidden `Decimal`/`UInt`/`format` literals (`WOLIO-ANALYZER-004`), and test-literal mirroring (`WOLIO-ANALYZER-005` warning + independent fuzz check) are detected.
+- **Limitations:** Static pattern/constant-folding hygiene only; never replaces independent behavioral oracles or proves arbitrary business equivalence.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T211`.
+- **Dependency:** Depends on: `T211`; blocks: `T213` (M11 entry).
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

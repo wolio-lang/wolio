@@ -100,3 +100,17 @@ fatal/error/warning/info output without treating warnings/info as failure.
 
 Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
 [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T004` (`crates/wolio-cli`, `crates/wolio-diagnostics` schema-1 + additive `root_cause` serialization, `tests/conformance/` header runner).
+- **Excluded owner:** Module resolution/orphan checks (`T020`), `sym_` identity targets (`T023`), `run` (`T024`), `test`/`verify` (`T032`), `inspect`/`impact` (`T033`), and schema-2 assurance views (`T035`–`T036`).
+- **Semantic scope:** CLI `wolio init` and `wolio check` (human and `--json` schema 1), deterministic project discovery (excluding `.git/`, `.wolio/`, `.wolio-log/`, symlinks), 6-tier diagnostic classification, additive `root_cause` transport, and `FRONT` fixture header execution.
+- **Diagnostic/response:** Surfaces `WOLIO-SYNTAX-001` (exit `1`), `WOLIO-FEATURE-001` for unsupported commands/`version != "1"` (exit `1` or usage exit `2`), and exit `3` on internal failure; warnings/info never fail exit code.
+- **Evidence:** Canonical `--json` envelopes emitting `not_run` for unexecuted M01 semantic obligations plus `FRONT` conformance transcripts in `.execution/reports/T004.md`.
+- **Positive acceptance:** `wolio init` creates a valid V1 project without overwriting; `wolio check` succeeds on valid standalone/project inputs with sorted diagnostics, additive `root_cause` serialization, and `not_run` semantic evidence.
+- **Negative acceptance:** Invalid syntax fails `WOLIO-SYNTAX-001`; existing target files refuse overwrite (exit `2`); unsupported commands or `[language] version != "1"` return usage error or `WOLIO-FEATURE-001`, never success.
+- **Limitations:** M01 frontend checkpoint (`A01` only); semantic checks remain `not_run` and CLI exit `0` never implies type, contract, or deployment readiness.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T003` (no LLVM, container, or model API prerequisites).
+- **Dependency:** Depends on: `T003`; blocks: `T020` (M02 entry).
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

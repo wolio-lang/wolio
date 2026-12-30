@@ -196,7 +196,7 @@ A root index has this shape (fields shown are normative; generated fact arrays a
       "package_id": "local:ecommerce_core",
       "module_id": "orders",
       "source_path": "src/orders.wol",
-      "detail_path": ".wolio/context/modules/local%3Aecommerce_core--orders--<hash>.json",
+      "detail_path": ".wolio/context/modules/m-<64-lowercase-hex-sha256>.json",
       "detail_hash": "sha256...",
       "index_facts": {
         "public_symbols": ["sym_..."],
@@ -221,8 +221,9 @@ facts and references; it does not truncate details to satisfy a token allowance.
 ### Deterministic safe paths and publication
 - `source_path` is a normalized project-relative `/` path from the manifest. A detail path is
   `m-` plus lowercase SHA-256 hex of `length_prefix("wolio.context.module.v2") ||
-  length_prefix(package_id) || length_prefix(module_id)` plus `.json`. No identity byte is
-  interpreted as a path separator; paths remain below the `.wolio/context/modules/` root
+  length_prefix(package_id) || length_prefix(module_id)` plus `.json` (Session 11 `ADR-025`
+  `C46-01` aligned the illustrative `detail_path` example above to this sole normative rule).
+  No identity byte is interpreted as a path separator; paths remain below the `.wolio/context/modules/` root
   and any collision or traversal is rejected.
 - The compiler stages the complete root and detail set, validates schema, hashes, snapshot,
   and generation identity, then publishes them with the existing journal/CAS transaction.

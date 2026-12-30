@@ -159,3 +159,34 @@ policy may remain evidence input for legacy scope, but cannot satisfy the new
 claim without schema/anchor validation. Missing required bytes reject input,
 dependent stages remain not_run. A library without metadata remains usable when
 source/policy/adapter covers the actual obligations; no universal pack requirement.
+
+## Session 9 coordinated schema-2 input extension and schema-1 gate boundary (`ADR-023`)
+
+Under [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md) §1
+(resolving conflict `C47-01` in `.execution/blockers/PREP-0047-evidence-release-conflicts.md`):
+
+1. **Schema 1 (`policy: 1, contract: 1, evaluator: 1`) preserved byte-identical:**
+   `Requirement.gates` remains the 3-string set `{"before_effect", "claim_verification", "finalize"}`,
+   `Requirement.evidence[].method` / `oracles[].method` remain the 5 legacy
+   `EVIDENCE_MODEL` methods, and `claims[].gate_roles` uses the closed 6-string
+   schema-2 `Gate.role` set (`before_effect`, `source_acceptance`,
+   `claim_verification`, `finalize`, `toolchain_release`, `application_deployment`).
+2. **Coordinated Schema 2 (`wolio.project-policy` `schema_version: 2`, `wolio.assurance-contract` `schema_version: 2`, `evaluator_version: 2`):**
+   Uses the exact same closed encoding, field names, and 16 MiB / depth-32 /
+   4,096-record / 1,000,000-step ceilings under hash domains
+   `wolio.project-policy.v2` and `wolio.assurance-descriptor.v2`, paired
+   exclusively with `evidence: 3` (`wolio.evidence-envelope` `schema_version: 3`
+   and 16-group `wolio.assurance-input.v3`), extending:
+   - `Requirement.evidence[].method` and `oracles[].method` to the closed 12-kind
+     `MethodKind` enum (`syntax_well_formedness`, `static_type_effect_safety`,
+     `runtime_guard`, `unit_test`, `property_fuzz`, `bounded_exhaustive`,
+     `model_checking`, `deductive_proof`, `certificate_replay`,
+     `translation_validation`, `external_enforcer`, `attributed_review`); and
+   - `Requirement.gates` and `claims[].gate_roles` to the closed 9-role `GateRole`
+     enum (`before_effect`, `source_acceptance`, `claim_verification`, `finalize`,
+     `package_release`, `toolchain_release`, `production_adapter_activation`,
+     `financial_deployment`, `application_deployment`).
+   Manifest `[assurance]` declares `consumer_schema = 2` when selecting this
+   coordinated v2/v3 profile; older `consumer_schema = 1` readers reject it
+   fail-closed (`WOLIO-ASSURANCE-003` `schema_unsupported`, exit `2`).

@@ -86,3 +86,17 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T024` (`crates/wolio-runtime` interpreter, `crates/wolio-cli` `wolio run`).
+- **Excluded owner:** Host admission/isolation (`T025`), optional contract fuzzing (`T030`), static error/effect/dependency enforcement (`T031`), `test`/`verify` (`T032`), and native LLVM compilation (`T050`–`T053`).
+- **Semantic scope:** Deterministic left-to-right interpretation of checked `CORE_V1` programs under `T025` admission, checked 64-bit `Int` arithmetic, dynamic `R::try_from` nominal refinement guards, and sole `console::print` host adapter.
+- **Diagnostic/response:** Emits `WOLIO-RUNTIME-001` on integer overflow, divide-by-zero, or `Int::MIN / -1`; surfaces `T025` admission denials before execution.
+- **Evidence:** `RUN` conformance fixture results and `wolio run --json` transcripts (keeping program stdout isolated from JSON envelope) in `.execution/reports/T024.md`.
+- **Positive acceptance:** Valid `Unit`/`Int` entrypoints, `R::try_from` success/`RefinementError`, short-circuiting, `Int::MIN % -1 == 0`, and captured `console::print` execute deterministically under `T025` admission.
+- **Negative acceptance:** Arithmetic overflow, `/ 0`, `MIN / -1` (`WOLIO-RUNTIME-001`), missing/invalid entrypoints, and unadmitted invocations fail; optional `requires`/`ensures` remain `not_run` in ordinary `run`.
+- **Limitations:** M02 interpreter checkpoint (`A03` checked arithmetic & dynamic refinements only); does not evaluate optional `requires`/`ensures`, run V2/V3 constructs, or prove native codegen parity.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T025`, and provisioned `T025` host admission controls.
+- **Dependency:** Depends on: `T025`; blocks: `T030` (M03 entry).
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

@@ -109,3 +109,29 @@ Evidence: `.execution/reports/T308.md` with `V3-IO` capability-gating and `std::
 - **Prerequisites:** Accepted revision-3.0 baseline, `T307`, `T025` host confinement, and coordinated resolution of `C45-02`.
 - **Compatibility rule:** Default `["Console::Write"]` when `[capabilities]` is omitted and `APPROVAL_MATRIX_V1` `HUMAN_REQUIRED` escalation triggers remain unchanged. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).
 
+## Revision 3.0 Session 11 `C45-02` complete 11-effect `[capabilities].allowed_effects` alignment (`ADR-020` / `ADR-025`)
+
+- **Prior boundary:** Historical `T308` self-contained context listed 9 recognized V3 `[capabilities].allowed_effects` identifiers, omitting `"Actor::Spawn"` and `"Actor::Send"` already normatively required by `CORE_V3.md` §5 (`C45-02`).
+- **New boundary:** Adopts `PREP-0045` `C45-02` Option 1 strictly per existing `CORE_V3.md` §5 (preserving historical lines per Rule 5): `T308`'s `[capabilities].allowed_effects` validator recognizes all **11** normative `CORE_V3` §5 external effect identifiers (`"Console::Write"`, `"Clock::Read"`, `"Fs::Read"`, `"Fs::Write"`, `"Net::Http"`, `"Db::Query"`, `"Db::Tx"`, `"Secret::Use"`, `"Wasi::Call"`, `"Actor::Spawn"`, `"Actor::Send"`), consistent with how `T308` already pre-registers `"Db::Query"`, `"Db::Tx"`, and `"Wasi::Call"` ahead of `T310`/`T316`. Actor AST, typing, supervision, and runtime execution remain exclusively owned by `T320`.
+- **Owner:** `T308` (`crates/wolio-semantic::{resolver,types,effects,graph}`, `crates/wolio-runtime`, `crates/wolio-codegen`).
+- **Excluded owner:** Does not own actor syntax/typing/runtime (`T320`), Stage 1/2 sandboxes (`T309`), transactions (`T310`–`T311`), or WASI runtime (`T316`–`T319`).
+- **Dependency:** Depends on `T307`; blocks `T309` (unchanged).
+- **Diagnostic/response:** Retains `WOLIO-EFFECT-001` for any unknown or unauthorized effect across all 11 identifiers (`HUMAN_REQUIRED` on external grant escalation).
+- **Evidence:** `V3-IO` manifest validation fixtures covering all 11 recognized `CORE_V3` §5 effects and rejecting unknown effect identifiers in `.execution/reports/T308.md`.
+- **Acceptance impact:** Closes `C45-02` cleanly across `T308` and `T320`.
+- **Prerequisites:** Accepted Revision 3.0 baseline, `T307`, and `T025` host confinement.
+- **Compatibility rule:** Default `["Console::Write"]` when `[capabilities]` is omitted and `APPROVAL_MATRIX_V1` 3-trigger escalation rules remain unchanged. Authority: [CORE_V3](../02-specifications/language/CORE_V3.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md), [PREP-0045-runtime-boundary-conflicts](../../.execution/blockers/PREP-0045-runtime-boundary-conflicts.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T308` (`crates/wolio-semantic::{resolver,types,effects,graph}`, `crates/wolio-runtime`, `crates/wolio-codegen`).
+- **Excluded owner:** Host OS namespace setup (`T025`), Stage 1/2 sandboxes (`T309`), linear `resource`/`transaction` (`T310`–`T311`), WASI (`T316`–`T319`), actor runtime (`T320`), and deferred batch/retry engines (`X9-01`/`X9-02`).
+- **Semantic scope:** Manifest `[capabilities].allowed_effects` enforcement across all 11 `CORE_V3` §5 effects (`C45-02` resolved), plus capability-gated `std::time` (wall-clock separated from monotonic/virtual/authority clocks), `std::fs` (opened-root FD confined), and `std::net` (default-deny / post-redirect confined) with `Provenance::Untrusted` tagging.
+- **Diagnostic/response:** Emits `WOLIO-EFFECT-001`, `WOLIO-SECURITY-001`, `WOLIO-RUNTIME-001`, and typed `FsError`/`NetError`; external capability escalation triggers `HUMAN_REQUIRED`.
+- **Evidence:** `V3-IO` (`S7-02`, `S7-10`, `S7-11`) capability-gating, all-11-effect manifest check, opened-root path-escape rejection, clock-role separation, and `UntrustedOrigin` fixtures in `.execution/reports/T308.md`.
+- **Positive acceptance:** Authorized `std::time`/`fs`/`net` calls pass `wolio check` and run inside `T025` confinement; pure `std::time::add`/`diff` need zero effects; all 11 `CORE_V3` §5 effects validate cleanly in `[capabilities]`.
+- **Negative acceptance:** Undeclared or unauthorized effects (`WOLIO-EFFECT-001`), unknown effect strings, path traversal escapes, direct external effects inside `transaction`, and unvalidated FS/Net reads into nominals (`WOLIO-SECURITY-001`) fail.
+- **Limitations:** Language/runtime I/O primitive boundary only; HTTP timeout on non-idempotent requests never proves remote non-execution (`commit_unknown` when financial), and live production brokers remain operator-provisioned (`G5`).
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T307`, and `T025` opened-root/default-deny host controls.
+- **Dependency:** Depends on: `T307`; blocks: `T309`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

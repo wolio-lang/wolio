@@ -60,9 +60,15 @@ These tasks become eligible upon owner baseline acceptance recorded in
 
 ## M02 — Executable Core (`T020`–`T025`)
 
-**Candidate additions:** [T025 host execution admission](T025-host-execution-admission.md)
-precedes T024 `run`, binds console-only execution to the external host envelope,
-and records no business or deployment authority.
+**Candidate additions (adopted `PLANNED`, `PREP-0039`):**
+
+### T025: Implement host admission and isolated execution before generated run
+- **Depends on:** `T023` | **Blocks:** `T024`
+- **Bounded areas:** `crates/wolio-runtime` (host admission/isolation/janitor), `crates/wolio-diagnostics` (receipt DTOs), `crates/wolio-cli`
+- **Acceptance families:** `EXECUTION` (`A10-09`, `S7-09`/`10`/`13`, `S9-07`/`08`/`10`/`11`)
+- **Self-contained contract:**
+  - Enforce pre-effect Linux host admission (`G1`), opened-root FD confinement, default-deny networking, scrubbed credentials, parent-inclusive positive quotas, isolated trusted collector channel, and `finally` teardown + crash janitor (`fail` on error, `unknown` on ambiguity).
+  - Emit immutable admission and cleanup receipts consumed by `T024`, `T032`, and `T076`.
 
 ### T020: Resolve modules, imports, visibility and cycle checks
 - **Depends on:** `T004` | **Blocks:** `T021`
@@ -108,10 +114,21 @@ and records no business or deployment authority.
 
 ## M03 — Trial (`T030`–`T036`)
 
-**Candidate additions:** [T035 assurance input normalization](T035-assurance-input-normalization.md)
-then [T036 requirement/decision evaluator](T036-requirement-decision-evaluator.md)
-precede T032. They provide local/provisioned inputs and required sets; T032 remains
-the sole evidence engine.
+**Candidate additions (adopted `PLANNED`, `PREP-0039`):**
+
+### T035: Normalize local policy and declarative contract input
+- **Depends on:** `T031` | **Blocks:** `T036`
+- **Bounded areas:** `crates/wolio-diagnostics` (leaf DTOs/canonical codecs), `crates/wolio-semantic` (validated input service), `crates/wolio-cli`
+- **Acceptance families:** `ASSURANCE-INPUT` (`A10-03`, `A11-05`, `S3-13`, `S8-04`/`14`, `S9-01`/`04`/`08`)
+- **Self-contained contract:**
+  - Validate closed `ASSURANCE_INPUTS_V1` (schema 1) and coordinated schema 2 / leaf `evidence: 3` & `M07-F` wire DTOs in `crates/wolio-diagnostics`, canonical 64-bit length-prefixed hashes, local closure limits, and provisioned anchors (`WOLIO-ASSURANCE-003`).
+
+### T036: Evaluate requirement roots, decisions, composition and required coverage
+- **Depends on:** `T035` | **Blocks:** `T032`, `T046`, `T075`
+- **Bounded areas:** `crates/wolio-semantic` (`graph`/`contracts`), `crates/wolio-diagnostics`, `crates/wolio-cli`
+- **Acceptance families:** `ASSURANCE` (`A10-01`/`02`/`04`/`05`, `S2-01`/`03`, `S3-12`, `S8-01`/`02`/`04`/`14`, `S9-04`/`05`/`12`)
+- **Self-contained contract:**
+  - Normalize protected `req_`/`root_`/`dec_`/`obl_` identities surviving deletion over `T023` graph storage, enforce the 5-way epistemic partition and bounded 3-valued applicability, and derive required coverage (`WOLIO-ASSURANCE-001`/`002`).
 
 ### T030: Enforce nominal refinement boundaries and optional contract evaluation
 - **Depends on:** `T024` | **Blocks:** `T031`
@@ -157,10 +174,21 @@ the sole evidence engine.
 
 ## M04 — Agent (`T040`–`T044`, `T046`/`T047`)
 
-**Candidate additions:** [T046 protected authority controller](T046-protected-authority-controller.md)
-and [T047 business dialogue](T047-assurance-business-dialogue.md). T046 owns
-protected adoption/review state, T047 owns negotiated question/receipt presentation;
-existing T042/T043/T044 retain tier/publication/finalize ownership.
+**Candidate additions (adopted `PLANNED`, `PREP-0039`):**
+
+### T046: Implement protected adoption, delegation and review controller
+- **Depends on:** `T041`, `T036` | **Blocks:** `T042`, `T047`
+- **Bounded areas:** `crates/wolio-agent` (protected authority controller), `crates/wolio-diagnostics` (event/anchor DTOs)
+- **Acceptance families:** `AUTHORITY` (`A10-07`/`11`, `S2-01`/`03`/`07`/`09`, `S7-11`, `S8-03`–`08`, `S9-03`–`05`/`10`–`12`)
+- **Self-contained contract:**
+  - Serve as sole principal-separated Plane-4 authority controller for policy/provider/oracle adoption, exact delegation, revocation, monotonic `authority_epoch`, Ed25519 single-use `<=24h` `wolio.mutation-approval.v4`, external anchor survival, and authoritative business-only `POST_REVIEW` dispositions (`C47-02`, zero human code review).
+
+### T047: Connect assurance assessments to business questions and adoption receipts
+- **Depends on:** `T043`, `T046` | **Blocks:** `T044`
+- **Bounded areas:** `crates/wolio-agent` (dialogue presenter & 8-class `Response.class` router), `crates/wolio-cli`, `crates/wolio-diagnostics`
+- **Acceptance families:** `DIALOGUE` (`A10-06`, `A11-02`/`03`, `S2-06`/`08`/`10`, `S3-14`, `S8-01`/`03`/`05`/`07`/`08`/`11`/`13`/`14`)
+- **Self-contained contract:**
+  - Present deduplicated bounded typed `Scalar` business questions and consequences strictly for the 7 permitted Plane-4 categories, mechanically reject the 5 forbidden code-review/test-waiver prompts, enforce 8-class `Response.class` routing, and disclose residual uncertainty.
 
 ### T040: Implement local agent JSONL transport, query methods and replay log
 - **Depends on:** `T034` | **Blocks:** `T041`
@@ -247,32 +275,32 @@ existing T042/T043/T044 retain tier/publication/finalize ownership.
 - **Bounded areas:** `benchmarks/corpus`
 - **Acceptance families:** `BENCH` (corpus and 10-task eligibility)
 - **Self-contained contract:**
-  - Freeze the 10-task workflow corpus, prompts, starter workspaces, and independent hidden acceptance tests across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript.
-  - Record SHA-256 manifests of all inputs; finite stream/Decimal/Git variants belong to V2 T215 and real external I/O/transaction variants to V3 T315 under BENCHMARK_PLAN.
+  - Freeze the 10-task `workflow-v1-r4` corpus, prompts, starter workspaces, and independent hidden acceptance tests across 7 primary arms (Wolio core, Wolio domain-contract, Go, Rust, TypeScript, Ada/SPARK, and ordinary agent coding `OAC`), plus optional `formal-r4` and `OAC-TS` mappings.
+  - Record pre-run SHA-256 freeze manifests (`corpus`, `oracle`, `held-out`, `budget` with `max_candidate_evaluations = 16` resolving `C46-02`) and independent `M01`–`M19` labels; finite stream/Decimal/Git variants belong to V2 T215 and real external I/O/transaction variants to V3 T315 under BENCHMARK_PLAN.
 
-### T061: Implement isolated Wolio, Go, Rust and TypeScript benchmark runners
+### T061: Implement isolated 7-arm benchmark runners (legacy title: Wolio, Go, Rust and TypeScript)
 - **Depends on:** `T060` | **Blocks:** `T062`
 - **Bounded areas:** `benchmarks/runners`
 - **Acceptance families:** `BENCH` (equivalent capabilities and budgets)
 - **Self-contained contract:**
-  - Build reproducible runner harness running Wolio and baseline languages (Go, Rust, TypeScript) under strictly equivalent constraints.
-  - Enforce frozen model settings, 3-repair budget, 10-minute timeout, randomized execution order, and hidden-test isolation; capture detailed telemetry.
+  - Build reproducible isolated runner harness across all 7 primary arms (`WC`, `WD`, `GO`, `RUST`, `TS`, `SPARK` [pinned `GNAT`/`GNATprove`], and `OAC` [strict Rust]) plus optional `formal-r4` and `OAC-TS` under strictly equivalent constraints.
+  - Enforce frozen model settings, `max_candidate_evaluations = 16` (`C46-02` resolved), `600s` active timeout, frozen token/tool ceilings, `T025` parent-inclusive quotas, randomized order, hidden-test isolation, `M01`–`M19` telemetry, and zero diagnostic-count correctness scoring (`B-RULE-01`).
 
-### T062: Execute five paired seeds per task across five arms and archive raw records
+### T062: Execute five paired seeds per task across 7 primary arms and archive raw records (legacy title: five arms)
 - **Depends on:** `T061` | **Blocks:** `T063`
 - **Bounded areas:** `benchmarks/results`
 - **Acceptance families:** `BENCH` (complete runs including failures)
 - **Self-contained contract:**
-  - Execute 10 workflow tasks × 5 paired runs across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript (250 total runs) in randomized order.
-  - Archive all raw JSONL records without selective omission; record every timeout, tool error, and repair exhaustion.
+  - Execute 10 workflow tasks × 5 paired seeds across 7 primary arms (`workflow-v1-r4`: 350 primary runs; legacy task title retained) in randomized order, verifying pre-run freeze manifests and emitting `evidence_provenance_sha256` (`B-RULE-02`).
+  - Archive all raw JSONL records without selective omission; separate candidate failures/timeouts from infrastructure `not_run`/`blocked`.
 
 ### T063: Compute paired bootstrap intervals and publish the M06 evaluation report
 - **Depends on:** `T062` | **Blocks:** `T201` (with T074 and owner V2 gate acceptance)
 - **Bounded areas:** `benchmarks/analysis`, evaluation documentation
 - **Acceptance families:** `BENCH` (intervals, negative findings); completes M06
 - **Self-contained contract:**
-  - Compute task success proportions, escaped defects, repair iterations, tokens, time, and cost using 10,000-resample paired bootstrap 95% confidence intervals.
-  - Publish the reproducible M06 evaluation report including raw data links, economic tradeoffs, and negative/inconclusive findings.
+  - Compute all 19 professional vibe-coding metrics (`M01`–`M19`) across all 7 primary arms and all predeclared pairwise contrasts using 10,000-resample task-clustered paired bootstrap 95% confidence intervals.
+  - Enforce `B-RULE-01` (no diagnostic-count proxy), `B-RULE-02` (Five-Artifact Pre-Claim Freeze Gate), and `C48-02` conjunctive non-regression + `<= 2×` time/cost thresholds; publish raw data links, baseline wins (including `SPARK` V1 pure-proof wins), and negative/inconclusive findings.
 
 ---
 
@@ -348,3 +376,45 @@ remain `unknown`/`not_run` and do not change release or deployment authority.
 The existing T032, T050, T053, and T074 contracts carry the explicit handoff and
 exclusion text for this lane. This is why the lane adds distinct contracts while
 also amending the affected existing contracts in place.
+
+## Session 9 unified evidence envelope, formal wire schemas, and V1 release gates (`ADR-023`)
+
+[EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md)
+closes the Session 6 / Session 8 formal wire-schema prerequisite in place across
+V1 (`T025`, `T032`, `T035`, `T036`, `T040`, `T043`, `T044`, `T046`, `T053`,
+`T070`, `T071`, `T074`, and optional `T075`–`T079`): `T035` hosts the closed
+leaf DTOs in `crates/wolio-diagnostics` (`wolio.evidence-envelope` v3,
+`wolio.checked-ir.v1`, `wolio.spo.v1`, `wolio.assurance-artifact.v1`,
+`wolio.verifier-receipt.v1`, `wolio.release-gate-receipt.v1`, and coordinated
+`policy: 2`/`contract: 2`), `T040` negotiates `evidence: 3` / `"formal-assurance-v1"`
+alongside retained `evidence: 2`, `T032` remains sole 24-trigger invalidation and
+aggregation engine, `T043`/`T044` enforce `generated_application_acceptance`
+(`G2`/`G3`), `T070`/`T071` + `T044`/`T046` enforce Git-native `package_release`
+(`G4-PACKAGE`, zero `wolio publish` CLI), and `T074` enforces V1
+`toolchain_release` (`G4-TOOLCHAIN`, emitting `RELEASE_EVIDENCE.json` and
+checking `POST_REVIEW` strictly in `T046`). Individual `Tnnn-*.md` files remain
+sole normative task contracts.
+
+## Session 10 professional vibe-coding benchmark (`BENCHMARK_PLAN` `r4`, `ADR-024`)
+
+Under [ADR-024](../01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md)
+and [BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md) (`r4`), V1
+contracts [T034](T034-trial-examples-pilot.md), [T044](T044-repair-finalize-review-analyzer.md),
+and [T060](T060-benchmark-corpus.md)–[T063](T063-benchmark-analysis-report.md)
+are amended in place per `ADR-020`: `T034` keeps 3 linear pre-MCTS pilot
+repairs, `T044` harmonizes MCTS `max_exploration_nodes = 16` with `r4`
+`max_candidate_evaluations = 16` (`C46-02` resolved), and `M06` expands to 7
+primary arms (`350` runs: `WC`, `WD`, `GO`, `RUST`, `TS`, `SPARK`, `OAC`) plus
+optional `formal-r4` (`WF`) and `OAC-TS` strata measuring all 19 metrics
+(`M01`–`M19`) under `B-RULE-01`, `B-RULE-02`, `C48-02`, and `S10-01`–`S10-12`.
+Individual `Tnnn-*.md` files remain sole normative task contracts.
+
+## Session 11 consolidated migration and 12-element V1 contract completeness (`ADR-025`)
+
+Under [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md),
+all 42 V1 task contracts (`T001`–`T074` core + optional `M07-F` `T075`–`T079`)
+explicitly declare all twelve mandatory contract elements; `C46-01`
+(`MUTATION_SCHEMA_V1` §7 `m-<sha256>.json`) and `C49-01` summary mirrors above
+are reconciled without changing live `Tnnn` statuses or owner baseline
+acceptance. Individual `Tnnn-*.md` files remain sole normative task contracts.

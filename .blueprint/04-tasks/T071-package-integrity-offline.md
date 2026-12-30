@@ -99,3 +99,30 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Revision 3.0 Session 9 `G4-PACKAGE` tamper, offline closure, and non-authority gate (`ADR-020` / `ADR-023`)
+
+- **Prior boundary:** `wolio install` (`--locked`, `--offline`) and `wolio update`, HTTPS/SSH Git helper delegation, `~/.wolio/cache/` SHA-256 verification, and `WOLIO-PACKAGE-INTEGRITY-001` rejection of moved tags, altered bytes, symlinks, submodules, and build scripts.
+- **New boundary:** Enforces the integrity, offline-closure, and non-authority admission rules of the **`package_release` (`G4-PACKAGE`)** gate in `EVIDENCE_AND_RELEASE_ACCEPTANCE` §5 (`S9-03`, `S9-04`): verifies complete transitive source, `wolio.assurance-contract` (schema 1 or 2), schema-closure, and WASI artifact bytes against `wolio.lock` digests on every cache hit and `--locked --offline` run; rejects moved SemVer tags or modified commit/cache/descriptor bytes with `WOLIO-PACKAGE-INTEGRITY-001`; enforces that package installation, cache presence, or publisher Git signatures **never** auto-adopt `delegated_candidate` defaults, **never** grant `[capabilities]`, and **never** substitute for an independent owner oracle (`O`); and triggers `package_lock_changed` / `contract_attachment_changed` invalidation in `T032` whenever `wolio update` changes any locked digest.
+- **Owner:** `T071` (`crates/wolio-package`, `crates/wolio-cli`) for Git fetch helper isolation, `~/.wolio/cache/` integrity, and `install`/`update` execution.
+- **Excluded owner:** Does not own SemVer graph solving (`T070`), descriptor semantic composition (`T036`), evidence envelope aggregation (`T032`), policy adoption (`T046`), or `G4-TOOLCHAIN` binary archives (`T074`).
+- **Dependency:** Depends on `T070`; blocks `T072` (unchanged).
+- **Diagnostic/response:** `WOLIO-PACKAGE-INTEGRITY-001` on moved tag or source/cache/descriptor hash mismatch; `WOLIO-ASSURANCE-003` / configuration exit `2` (with dependent `not_run`) on missing offline closure bytes or unsupported consumer schema.
+- **Evidence:** Verified lock-closure and offline-reproduction integrity receipts bound into `T032` `input_snapshot.lock_closure_digest`.
+- **Acceptance impact:** Reinforces `PKG` (`A10-10`, `A11-05`), `S9-04` (package removal/upgrade cannot retire anchored owner obligations), and `S9-07` (missing offline bytes remain `not_run`, never fabricated pass).
+- **Prerequisites:** Accepted revision-3.0 baseline, `T070`, isolated Git helper process (`EXECUTION_TRUST_V1`), and local Git repository fixtures.
+- **Compatibility rule:** Preserves zero-network `--locked --offline` semantics, no package build scripts, and closed `wolio.lock` schema 1/2 compatibility. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md), [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md), [PACKAGE_MANAGER_SPEC](../02-specifications/package-manager/PACKAGE_MANAGER_SPEC.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T071` (`crates/wolio-package` cache/integrity/credential-helper layer, `crates/wolio-cli` `install`/`update`).
+- **Excluded owner:** Graph resolution (`T070`), formatter (`T072`), LSP (`T073`), release distribution (`T074`), and business policy adoption (`T046`).
+- **Semantic scope:** HTTPS/SSH Git transport delegation (zero embedded secrets), SHA-256 source/contract/dependency/attachment verification, content-addressed `~/.wolio/cache/`, `--locked --offline` reproducible installs, and consumer-side `G4-PACKAGE` tamper verification.
+- **Diagnostic/response:** Emits `WOLIO-PACKAGE-INTEGRITY-001` (moved Git tag, altered bytes, hash mismatch) and `WOLIO-ASSURANCE-003` (missing/tampered offline assurance closure).
+- **Evidence:** Controlled local Git tamper/offline/cache-integrity fixture results (`PKG`, `A10-10`, `A11-05`) recorded in `.execution/reports/T071.md`.
+- **Positive acceptance:** Pinned Git packages populate `~/.wolio/cache/` deterministically and pass `wolio install --locked --offline` with verified SHA-256 source, contract, and lock-2 digests.
+- **Negative acceptance:** Moved Git tags, altered cache/source/attachment bytes (`WOLIO-PACKAGE-INTEGRITY-001`), missing offline data, escaping symlinks/submodules, and silent network refresh under `--offline` fail closed.
+- **Limitations:** Byte-level supply-chain integrity only; cryptographic hash pinning proves byte identity, never package behavioral safety or business authorization.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T070`, and controlled local Git fixture repositories.
+- **Dependency:** Depends on: `T070`; blocks: `T072`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

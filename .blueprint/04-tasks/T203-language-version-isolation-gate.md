@@ -88,3 +88,16 @@ Evidence: `.execution/reports/T203.md` with V1-vs-V2 snapshot/symbol hash parity
 - Depends on: T202; blocks: T204 (and therefore M09).
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T203` (`crates/wolio-cli`, `crates/wolio-parser`, `crates/wolio-semantic`, `crates/wolio-diagnostics` version-isolation gate).
+- **Excluded owner:** Parsing V2 streams/lambdas/`predicate`s (`T204`) and implementing V2 types/collections (`T205`–`T208`).
+- **Semantic scope:** Enabling `[language] version = "1" | "2"` in `wolio.toml`, pre-registering `WOLIO-ARCH-001`, and guaranteeing strict upward isolation so V1 projects reject all V2 constructs and emit bit-identical `sym_`/snapshot hashes.
+- **Diagnostic/response:** Emits `WOLIO-FEATURE-001` when V2 syntax/types appear under `version = "1"`; registers `WOLIO-ARCH-001` for `T210`.
+- **Evidence:** `V2-REGRESSION` version-isolation diff proving bit-identical V1 `sym_`/snapshot hashes and diagnostics in `.execution/reports/T203.md`.
+- **Positive acceptance:** Manifests with `version = "1"` and `version = "2"` parse cleanly; V1 projects produce bit-identical `sym_` IDs, snapshot hashes, and diagnostics compared to pre-V2 builds.
+- **Negative acceptance:** Using V2 constructs under `version = "1"` or unsupported `version = "3"`/unknown versions fails with `WOLIO-FEATURE-001` (or manifest exit `2`).
+- **Limitations:** Language version gate only; `version = "2"` constructs activate incrementally across `T204`–`T214`.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T202`.
+- **Dependency:** Depends on: `T202`; blocks: `T204` (M09 entry).
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

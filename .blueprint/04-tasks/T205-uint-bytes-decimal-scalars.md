@@ -115,3 +115,16 @@ Evidence: `.execution/reports/T205.md` with `V2-DATA` scalar and `Decimal` bound
 - **Prerequisites:** Accepted revision-3.0 baseline, V2 gate acceptance (`M08`), and `T204`.
 - **Compatibility rule:** `CORE_V2` `Decimal` scale 6, `RoundingMode`, and closed schema-2 evidence formats remain unchanged. Authority: [ADR-012](../01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T205` (`crates/wolio-semantic::{resolver,types}`, `crates/wolio-runtime`).
+- **Excluded owner:** Stream combinator semantics (`T206`), collections (`T207`), `format` (`T208`), native LLVM lowering (`T213`), currency/FX/ledger policy adoption (`T046`), and external database/adapter financial enforcement (`T311`, `A10`).
+- **Semantic scope:** V2 `UInt` (checked 64-bit unsigned), immutable `Bytes`, unitless 128-bit fixed-scale-6 `Decimal` (`of`, `from_scaled`, exact checked `+ - * /`, explicit `mul_round`/`div_round` with `RoundingMode`), and checked bitwise ops (`bit_and`, `bit_or`, `bit_xor`, `bit_not`, `bit_shl`, `bit_shr`, `0 <= n < 64`).
+- **Diagnostic/response:** Emits `WOLIO-RUNTIME-001` on `UInt`/`Decimal` overflow/underflow, `/ 0`, inexact `*`/`/` remainder, or invalid shift; `WOLIO-TYPE-001` on implicit coercions; `WOLIO-FEATURE-001` under `version = "1"`; `WOLIO-CONTRACT-004` in fuzz predicates.
+- **Evidence:** `V2-DATA` scalar/exact-math/rounding/bitwise boundary fixtures and unitless-`Decimal` six-pillar non-overclaim checks (`S7-14`) in `.execution/reports/T205.md`.
+- **Positive acceptance:** Checked `UInt`, `Bytes`, exact `Decimal` (zero IEEE-754 float use), all five `RoundingMode`s (`HalfEven`, `HalfUp`, `Floor`, `Ceil`, `Truncate`), and checked bitwise shifts `0..64` pass boundary vectors.
+- **Negative acceptance:** Inexact `Decimal` `*`/`/` without `*_round`, overflow/underflow, `/ 0`, shift `< 0` or `>= 64` (`WOLIO-RUNTIME-001`), and implicit `Int`/`UInt`/`Decimal` mixing (`WOLIO-TYPE-001`) fail.
+- **Limitations:** Planes 1–2 unitless numeric primitive only (`ADR-012`, `ADR-021`); makes zero claim about currency identity, FX rates, ledger balance, `exactly-once`, payment success, or reconciliation without all six bound pillars.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T204`.
+- **Dependency:** Depends on: `T204`; blocks: `T206`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

@@ -72,7 +72,7 @@ release/drop, errors, capabilities, and quotas are explicit adapter obligations.
 | Trial | M03 | T030–T036 | nominal refinements and optional fuzz clauses, static error/effect/dependency sets, `test`/`verify`, `inspect`/`impact`, pilot benchmark | contract failures, three change cycles, raw pilot results |
 | Agent | M04 | T040–T044, T046/T047 | local JSONL protocol, typed plans, Macro-Capability envelopes, Context Spine, orphan rejection, MCTS rollback, Mechanical Auto-Prune, global regression, `WOLIO-ANALYZER-001`..`005` | stale/rejected/accepted mutation, spine/orphan, root-cause, auto-prune, and global-regression fixtures |
 | Native | M05 | T050–T053 | typed IR, `VerifiedWolioIr` verifier, textual LLVM lowering, bounded internal runtime ABI, interpreter/native parity | interpreter/native differential corpus |
-| Evaluation | M06 | T060–T063 | 10-task workflow benchmark across Wolio core, Wolio domain-contract, Go, Rust, and TypeScript (250 runs; 24-task algorithmic benchmark in V2 T215) | reproducible bootstrap report, including negative findings |
+| Evaluation | M06 | T060–T063 | 10-task workflow benchmark across 7 arms: Wolio core, Wolio domain-contract, Go, Rust, TypeScript, Ada/SPARK, and ordinary agent coding (350 runs `r4`; 24-task algorithmic benchmark in V2 T215) | reproducible 19-metric bootstrap report after 5-artifact freeze, including negative findings |
 | Toolchain | M07 | T070–T074 | Git packages, SHA-256 cache/offline lock, canonical formatter, LSP, Linux x86_64 archive | offline locked build, format idempotence, editor diagnostics |
 | Optional assurance lane | M07-F | T075–T079 | checked-IR/artifact admission, independent verifier, bounded model checking, deductive replay, translation validation | method-specific ASSURANCE fixtures; does not change core V1 release gate |
 
@@ -93,9 +93,10 @@ transactions, WASI components, actors, and contract fuzzing belong to [BASELINE-
   [SEMANTIC_MODEL.md](02-specifications/SEMANTIC_MODEL.md).
 - Shared project layout, CLI envelopes, canonical hashes, and lexical rules:
   [INTERFACE_CONTRACTS.md](02-specifications/INTERFACE_CONTRACTS.md).
-- Diagnostics, anti-workaround analyzer rules (`001`–`005`), and evidence model:
+- Diagnostics, anti-workaround analyzer rules (`001`–`005`), unified evidence envelope, and release gates:
   [DIAGNOSTIC_SPEC.md](02-specifications/verification/DIAGNOSTIC_SPEC.md),
-  [EVIDENCE_MODEL.md](02-specifications/verification/EVIDENCE_MODEL.md).
+  [EVIDENCE_MODEL.md](02-specifications/verification/EVIDENCE_MODEL.md),
+  [EVIDENCE_AND_RELEASE_ACCEPTANCE.md](02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md).
 - Local agent protocol, mutation schema, risk tiers, and business-only workflow:
   [LOCAL_PROTOCOL_V1.md](02-specifications/protocol/LOCAL_PROTOCOL_V1.md),
   [MUTATION_SCHEMA_V1.md](02-specifications/protocol/MUTATION_SCHEMA_V1.md),
@@ -285,3 +286,61 @@ zero-code-review state machine:
   quotas (`max_exploration_nodes` default 16; open benchmark-budget alignment
   conflict `C46-02` recorded for Session 10/11), and mandates residual-uncertainty
   disclosure and fail-closed `unsupported` rejection.
+
+## Session 9 unified evidence envelope, formal wire schemas, and V1 release gates
+
+[ADR-023](01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md)
+close the Session 6 / Session 8 formal wire-schema deferral without altering
+core V1's 14-crate `M01`–`M07` DAG or closed Schema-1 / Schema-2 compatibility:
+- Defines pure leaf DTOs in `crates/wolio-diagnostics` (`T035`) for
+  `wolio.evidence-envelope` (`schema_version: 3`, 18 closed fields with mandatory
+  non-empty `limitations` and 24-trigger `invalidation_causes`), 16-group
+  `wolio.assurance-input.v3`, `policy: 2` / `contract: 2`, `wolio.checked-ir.v1`,
+  `wolio.spo.v1`, `wolio.assurance-artifact.v1`, `wolio.verifier-receipt.v1`,
+  and `wolio.release-gate-receipt.v1`, negotiated via `ASSURANCE_PROTOCOL_V4`
+  (`T040`) and aggregated solely by `T032`.
+- Separates V1 `generated_application_acceptance` (`G2` `T043` / `G3` `T044`),
+  Git-native `package_release` (`G4-PACKAGE`, `T035`/`T036`/`T032`/`T044`/`T046` +
+  `T070`/`T071`, zero `wolio publish` CLI), and V1 Linux x86_64
+  `toolchain_release` (`G4-TOOLCHAIN`, `T074`) from V3/external
+  `production_adapter_activation` (`G5-ADAPTER`) and `financial_deployment`
+  (`G5-FINANCIAL`), enforcing the six-signal non-sufficiency firewall and
+  adversarial fixtures `S9-01`–`S9-12`. Pinned `M07-F` formal verifier/solver
+  tools, owner distribution license, and owner baseline acceptance remain open
+  readiness prerequisites.
+
+## Session 10 professional vibe-coding benchmark (`workflow-v1-r4`)
+
+[ADR-024](01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md)
+and [BENCHMARK_PLAN](06-project-management/BENCHMARK_PLAN.md) (`r4`) upgrade
+V1 evaluation (`T060`–`T063`, preserving `T034` M03's 36-run 3-repair descriptive
+pilot and historical 4-arm / 5-arm `r3` counts) without adding crates, task IDs,
+or DAG edges:
+- Expands `M06` to **7 primary arms** (`WC`, `WD`, `GO`, `RUST`, `TS`, `SPARK`
+  [pinned `GNAT`/`GNATprove`], and `OAC` [ordinary best-practice agent coding on
+  strict Rust]: `10 × 5 × 7 = 350` primary runs) plus optional non-blocking
+  `formal-r4` (`WF` using `M07-F` `T075`–`T079` via `T032` once pinned kernels
+  exist) and `OAC-TS` sensitivity strata.
+- Resolves `C46-02` via identical `max_candidate_evaluations = 16` (matching
+  `T044` `max_exploration_nodes = 16`), `600s` active wall-clock budget, frozen
+  numeric `max_tokens`/`max_tool_calls`, and `T025` parent-inclusive quotas.
+- Measures all **19 metrics (`M01`–`M19`)** across `WF-01`–`WF-10`, strictly
+  forbids raw diagnostic counts as correctness (`B-RULE-01`), gates any victory
+  or improvement claim behind the **Five-Artifact Pre-Claim Freeze Gate**
+  (`B-RULE-02`: `corpus`, `oracle`, `held-out`, `budget`, `evidence provenance`)
+  and conjunctive non-regression (`C48-02`), publishes `SPARK` V1 pure-proof
+  wins honestly before `M07-F`, and adds acceptance fixtures `S10-01`–`S10-12`.
+
+## Session 11 roadmap migration and 12-element V1 contract completeness (`ADR-025`)
+
+Under [ADR-025](01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](06-project-management/REVISION-3-MIGRATION.md), all
+42 V1 task contracts (`T001`–`T074` core + optional `M07-F` `T075`–`T079`) carry
+all twelve mandatory contract elements (objective, implementing owner, excluded
+owner, authority, semantic scope, diagnostic/response, evidence, positive and
+negative acceptance, limitations, external prerequisites, and exact dependency),
+with `C46-01` (`MUTATION_SCHEMA_V1` §7 `m-<sha256>.json`) resolved cleanly. Zero
+V1 tasks are invalidated or moved milestone, zero live `Tnnn` statuses are
+promoted to `READY`, and owner baseline acceptance in
+`.execution/baseline-acceptance.md` remains strictly separate from preparation.

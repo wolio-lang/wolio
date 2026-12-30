@@ -44,3 +44,44 @@ Existing filenames remain stable under the ADR-010 Session 3 amendment.
 | T313 | [T313-agent-protocol-v3-mutations.md](T313-agent-protocol-v3-mutations.md) | T312 | V3-FUZZ, AGENT (`protocol_version: 3`) |
 | T314 | [T314-v3-ir-llvm-formatter-lsp-parity.md](T314-v3-ir-llvm-formatter-lsp-parity.md) | T313 | V3-RELEASE, NATIVE, TOOL |
 | T315 | [T315-v3-industrial-benchmark-release.md](T315-v3-industrial-benchmark-release.md) | T314 | V3-RELEASE, BENCH (W01–W16); all M15 |
+
+## Session 9 V3 industrial acceptance, adapter activation, and financial deployment gates (`ADR-023`)
+
+Under [EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md),
+V3 contracts [T309](T309-hermetic-test-with-mock-sandbox.md),
+[T311](T311-atomic-transaction-rollback.md),
+[T312](T312-property-fuzz-shrinking-verifier.md),
+[T315](T315-v3-industrial-benchmark-release.md),
+[T318](T318-foreign-contract-boundary-marshalling.md), and
+[T320](T320-actor-runtime-supervision.md) are amended in place per `ADR-020` to
+populate `wolio.evidence-envelope` (`schema_version: 3`), reconcile `T315`
+`POST_REVIEW` checks with protected `T046` controller authority (`C47-02`), emit
+`RELEASE_EVIDENCE.json` (`wolio.release-gate-receipt.v1`), enforce adversarial
+fixtures `S9-01`–`S9-12` and the six-signal firewall, and keep V3 `G4-TOOLCHAIN`
+strictly separate from external operator `G5-ADAPTER` (`production_adapter_activation`)
+and `G5-FINANCIAL` (`financial_deployment`). Individual `T3nn-*.md` files remain
+sole normative task contracts.
+
+## Session 10 V3 industrial benchmark redesign (`industrial-v3-r4`, `ADR-024`)
+
+Under [ADR-024](../01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md)
+and [BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md) (`r4`),
+[T315-v3-industrial-benchmark-release.md](T315-v3-industrial-benchmark-release.md)
+is amended in place per `ADR-020` to execute 7 primary arms (`2,100` runs,
+`WC`/`WD`/`GO`/`RUST`/`TS`/`SPARK`/`OAC`, `max_candidate_evaluations = 16`
+resolving `C46-02`) across `W01`–`W16`, `LW-03`–`LW-06`, and all 19 metrics
+(`M01`–`M19`) under `B-RULE-01`, `B-RULE-02`, `C48-02`, and `S10-01`–`S10-12`,
+while preserving `C47-02` protected `T046` `POST_REVIEW` and `G4-TOOLCHAIN` !=
+`G5` separation. Individual `T3nn-*.md` files remain sole normative task contracts.
+
+## Session 11 consolidated migration, conflict dispositions, and 12-element V3 completeness (`ADR-025`)
+
+Under [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](../06-project-management/REVISION-3-MIGRATION.md),
+all 20 V3 task contracts (`T301`–`T320`) explicitly declare all twelve mandatory
+contract elements with zero dependency, milestone, or live-status changes:
+`C45-01` (`T302` `Stream::fold`) and `C45-02` (`T308` all 11 `CORE_V3` §5
+effects + `T320` actor runtime) are resolved at candidate-design level, while
+genuine V3 semantic conflicts `D12-02` (`T304` `clamp`) and `C45-03` (`T306`
+`std::secret::to_bytes`) remain explicitly `OPEN`. Individual `T3nn-*.md` files
+remain sole normative task contracts.

@@ -129,3 +129,17 @@ in `.execution/task-status.md`.
 - **Acceptance impact:** Adds `S8-06` (unconditional rejection of required-test deletion and failing-test waiver tokens) and `S8-08` (business-consequence-bound `HUMAN_REQUIRED` token verification over exact hashes/epochs) to `AGENT` (`A10-07`, `S2-09`).
 - **Prerequisites:** Accepted revision-3.0 baseline and `T046`.
 - **Compatibility rule:** Preserves `APPROVAL_MATRIX_V1` three-trigger hierarchy, `<=24h` single-use mutation-approval TTL (separate from business decision lifetimes), and closed profile-4 approval bindings. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-022](../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md), [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T042` (`crates/wolio-agent` scope, Macro-Capability envelope, and risk-tier gate).
+- **Excluded owner:** Plan parsing (`T041`), protected controller signing/storage (`T046`), staged publication (`T043`), dialogue formatting (`T047`), and MCTS/`finalize` (`T044`).
+- **Semantic scope:** Deny-by-default path/symbol scope enforcement (blocking `..`/symlinks and protected policy/oracle/review/harness stores), Macro-Capability envelope checks, 3-trigger risk-tier classification (`AUTO`, `POST_REVIEW`, `HUMAN_REQUIRED`), and `T046` approval-token verification.
+- **Diagnostic/response:** Emits `WOLIO-SCOPE-001` (unauthorized path/symbol, traversal/symlink, protected-store write, tier bypass, invalid/expired/revoked approval), `WOLIO-STALE-001`, and `WOLIO-ANALYZER-001` (test/obligation deletion).
+- **Evidence:** Scope-denial, tier-classification, and token-validation fixture transcripts recorded in `.execution/reports/T042.md`.
+- **Positive acceptance:** Internal evolutions within Macro-Capability envelopes classify `AUTO`; non-breaking public additions classify `POST_REVIEW`; external capability/breaking-public-API/quota triggers pass with exact single-use `<=24h` `T046` approval tokens.
+- **Negative acceptance:** Path traversal/symlinks, writes targeting protected policy/oracle/review/harness paths (`S9-03`, `S9-12`), missing/expired/revoked/reused approvals, and deleting required tests at any tier (`S8-06`) fail.
+- **Limitations:** Policy/scope authorization gate only; even a valid `HUMAN_REQUIRED` token never waives a failing static check, test, fuzz counterexample, or evidence obligation.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T046`, and provisioned `T046` authority keys.
+- **Dependency:** Depends on: `T046`; blocks: `T043`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

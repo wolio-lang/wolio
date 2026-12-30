@@ -96,3 +96,17 @@ scoped to that harness, never production native instrumentation.
 - **Acceptance impact:** Reinforces `NATIVE` (`S3-04`, `S7-01`) mandatory runtime guard preservation and leak-free abort cleanup.
 - **Prerequisites:** Accepted revision-3.0 baseline, `T051`, and pinned LLVM/`clang` Linux x86_64 linker toolchain.
 - **Compatibility rule:** Runtime ABI remains an internal target-scoped compatibility axis separate from language, protocol, Spine, and persisted-data schemas. Authority: [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T052` (`crates/wolio-runtime` native C ABI, `crates/wolio-codegen` heap/runtime ABI lowering).
+- **Excluded owner:** Scalar `.ll` emission (`T051`), `wolio build` CLI & full differential corpus (`T053`), V2 collections/`Decimal` native ABI (`T213`), V3 CoW/WASI/actors (`T302`, `T318`–`T320`), and external database/financial adapters (`ADR-021`).
+- **Semantic scope:** Internal V1 C/runtime ABI for nominal wrappers, records, tagged enums, reference-counted UTF-8 strings, `console::print`, deterministic lexical refcount drop (`live_allocations == 0`), and structured abort handlers (`WOLIO-RUNTIME-001`, fuzz-only `WOLIO-CONTRACT-002`..`004`).
+- **Diagnostic/response:** Preserves `WOLIO-RUNTIME-001` and fuzz-mode `WOLIO-CONTRACT-002`..`004` abort reporting across native binaries; no new diagnostic code.
+- **Evidence:** ABI layout/drop/leak tests and `NATIVE` records/enums/strings/console/guards fixtures (`S3-04`, `S7-01`, `S7-13`) recorded in `.execution/reports/T052.md`.
+- **Positive acceptance:** Linked Linux x86_64 binaries execute records, enums, UTF-8 strings, `console::print`, dynamic `R::try_from` guards, and deterministic lexical drops with zero leaks.
+- **Negative acceptance:** Missing dynamic refinement guards in native builds (`S3-04`), arithmetic faults (`WOLIO-RUNTIME-001`), memory leaks across normal/error/fault exits, and unlinked/ABI-mismatched symbols fail.
+- **Limitations:** Internal non-stable V1 C runtime ABI (`Plane 2`); makes zero hard-real-time latency, stable cross-version ABI, or external financial/database claims (`ADR-013`, `ADR-021`).
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T051`, and pinned LLVM/`clang` + Linux x86_64 linker toolchain.
+- **Dependency:** Depends on: `T051`; blocks: `T053`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

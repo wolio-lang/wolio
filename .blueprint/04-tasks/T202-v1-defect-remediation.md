@@ -75,3 +75,16 @@ Evidence: `.execution/reports/T202.md` with per-`BUG-nnnn` resolution summary an
 - Depends on: T201; blocks: T203.
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T202` (`crates/wolio-*` remediation across affected V1 crates, `tests/conformance/regressions/`).
+- **Excluded owner:** Defect triage (`T201`), `[language] version = "2"` flag enablement (`T203`), and V2 language/protocol features (`T204`–`T216`).
+- **Semantic scope:** Fixing all root causes reproduced in `T201` across interpreter, native backend, protocol, analyzer, and package crates without weakening any V1 contract, analyzer rule, or acceptance case.
+- **Diagnostic/response:** Preserves all V1 diagnostic codes (`WOLIO-ANALYZER-001`, `WOLIO-CONTRACT-002`, `WOLIO-RUNTIME-001`, etc.); introduces no new diagnostic code or suppression mechanism.
+- **Evidence:** Zero open V1 P0/P1 defects and 100% passing `tests/conformance/regressions/BUG-*` + all V1 families (`FRONT`..`TOOL`) in interpreter and native builds recorded in `.execution/reports/T202.md`.
+- **Positive acceptance:** Every `BUG-nnnn` fixture transitions from failing to passing in both `wolio-runtime` interpreter and `wolio-codegen` native builds alongside 100% of V1 conformance families.
+- **Negative acceptance:** Weakening a V1 contract/analyzer/acceptance fixture to pass (`WOLIO-ANALYZER-001`), leaving any P0/P1 `BUG-*` failing, or regressing interpreter/native parity fails `T202`.
+- **Limitations:** V1 defect remediation only; makes zero V2 feature claims and does not claim zero future defects.
+- **External prerequisites:** Accepted Revision 3.0 baseline, completed `T201`, and pinned Rust + LLVM/`clang` toolchain.
+- **Dependency:** Depends on: `T201`; blocks: `T203`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

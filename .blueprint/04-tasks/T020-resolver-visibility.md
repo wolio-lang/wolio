@@ -95,3 +95,17 @@ legal callbacks and normal unused private bindings separately.
 
 Authority: [DIAGNOSTIC_SPEC](../02-specifications/verification/DIAGNOSTIC_SPEC.md) and
 [EVIDENCE_MODEL](../02-specifications/verification/EVIDENCE_MODEL.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T020` (`crates/wolio-semantic`, `resolver` submodule).
+- **Excluded owner:** Project discovery/CLI envelopes (`T004`), typing (`T021`–`T022`), `sym_` identity graph (`T023`), `dependencies [...]` checking (`T031`), `test`/`verify` module discovery (`T032`), and package-closure imports (`T070`).
+- **Semantic scope:** Single-target name resolution, module uniqueness, qualified visibility/imports, 1-to-1 `operation`/`implementation` pairing, import/recursion cycle rejection, and anti-orphan module/logic enforcement (`WOLIO-MODULE-001`/`002`).
+- **Diagnostic/response:** Emits `WOLIO-MODULE-001` (fatal unmapped/orphan file), `WOLIO-MODULE-002` (fatal parsed unowned logic), and `WOLIO-RESOLVE-001` (duplicate/private/missing/shadowed symbols, import/call cycles, missing implementation) with `root_cause`.
+- **Evidence:** Resolver unit tests and `SEM` resolution/cycle/orphan conformance fixture results recorded in `.execution/reports/T020.md`.
+- **Positive acceptance:** Imported `pub` symbols resolve across modules, local lexical bindings resolve uniquely, and V1 builtins resolve without import while callbacks and host docs are not flagged as orphan logic.
+- **Negative acceptance:** Unmapped files (`WOLIO-MODULE-001`), unowned logic (`WOLIO-MODULE-002`), duplicate/private/missing/shadowed names, missing implementations, and import or recursive call cycles (`WOLIO-RESOLVE-001`) are rejected.
+- **Limitations:** Static name/module binding only (`A02` subset); does not check types, refinement bounds, effects, or runtime behavior.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T004` (no external toolchain or host prerequisites beyond Rust).
+- **Dependency:** Depends on: `T004`; blocks: `T021`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

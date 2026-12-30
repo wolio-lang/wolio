@@ -34,6 +34,18 @@ replacement semantic rule or erasing historical task prose.
   refcounts, `is_unique_hint`, `O(N)` in-place CoW complexity, and
   `wolio_rt_live_allocations() == 0` zero-leak verification.
 
+### Session 11 candidate resolution addendum (`ADR-025`, `PREP-0049`, 2026-12-29)
+
+Resolved at candidate-design level by
+[ADR-025](../../.blueprint/01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+(`S11-02`) and an explicit 10-element `ADR-020` Session 11 `Revision` section in
+[T302-cow-refcount-collections.md](../../.blueprint/04-tasks/T302-cow-refcount-collections.md):
+the stale `for (item in src with acc...)` / `bounded for loop` wording is
+superseded in place by finite `Stream::fold` accumulator transfer
+(`Stream::range(0, 10000).fold(...)`), enforcing `CORE_V2` §2 and `T204`
+(`WOLIO-SYNTAX-001` on `for`) without inventing any new syntax. Original
+discovery text above is preserved as audit history.
+
 ---
 
 ## C45-02 — `T308` 9-effect `[capabilities].allowed_effects` list versus `CORE_V3` 11 external effects (`Actor::Spawn`, `Actor::Send`)
@@ -63,6 +75,21 @@ replacement semantic rule or erasing historical task prose.
   2. **Staged extension:** Keep `T308` at 9 effects and explicitly add
      `[capabilities].allowed_effects` registration of `"Actor::Spawn"` and
      `"Actor::Send"` to `T320`'s normative requirements and `V3-ACTOR` fixtures.
+
+### Session 11 candidate resolution addendum (`ADR-025`, `PREP-0049`, 2026-12-29)
+
+Resolved at candidate-design level by
+[ADR-025](../../.blueprint/01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+(`S11-02`) via coordinated `ADR-020` Session 11 revisions on
+[T308-capability-gated-time-fs-net.md](../../.blueprint/04-tasks/T308-capability-gated-time-fs-net.md)
+and [T320-actor-runtime-supervision.md](../../.blueprint/04-tasks/T320-actor-runtime-supervision.md)
+adopting **Option 1** strictly per existing `CORE_V3.md` §5: `T308` recognizes
+all 11 `CORE_V3` §5 `[capabilities].allowed_effects` identifiers (`"Actor::Spawn"`
+and `"Actor::Send"` included alongside already-pre-registered `"Db::Query"`,
+`"Db::Tx"`, and `"Wasi::Call"`), while `T320` retains exclusive ownership of
+actor AST, typing, supervision, runtime execution, and `V3-ACTOR` fixtures.
+Original discovery text above is preserved as audit history; `C45-03` and
+`D12-02` remain explicitly `OPEN`.
 
 ---
 

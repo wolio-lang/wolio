@@ -108,3 +108,17 @@ internal list/chunk result representation needed to execute collectors. T207 own
 public collection constructors/adapters and consumes that representation. This
 staging avoids requiring an unimplemented later collection task. Observable
 ordering, cardinality overflow and scalar/SIMD parity follow CORE_V2 §7.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T206` (`crates/wolio-semantic::{resolver,types,effects}`, `crates/wolio-verify`, `crates/wolio-runtime`; legacy filename retained per `ADR-010`).
+- **Excluded owner:** Public collection constructors & `Stream::from_*` adapters (`T207`), reusable `predicate` declarations (`T209`), native fused/SIMD lowering (`T213`), and deferred effectful data-sized streams (`X9-01`).
+- **Semantic scope:** Bi-directional lambda typing, non-shadowing, pure callback enforcement, and deterministic finite `Stream` combinators (`empty`, `range`, `map`, `filter`, `fold`, `chunk`, `paginate -> Page<T>`, `zip -> Pair<A, B>`, `take`, `flat_map`, `collect`, `collect_non_empty`, `count`, `any`, `all`) with structural termination-by-construction.
+- **Diagnostic/response:** Emits `WOLIO-CONTRACT-001` (impure/effectful callback even when effects declared), `WOLIO-DEPENDENCY-001` (undeclared pure op inside callback), `WOLIO-RESOLVE-001` (shadowing), `WOLIO-TYPE-001`, and `WOLIO-RUNTIME-001` (checked cardinality/step faults).
+- **Evidence:** `V2-STREAM` conformance fixtures covering order, short-circuiting, first-fault preservation, empty/beyond-end pages, final short chunks, and termination-by-construction in `.execution/reports/T206.md`.
+- **Positive acceptance:** All finite `Stream` combinators execute deterministically preserving left-to-right order, `zip`/`take` short-circuiting, `PositiveInt`/`NonNegativeInt` chunk/page bounds, and finite termination without manual loop invariants.
+- **Negative acceptance:** Effectful callbacks (`WOLIO-CONTRACT-001`), shadowed lambda params (`WOLIO-RESOLVE-001`), bad cardinality/range overflow (`WOLIO-RUNTIME-001`), and legacy loop constructs fail.
+- **Limitations:** Finite pure iteration semantics (`A02`/`A03`); structural termination does not establish wall-clock latency or heap/CPU bounds (enforced via `T025` quotas) and excludes effectful stream batches (`X9-01`).
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T205`.
+- **Dependency:** Depends on: `T205`; blocks: `T207`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

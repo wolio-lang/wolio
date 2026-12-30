@@ -85,3 +85,17 @@ contract; missing runtimes/services are blocked evidence, never a simulated pass
 ## Dependencies and open items
 
 Depends on: T311; blocks: T317. No owner baseline acceptance is implied.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T316` (`crates/wolio-ast`, `crates/wolio-parser`, `crates/wolio-semantic`, `crates/wolio-package`, `crates/wolio-diagnostics`; legacy filename retained per `ADR-010`).
+- **Excluded owner:** WIT resource linearity & fixed-width integers (`T317`), WASI sandbox execution & Canonical ABI marshalling (`T318`), native WASI LLVM lowering (`T319`), and legacy host C-FFI (`foreign`, permanently retired).
+- **Semantic scope:** Parsing `wit Alias = "namespace:package/interface@version" { ... }` declarations, assigning `wit_import`/`wit_op`/`resource` `sym_` IDs, validating `[capabilities.wasi].allowed_components` (normalized paths, dual `.wasm`/`.wit` SHA-256 pins, positive memory/fuel quotas, `wolio.lock` pinning), and rejecting legacy `foreign` syntax.
+- **Diagnostic/response:** Owns `WOLIO-WASI-001` (missing, unauthorized, unpinned, digest-mismatched, escaping-path, or disallowed-host-import components), `WOLIO-SYNTAX-001` (legacy `foreign`), and `WOLIO-FEATURE-001` (V1/V2).
+- **Evidence:** `V3-FFI` component/WIT parsing, dual SHA-256 pin verification, offline lock validation, and rejection fixtures (`S7-12`, `S9-06`/`08`) recorded in `.execution/reports/T316.md`.
+- **Positive acceptance:** Pinned local `.wasm` components and matching `.wit` interfaces parse, bind deterministic `sym_` identities, hash into project snapshots/locks, and pass offline digest checks.
+- **Negative acceptance:** Unknown/unpinned components, altered `.wasm`/`.wit` bytes, path/symlink escapes (`WOLIO-WASI-001`), legacy `foreign` declarations (`WOLIO-SYNTAX-001`), and V3 syntax under V1/V2 (`WOLIO-FEATURE-001`) fail.
+- **Limitations:** Compile-time declaration and digest-pin validation only; does not execute Wasm code (`T318`), verify component internal correctness, or permit native C-FFI (`-l`/`dlopen`).
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T311`, and pinned local `.wasm`/`.wit` conformance test fixtures.
+- **Dependency:** Depends on: `T311`; blocks: `T317`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

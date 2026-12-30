@@ -513,3 +513,105 @@ alongside open `D12-02` and `C45-01`–`C45-03`. The documentation gate to
 Session 9 is open; all 78 `Tnnn` live statuses, pending owner baseline
 acceptance, Session 9 formal wire schemas, and absence of implementation remain
 unchanged.
+
+2026-12-29: [PREP-0047](reports/PREP-0047.md) completes Session 9 (`Evidence,
+release, dan industrial acceptance`, finishing the interrupted `2026-12-29` pass
+while preserving all prior user edits) as a documentation-only Revision 3.0
+candidate amendment.
+[ADR-023](../.blueprint/01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](../.blueprint/02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md)
+close the Session 6/8 formal wire-schema deferral while preserving closed
+`policy: 1, contract: 1, evaluator: 1, evidence: 2` (`S3-13` intact): they
+define pure leaf DTOs in `crates/wolio-diagnostics` (`T035`) for the 18-field
+`wolio.evidence-envelope` (`schema_version: 3`, including closed discriminated
+`artifact` variant and enum tables in §2.3, binding obligation, requirement,
+decision, contract, Plane 1–4 enforcer + path dominance, `A01`–`A10` method
+ceiling, isolated producer, pinned toolchain, target, 6-pillar adapter,
+16-group `input_snapshot`, independent `policy_oracle_digest`, `source_ir_digest`,
+discriminated `proof_artifact`/`test_artifact`/`guard_or_static_artifact`/`none`,
+structured `status`, mandatory non-empty `limitations`, and 24-trigger
+`invalidation_causes`), coordinated `policy: 2`/`contract: 2`,
+`wolio.checked-ir.v1`, `wolio.spo.v1`, `wolio.assurance-artifact.v1`,
+`wolio.verifier-receipt.v1`, and `wolio.release-gate-receipt.v1`; define five
+non-substitutable industrial gates (`toolchain_release` `G4-TOOLCHAIN`,
+Git-native `package_release` `G4-PACKAGE`, `generated_application_acceptance`
+`G2`/`G3`, `production_adapter_activation` `G5-ADAPTER`, and
+`financial_deployment` `G5-FINANCIAL`); codify the six-signal non-sufficiency
+firewall; and add adversarial acceptance designs `S9-01`–`S9-12`. Twenty-four
+task contracts (`T025`, `T032`, `T035`, `T036`, `T040`, `T043`, `T044`, `T046`,
+`T053`, `T070`, `T071`, `T074`, `T075`–`T079`, `T216`, `T309`, `T311`, `T312`,
+`T315`, `T318`, `T320`) and the index/milestone/implementation/delivery
+registers are synchronized in place per `ADR-020` with zero DAG/ID changes;
+newly audited conflicts `C47-01` (schema-1 `Requirement.gates` / schema-2
+`Gate.role` boundary) and `C47-02` (`T315` `POST_REVIEW` wording and `T053`
+`M05` release-artifact prose vs protected `T046` disposition and `M05`
+independence) are recorded in
+[PREP-0047-evidence-release-conflicts](blockers/PREP-0047-evidence-release-conflicts.md)
+alongside open `D12-02`, `C45-01`–`C45-03`, and `C46-01`–`C46-02`. The
+documentation gate to Session 10 is open; all 78 `Tnnn` live statuses, pending
+owner baseline acceptance, pinned `M07-F` tool selection, external vendor
+adapters, and absence of implementation remain unchanged.
+
+2026-12-29: [PREP-0048](reports/PREP-0048.md) completes Session 10 (`Benchmark
+dan ukuran keberhasilan`) as a documentation-only Revision 3.0 candidate
+amendment.
+[ADR-024](../.blueprint/01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md)
+and redesigned [BENCHMARK_PLAN](../.blueprint/06-project-management/BENCHMARK_PLAN.md)
+(`r4`) re-anchor evaluation around zero-code-review professional vibe coding:
+they define nineteen closed, non-gameable metrics (`M01`–`M19`) over pre-frozen
+independent denominators; supersede 5-arm `r3` (`250`/`1,200`/`1,500`) with
+7-arm `r4` (`WC`, `WD`, `GO`, `RUST`, `TS`, `SPARK` [pinned `GNAT`/`GNATprove`],
+and `OAC` [best-practice standard coding-agent loop on strict Rust]: `M06`
+`350`, `M11` `1,680`, `M15` `2,100` primary runs) plus optional non-blocking
+`formal-r4` (`WF` consuming `M07-F` `T075`–`T079` via `T032`) and `OAC-TS`
+sensitivity strata while preserving `T034` M03's 36-run 3-repair descriptive
+pilot and historical `r3`/4-arm counts; resolve `C46-02` via arm-equivalent
+`max_candidate_evaluations = 16` (matching `T044` `max_exploration_nodes = 16`),
+`600s` active wall-clock budget, frozen numeric `max_tokens`/`max_tool_calls`,
+and `T025` parent-inclusive quotas; codify `B-RULE-01` (forbidding raw
+diagnostic counts as correctness metrics), `B-RULE-02` (Five-Artifact Pre-Claim
+Freeze Gate over `corpus`, `oracle`, `held-out`, `budget`, and `evidence
+provenance`), conjunctive 19-metric non-regression improvement criteria
+(`C48-02`), and twelve adversarial benchmark acceptance designs (`S10-01`–`S10-12`).
+Eight task contracts (`T034`, `T044`, `T060`–`T063`, `T215`, `T315`) are
+amended in place per `ADR-020` with zero DAG/ID changes; resolutions of
+`C46-02`, `C48-01`, and `C48-02` are recorded in
+[PREP-0048-benchmark-conflicts](blockers/PREP-0048-benchmark-conflicts.md)
+(with addendum in `PREP-0046-agent-protocol-conflicts.md`) while preserving open
+`D12-02`, `C45-01`–`C45-03`, and `C46-01`. The documentation gate to Session 11
+is open; all 78 `Tnnn` live statuses, pending owner baseline acceptance, owner
+7-arm `r4` budget & `OAC-TS` choice, pinned `GNAT`/`GNATprove` & `M07-F` tools,
+and absence of measured runs or victory claims remain unchanged.
+
+2026-12-29: [PREP-0049](reports/PREP-0049.md) completes Session 11 (`Roadmap,
+task contract, dan migrasi`) as a documentation-only Revision 3.0 candidate
+migration amendment.
+[ADR-025](../.blueprint/01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and the consolidated Session 11 section of
+[REVISION-3-MIGRATION](../.blueprint/06-project-management/REVISION-3-MIGRATION.md)
+consolidate Sessions 1–10 (`PREP-0028`–`PREP-0048`) across all ten migration
+categories from Revision 2.1 (`68` tasks / `69` immediate edges) to Revision
+3.0 (`78` tasks / `88` immediate edges; `0` cycles, `0` invalidated IDs, `0`
+milestone moves for existing V1–V3 language features, `10` Revision 3.0 task
+additions `T025`/`T035`/`T036`/`T046`/`T047` + optional `M07-F` `T075`–`T079`,
+`32` acceptance families + `108` expected fixture designs, `47` diagnostic
+codes [`43` active + `4` retired], multi-axis evidence/formal wire schemas, and
+4 external prerequisite categories) without deleting history or adding crates/
+IDs/DAG edges. All `78/78` standalone task contracts now explicitly declare all
+12 mandatory Session 11 elements (`objective`, `implementing owner`, `excluded
+owner`, `authority`, `semantic scope`, `diagnostic/response`, `evidence`,
+`positive acceptance`, `negative acceptance`, `limitations`, `external
+prerequisites`, and exact `dependency`). Non-semantic conflicts `C45-01`
+(`T302` `Stream::fold`), `C45-02` (`T308` all 11 `CORE_V3` §5 effects + `T320`
+actor runtime), `C46-01` (`MUTATION_SCHEMA_V1` §7 `m-<sha256>.json`), and
+`C49-01` (mirror/index cleanup across `V1`–`V3-TASKS`, `ACCEPTANCE_MATRIX`,
+`README`, `MAP`, `blueprint`, `GLOSSARY`, `GETTING_STARTED`) are resolved at
+candidate design with zero invented language semantics, while genuine V3
+semantic conflicts `D12-02` (`T304` `clamp`) and `C45-03` (`T306`
+`std::secret::to_bytes`) remain explicitly `OPEN` in
+[PREP-0049-session11-migration-audit](blockers/PREP-0049-session11-migration-audit.md).
+Session 12 may execute its 14-scenario adversarial audit and assemble the draft
+owner review package, keeping the package explicitly pending resolution of
+`D12-02`, `C45-03`, open owner choices, and Revision 3.0 baseline acceptance;
+all 78 live `Tnnn` statuses (`T001` `BLOCKED`, 77 `PLANNED`) and pending
+`.execution/baseline-acceptance.md` remain untouched.

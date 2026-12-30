@@ -67,3 +67,29 @@ excludes the agent, source generator, critic, evidence aggregator, and release
 controller. Runtime, database, adapter, host isolation, and business authority are
 separate enforcers. No verified-compiler claim is admitted without a soundness
 argument or per-artifact translation validation.
+
+## Session 9 canonical wire schemas and T032 envelope handoff (`ADR-023`)
+
+[EVIDENCE_AND_RELEASE_ACCEPTANCE](EVIDENCE_AND_RELEASE_ACCEPTANCE.md) §§1–3
+defines the exact closed JSON schemas and domain-separated hashes crossing the
+`T075` → `T076` → `T032` boundary via leaf DTOs in `crates/wolio-diagnostics`
+(preserving zero `wolio-verify -> wolio-assurance` dependency):
+
+- **`wolio.checked-ir.v1` (`T075`):** Canonical `CheckedWolioIr` projection binding
+  `source_snapshot_digest`, `semantic_graph_digest`, `obligation_graph_digest`,
+  `verified_ir_digest`, `target_capabilities_ref`, `discharge_edges`, and
+  version-gated V2/V3 `extension_slots`.
+- **`wolio.spo.v1` (`T075`):** Structured Proof Obligation carrying explicit
+  `epistemic_kind: "assumption"` premise closures whose undischarged obligations
+  generate dependent `formal_lemma`, `runtime_guard_A03`, or `external_enforcer_A10`
+  children in `T032`.
+- **`wolio.assurance-artifact.v1` (`T075`):** Admitted untrusted proposal
+  (`untrusted_proposal: true`) carrying discriminated payload
+  `proof_certificate | replayable_solver_trace | proof_term | bounded_model_trace | translation_relation`.
+- **`wolio.verifier-receipt.v1` (`T076`):** Isolated verifier replay receipt
+  binding `theorem_match`, `premise_closure_match`, `non_circular_lemmas`,
+  `non_vacuous_domain`, `certificate_validation` (`valid | invalid | not_run`),
+  `outcome_assessment`, `tcb_manifest` (explicitly excluding `A`, `C`, `K`, `E`,
+  `L` and listing unchecked downstream stages such as `clang`/linker/OS), and
+  non-empty `limitations`, ingested by `T032` into `wolio.evidence-envelope`
+  (`schema_version: 3`).

@@ -160,3 +160,53 @@ V3's `M15` property-fuzzing counterexample shrinker (`T312`) and `protocol_versi
   fail closed as `unsupported` / `configuration_failure` with explicit residual
   uncertainty. Open conflict `C46-02` (MCTS `max_exploration_nodes` vs `T315`
   3-repair wording) is tracked alongside `D12-02` and `C45-01`–`C45-03`.
+
+## Session 9 V3 industrial acceptance, adapter-activation, and financial deployment gates
+
+Under [ADR-023](01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md):
+- V3's two-stage schema/container tests (`T309`), linear transactions (`T310`/`T311`),
+  WASI/WIT sandboxes (`T316`–`T319`), process-isolated actors (`T320`), property
+  fuzzer (`T312`), and V3 native parity (`T314`) bind into the 18-field
+  `wolio.evidence-envelope` (`schema_version: 3`) with 24-trigger invalidation
+  and adversarial acceptance coverage `S9-01`–`S9-12`.
+- V3 `G4-TOOLCHAIN` (`T315`) checks `POST_REVIEW` dispositions strictly from the
+  **protected `T046` controller** (rejecting forged `.wolio-log/` entries; see
+  `C47-02` in `.execution/blockers/PREP-0047-evidence-release-conflicts.md`),
+  emits `RELEASE_EVIDENCE.json` (`wolio.release-gate-receipt.v1`), and never
+  grants `G5-ADAPTER` (`production_adapter_activation`) or `G5-FINANCIAL`
+  (`financial_deployment`), both of which require all applicable Stage 1/2,
+  all-path dominance, six-pillar financial bindings, zero `commit_unknown`/
+  `rollback_failed`, and separate external operator `G5` authorization.
+
+## Session 10 V3 industrial benchmark redesign (`industrial-v3-r4`)
+
+Under [ADR-024](01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md)
+and [BENCHMARK_PLAN](06-project-management/BENCHMARK_PLAN.md) (`r4`), `T315`
+supersedes 5-arm `industrial-v3-r3` (`1,500` runs) with 7-arm `industrial-v3-r4`
+(`30 × 10 × 7 = 2,100` primary runs across `WC`, `WD`, `GO`, `RUST`, `TS`,
+`SPARK` [`SPARK_Mode => On` core + Ada runtime/Stage-2 adapter boundary], and
+`OAC` [strict Rust], plus optional `formal-r4` and `OAC-TS` strata), resolves
+`C46-02` via equal `max_candidate_evaluations = 16` and `600s` active ceilings,
+measures all 19 metrics (`M01`–`M19`) alongside `W01`–`W16` and `LW-03`–`LW-06`
+(explicitly verifying `M08` adapter/DB dominance where pure proofs alone cannot
+establish cross-record isolation and `M14` `commit_unknown`/`rollback_failed`/
+actor-restart honesty), enforces `B-RULE-01`, `B-RULE-02`, `C48-02`, and
+`S10-01`–`S10-12`, and preserves `C47-02` `G4-TOOLCHAIN` != `G5` separation.
+
+## Session 11 roadmap migration, conflict dispositions, and 12-element V3 completeness (`ADR-025`)
+
+Under [ADR-025](01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md)
+and [REVISION-3-MIGRATION](06-project-management/REVISION-3-MIGRATION.md), all
+20 V3 task contracts (`T301`–`T320`) explicitly carry all twelve mandatory
+contract elements without moving any V3 feature milestone or changing live
+`PLANNED` statuses:
+- **Candidate-resolved non-semantic conflicts (`S11-02`):** `C45-01` (`T302`
+  stale `bounded for loop` prose superseded by `CORE_V2` finite `Stream::fold`)
+  and `C45-02` (`T308` recognizes all 11 normative `CORE_V3` §5 effects
+  including `Actor::Spawn`/`Actor::Send`; `T320` owns actor AST/runtime).
+- **Explicitly quarantined `OPEN` V3 semantic conflicts (`S11-03`):** `D12-02`
+  (`T304` `std::math::clamp` ordinary-mode invalid-range fault vs fuzz-only
+  `WOLIO-CONTRACT-002`) and `C45-03` (`T306` `std::secret::to_bytes` vs
+  `CORE_V3` §3 9-module inventory) remain explicitly `OPEN` with zero invented
+  language semantics pending coordinated V3 language/std-library amendment.

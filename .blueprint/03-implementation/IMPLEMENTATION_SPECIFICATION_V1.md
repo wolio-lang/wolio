@@ -147,3 +147,22 @@ principal separation. T046 controls policy activation; T043 consumes its token/
 epoch/recovery primitives without T043→T044 cycle. Git descriptors are loaded by
 package after T070/T071 and handed as validated data to the same consumer.
 M02 console admission cannot claim M03 assurance evaluator is already available.
+
+## Session 9 leaf formal and unified-envelope wire DTOs (`ADR-023`)
+
+[EVIDENCE_AND_RELEASE_ACCEPTANCE](../02-specifications/verification/EVIDENCE_AND_RELEASE_ACCEPTANCE.md)
+and [ADR-023](../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+adopt the coordinated Session 9 wire-schema specification without altering any
+crate edge above:
+- Leaf crate `crates/wolio-diagnostics` (`T035`, zero workspace dependencies and
+  zero solver/kernel dependencies) hosts the closed wire structs, closed JSON
+  validators, and canonical 64-bit length-prefixed hash encoders for
+  `wolio.evidence-envelope` (`schema_version: 3`), 16-group
+  `wolio.assurance-input.v3`, coordinated `policy: 2` / `contract: 2`,
+  `wolio.checked-ir.v1`, `wolio.spo.v1`, `wolio.assurance-artifact.v1`,
+  `wolio.verifier-receipt.v1`, and `wolio.release-gate-receipt.v1` alongside
+  unchanged Schema 1 and Schema 2 (`evidence: 2`).
+- `crates/wolio-verify` (`T032`) ingests `T076` `wolio.verifier-receipt.v1`
+  records strictly through `crates/wolio-diagnostics` DTOs over the `T025`
+  trusted collector channel, preserving zero `wolio-verify -> wolio-assurance`
+  dependency and keeping core `M01`–`M07` a 14-crate build.

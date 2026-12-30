@@ -247,3 +247,26 @@ and [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../../03-implementation/INDUSTRIA
   admissible financial claim must name all seven §1 claim dimensions plus all six
   financial pillars (`policy`, `adapter`, `durable identity`, `retention rule`,
   `isolation rule`, `independent oracle`), or remain `unknown`/`not_run`/`blocked`.
+
+## 9. Session 9 coordinated formal wire serialization and status ceiling (ADR-023)
+
+[ADR-023](../../01-architecture/decisions/ADR-023-evidence-envelope-release-gates-and-industrial-acceptance.md)
+and [EVIDENCE_AND_RELEASE_ACCEPTANCE](EVIDENCE_AND_RELEASE_ACCEPTANCE.md) fulfill
+the §7 prerequisite for a coordinated versioned wire amendment:
+
+- **Closed leaf DTOs (`crates/wolio-diagnostics`):** `wolio.checked-ir.v1`,
+  `wolio.spo.v1`, `wolio.assurance-artifact.v1`, `wolio.verifier-receipt.v1`,
+  `wolio.evidence-envelope.v3`, and `wolio.release-gate-receipt.v1` serialize
+  `A01`–`A10` levels and the nine §3 assessment statuses under negotiated
+  `evidence: 3` (`policy: 2, contract: 2, evaluator: 2`, features
+  `"evidence-envelope-v3"` and `"formal-assurance-v1"`), while keeping `evidence: 2`
+  (`policy: 1, contract: 1, evaluator: 1`) untouched (`S3-13`).
+- **Non-promotion status ceiling:** In `wolio.evidence-envelope.v3`, `A01`/`A02`
+  static checks and `attributed_review` set `status.static_check = "checked"` and
+  `status.assessment = null` (never `"proven"`); `A03` caps at `"runtime_enforced"`;
+  `A04` caps at `"tested"`; `A05` caps at `"tested"` or `"model_checked"`; `A06`
+  caps at `"model_checked"`; only `A07`/`A08`/`A09` carrying a matching isolated
+  `T076` `wolio.verifier-receipt.v1` may emit `"proven"`. Corrupt/unreplayable
+  certificates fail certificate validation while leaving theorem adequacy `"unknown"`
+  (`S3-08`, `S9-01`). Pinned proof-kernel/solver/validator binary selection and
+  soundness arguments for `T076`–`T079` remain explicit readiness prerequisites.

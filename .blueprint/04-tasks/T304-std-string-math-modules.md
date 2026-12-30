@@ -95,3 +95,16 @@ Evidence: `.execution/reports/T304.md` with `V3-STD` (`std::string`, `std::math`
   conflict. Stop implementation decisions depending on it until a coordinated
   semantic/diagnostic amendment; no replacement behavior is inferred here.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T304` (`crates/wolio-semantic::{resolver,types,effects}`, `crates/wolio-runtime`, `crates/wolio-codegen`).
+- **Excluded owner:** `std::collections`/`std::json` (`T305`), `Secret<T>` (`T306`), `std::crypto` (`T307`), capability-gated `std::time`/`fs`/`net` (`T308`), and full V3 native parity (`T314`).
+- **Semantic scope:** Explicitly imported pure `std::string` (`len`, `slice`, `contains`, `starts_with`, `ends_with`, `trim`, `split`, `parse_int`, `parse_decimal`) and `std::math` (`abs`, `min`, `max`, `clamp`, `pow_checked`) requiring `import` and `dependencies [...]` declarations.
+- **Diagnostic/response:** Emits `WOLIO-RESOLVE-001` (missing import), `WOLIO-DEPENDENCY-001` (missing dependency), `WOLIO-FEATURE-001` (V1/V2), `WOLIO-RUNTIME-001` (`abs(i64::MIN)`), and `WOLIO-ANALYZER-003` (safe unused-dep auto-prune). **OPEN CONFLICT `D12-02`:** `std::math::clamp(x, lo, hi)` ordinary-mode invalid-range fault vs fuzz-only `WOLIO-CONTRACT-002` remains explicitly `OPEN`.
+- **Evidence:** `V3-STD` (`std::string`, `std::math`) conformance fixture results recorded in `.execution/reports/T304.md` (with `clamp` invalid-range sub-fixtures gated until `D12-02` resolution).
+- **Positive acceptance:** All pure `std::string` and `std::math` operations type-check and execute deterministically, with UTF-8 boundary-safe `slice -> Option<String>` and checked `parse_int`/`parse_decimal`/`pow_checked`.
+- **Negative acceptance:** Missing `import` (`WOLIO-RESOLVE-001`), missing `dependencies [...]` (`WOLIO-DEPENDENCY-001`), `abs(i64::MIN)` (`WOLIO-RUNTIME-001`), and invalid strings/>6 fractional places (`Result::Err`) fail cleanly.
+- **Limitations:** Pure stdlib subset only; **dependent `std::math::clamp` invalid-range implementation decisions remain stopped by open conflict `D12-02` (`PREP-0027-final-audit-conflicts.md`) until coordinated V3 semantic/diagnostic amendment.**
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T303`, and coordinated V3 language/std-library resolution of open conflict `D12-02` before implementing `std::math::clamp` invalid-range behavior.
+- **Dependency:** Depends on: `T303`; blocks: `T305`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

@@ -102,3 +102,17 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T033` (`crates/wolio-semantic` query/compatibility engine, `crates/wolio-cli` `wolio inspect` & `wolio impact`).
+- **Excluded owner:** Agent JSONL transport (`T040`), mutation rename provenance generation (`T041`), LSP workspace references/rename (`T073`), and evidence execution (`T032`).
+- **Semantic scope:** Read-only `wolio inspect [symbol-id]` (including Context Spine v2 inspection) and `wolio impact --before <dir> --after <dir>` reverse-reachability traversal, contract/refinement/predicate compatibility classification (`AUTO`/`POST_REVIEW`/`HUMAN_REQUIRED`), and `T036`/`T032` rooted assessment queries.
+- **Diagnostic/response:** No new `WOLIO-*` diagnostic code; surfaces `WOLIO-SPINE-001`/`WOLIO-STALE-001` on invalid/stale Spine inspection and schema-2 `affects_command: false` findings for blocked business gates.
+- **Evidence:** Deterministic `QUERY` fixture transcripts (`inspect` sorted graph/snapshot hashes, typed `impact` edge paths, and compatibility classifications) recorded in `.execution/reports/T033.md`.
+- **Positive acceptance:** Repeated `inspect` runs return identical sorted nodes/edges/hashes; `impact` emits typed reverse-reachability paths (`calls`, `depends_on`, `has_contract`, `tests`, etc.) and marks preserved normalized predicates compatible.
+- **Negative acceptance:** Removed `pub` APIs, weakened `pub` refinements/sets, removed error variants, and non-identical `pub` optional predicates (`unknown` -> `HUMAN_REQUIRED`) are flagged; package-ID changes without impact and implicit rename inference are rejected.
+- **Limitations:** Static structural/reachability analysis only; reverse reachability does not prove behavioral breakage, and `inspect` success never authorizes `apply`, `finalize`, or release.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T032`.
+- **Dependency:** Depends on: `T032`; blocks: `T034`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

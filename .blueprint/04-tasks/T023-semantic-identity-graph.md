@@ -118,3 +118,17 @@ in `.execution/task-status.md`.
 - **Acceptance impact:** Retains `ID` fixtures plus typed storage stability for protected `obl_` nodes across formatting and declaration deletion.
 - **Prerequisites:** Accepted revision-3.0 baseline and `T022`.
 - **Compatibility rule:** `sym_` hashing (`wolio.symbol.v1`), snapshot hashing, and Context Spine schema 2 remain unchanged; `T023` adds no dependency on `crates/wolio-assurance`. Authority: [ADR-017](../01-architecture/decisions/ADR-017-semantic-obligation-model.md), [ADR-019](../01-architecture/decisions/ADR-019-checked-ir-proof-architecture.md), [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [SEMANTIC_OBLIGATION_MODEL](../02-specifications/SEMANTIC_OBLIGATION_MODEL.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T023` (`crates/wolio-semantic`, `graph` submodule; `crates/wolio-cli` diagnostic target population).
+- **Excluded owner:** `inspect`/`impact` CLI commands (`T033`), `req_`/`dec_`/`obl_` evaluation (`T036`), evidence aggregation (`T032`), mutation provenance recording (`T041`), Context Spine schema-2 publication (`T043`/`T044`), and `CheckedWolioIr`/`SPO` projection (`T075`).
+- **Semantic scope:** Deterministic SHA-256 `sym_` declaration/clause IDs (`wolio.symbol.v1`), topologically sorted typed semantic graph, project snapshot hash (excluding `.wolio/` Spine), provenance model, and typed storage interfaces for `req_`/`root_`/`dec_`/`obl_` nodes.
+- **Diagnostic/response:** Emits `WOLIO-RESOLVE-001` on duplicate semantic keys or hash collisions; populates non-null `sym_` diagnostic targets (never placing `req_`/`obl_` inside `sym_`).
+- **Evidence:** `ID` conformance fixture results proving formatting/relocation invariance, cache-deletion reproducibility, and collision rejection in `.execution/reports/T023.md`.
+- **Positive acceptance:** Identical `sym_` IDs and sorted graph/snapshot hashes across reformatting, checkout relocation, and cache deletion; deterministic typed edge storage for downstream `T036`/`T075`.
+- **Negative acceptance:** Duplicate semantic keys, forced hash collisions, implicit rename identity transfer, and stale/mixed snapshot inputs are rejected.
+- **Limitations:** Graph identity/storage only—identity hashes never assert authority, test execution, or formal discharge; `T023` never imports `crates/wolio-assurance`.
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T022`.
+- **Dependency:** Depends on: `T022`; blocks: `T025`, `T075`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

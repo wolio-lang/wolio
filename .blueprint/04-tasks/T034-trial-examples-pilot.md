@@ -101,3 +101,30 @@ Authority: [ADR-014](../01-architecture/decisions/ADR-014-assurance-workflow-and
 [ASSURANCE_PROTOCOL_V4](../02-specifications/protocol/ASSURANCE_PROTOCOL_V4.md).
 These are required fixture designs, not executed evidence; status remains solely
 in `.execution/task-status.md`.
+
+## Revision 3.0 Session 10 descriptive pilot boundary and anti-gaming alignment (`ADR-020` / `ADR-024`)
+
+- **Prior boundary:** Six-task × 3-run descriptive pilot (`pilot-r3`) comparing Wolio and strict TypeScript (optional Go/Rust) under 3 linear CLI repair attempts and 10-minute active budget, publishing raw records without comparative superiority claims.
+- **New boundary:** Reconciles `T034` with `ADR-024` (`S10-01`–`S10-04`) and `C46-02`: explicitly retains `3` linear CLI repair attempts for `pilot-r3` because `M03` predates `M04` (`T044`) MCTS exploration (`max_candidate_evaluations = 16` starts at `M06` `T060`–`T063`); allows optional `SPARK` and `OAC` descriptive pilot columns (+18 runs each) without expanding mandatory `36`-run M03 scope; prohibits raw diagnostic counts as a correctness metric (`B-RULE-01`); records the pre-`M04` descriptive subset of `M01`–`M19` (`M01`, `M05`, `M06`, `M08`, `M11`, `M12`, `M13`, `M14`, `M15`, `M16`, `M18`, `M19`; `M02`–`M04`/`M07` marked `not_applicable` / `not_run` before `M04`/`M07-F`); and forbids comparative victory claims prior to `M06` Five-Artifact Pre-Claim Freeze (`B-RULE-02`).
+- **Owner:** `T034` (`examples/`, trial user docs, `benchmarks/pilot`, `.execution/reports/T034.md`).
+- **Excluded owner:** Does not own `M04` interactive dialogue (`T047`) or MCTS repair (`T044`), the 7-arm reusable comparative harness (`T061`), `M06`/`M11`/`M15` comparative benchmarks (`T060`–`T063`, `T215`, `T315`), or optional `M07-F` formal verification (`T075`–`T079`).
+- **Dependency:** Depends on `T033`; blocks `T040`, `T050` (unchanged).
+- **Diagnostic/response:** No new compiler diagnostic codes; pilot validation rejects missing raw failure/timeout logs or diagnostic-count correctness proxies (`B-RULE-01`).
+- **Evidence:** Frozen `pilot-r3` manifest hashes, trial command transcripts, raw 36-run JSONL archive retaining all failures/timeouts, and explicit descriptive limitations.
+- **Acceptance impact:** Adds `B-RULE-01` (zero diagnostic-count correctness proxy) and `M18` zero-code-review compliance checks to `TRIAL` without altering mandatory M03 example or run counts.
+- **Prerequisites:** Accepted revision-3.0 baseline, `T033`, pinned Rust toolchain, and real model API access/budget (missing access makes pilot `BLOCKED`, never simulated).
+- **Compatibility rule:** Preserves `pilot-r3` 36-run mandatory scope and 3-attempt pre-MCTS pilot budget while resolving `C46-02` cleanly against `M06`+. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-024](../01-architecture/decisions/ADR-024-professional-vibe-coding-benchmark-and-success-metrics.md), [BENCHMARK_PLAN](../06-project-management/BENCHMARK_PLAN.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T034` (`examples/`, trial user documentation, `benchmarks/pilot`, `.execution/reports/T034.md`).
+- **Excluded owner:** M04 JSONL agent/MCTS protocol (`T040`–`T047`), M05 LLVM native backend (`T050`–`T053`), M06 7-arm `workflow-v1-r4` comparative benchmark (`T060`–`T063`), and V2/V3 runtime features.
+- **Semantic scope:** M03 standalone trial checkpoint delivering three runnable V1 examples, a contract-failing wrong-implementation fixture, three change cycles, fresh-user documentation, and the 6-task pre-`M04` descriptive pilot (`pilot-r3`: 36 mandatory runs, 3 linear CLI repair attempts, `C46-02` preserved).
+- **Diagnostic/response:** Consumes M01–M03 diagnostics (`WOLIO-CONTRACT-003`, `WOLIO-VERIFY-002`, `WOLIO-ASSURANCE-001`..`003`); no new compiler diagnostic code.
+- **Evidence:** Runnable example/change-cycle transcripts and archived 36-run pilot JSONL telemetry (reporting available `M01`–`M19` subset without diagnostic-count correctness proxies, `B-RULE-01`) in `.execution/reports/T034.md`.
+- **Positive acceptance:** Fresh users install from pinned Rust sources and run `init`/`check`/`run`/`test`/`inspect`/`impact`/`verify` across all three examples and three change cycles without LLVM; pilot archives all 36 raw runs honestly.
+- **Negative acceptance:** Deliberately wrong implementation fails adversarial fuzzing/`ensures`; missing model API/budget marks pilot runs `blocked`/`not_run` (never simulated); raw diagnostic counts cannot be reported as correctness (`S10-02`).
+- **Limitations:** Descriptive M03 trial only—proves neither comparative superiority over Go/Rust/TS/SPARK/OAC (`T060`–`T063`) nor live payment/database/native support.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T033`, pinned Rust toolchain, and LLM API access/budget for the 36-run pilot (blocker recorded if absent).
+- **Dependency:** Depends on: `T033`; blocks: `T040`, `T050`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

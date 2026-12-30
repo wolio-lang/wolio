@@ -87,3 +87,16 @@ Evidence: `.execution/reports/T031.md` with the EFFECT fixture list.
 - Depends on: T030; blocks: T035.
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T031` (`crates/wolio-semantic`, `effects` submodule).
+- **Excluded owner:** Predicate/refinement typing (`T030`), assurance input normalization (`T035`), `test`/`verify` execution (`T032`), M04 analyzer auto-pruning (`T044`), and V3 `[capabilities]` manifest checking (`T308`).
+- **Semantic scope:** Conservative static verification of declared `errors [...]` variants, transitive `effects [...]` upper bounds, and explicit `dependencies [...]` operation call lists across `CORE_V1` (reconciling `A10-12` M02 staging).
+- **Diagnostic/response:** Emits `WOLIO-ERROR-001` (undeclared `Result::Err` variant), `WOLIO-EFFECT-001` (undeclared direct/transitive effect), and `WOLIO-DEPENDENCY-001` (undeclared callee).
+- **Evidence:** `EFFECT` conformance fixture results (including `A10-12` M02-vs-M03 staging fixtures) recorded in `.execution/reports/T031.md`.
+- **Positive acceptance:** Accurately propagated `errors`, transitive `effects`, and explicit `dependencies` pass statically, including unused declared error variants kept as conservative upper bounds.
+- **Negative acceptance:** Undeclared `Err` variants (`WOLIO-ERROR-001`), hidden direct/transitive effects (`WOLIO-EFFECT-001`), undeclared operation calls (`WOLIO-DEPENDENCY-001`), and discarded `Result`s are rejected.
+- **Limitations:** Conservative static upper-bound analysis (`A02`) only; does not prove error recovery is business-correct or enforce host/OS network/filesystem containment (`T025`/`T308`).
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T030`.
+- **Dependency:** Depends on: `T030`; blocks: `T035`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

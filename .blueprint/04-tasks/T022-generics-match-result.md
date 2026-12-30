@@ -80,3 +80,17 @@ Evidence: `.execution/reports/T022.md` with the SEM fixture list.
 ## Dependencies and open items
 - Depends on: T021; blocks: T023.
 - Open: none.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T022` (`crates/wolio-semantic`, `types` submodule).
+- **Excluded owner:** Declared `errors [...]` / `effects [...]` / `dependencies [...]` set checking (`T031`), `sym_` identity graph (`T023`), runtime execution (`T024`), and V2 `List`/`Map`/`Set`/`Stream` generics (`T206`–`T207`).
+- **Semantic scope:** Typing of V1 builtin generics (`Option<T>`, `Result<T, E>`) and `unit()`, exhaustive wildcard-free `match` checking over closed enums/`Option`/`Result`/`Bool`, and mandatory `Result`-handling obligation.
+- **Diagnostic/response:** Emits `WOLIO-TYPE-001` (unsupported generics, arity/type mismatch), `WOLIO-MATCH-001` (missing/duplicate arms, wildcard/guard rejection, invalid subject), and `WOLIO-ERROR-001` (unhandled/discarded `Result`).
+- **Evidence:** `SEM` builtin-generic, exhaustive-match, and `Result`-handling fixture results recorded in `.execution/reports/T022.md`.
+- **Positive acceptance:** Nested `Option<T>`/`Result<T, E>`, `unit()`, exhaustive matches over closed enums/`Option`/`Result`/`Bool`, and explicitly matched or returned `Result` values type-check.
+- **Negative acceptance:** Unsupported generic applications, missing/duplicate `match` arms (`WOLIO-MATCH-001`), wildcard/guard patterns, and unhandled or discarded `Result` bindings (`WOLIO-ERROR-001`) fail.
+- **Limitations:** Syntactic `Result` handling (`A02`) does not prove business recovery correctness; swallowed errors returning constant `Ok` are caught separately by `T044` (`WOLIO-ANALYZER-002`).
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T021`.
+- **Dependency:** Depends on: `T021`; blocks: `T023`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

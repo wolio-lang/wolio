@@ -82,3 +82,16 @@ Evidence: `.execution/reports/T314.md` with V3 interpreter-vs-native differentia
 - Execution prerequisites: pinned LLVM toolchain.
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T314` (`crates/wolio-ir`, `crates/wolio-codegen`, `crates/wolio-runtime`, `crates/wolio-format`, `crates/wolio-lsp`).
+- **Excluded owner:** M14 interpreter/supporting-adapter transaction tests (`T311`), WASI component runtime design (`T318`), V3 benchmark & release archive (`T315`), and formal `A09` translation validation (`T079`).
+- **Semantic scope:** Complete `CORE_V3` lowering (`std::*`, `Secret<T>`, `resource`, `modifies`, fuzz-only `old`, `transaction` rollback regions, WIT, actors, fixed-width integers) to `VerifiedWolioIr` and textual LLVM `.ll` with 100% interpreter-vs-release-native differential parity, plus canonical idempotent `wolio fmt` and incremental `wolio lsp` parity for all V3 constructs.
+- **Diagnostic/response:** Preserves all V3 diagnostics (`WOLIO-SECURITY-001`, `WOLIO-EFFECT-002`, `WOLIO-RESOURCE-001`, `WOLIO-WASI-001`/`002`, `WOLIO-ACTOR-001`, `WOLIO-RUNTIME-001`) across native/LSP/fmt and rejects unverified IR or unsupported targets (`ADR-013`).
+- **Evidence:** Full V3 interpreter-vs-native differential parity transcript, `wolio fmt` idempotence + `sym_` invariance logs, and `wolio lsp` V3 session logs (`V3-RELEASE`, `NATIVE`, `TOOL`) in `.execution/reports/T314.md`.
+- **Positive acceptance:** All valid `V3-STD`, `V3-SECRET`, `V3-IO`, `V3-TX`, `V3-FFI`, and `V3-ACTOR` fixtures pass `wolio build` parity with `wolio run`; `wolio fmt` and `wolio lsp` handle every V3 construct cleanly.
+- **Negative acceptance:** Unguarded `TransactionRegion` exit or `ReadOld` in body blocks rejected by `wolio_ir::verify_ir`; `wolio fmt --check` exits `1` without touching disk; any interpreter/native divergence fails parity.
+- **Limitations:** Empirical V3 parity and tooling on Linux x86_64 only (`A04`); does not claim universal compiler verification (`T079`), resolve open `D12-02`/`C45-03` silently, or authorize release/deployment (`T315`/`G5`).
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T313`, pinned LLVM/`clang` + Linux x86_64 linker toolchain, and pinned embedded WASI Component Model runtime.
+- **Dependency:** Depends on: `T313`; blocks: `T315`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

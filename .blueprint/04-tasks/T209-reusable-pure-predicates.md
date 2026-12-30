@@ -84,3 +84,17 @@ Evidence: `.execution/reports/T209.md` with `V2-PRED` conformance fixtures.
 ## Dependencies and open items
 - Depends on: T208; blocks: T210.
 - Open: none.
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T209` (`crates/wolio-semantic::{resolver,types,graph,contracts}`, `crates/wolio-runtime`).
+- **Excluded owner:** `[architecture]` module policies (`T210`), Agent Protocol v2 `predicate` mutation payloads (`T211`), V2 analyzer vacuity checks (`T212`), native lowering (`T213`), and V2 `SPO` formal discharge (`M07-F` extension slot).
+- **Semantic scope:** Reusable, total, pure, acyclic `predicate Name(fields) -> Bool { expr }` declarations with `sym_` kind `"predicate"`, callable from nominal `where` refinements, `Stream::filter`, and optional `requires`/`ensures` clauses.
+- **Diagnostic/response:** Emits `WOLIO-RESOLVE-001` (predicate call cycles), `WOLIO-CONTRACT-001` (calling operations or impure expressions inside `predicate`), `WOLIO-TYPE-001` (non-`Bool` return), `WOLIO-RUNTIME-001`/`WOLIO-CONTRACT-004` (arithmetic fault).
+- **Evidence:** `V2-PRED` conformance fixtures covering `sym_` identity, acyclic predicate composition, and cycle/impurity rejection in `.execution/reports/T209.md`.
+- **Positive acceptance:** Pure acyclic `predicate`s receive deterministic `sym_` IDs and compose cleanly inside nominal `where` refinements, `Stream` filters, and optional fuzz clauses.
+- **Negative acceptance:** Direct or mutual predicate recursion (`WOLIO-RESOLVE-001`), calling any `operation` or effectful builtin (`WOLIO-CONTRACT-001`), or non-`Bool` body (`WOLIO-TYPE-001`) fails.
+- **Limitations:** Pure reusable boolean helpers only (`A02`/`A03`/`A04`); `predicate` syntax introduces zero manual loop invariants or deductive proofs (`ADR-018`).
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T208`.
+- **Dependency:** Depends on: `T208`; blocks: `T210`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

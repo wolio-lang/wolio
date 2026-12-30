@@ -78,3 +78,16 @@ Evidence: `.execution/reports/T307.md` with NIST/RFC cryptographic vector result
 - Depends on: T306; blocks: T308 (and therefore M14).
 - Open: none.
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T307` (`crates/wolio-semantic::{resolver,types,effects}`, `crates/wolio-runtime`, `crates/wolio-codegen`).
+- **Excluded owner:** `Secret<T>` opacity (`T306`), capability-gated `std::time`/`fs`/`net` (`T308`), and blockchain consensus/custody/HSM/fixed-limb chain codecs (`ADR-014`, `EXTENSION_BOUNDARIES` deferred).
+- **Semantic scope:** Deterministic pure-Rust `std::crypto` primitives (`sha256(Bytes) -> Bytes`, `hmac_sha256(Secret<Bytes>, Bytes) -> Bytes` requiring `effects [Secret::Use]`, and `constant_time_eq(Bytes, Bytes) -> Bool`).
+- **Diagnostic/response:** Enforces `WOLIO-RESOLVE-001`, `WOLIO-DEPENDENCY-001`, `WOLIO-EFFECT-001` (`Secret::Use`), `WOLIO-SECURITY-001`, and `WOLIO-TYPE-001`; introduces no new diagnostic code.
+- **Evidence:** `V3-STD` and `V3-SECRET` conformance fixtures passing official NIST FIPS 180-4 SHA-256 and RFC 4231 HMAC-SHA-256 test vectors recorded in `.execution/reports/T307.md`.
+- **Positive acceptance:** All official NIST/RFC SHA-256 and HMAC-SHA-256 vectors match identically in interpreter and native builds; `constant_time_eq` compares byte slices without early-exit short-circuiting.
+- **Negative acceptance:** Calling `hmac_sha256` without `effects [Secret::Use]` (`WOLIO-EFFECT-001`) or with plaintext non-`Secret` key (`WOLIO-TYPE-001`/`WOLIO-SECURITY-001`), or omitting `import`/`dependencies`, fails.
+- **Limitations:** Bounded cryptographic hash/MAC library boundary only; makes zero claims of FIPS-validated hardware modules, key custody, blockchain finality, or hardware side-channel immunity (and note `C45-03` upstream for `Secret<String> -> Secret<Bytes>` conversion).
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T306`, and pinned NIST/RFC test vectors.
+- **Dependency:** Depends on: `T306`; blocks: `T308` (M14 entry).
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

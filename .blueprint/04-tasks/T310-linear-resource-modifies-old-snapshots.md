@@ -108,3 +108,16 @@ Evidence: `.execution/reports/T310.md` with `V3-TX` linear resource, `modifies`,
 - **Prerequisites:** Accepted revision-3.0 baseline and `T309`.
 - **Compatibility rule:** Preserves `CORE_V3` syntax, `sym_` `"resource"` identity, Context Spine schema 2, and fuzz-only `old(expr)` execution mode. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY](../03-implementation/INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md).
 
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T310` (`crates/wolio-ast`, `crates/wolio-parser`, `crates/wolio-semantic::{resolver,types,contracts,effects,graph}`, `crates/wolio-runtime`).
+- **Excluded owner:** Atomic `transaction (handle)` rollback/5-outcome dispatch (`T311`), WIT `Type::WitResource` handles (`T317`), native transaction lowering (`T314`), and deferred cross-supervisor resource pools (`X9-04`).
+- **Semantic scope:** Linear non-aliasing `resource` handle acquisition (`Resource::acquire::<T>`), `modifies [handle];` frame enforcement, deterministic lexical release across normal/error/fault exits, and fuzz-mode-only `old(expr)` entry snapshots.
+- **Diagnostic/response:** Owns `WOLIO-RESOURCE-001` (aliasing, duplicate argument, composite/collection/actor escape, missing `modifies`); consumes `WOLIO-EFFECT-001`, `WOLIO-CONTRACT-001`, and keeps `WOLIO-WASI-002` separate (`T317`).
+- **Evidence:** `V3-TX` linear ownership, frame-checking, lexical release unwind, and fuzz-mode `old(expr)` snapshot fixtures (`S7-01`) recorded in `.execution/reports/T310.md`.
+- **Positive acceptance:** Scoped `Resource::acquire::<T>` handles pass non-aliased through `modifies [handle]` operations, release deterministically on `Ok`/`Err`/fault, and evaluate `old(expr)` in fuzz mode.
+- **Negative acceptance:** Handle aliasing (`let b2 = b;`), duplicate arguments (`f(db, db)`), embedding in records/enums/collections/actor messages, escaping returns, or mutating without `modifies` fails `WOLIO-RESOURCE-001`.
+- **Limitations:** Local handle linearity (`Plane 1`/`Plane 2`) only; does not prevent remote database aliasing across separate processes, establish SQL isolation (`T311`/`A10`), or enforce production `old(expr)` guards.
+- **External prerequisites:** Accepted Revision 3.0 baseline, `T309`, and supporting resource-adapter test fixtures.
+- **Dependency:** Depends on: `T309`; blocks: `T311`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).

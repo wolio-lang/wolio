@@ -112,3 +112,17 @@ in `.execution/task-status.md`.
 - **Acceptance impact:** Extends `V2-AGENT` with `S8-05` (no diff/source/patch prompt on multi-module edits), `S8-08` (business-consequence-only `POST_REVIEW` / `HUMAN_REQUIRED` module mutations), and `S8-09` (pre-hash Auto-Prune and raw-patch rejection across V2 module/import ops).
 - **Prerequisites:** Accepted revision-3.0 baseline, owner V2 `M08` gate acceptance, and `T210`.
 - **Compatibility rule:** Retains 100% `protocol_version: 1` isolation, closed `wolio.mutation.v2`/`v4` envelopes, and Context Spine schema 2. Authority: [ADR-020](../01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md), [ADR-021](../01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md), [ADR-022](../01-architecture/decisions/ADR-022-agent-protocol-and-business-only-interaction.md), [AGENT_WORKFLOW_AND_BUSINESS_INTERACTION](../02-specifications/protocol/AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md).
+
+## Session 11 contract completeness and boundary summary (`ADR-020` / `ADR-025`)
+
+- **Implementing owner:** `T211` (`crates/wolio-agent` `protocol_version: 2` and profile-4 language-2 mutations).
+- **Excluded owner:** V2 anti-workaround analyzer (`T212`), `[architecture]` graph checker (`T210`), protected authority signing (`T046`), and V3 `protocol_version: 3` mutations (`T313`).
+- **Semantic scope:** Multi-module agent mutations (`create_module`, `delete_module`, `add_import`, `remove_import`) plus AST and server-parsed `{code: string}` payloads for `predicate`, `Stream`, `fn`, collections, `Decimal`/`UInt`/`Bytes`, and `format` under both legacy `protocol_version: 2` and negotiated `ASSURANCE_PROTOCOL_V4` (enforcing Session 8 human interaction firewall & `[architecture]` rules).
+- **Diagnostic/response:** Surfaces `WOLIO-ARCH-001`, `WOLIO-FEATURE-001`, `WOLIO-RESOLVE-001`, `WOLIO-SCOPE-001`, and `WOLIO-SYNTAX-001`; rejects raw text/regex patches and forbidden human code-review prompts (`S8-05`–`09`).
+- **Evidence:** `V2-AGENT` multi-module plan/diff/rollback/firewall fixture logs and Context Spine v2 V2-fact updates in `.execution/reports/T211.md`.
+- **Positive acceptance:** Both AST and `{code: string}` V2 multi-module plans produce identical `plan_hash`/AST diffs, obey `AUTO`/`POST_REVIEW`/`HUMAN_REQUIRED` tiers, and roll back cleanly on failure.
+- **Negative acceptance:** V2 payloads on `protocol_version: 1` (`WOLIO-FEATURE-001`), forbidden `[architecture]` imports (`WOLIO-ARCH-001`), raw patches, protected-store writes (`WOLIO-SCOPE-001`), and human diff/code asks (`S8-05`) are rejected.
+- **Limitations:** V2 mutation transport/planning only; does not waive failing tests or supply V3 external adapters/live payment capabilities (`S8-14`).
+- **External prerequisites:** Accepted Revision 3.0 baseline and completed `T210`.
+- **Dependency:** Depends on: `T210`; blocks: `T212`.
+- **Authority & live status:** Retains all normative authorities cited above plus [ADR-025](../01-architecture/decisions/ADR-025-roadmap-task-contracts-and-revision-3-migration.md). Live status remains solely in `.execution/task-status.md` (not promoted to `READY` by this contract summary).
