@@ -515,3 +515,36 @@ exact `dependency`). All live task states remain solely in `.execution/task-stat
 
 No live `Tnnn` status, `.execution/baseline-acceptance.md` record, or implementation
 authorization is changed by this migration register.
+
+---
+
+## Session 12 Final Adversarial Audit & Draft Owner Review Package Addendum (PREP-0050, 2026-12-30)
+
+[PREP-0050](../../.execution/reports/PREP-0050.md) independently re-verified the
+78-task / 88-edge DAG (`0` cycles, `0` mismatches, `0` `UNALLOCATED` toolchain
+tasks, `78/78` 12-element compliance), simulated all fourteen mandatory
+adversarial threat scenarios (`A12R-01`–`A12R-14`), and assembled the 13-section
+[Draft Owner Review Package](../../.execution/proposals/OWNER_REVIEW_PACKAGE_REV3.md).
+
+In addition to inherited open V3 semantic conflicts `D12-02` (`T304`) and
+`C45-03` (`T306`), Session 12 recorded three newly uncovered open items in
+[PREP-0050-session12-adversarial-audit-conflicts.md](../../.execution/blockers/PREP-0050-session12-adversarial-audit-conflicts.md):
+
+1. **`C50-01` (`OPEN` — `T312`):** Internal contradiction between `T312` line 55
+   (`4096` attempts -> `unknown`; *"Sampling failure does not prove
+   unsatisfiability"*) and line 80 expecting static `WOLIO-CONTRACT-001` on
+   `x > 10 && x < 5` (`Open:` pointer added to `T312` without mutating either line).
+2. **`C50-02` (`OPEN` — `T035`/`T032`/`T076`/`T078`/`T311`):** Underspecified
+   mapping from `S9-01` invalid proof certificates and `S9-09`/`S9-10`
+   `commit_unknown`/cleanup uncertainty onto `DIAGNOSTIC_SPEC`'s closed 20-token
+   `reason` enum, plus explicit quantifier-free scoping for
+   `wolio.verifier-receipt.v1` `non_vacuous_domain: "not_required"`.
+3. **`C50-03` (`OPEN` — Governance):** Owner decision on normative adoption of
+   the 12-principle Product Constitution draft (`PREP-0028`) and updating
+   `.execution/baseline-acceptance.md` from Revision 2.1 pending to Revision 3.0.
+
+Because these four technical conflicts, one governance item, and open owner
+choices (license, 7-arm `r4` budget, `M07-F` tools, workload adapters) remain
+unresolved, the Draft Owner Review Package is explicitly **NOT complete, NOT
+frozen, and NOT implementation-ready**. Zero task IDs, crates, DAG edges, or
+live `Tnnn` statuses changed.

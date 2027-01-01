@@ -362,3 +362,16 @@ implementing owners across all 78 task contracts (`ADR-025`). None of these
 108 expected designs represents an executed compiler, runtime, verifier, or
 benchmark pass. `D12-02` (`T304` `clamp`) and `C45-03` (`T306` `std::secret::to_bytes`)
 remain explicitly `OPEN` with zero claimed passing fixtures.
+
+## Session 12 adversarial verification cross-reference (`PREP-0050`)
+
+[PREP-0050](../../.execution/reports/PREP-0050.md) traces fourteen mandatory
+adversarial threat scenarios (`A12R-01`–`A12R-14`) directly across the 32
+families and 108 expected fixture designs above without adding new acceptance
+families, task IDs, or diagnostic codes. In addition to open `D12-02` (`T304`)
+and `C45-03` (`T306`), Session 12 quarantined `C50-01` (`T312` `V3-FUZZ`
+non-literal unsatisfiable `where` line 55 vs line 80) and `C50-02` (`S9-01`/
+`S9-09`/`S9-10` closed diagnostic `reason` mapping & `non_vacuous_domain`
+strictness) in
+[PREP-0050-session12-adversarial-audit-conflicts.md](../../.execution/blockers/PREP-0050-session12-adversarial-audit-conflicts.md);
+no passing conformance fixture or implementation freeze is claimed for them.

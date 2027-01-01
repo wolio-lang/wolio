@@ -1,735 +1,559 @@
-Berikut paket prompt yang bisa dipakai berurutan untuk merombak blueprint Wolio. Jalankan satu sesi sampai selesai sebelum masuk sesi berikutnya.
+# Paket Prompt Perombakan Blueprint Wolio — Revision 4.0 (`V1 -> V2 -> V3 -> V4`)
 
-Urutan sesi memiliki satu gate wajib tambahan: setelah Sesi 5 selesai, jalankan
-Sesi 5A — Reconciliation Roadmap sebelum Sesi 6. Sesi 6 tidak boleh dimulai
-selama hasil Sesi 1–5 belum dipetakan ke task, owner, dependensi, acceptance,
-evidence, dan prerequisite yang konsisten.
+Paket ini merombak blueprint Wolio dari kandidat Revision 3.0 (`PREP-0050`) menjadi kandidat **Revision 4.0** lintas empat generasi (`V1` hingga `V4`): menggabungkan **pembuktian deduktif mendalam** (setara SPARK / Dafny / Lean 4), **sistem memori linear/region & efek aljabar beralamat konten** (terinspirasi `jkindrix/blood`), **kernel bukti *opaque-by-default* dengan *guard erasure* & verifikasi biner ISA** (terinspirasi `anthropics/rattle`), serta **pemrograman bare-metal, kernel terverifikasi, dan kriptografi *constant-time*** (setara F\*/Low\*/HACL\*)—dengan tetap memegang prinsip mutlak: **0% human code review; manusia 100% hanya memutuskan tujuan, kebijakan, batas risiko/operasi, dan otorisasi bisnis/sistem.**
 
-Tujuan akhirnya harus eksplisit:
+## Panduan Eksekusi Sesi
 
-> Wolio adalah bahasa pemrograman industrial-grade untuk professional vibe coder. Manusia tidak melakukan code review. Manusia hanya menetapkan tujuan bisnis, policy, risiko, batas operasi, dan keputusan otorisasi. AI agent menghasilkan dan memperbaiki implementasi. Compiler, verifier, runtime, adapter, oracle, dan evidence system memastikan implementasi tersebut layak.
+1. **Satu sesi per eksekusi:** Jalankan berurutan dari **Sesi 1** sampai **Sesi 10**, termasuk gate wajib **Sesi 5A** di antara Sesi 5 dan Sesi 6.
+2. **Aturan salin-tempel (*copy-paste*):** Untuk setiap sesi, selalu salin **`Prompt Global` + blok `Sesi X` yang sedang dijalankan**. Jangan pernah menyalin blok sesi saja tanpa `Prompt Global`.
+3. **Penomoran laporan `PREP`:** Laporan terakhir di repositori saat ini adalah `PREP-0050.md`. Sesi 1 akan mulai dari `PREP-0051.md` (atau nomor berikutnya yang ditemukan secara aktual di `.execution/reports/`).
+4. **Gate berhenti ketat:** Jika laporan `PREP` sesi sebelumnya masih menyisakan baris `UNALLOCATED`, `BLOCKED`, atau konflik `OPEN` yang menjadi prasyarat sesi berikutnya, kerjakan rekonsiliasi tersebut terlebih dahulu—jangan melompati gate.
 
-## Prompt global
+---
 
-Gunakan teks ini di awal setiap sesi:
-
-Untuk setiap sesi lanjutan, salin **Prompt global + blok sesi yang sedang
-dijalankan**. Jangan menyalin blok sesi saja. Sebelum menjalankan blok tersebut,
-baca laporan PREP sesi sebelumnya dan pastikan gate penerusannya berstatus lulus.
-Jika gate belum lulus, kerjakan rekonsiliasi yang diminta atau berhenti dengan
-status `BLOCKED`; jangan mengulang Sesi 1 dan jangan melompat ke sesi berikutnya.
+## Prompt Global (Salin Bersama Setiap Sesi)
 
 ```text
-Anda adalah principal language architect, formal-methods architect,
-compiler architect, runtime architect, dan assurance architect untuk proyek Wolio.
+Anda adalah Principal Programming Language Architect, Formal-Methods & Type-Theory
+Architect, Verified Systems/Kernel Architect, Cryptography Architect, dan
+Autonomous Agent Assurance Architect untuk proyek Wolio.
 
-Baca terlebih dahulu:
+Baca terlebih dahulu sebelum bertindak:
 - AGENTS.md
 - .blueprint/DOCUMENT_AUTHORITY.md
-- .blueprint/BASELINE-V1.md
+- .blueprint/BASELINE-V1.md, .blueprint/BASELINE-V2.md, .blueprint/BASELINE-V3.md
 - .execution/current-state.md
 - .execution/task-status.md
+- .execution/baseline-acceptance.md
+- .execution/proposals/OWNER_REVIEW_PACKAGE_REV3.md
 - .blueprint/04-tasks/task-index.md
 - .blueprint/04-tasks/EXECUTION_CONTRACTS.md
+- Laporan PREP terakhir di .execution/reports/ beserta tabel exit-reconciliation-nya.
 
-Tujuan strategis Wolio:
+Visi Strategis Wolio Revision 4.0:
 
-Wolio adalah bahasa pemrograman industrial-grade untuk professional vibe coder.
-Workflow produknya tidak memiliki human code review. Manusia tidak memeriksa
-source code, diff, atau implementasi yang dihasilkan agent. Manusia hanya:
-- menjelaskan tujuan dan fakta bisnis;
-- memilih policy, risiko, batas operasi, dan konsekuensi;
-- memberi keputusan otorisasi pada pertanyaan bisnis yang memang tidak dapat
-  disimpulkan mesin.
+Wolio adalah bahasa pemrograman berparadigma baru (Bicameral Proof-Carrying,
+Content-Addressed, Algebraic-Effect Systems & Enterprise Language) yang dirancang
+khusus agar AI menulis 100% kode implementasi dan 100% bukti matematis tanpa
+human code review sama sekali.
 
-AI agent bertanggung jawab menghasilkan, memperbaiki, menguji, membuktikan,
-dan menjelaskan implementasi. Sistem Wolio bertanggung jawab memastikan agent
-tidak menghapus kewajiban, melemahkan oracle, mengubah policy secara diam-diam,
-memalsukan evidence, atau mengubah status unknown menjadi pass.
+Manusia TIDAK PERNAH membaca atau meninjau source code, diff, AST, patch, rumus
+logika internal, proof script, maupun assembly. Manusia HANYA menetapkan:
+- tujuan, fakta, dan aturan domain bisnis/sistem;
+- kebijakan (policy), selera risiko, yurisdiksi, serta amplop sumber daya/latensi/target;
+- validasi atas Tabel Konsekuensi & Skenario Batas Konkret yang diturunkan mesin
+  secara terbalik dari kewajiban formal (Formal-to-Business Consequence Witnessing);
+- otorisasi rilis dan aktivasi/deployment operasional.
 
-Pertahankan kekuatan blueprint lama:
-- contract-first;
-- nominal/refinement types;
-- effect dan capability boundaries;
-- requirement dan policy yang tetap hidup di luar source code;
-- anti-workaround;
-- Context Spine;
-- protected authority;
-- deterministic evidence;
-- explicit unknown/not_run/failed states;
-- adapter dan database sebagai production enforcer untuk invariant eksternal;
-- unsupported capability harus ditolak secara eksplisit.
+Empat Keputusan Arsitektural Inti Revision 4.0 (Wajib Dipegang Konsisten):
+1. In-Workspace Minimal Proof Kernel (`crates/wolio-kernel`) + Untrusted SMT
+   Certificate Replay:
+   - Pembuktian deduktif bukan lagi jalur opsional terpisah, melainkan fondasi inti
+     sejak V1. Kernel bukti minimal ditulis di Rust (definisi opaque-by-default &
+     parallel declaration-level proof caching terinspirasi Rattle `AnTT`, ditambah
+     pemeriksa sertifikat SMT bergaya Alethe/Carcara sehingga solver eksternal
+     tetap berada di luar TCB inti).
+   - Proof-Driven Runtime Guard Erasure: setiap kewajiban refinement, bounds,
+     division, atau overflow yang terbukti (`A08`) dihapus menjadi 0 instruksi
+     runtime; pada profil `freestanding`/`no_panic` (V4), setiap potensi trap yang
+     belum terbukti statis wajib menolak kompilasi.
+2. Unified Linear/Affine + Lexical Region Memory dengan Dua Profil Eksekusi:
+   - Satu sistem tipe nilai dan kepemilikan lintas V1–V4 tanpa Garbage Collector
+     dan tanpa lifetime-annotation soup (`'a`) ala Rust.
+   - Tipe skalar unboxed ukuran pasti (`UInt8`..`UInt128`, `Int8`..`Int128`, `Bool`,
+     `Decimal`, `Array<T, const N: UInt>`), `record`/`enum` tak-rekursif, dan nilai
+     `linear`/`affine` berjalan dengan 0 alokasi heap sejak V1.
+   - Koleksi dinamis mengikat efek alokasi (`Alloc`): pada `#[profile(managed)]`
+     (default aplikasi bisnis V1–V3) memakai arena/RC-CoW deterministik; pada
+     `#[profile(freestanding, no_alloc, no_panic)]` (sistem/kernel/kripto V4)
+     alokasi heap implisit dilarang statis dan referensi region/generasional yang
+     terbukti (`A08`) dikompilasi dengan 0 overhead runtime.
+3. Dual-Projection Content-Addressed Store (`.wol` + `.wolio/cas/`):
+   - File `.wol` kanonik (`wolio fmt` bijektif) dipertahankan untuk kompatibilitas
+     Git, tetapi representasi otoritatif kompilator dan MCTS AI adalah Merkle DAG
+     beralamat konten di `.wolio/cas/` yang mengikat `(ast_hash, obl_hash,
+     proof_cert_hash, lowered_isa_hash)` untuk O(1) incremental proof caching dan
+     eliminasi total kode yatim (orphan code).
+4. Typed Algebraic Effects & Dual Verified ISA Model (`riscv64` + `x86_64`):
+   - `effects [...]` ditingkatkan dari label pasif menjadi Typed Algebraic Effects
+     dengan static evidence-passing lowering (menyatukan DB/jaringan/sandbox V3
+     hingga MMIO/interrupt/page-table V4 tanpa kata kunci `unsafe` liar dan tanpa
+     `async`/`await` coloring).
+   - `Secret<T>` ditingkatkan menjadi Information-Flow & Constant-Time Secrecy
+     Lattice (`Public <= Confidential <= ConstantTimeSecret`), diverifikasi sampai
+     level instruksi mesin melalui model ISA formal (`crates/wolio-isa-model` untuk
+     `riscv64` dan `x86_64`, terinspirasi Rattle `x86-model`).
 
-Tambahkan fondasi yang belum cukup:
-- assurance ladder yang membedakan testing, runtime enforcement, model
-  checking, deductive proof, dan translation validation;
-- proof obligations yang dapat dilacak;
-- proof artifact dan trusted verifier;
-- semantic model yang cukup untuk pure function, state transition, resource,
-  transaction, actor, dan external system;
-- batas soundness dan trusted computing base;
-- mekanisme agent yang meminta keputusan bisnis, bukan meminta manusia
-  memeriksa code;
-- machine-enforced release gate.
+Pertahankan seluruh kekuatan blueprint Revision 3.0:
+- 13-actor trust model & OS principal separation (`T025`, `T046`);
+- requirement (`req_`), logical root (`root_`), obligation (`obl_`), policy, dan
+  independent oracle (`O != A`) hidup terproteksi di luar source yang ditulis AI;
+- Context Spine v2+, anti-workaround analyzer, MCTS rollback;
+- 4-plane non-substitution (`A08` pure proof tidak pernah menggantikan `A03`
+  boundary guard eksternal atau `A10` database isolation/6-pillar financial rules);
+- 18+ field evidence envelope, non-laundering lattice (`fail > unknown > blocked >
+  not_run > pass`), dan pemisahan tegas gate rilis/deployment (`G1`–`G5`).
 
-Aturan kerja:
-1. Jangan mengimplementasikan compiler, runtime, atau aplikasi.
-2. Jangan mengubah status Tnnn atau menyatakan baseline accepted.
-3. Jangan membuat klaim formal yang belum memiliki semantics, enforcer,
-   verifier, dan evidence.
-4. Jika ada konflik antar dokumen, jangan memilih interpretasi sendiri.
-   Catat konflik dan buat usulan resolusi eksplisit.
-5. Jangan menghapus sejarah PREP atau keputusan lama.
-6. Pertahankan user changes.
-7. Semua perubahan dokumentasi harus dicatat dalam laporan PREP berikutnya
-   dengan nomor yang ditemukan dari repository.
-8. Catat file yang diubah, alasan, pemeriksaan yang dijalankan, hasilnya, dan
-   keterbatasannya.
-9. Jangan membuat human code review sebagai fallback.
-10. Jika sebuah obligation tidak dapat dibuktikan, dienforce, atau diuji,
-    hasilnya harus unknown atau blocked, bukan pass.
-11. Sebelum Sesi 5A selesai dan hasilnya direkonsiliasi, jangan menjalankan Sesi 6
-    atau merancang proof artifact, trusted kernel, atau checked-IR implementation
-    sebagai pekerjaan yang siap dieksekusi.
-12. Pada akhir setiap sesi, lakukan session-exit reconciliation sebelum sesi
-    berikutnya: petakan keputusan baru ke authority, task contract, owner,
-    excluded owner, dependency, milestone, diagnostic, evidence, acceptance,
-    prerequisite, dan status live. Jika salah satu belum jelas, sesi berikutnya
-    tetap tertutup dan hasilnya harus dicatat sebagai gap atau blocker.
-13. Setiap sesi lanjutan wajib membaca laporan PREP sesi sebelumnya dan tabel
-    rekonsiliasinya. Jangan menganggap desain sebelumnya sudah dialokasikan ke
-    task hanya karena ada istilah, file, atau kontrak yang mirip.
-
-Sebelum mengakhiri sesi, tampilkan:
-- keputusan normatif yang dibuat;
-- keputusan yang masih terbuka;
-- konflik yang ditemukan;
-- file yang diubah;
-- pemeriksaan yang dijalankan;
-- dampak terhadap roadmap dan task contract.
+Aturan Kerja Mutlak:
+1. Dokumentasi arsitektur saja: JANGAN mengimplementasikan Cargo workspace,
+   compiler, runtime, kernel bukti, solver, adapter, atau kode aplikasi.
+2. JANGAN mempromosikan status live `Tnnn` ke `READY`/`DONE` dan JANGAN menyatakan
+   `.execution/baseline-acceptance.md` telah accepted/frozen. `T001` tetap `BLOCKED`
+   dan seluruh task lainnya tetap `PLANNED`.
+3. JANGAN menghapus sejarah `PREP-0001`..`PREP-0050` atau mendaur ulang ID task
+   historis; ikuti `ADR-020` (amendemen in-place bila batas pemilik tetap koheren;
+   alokasikan ID task baru hanya untuk pemilik perilaku baru yang nyata).
+4. Selesaikan konflik terbuka Revision 3.0 (`D12-02`, `C45-03`, `C50-01`, `C50-02`,
+   `C50-03`) secara eksplisit dan terkoordinasi pada sesi yang ditugaskan; jika
+   menemukan konflik baru, catat di `.execution/blockers/` tanpa mengarang semantik
+   diam-diam.
+5. Jangan pernah menjadikan human code review, human math/proof review, atau human
+   assembly review sebagai fallback.
+6. Setiap sesi WAJIB menghasilkan satu laporan `PREP-00xx.md` baru di
+   `.execution/reports/`, memperbarui `.execution/current-state.md` secara
+   append-only/prepend tanpa menghapus entri lama, dan menambah tepat satu baris
+   `PREP-00xx` di `.execution/task-status.md`.
+7. Pada akhir setiap sesi, WAJIB sertakan Tabel Exit-Reconciliation 12 kolom:
+   `Keputusan | Authority | Task/owner | Excluded owner | Dependency | Milestone | Diagnostic/response | Evidence | Acceptance | Prerequisite | Status live | Unresolved gap`.
+   Tandai `UNALLOCATED`, `BLOCKED`, atau `OPEN` secara jujur bila ada celah.
+8. Sebelum mengakhiri respons sesi, tampilkan ringkasan: (a) keputusan normatif
+   yang dibuat, (b) konflik lama yang ditutup & konflik baru (bila ada),
+   (c) keputusan owner yang masih terbuka, (d) daftar file yang diubah/dibuat,
+   (e) pemeriksaan konsistensi dokumen yang dijalankan beserta hasilnya, dan
+   (f) dampak terhadap roadmap & task contracts V1–V4.
 ```
 
-## Gate penerusan wajib untuk setiap sesi
+---
 
-Pada akhir setiap sesi, selain isi desain utama, hasil wajib memuat tabel
-rekonsiliasi singkat dengan kolom: keputusan, authority, task/owner, excluded
-owner, dependency, milestone, diagnostic/response, evidence, acceptance,
-prerequisite, status live, dan unresolved gap. Bila sebuah keputusan belum punya
-owner atau task yang sah, tandai `UNALLOCATED`; bila bergantung pada keputusan
-bisnis atau konflik semantik, tandai `BLOCKED` atau `OPEN`. Jangan meneruskan ke
-sesi berikutnya hanya karena dokumen desain telah selesai ditulis. Sesi berikutnya
-harus membaca tabel ini dan memperbaiki gap sebelum menambah desain baru.
-
-## Sesi 1 — Audit total dan konstitusi produk
+## Sesi 1 — Konstitusi Produk v2, Penutupan `C50-03`, & Arsitektur Induk Empat Generasi (`V1`–`V4`)
 
 ```text
-Lakukan audit total terhadap blueprint saat ini.
+Prasyarat wajib: baca `PREP-0050.md`, `OWNER_REVIEW_PACKAGE_REV3.md`,
+`PREP-0028-product-constitution.md`, `ADR-009`..`ADR-025`, dan
+`EXTENSION_BOUNDARIES.md`.
 
-Buat matriks berikut:
-- klaim produk;
-- obligation yang diklaim;
-- enforcer saat ini;
-- metode pemeriksaan;
-- evidence yang tersedia;
-- trusted component;
-- batas klaim;
-- gap;
-- risiko jika klaim tersebut diterima secara keliru.
-
-Bandingkan Wolio dengan:
-- Ada/SPARK;
-- Rust;
-- TypeScript;
-- sistem formal verification berbasis SMT;
-- workflow agent coding biasa.
-
-Pisahkan dengan tegas:
-- kekuatan Wolio saat ini;
-- kekurangan formal verification;
-- kekurangan compiler/runtime;
-- kekurangan workflow agent;
-- kekurangan release dan operational assurance.
-
-Rumuskan “Wolio Product Constitution” maksimal dua halaman yang berisi
-non-negotiable product principles. Prinsip wajib mencakup:
-- no human code review;
-- human business authority only;
-- machine-enforced implementation acceptance;
-- explicit proof boundary;
-- no evidence laundering;
-- unknown blocks required gates;
-- external business correctness membutuhkan production enforcer.
-
-Jangan merombak task contract pada sesi ini. Buat laporan audit dan draft
-konstitusi sebagai dasar sesi berikutnya.
+Tugas Sesi 1:
+1. Lakukan audit perbandingan arsitektural yang tajam antara kandidat Revision 3.0
+   dan: (a) Ada/SPARK, (b) Lean 4, (c) F* / Low* / HACL*, (d) Dafny / Verus,
+   (e) `anthropics/rattle` (`rattle` + `AnTT` + `x86-model`), serta
+   (f) `jkindrix/blood` (Algebraic Effects, Generational/Region Memory, Linear/Affine
+   Types, Content-Addressed Code). Identifikasi tepat mengapa masing-masing unggul
+   di areanya dan di mana celah fatal mereka ketika manusia 0% meninjau kode/rumus.
+2. Tutup item tata kelola `C50-03`: promosikan dan perbarui Konstitusi Produk
+   menjadi dokumen normatif `.blueprint/00-product/PRODUCT_CONSTITUTION.md`
+   (Product Constitution v2) yang mencakup prinsip Bicameral Epistemic Isolation,
+   Formal-to-Business Consequence Witnessing, Machine-Authored Deductive & Binary
+   Assurance, Zero-Code-Review Firewall, 4-Plane Non-Substitution, dan Fail-Closed
+   Profiles dari aplikasi bisnis hingga bare-metal/kriptografi.
+3. Buat ADR induk Revision 4.0 (`ADR-026-four-generation-deductive-and-baremetal-architecture.md`)
+   yang mengamandemen `ADR-011`, `ADR-013`, dan `EXTENSION_BOUNDARIES.md`:
+   - Cabut penolakan atas bare-metal, OS kernel/driver, dan verified cryptography;
+   - Tetapkan batas dan progresi bersih empat generasi tanpa tabrakan:
+     * V1 (`M01`–`M07`): Core Unboxed Values, Content-Addressed Store, In-Workspace
+       Proof Kernel (`wolio-kernel`), Proof-Driven Guard Erasure, & Business Dialogue;
+     * V2 (`M08`–`M11`): Proven Structural Recursion (`decreases`), Inductive Lemmas,
+       Monomorphized Lawful Generics, Const-Generics, Finite Streams, Exact `Decimal`,
+       & Region-Parameterized Collections;
+     * V3 (`M12`–`M15`): Full Linear/Affine Ownership, Typed Algebraic Effect
+       Handlers, Information-Flow `Secret<T>` (Level 1), Transactional Adapters,
+       Sandboxed WASI/WIT, & Process-Isolated Supervised Actors;
+     * V4 (`M16`–`M19`): `#[profile(freestanding, no_alloc, no_panic)]`, Deterministic
+       Memory Layouts, Linear Hardware/MMIO/Page-Table/Interrupt Capabilities,
+       Constant-Time & Algebraic Cryptography (`ConstantTimeSecret<T>`), serta
+       Formal ISA Binary Verification (`riscv64` & `x86_64`).
+4. Perbarui `DOCUMENT_AUTHORITY.md` dan `PROJECT_COVERAGE.md` untuk merefleksikan
+   kandidat Revision 4.0 tanpa mengubah kontrak `Tnnn` individual pada sesi ini
+   (tandai dampak task secara jujur di tabel exit-reconciliation untuk sesi-sesi
+   berikutnya).
 ```
 
-## Sesi 2 — Model kepercayaan dan pembagian tanggung jawab
+---
+
+## Sesi 2 — Content-Addressed Semantic/Proof DAG (`.wolio/cas/`) & Formal-to-Business Consequence Witnessing
 
 ```text
-Rancang ulang trust model Wolio.
+Prasyarat wajib: baca laporan `PREP` Sesi 1 dan pastikan `PRODUCT_CONSTITUTION.md`
+serta `ADR-026` telah terintegrasi di `DOCUMENT_AUTHORITY.md`.
 
-Definisikan aktor dan batas kepercayaannya:
-- human business authority;
-- AI generator agent;
-- AI critic/planner;
-- policy authority;
-- compiler;
-- checked-IR verifier;
-- proof verifier;
-- runtime;
-- adapter;
-- database/external service;
-- independent oracle;
-- evidence aggregator;
-- release controller.
-
-Untuk setiap aktor, jelaskan:
-- input yang boleh diterima;
-- keputusan yang boleh dibuat;
-- data yang boleh diubah;
-- keputusan yang dilarang;
-- bukti yang boleh diterbitkan;
-- siapa yang memverifikasi outputnya.
-
-Buat aturan bahwa agent tidak pernah dapat:
-- mengubah policy untuk membuat code pass;
-- mengganti oracle dengan oracle yang dibuat dari implementasinya sendiri;
-- menghapus requirement karena symbol atau manifest dihapus;
-- mengubah failed/unknown menjadi pass;
-- mengklaim proof hanya karena test atau fuzz pass.
-
-Rancang juga alur interaksi manusia-agent:
-- agent mengidentifikasi pertanyaan bisnis;
-- agent memberi pilihan, konsekuensi, dan scope;
-- manusia menjawab policy;
-- jawaban diberi authority, scope, tenant, expiry, dan revocation;
-- agent melanjutkan implementasi tanpa meminta code review.
-
-Sinkronkan hasilnya dengan ADR, protocol, approval matrix, dan evidence model.
+Tugas Sesi 2:
+1. Rancang arsitektur Dual-Projection Content-Addressed Store (`.wolio/cas/`,
+   terinspirasi `Blood`/Unison dan caching `AnTT` Rattle) dalam ADR baru
+   (`ADR-027`) dan amandemen `SEMANTIC_MODEL.md`, `INTERFACE_CONTRACTS.md`,
+   `LOCAL_PROTOCOL_V1.md`, serta `MUTATION_SCHEMA_V1.md`:
+   - Definisikan pemetaan bijektif antara file `.wol` kanonik di Git dan node
+     Merkle DAG di `.wolio/cas/`: `def_hash` (canonical AST), `sig_contract_hash`
+     (opaque interface boundary), `obl_hash`, `proof_cert_hash`, dan
+     `lowered_artifact_hash`.
+   - Tetapkan aturan **Opaque-by-Default Modular Verification**: bukti pemanggil
+     (caller) hanya bergantung pada `sig_contract_hash`, TIDAK pernah pada isi body
+     atau bukti internal fungsi yang dipanggil—sehingga perubahan implementasi/bukti
+     internal dan eksplorasi cabang MCTS memiliki O(1) declaration-level proof reuse.
+   - Selaraskan dengan Context Spine v2/v3 agar navigasi AI lintas 100.000+ LOC
+     membaca indeks kontrak ber-hash secara deterministik.
+2. Tutup celah "Rattle Specification Bottleneck" tanpa human math/code review:
+   amandemen `AGENT_WORKFLOW_AND_BUSINESS_INTERACTION.md` dan `ASSURANCE_PROTOCOL_V4.md`
+   dengan protokol **Formal-to-Business Consequence Witnessing**:
+   - Setiap kali kewajiban formal `obl_` baru atau revisi kebijakan bisnis/sistem
+     hendak dikunci di `T046` (baik aturan pembulatan finansial V2/V3 maupun
+     amplop latensi/memori/isolasi perangkat keras V4), mesin wajib menghasilkan
+     **Concrete Witness & Boundary Table** (contoh positif sah, contoh batas yang
+     ditolak, dan konsekuensi operasional dalam bahasa domain) yang dibuktikan
+     konsisten terhadap proposisi formal `obl_`.
+   - Manusia hanya menyetujui/menolak konsekuensi bisnis/operasional tersebut;
+     setelah disahkan, `obl_hash` disegel di `T046` sehingga AI tidak mungkin
+     melemahkan spesifikasi top-level saat menulis `lemma`/`ghost`/`proof` internal.
 ```
 
-## Sesi 3 — Assurance ladder dan formal verification
+---
+
+## Sesi 3 — Kalkulus Bukti Deduktif, Minimal Proof Kernel (`wolio-kernel`), Guard Erasure, & Penutupan `C50-02`
 
 ```text
-Rancang Assurance Model Wolio yang baru.
+Prasyarat wajib: baca laporan `PREP` Sesi 2 beserta tabel exit-reconciliation-nya.
 
-Definisikan tingkat assurance yang terpisah, minimal mencakup:
-1. parsing dan well-formedness;
-2. type, refinement, error, effect, dan capability safety;
-3. mandatory runtime guard;
-4. property testing dan adversarial fuzzing;
-5. bounded exhaustive checking;
-6. model checking state/actor/transaction;
-7. deductive proof dengan proof obligation;
-8. proof-certificate verification oleh trusted kernel;
-9. translation validation atau verified lowering;
-10. external adapter/database/oracle enforcement.
-
-Untuk setiap tingkat, tetapkan:
-- jenis obligation yang dapat ditangani;
-- apa yang tidak dapat ditangani;
-- metode;
-- trusted base;
-- bentuk evidence;
-- status jika alat tidak tersedia;
-- apakah dapat membuka release gate.
-
-Definisikan status formal:
-- proven;
-- disproven;
-- tested;
-- runtime_enforced;
-- model_checked;
-- unknown;
-- not_run;
-- blocked;
-- not_applicable.
-
-Tegaskan bahwa:
-- fuzzing bukan proof;
-- schema validity bukan behavioral correctness;
-- compiler exit code bukan deployment authority;
-- AI Critic bukan universal oracle;
-- proof untuk pure function tidak membuktikan database behavior;
-- refinement type tidak membuktikan cross-record ledger invariant.
-
-Buat aturan claim yang melarang istilah “verified” tanpa obligation,
-enforcer, method, scope, trusted base, input snapshot, dan evidence.
+Tugas Sesi 3:
+1. Rancang fondasi formal verification inti Wolio dalam ADR baru (`ADR-028`) dan
+   rombak `ASSURANCE_MODEL.md`, `SEMANTIC_OBLIGATION_MODEL.md`, serta
+   `CHECKED_IR_PROOF_ARCHITECTURE.md`:
+   - Spesifikasikan arsitektur **`crates/wolio-kernel`**: kernel pemeriksa bukti
+     minimal yang terisolasi proses (`T076` dipromosikan ke jalur inti), mendukung
+     dependent/refinement verification conditions (VC), induksi struktural,
+     frame/linearity invariants, serta replay sertifikat bukti SMT independen
+     (bergaya Alethe/Carcara—solver SMT eksternal menghasilkan sertifikat, tetapi
+     solver TIDAK masuk ke dalam TCB `A08`).
+   - Definisikan aturan ketat non-vacuity dan premise closure, sekaligus **tutup
+     konflik terbuka `C50-02` secara tuntas**:
+     * Pada `wolio.verifier-receipt.v1` (`EVIDENCE_AND_RELEASE_ACCEPTANCE.md`),
+       batasi `non_vacuous_domain: "not_required"` HANYA untuk kewajiban ground
+       bebas-kuantor tanpa prekondisi bersyarat; semua teorema berkuantor/bersyarat
+       wajib menyertakan `"verified_witness"` agar bukti di atas domain kosong
+       (`requires false` atau kontradiksi aritmetika) ditolak dari status `proven`.
+     * Pada `DIAGNOSTIC_SPEC.md`, selesaikan pemetaan token `reason` tertutup
+       secara bersih untuk kegagalan validasi sertifikat (`S9-01`), `commit_unknown`
+       (`S9-09`), dan ketidakpastian cleanup (`S9-10`).
+2. Rancang mekanisme **Proof-Driven Runtime Guard Erasure & Profile Enforcement**:
+   - Petakan secara presisi hubungan `A02` (static types), `A03` (mandatory runtime
+     guard), dan `A08` (kernel-checked deductive proof) di `CheckedWolioIr`:
+     * Setiap operasi aritmetika terperiksa, indeks array/slice, konversi penyempitan,
+       konstruktor refinement, dan dereferensi region memiliki node `GuardObligation`.
+     * Jika `GuardObligation` memiliki `wolio.verifier-receipt.v1` berstatus `proven`
+       (`A08`) pada snapshot yang sama, backend lowering menghapus cabang runtime
+       guard menjadi 0 instruksi (`DischargedByProof(receipt_hash)`).
+     * Pada `#[profile(managed)]`, `GuardObligation` yang belum `proven` tetap wajib
+       dipasang sebagai fail-closed runtime guard (`A03`) dan tidak pernah boleh
+       dihapus diam-diam.
+     * Pada `#[profile(freestanding)]` atau atribut `#[no_panic]`, setiap
+       `GuardObligation` yang belum `proven` (`A08`) memicu kegagalan kompilasi
+       deterministik (`WOLIO-PROOF-001` / `WOLIO-PROFILE-001`).
 ```
 
-## Sesi 4 — Semantic model dan kategori obligation
+---
+
+## Sesi 4 — Perombakan Bahasa V1 & V2: Unboxed Types, Ruang Bukti AI (`ghost`/`lemma`/`decreases`), Lawful Generics, & Stratified Memory
 
 ```text
-Rancang semantic obligation model Wolio.
+Prasyarat wajib: baca laporan `PREP` Sesi 3 beserta tabel exit-reconciliation-nya.
 
-Klasifikasikan obligation menjadi:
-- value-local invariant;
-- nominal/refinement invariant;
-- pure relational invariant;
-- arithmetic and numeric invariant;
-- termination invariant;
-- error/effect invariant;
-- state-transition invariant;
-- ownership/resource invariant;
-- transaction invariant;
-- actor/concurrency invariant;
-- temporal invariant;
-- external system invariant;
-- business policy invariant.
-
-Untuk setiap kategori, tentukan:
-- representasi di semantic model;
-- representasi di checked IR;
-- proof rule atau enforcement rule;
-- metode verification;
-- apakah dapat dibuktikan statis;
-- apakah membutuhkan runtime guard;
-- apakah membutuhkan adapter atau database;
-- failure mode;
-- evidence yang diwajibkan.
-
-Definisikan bagaimana satu obligation dilacak dari:
-business intent → requirement → decision → contract → semantic graph →
-checked IR → implementation → enforcer → evidence → release gate.
-
-Pastikan obligation tidak hilang ketika:
-- source declaration dihapus;
-- implementation diganti;
-- package diganti;
-- policy berubah;
-- compiler/toolchain berubah;
-- adapter berubah;
-- schema berubah.
+Tugas Sesi 4:
+1. Rombak `CORE_V1.md`, `CONTRACT_DESIGN.md`, `LANGUAGE_ASSURANCE_MODEL.md`, dan
+   `ADR-018` (melalui ADR amandemen bahasa `ADR-029`):
+   - **Tipe Skalar & Array Unboxed Sejak V1:** Satukan dan majukan tipe skalar
+     ukuran pasti (`Bool`, `Int8`..`Int128`, `UInt8`..`UInt128`, alias `Int`/`UInt`
+     64-bit, serta `Array<T, const N: UInt>`) ke `CORE_V1` dengan semantik bebas
+     alokasi heap. Sediakan operasi aritmetika checked (default) serta primitif
+     eksplisit `wrapping_*` dan `carrying_*`/`borrowing_*` untuk kebutuhan sistem &
+     kriptografi.
+   - **Lapisan Bukti Machine-Authored (`ghost`, `lemma`, `proof`, `forall`, `exists`,
+     `invariant`, `opaque`):** Izinkan AI menulis kode `ghost`, fungsi `lemma`,
+     invarian, dan blok `proof` yang wajib bebas efek runtime dan dihapus 100% saat
+     codegen (*ghost erasure*). Promosikan `requires`/`ensures` dari sekadar
+     *fuzz-only* menjadi kontrak ber-mode ganda (`A08` deductive proof + `A04`
+     adversarial fuzzing sebagai falsifier cepat sebelum bukti ditemukan).
+   - **Tabel Forward-Reserved Keywords V1–V4:** Perbarui daftar kata kunci yang
+     dicadangkan di lexer V1 agar mencakup seluruh konstruksi baru V1, V2, V3, dan
+     V4 tanpa tabrakan kompatibilitas ke atas.
+2. Rombak `CORE_V2.md` dan `BASELINE-V2.md`:
+   - **Proven Structural & Well-Founded Recursion (`decreases <expr>`):** Pertahankan
+     `Stream<T>` finit sebagai jalur ergonomis tanpa invariant manual untuk pipeline
+     koleksi biasa, TETAPI buka fungsi/operasi/lemma rekursif murni yang wajib
+     menyertakan ukuran terminasi `decreases` yang dibuktikan menurun ketat (`A08`),
+     sehingga algoritma pohon, graf, sorting, parser, dan struktur kriptografi
+     kompleks dapat ditulis dan dibuktikan sepenuhnya.
+   - **Monomorphized Generics, Const-Generics, & Lawful Interfaces (Menutup `X9-03`):**
+     Tambahkan polimorfisme parametrik kompilasi-penuh (`<T: Interface, const N: UInt>`)
+     tanpa dynamic trait-object overhead dan tanpa pewarisan OOP; setiap `interface`
+     dapat mendeklarasikan `law` aljabar (mis. asosiatif, komutatif, transitif) yang
+     wajib dibuktikan (`A08`) saat tipe mengimplementasikannya.
+   - **Stratified Memory & Region Foundations:** Pisahkan semantik nilai `List<T>`,
+     `Map<K,V>`, `Set<T>`, dan `Bytes` dari strategi penyimpanan fisiknya sehingga
+     mendukung `#[profile(managed)]` maupun alokasi berbasis `Region` eksplisit.
 ```
 
-## Sesi 5 — Bahasa Wolio untuk pembuktian yang dapat dipakai agent
+---
+
+## Sesi 5 — Perombakan Bahasa V3: Typed Algebraic Effects, Linear/Affine Ownership, Secrecy Lattice, & Penutupan `D12-02`/`C45-03`/`C50-01`
 
 ```text
-Rancang perubahan bahasa Wolio agar cocok untuk agent-generated formal assurance.
+Prasyarat wajib: baca laporan `PREP` Sesi 4 beserta tabel exit-reconciliation-nya.
 
-Evaluasi kebutuhan berikut:
-- refinement types;
-- pure predicates;
-- precondition/postcondition;
-- frame conditions;
-- immutable state;
-- typestate;
-- resource ownership;
-- transaction boundaries;
-- state machines;
-- actor protocols;
-- bounded iteration;
-- termination evidence;
-- effect capabilities;
-- explicit error algebra;
-- numeric semantics;
-- provenance-carrying values.
-
-Tentukan mana yang:
-- masuk V1;
-- masuk V2;
-- masuk V3;
-- ditunda;
-- harus tetap berada di adapter/runtime.
-
-Jangan menambahkan syntax hanya karena terlihat formal. Setiap syntax baru
-harus memiliki:
-- semantic meaning;
-- static rule;
-- runtime behavior bila diperlukan;
-- proof obligation;
-- diagnostic;
-- evidence;
-- acceptance fixture;
-- agent repair behavior.
-
-Pastikan agent tidak perlu menulis loop invariant manual untuk kasus umum,
-tetapi jangan menghapus kemampuan pembuktian untuk algoritma yang memang
-memerlukan invariant. Rancang mekanisme structured proof obligation yang dapat
-dihasilkan agent dan diverifikasi mesin.
+Tugas Sesi 5:
+1. Rombak `CORE_V3.md`, `BASELINE-V3.md`, dan `INDUSTRIAL_RUNTIME_AND_EXTERNAL_BOUNDARY.md`
+   (melalui ADR amandemen `ADR-030`):
+   - **Typed Algebraic Effects & Static Evidence-Passing Handlers (Terinspirasi `Blood`/Koka):**
+     Tingkatkan deklarasi `effects [...]` menjadi antarmuka efek aljabar bertipe
+     (`effect Name { operation ... }`) dengan *handler* yang terkompilasi statis
+     (monomorphized evidence-passing tanpa alokasi kontinyuasi heap liar dan tanpa
+     `async`/`await` coloring). Tunjukkan bagaimana mekanisme tunggal ini menyatukan
+     I/O berkemampuan (`Clock`, `Fs`, `Net`, `Db`), `transaction`, Stage 1 schema
+     fuzzing, Stage 2 container sandboxes, WASI/WIT, dan siap menangani efek
+     hardware V4 (`Mmio`, `Interrupt`, `Alloc::Region`).
+   - **First-Class Linear & Affine Types + Generational/Region References:**
+     Tingkatkan `resource` V3 menjadi sistem kepemilikan `linear` (wajib dikonsumsi
+     tepat satu kali secara statis) dan `affine` (paling banyak satu kali dengan
+     drop deterministik), dilengkapi referensi `Region` / generasional yang bebas
+     siklus dan dapat di-*erase* biayanya melalui bukti `A08`.
+   - **Information-Flow Secrecy Lattice (Level 1 -> V4 Ready):**
+     Rombak `Secret<T>` menjadi kualifikasi aliran informasi (`Public`,
+     `Confidential`, `ConstantTimeSecret`) dengan aturan non-interferensi statis.
+2. Tutup seluruh sisa konflik teknis V3 dari Revision 3.0 secara resmi dan sinkron
+   di seluruh dokumen spesifikasi terkait:
+   - **`D12-02` (`std::math::clamp`):** Tetapkan kontrak total/refined yang bersih
+     dan konsisten antara mode eksekusi biasa, bukti statis `A08`, dan kode
+     diagnostik (`CONTRACT_DESIGN.md`, `CORE_V3.md`, `DIAGNOSTIC_SPEC.md`).
+   - **`C45-03` (`Secret<Bytes>` / `std::secret`):** Daftarkan modul/operasi konversi
+     dan *zeroizing sink* `Secret` secara konsisten di tabel modul `CORE_V3.md` §3
+     dan `IMPLEMENTATION_SPECIFICATION_V3.md`.
+   - **`C50-01` (`property where` unsatisfiability):** Selaraskan aturan kontradiksi
+     statis vs pemeriksaan *witness* non-vacuity (`wolio-kernel` / `T312`) sehingga
+     tidak ada lagi pertentangan antara kegagalan statis `WOLIO-CONTRACT-001` dan
+     hasil sampling `valid == 0 -> unknown`.
 ```
 
-## Sesi 5A — Reconciliation roadmap sebelum Sesi 6
+---
+
+## Sesi 5A (GATE WAJIB) — Rekonsiliasi Arsitektur & Peta Alokasi Task V1–V4 Sebelum V4 & Backend ISA
 
 ```text
-Rekonsiliasikan roadmap dan task contract berdasarkan hasil Sesi 1–5 sebelum
-merancang checked IR, proof artifact, trusted kernel, atau pekerjaan formal
-lainnya pada Sesi 6.
+Prasyarat wajib: baca seluruh laporan `PREP` Sesi 1–5 beserta tabel rekonsiliasinya.
+JANGAN melanjutkan ke Sesi 6 sebelum Sesi 5A ini selesai dan menyatakan `GATE OPEN`.
 
-Baca seluruh laporan PREP Sesi 1–5, baseline V1/V2/V3, task-index,
-EXECUTION_CONTRACTS, setiap task contract yang terdampak, dan task-status.
-
-Buat matriks rekonsiliasi yang memetakan setiap keputusan Sesi 1–5 ke:
-- authority atau spesifikasi pemilik;
-- task contract yang sudah ada;
-- owner behavior dan excluded owner;
-- milestone dan versi V1/V2/V3;
-- dependency dan urutan eksekusi;
-- diagnostic atau response;
-- evidence dan acceptance fixture;
-- prerequisite eksternal;
-- status live saat ini;
-- gap, konflik, atau keputusan yang masih terbuka.
-
-Secara eksplisit audit lima task kandidat yang belum memiliki baris status live:
-T025, T035, T036, T046, dan T047. Tentukan apakah masing-masing tetap menjadi
-task kandidat, perlu disahkan melalui amendemen roadmap, atau perlu digabungkan
-dengan task lain. Jangan menganggap keberadaan file kontrak sebagai READY.
-
-Untuk proof artifact, trusted verifier/kernel, model checking, deductive proof,
-dan translation validation, tentukan apakah:
-- sudah tercakup secara sah oleh task yang ada;
-- hanya menjadi handoff desain untuk task berikutnya; atau
-- membutuhkan task baru dengan ID, owner, dependency, acceptance, evidence,
-  diagnostic, dan prerequisite yang dialokasikan secara eksplisit.
-
-Tentukan juga dampak ke baseline, milestone, task-index, milestone summaries,
-REVISION-3-MIGRATION, acceptance matrix, diagnostic registry, evidence model,
-dan execution rules. Pertahankan semua ID historis; jangan mendaur ulang ID,
-menghapus sejarah, atau memindahkan status secara diam-diam.
-
-Aturan keluaran:
-- dokumentasi saja; jangan membuat compiler, runtime, verifier, solver,
-  adapter, database, benchmark, atau aplikasi;
-- jangan mengubah status Tnnn dan jangan menyatakan baseline accepted;
-- jangan menyatakan task READY hanya karena kontraknya sudah lengkap;
-- jika ada konflik, catat sumber dan usulan resolusi tanpa memilih semantik
-  pengganti secara diam-diam;
-- hasil akhir harus menyebutkan apakah roadmap sudah cukup konsisten untuk
-  membuka Sesi 6, atau daftar blocker yang harus diselesaikan lebih dahulu.
-
-Buat laporan PREP baru dengan nomor berikutnya yang ditemukan dari repository,
-perbarui current-state secara append-only, dan ubah prompt ini hanya bila
-perubahan urutan sesi memang diperlukan. Jangan mengubah task-status selain
-menambahkan baris laporan PREP dokumentasi.
+Tugas Sesi 5A:
+1. Audit penuh seluruh keputusan arsitektur Sesi 1–5 terhadap `BASELINE-V1`..`V3`,
+   `task-index.md`, `EXECUTION_CONTRACTS.md`, dan 78 kontrak task eksisting
+   (`T001`–`T079`, `T201`–`T216`, `T301`–`T320`).
+2. Susun matriks alokasi lengkap (tanpa celah `UNALLOCATED`) yang menetapkan:
+   - Task V1–V3 mana yang diamandemen *in-place* sesuai `ADR-020` (mis. perluasan
+     lexer/parser `T002`–`T003`, tipe unboxed `T021`, CAS graph `T023`, witnessing
+     `T036`/`T047`, guard erasure `T050`–`T053`, generics/rekursi di V2, algebraic
+     effects/linearity/secrecy di V3);
+   - Bagaimana `T075`–`T079` dipromosikan dari jalur opsional `M07-F` menjadi jalur
+     verifikasi inti yang terintegrasi dengan `crates/wolio-kernel` dan `crates/wolio-cas`
+     tanpa merusak pemisahan TCB (`wolio-verify` tetap agregator independen);
+   - Task baru apa saja yang mutlak diperlukan di V1, V2, V3, serta rancangan blok
+     ID task V4 (`M16`–`M19`: `T401`–`T420`) dengan batas pemilik (`implementing
+     owner` vs `excluded owner`) dan DAG dependensi bebas siklus.
+3. Verifikasi bahwa kelima konflik warisan Revision 3.0 (`D12-02`, `C45-03`,
+   `C50-01`, `C50-02`, `C50-03`) telah memiliki disposisi normatif lengkap dan tidak
+   ada konflik baru yang dibiarkan tersembunyi.
+4. Nyatakan secara eksplisit pada akhir laporan apakah Sesi 6 (`CORE_V4` &
+   Bare-Metal/Crypto) telah `GATE OPEN` atau masih `BLOCKED`.
 ```
 
-## Sesi 6 — Checked IR, proof artifact, dan trusted kernel
+---
+
+## Sesi 6 — Spesifikasi Bahasa & Sistem V4 (`BASELINE-V4.md` & `CORE_V4.md`): Freestanding Bare-Metal & Verified Kernels
 
 ```text
-Prasyarat wajib sebelum mulai: Session 5A harus menyatakan roadmap cukup
-konsisten untuk membuka Sesi 6, dan owner-reviewed amendment harus sudah
-menetapkan disposition untuk T025/T035/T036/T046/T047 serta alokasi pekerjaan
-formal yang relevan. Jika PREP-0034 atau amendemen penggantinya masih menyatakan
-`BLOCKED`, `OPEN`, atau `UNALLOCATED`, jangan menjalankan desain Sesi 6; buat
-rekonsiliasi lanjutan sebagai dokumentasi saja.
+Prasyarat wajib: laporan `PREP` Sesi 5A harus menyatakan `GATE OPEN` tanpa alokasi
+V1–V3 yang menggantung.
 
-Rancang arsitektur compiler dan assurance kernel Wolio.
-
-Definisikan:
-- source AST;
-- typed semantic graph;
-- obligation graph;
-- checked IR;
-- proof obligation format;
-- proof artifact format;
-- evidence envelope;
-- trusted verifier;
-- lowering boundary;
-- target capability boundary.
-
-Tentukan apakah proof artifact:
-- berupa proof certificate;
-- berupa replayable solver trace;
-- berupa proof term;
-- atau kombinasi beberapa format.
-
-Tetapkan aturan:
-- agent dan compiler tidak dapat self-certify;
-- proof verifier harus independen dari generator;
-- proof artifact terikat pada semantic snapshot;
-- perubahan source, policy, compiler, solver, target, atau adapter
-  menginvalidasi proof yang relevan;
-- proof yang tidak dapat direplay menjadi unknown;
-- unsupported operation tidak boleh dilower dengan meaning-changing fallback.
-
-Definisikan Trusted Computing Base Wolio dan buat daftar komponen yang
-belum trusted. Jangan klaim verified compiler sebelum ada argumentasi
-soundness atau translation validation.
+Tugas Sesi 6:
+1. Tulis spesifikasi normatif **`.blueprint/BASELINE-V4.md`** dan
+   **`.blueprint/02-specifications/language/CORE_V4.md`** (`[language] version = "4"`),
+   didukung ADR keputusan sistem V4 (`ADR-031`):
+   - **Freestanding Execution Profile:** Aturan formal `#[profile(freestanding,
+     no_alloc, no_panic)]`—nol ketergantungan OS/libc/runtime RC, seluruh
+     `GuardObligation` wajib `proven` (`A08`), bukti batas kedalaman stack statis
+     (`#[max_stack_bytes = N]` bebas siklus panggilan tak terbatas), dan analisis
+     batas eksekusi deterministik (WCET / fuel instruction bounds).
+   - **Deterministic Physical Layout & Bit-Level Representation:** Spesifikasi
+     `#[layout(C | packed | align(N) | transparent)]`, *verified bitfield records*
+     dengan bukti tidak tumpang-tindih (*non-overlapping bit ranges*), endianness
+     eksplisit, dan larangan *uninitialized/padding byte leakage* ke bus/memori
+     eksternal.
+   - **Zero-Unsafe Hardware & Kernel Capabilities (Linear + Algebraic Effects):**
+     * `LinearPageFrame<Size, Perms>` & bukti pemetaan tabel halaman (*page-table
+       non-aliasing & W^X invariant*);
+     * `LinearDmaBuffer<T, N>` dengan protokol kepemilikan perangkat vs CPU yang
+       mencegah data race DMA secara statis;
+     * `Mmio<BaseAddr, RegisterSpec>` sebagai kemampuan linear + efek aljabar
+       volatile yang berkorespondensi langsung dengan spesifikasi register perangkat
+       keras (SVD/device-tree schema ter-pin di `wolio.toml`);
+     * *Typed Interrupt, Trap, & Preemption Semantics*: pemisahan konteks interrupt
+       bebas-blokir, protokol atomik/spinlock berbasis *linear lock token* dengan
+       urutan akuisisi terbukti bebas deadlock (`A06` + `A08`), serta *memory
+       ordering fences* eksplisit.
+2. Definisikan bagaimana prinsip **0% Human Code Review** bekerja pada proyek V4
+   (OS microkernel, driver, firmware, embedded controller):
+   - Informasi perangkat keras/target apa yang berstatus `fact` ter-pin (spesifikasi
+     ISA, peta memori board/SVD) vs keputusan Plane-4 `H` (kebijakan isolasi
+     partisi, anggaran memori/latensi maksimum, kebijakan recovery watchdog/fault),
+     disertai contoh dialog *Consequence Witnessing* untuk sistem bare-metal.
 ```
 
-## Sesi 7 — Runtime industri, financial semantics, dan external world
+---
+
+## Sesi 7 — Kriptografi Constant-Time Setara F\*/HACL\* & Formal ISA Binary Verification (`riscv64` + `x86_64`)
 
 ```text
-Prasyarat wajib: baca laporan Sesi 6 dan tabel exit-reconciliation-nya. Jika
-ada keputusan Sesi 6 yang masih `UNALLOCATED`, `BLOCKED`, atau `OPEN` dan
-berdampak pada runtime, adapter, database, atau owner policy, selesaikan gate
-tersebut sebelum menambah desain Sesi 7.
+Prasyarat wajib: baca laporan `PREP` Sesi 6 beserta tabel exit-reconciliation-nya.
 
-Rancang ulang boundary runtime Wolio untuk penggunaan industrial.
-
-Fokus pada:
-- resource ownership;
-- transaction scope;
-- rollback;
-- rollback_failed;
-- commit;
-- commit_unknown;
-- retry identity;
-- idempotency;
-- crash recovery;
-- actor restart;
-- message delivery;
-- supervision;
-- database isolation;
-- schema migration;
-- secrets;
-- HTTP/network;
-- filesystem;
-- time;
-- WASI/WIT;
-- quotas;
-- cleanup.
-
-Pisahkan:
-- hal yang dapat dibuktikan oleh language/compiler;
-- hal yang hanya dapat dienforce oleh runtime;
-- hal yang hanya dapat dijamin oleh adapter/database;
-- hal yang tetap menjadi keputusan bisnis.
-
-Untuk financial workloads, jangan membuat klaim universal tentang:
-- saldo ledger;
-- exactly-once;
-- payment success;
-- rollback external effect;
-- currency policy;
-- reconciliation.
-
-Semua klaim tersebut harus mempunyai policy, adapter, durable identity,
-retention rule, isolation rule, dan independent oracle.
+Tugas Sesi 7:
+1. Lengkapi `CORE_V4.md` dan tulis spesifikasi verifikasi kriptografi & kode mesin
+   dalam `.blueprint/02-specifications/verification/ISA_AND_CONSTANT_TIME_VERIFICATION.md`
+   beserta ADR terkait (`ADR-032`):
+   - **Constant-Time & High-Assurance Cryptography (`ConstantTimeSecret<T>`):**
+     * Aturan tipe non-interferensi ketat: larangan mutlak percabangan (`if`, `match`,
+       `&&`, `||` short-circuit), pengindeksan memori (`arr[idx]`), pergeseran bit
+       variabel-waktu pada target yang tidak menjaminnya, serta pembagian/modulo
+       perangkat keras variabel-waktu di atas `ConstantTimeSecret<T>`.
+     * Primitif *constant-time* terverifikasi: `ct_select`, `ct_eq`, multi-limb
+       `carrying_add`/`borrowing_sub`/`widening_mul`, aritmetika modular/finite-field
+       terbukti (`U256`, `U512`, field kurva eliptik, cincin polinomial NTT untuk
+       kriptografi *post-quantum*), dan kewajiban *guaranteed linear zeroization*
+       sebelum scope berakhir (tidak boleh dihapus sebagai *dead store* oleh backend!).
+2. Rancang arsitektur **`crates/wolio-isa-model` (Formal Machine-Code Verification
+   terinspirasi Rattle `x86-model`):**
+   - Cakupan dua target ISA resmi V4: **`riscv64` (`RV64IMAC` / `RV64GC`)** dan
+     **`x86_64` (SysV Linux & Freestanding)**.
+   - Definisikan model formal decoding instruksi, efek register/memori/flag, aturan
+     *volatile/MMIO/zeroization preservation*, dan *constant-time leakage model*
+     (program counter + jejak alamat memori tidak bergantung pada input rahasia).
+   - Tetapkan pipeline verifikasi `A09` sampai level byte ELF/biner: kompilasi
+     modul `@kernel_critical` dan `@constant_time` tidak boleh bergantung buta pada
+     optimisasi `-O3` `clang`/LLVM; setiap artefak biner yang dihasilkan wajib
+     lolos **Binary Translation Validation & Binary Constant-Time Checker** terhadap
+     `CheckedWolioIr` pada `wolio-isa-model`, atau gagal tertutup (`blocked`/`disproven`).
 ```
 
-## Sesi 8 — Agent protocol dan business-only human interaction
+---
+
+## Sesi 8 — Sinkronisasi Crate DAG (`V1`–`V4`), Evidence Envelope v4, Gate Industri Baru, & Benchmark `r5`
 
 ```text
-Prasyarat wajib: baca laporan Sesi 7 dan exit-reconciliation-nya. Jangan
-menambah protocol, approval, atau workflow design untuk keputusan yang belum
-memiliki owner, authority, dependency, acceptance, evidence, dan prerequisite.
+Prasyarat wajib: baca laporan `PREP` Sesi 6 dan Sesi 7 beserta tabel rekonsiliasinya.
 
-Rancang ulang workflow agent Wolio untuk kondisi tanpa human code review.
-
-Agent harus mampu:
-- memahami business brief;
-- menemukan requirement yang hilang;
-- mengajukan pertanyaan dengan opsi terbatas;
-- menjelaskan konsekuensi setiap pilihan;
-- membedakan fact, policy, assumption, default, dan unresolved decision;
-- menghasilkan implementation plan;
-- menghasilkan source dan proof attempt;
-- memperbaiki berdasarkan counterexample;
-- menjelaskan residual uncertainty;
-- menolak permintaan unsupported secara eksplisit.
-
-Human tidak boleh diminta:
-- membaca diff;
-- memeriksa source;
-- memilih patch;
-- menyetujui test yang gagal;
-- menilai apakah code terlihat aman.
-
-Human hanya boleh diminta:
-- policy;
-- business intent;
-- jurisdiction;
-- risk appetite;
-- supported capability;
-- approval atau deployment authority;
-- keputusan atas ambiguity bisnis.
-
-Rancang protocol, mutation schema, approval matrix, Context Spine, dan
-repair loop agar model ini benar-benar machine-enforced.
+Tugas Sesi 8:
+1. Sinkronkan spesifikasi implementasi lintas empat generasi:
+   - Perbarui `IMPLEMENTATION_SPECIFICATION_V1.md`, `V2.md`, `V3.md`, dan buat
+     **`.blueprint/03-implementation/IMPLEMENTATION_SPECIFICATION_V4.md`**.
+   - Pastikan graf dependensi workspace crate Rust (termasuk `wolio-cas`,
+     `wolio-kernel`, dan `wolio-isa-model`) merupakan DAG asiklik yang ketat,
+     menjaga isolasi TCB (`wolio-verify` tetap agregator murni yang mengonsumsi DTO
+     `wolio-diagnostics` tanpa mengimpor generator agent maupun compiler codegen).
+2. Perbarui `EVIDENCE_MODEL.md`, `EVIDENCE_AND_RELEASE_ACCEPTANCE.md`,
+   `DIAGNOSTIC_SPEC.md`, dan `RELEASE_CRITERIA.md`:
+   - Definisikan `wolio.evidence-envelope` (`schema_version: 4`, tetap menjaga
+     kompatibilitas skema ternegosiasi sebelumnya) yang mengikat `cas_merkle_root`,
+     `guard_erasure_receipts`, `isa_binary_verification_receipt`,
+     `constant_time_noninterference_receipt`, dan `stack_wcet_bound_receipt`.
+   - Perluas pemisahan gate rilis/aktivasi industri: pertahankan `G4-TOOLCHAIN`,
+     `G4-PACKAGE`, `G2`/`G3`, `G5-ADAPTER`, `G5-FINANCIAL`, serta tambahkan gate
+     khusus V4 **`G5-FREESTANDING-KERNEL`** dan **`G5-CRYPTO-MODULE`** beserta
+     syarat *non-sufficiency firewall* (fuzz pass / source typecheck tidak pernah
+     boleh membuka gate *constant-time* atau *no_panic* tanpa bukti biner ISA!).
+3. Rombak `BENCHMARK_PLAN.md` menjadi revisi **`r5`** (didukung ADR evaluasi baru):
+   - Pertahankan 19 metrik non-gameable (`M01`–`M19`) dan *Five-Artifact Pre-Claim
+     Freeze Gate* (`B-RULE-01`, `B-RULE-02`).
+   - Perluas strata evaluasi mencakup: (I) Workflow & Bisnis V1, (II) Algoritma
+     Deduktif Mendalam & Struktur Data V2, (III) Transaksi Finansial/Aktor/I/O V3,
+     serta **(IV) Verified Bare-Metal Systems & Constant-Time Cryptography V4**—
+     membandingkan Wolio secara adil dengan **Ada/SPARK, Lean 4 / F* / Verus / Dafny,
+     Rust, Go, TypeScript, dan Ordinary Agent Coding (`OAC`)**.
 ```
 
-## Sesi 9 — Evidence, release, dan industrial acceptance
+---
+
+## Sesi 9 — Perombakan Menyeluruh Task Contracts (`T001`–`T420`), `task-index.md`, & `REVISION-4-MIGRATION.md`
 
 ```text
-Prasyarat wajib: baca laporan Sesi 8 dan exit-reconciliation-nya. Jika evidence
-producer, oracle, policy authority, invalidation rule, atau release owner belum
-dialokasikan, tandai `BLOCKED` dan lakukan rekonsiliasi sebelum menambah gate.
+Prasyarat wajib: baca seluruh laporan `PREP` Sesi 1–8 dan pastikan tidak ada lagi
+desain bahasa, bukti, runtime, atau gate yang belum memiliki pemilik crate & task.
 
-Rancang ulang evidence model dan release criteria.
-
-Buat evidence envelope yang memuat minimal:
-- obligation identity;
-- requirement identity;
-- decision identity;
-- contract identity;
-- enforcer;
-- method;
-- producer;
-- toolchain;
-- target;
-- adapter;
-- input snapshot;
-- policy/oracle digest;
-- source/IR digest;
-- proof artifact atau test artifact;
-- status;
-- limitations;
-- invalidation causes.
-
-Definisikan release gate untuk:
-- language/toolchain release;
-- package release;
-- generated application acceptance;
-- financial deployment;
-- production adapter activation.
-
-Pastikan gate tidak terbuka hanya karena:
-- cargo test pass;
-- compiler pass;
-- fuzz pass;
-- schema pass;
-- Critic setuju;
-- generated code terlihat masuk akal.
-
-Tambahkan acceptance fixtures untuk:
-- false proof;
-- stale proof;
-- weakened oracle;
-- deleted requirement;
-- changed policy;
-- changed adapter;
-- missing evidence;
-- unsupported target;
-- commit unknown;
-- recovery ambiguity;
-- concurrency race;
-- agent yang mencoba menghapus obligation.
+Tugas Sesi 9:
+1. Laksanakan perombakan kontrak task mandiri di `.blueprint/04-tasks/`:
+   - Amandemen *in-place* sesuai `ADR-020` seluruh task `V1`, `V2`, dan `V3` yang
+     terdampak perubahan skalar unboxed, `.wolio/cas/`, `wolio-kernel`, *guard
+     erasure*, *witnessing*, *recursion/generics/regions*, *algebraic effects*,
+     *linearity*, *secrecy lattice*, serta penutupan konflik `D12-02`, `C45-03`,
+     `C50-01`, `C50-02`.
+   - Buat file kontrak mandiri (`Tnnn-*.md`) mengikuti `TASK_TEMPLATE.md` untuk
+     setiap task baru yang disahkan pada Sesi 5A, termasuk seluruh task **V4
+     (`M16`–`M19`: `T401`–`T420`)** dan ringkasan non-normatif **`V4-TASKS.md`**.
+   - Pastikan **100% kontrak task** memiliki ke-12 elemen wajib: `objective`,
+     `implementing owner`, `excluded owner`, `authority`, `semantic scope`,
+     `diagnostic/response`, `evidence`, `positive acceptance`, `negative acceptance`,
+     `limitations`, `external prerequisites`, dan `exact dependency` (`Depends on` /
+     `Blocks` simetris penuh).
+2. Sinkronkan seluruh indeks, peta navigasi, dan matriks kualitas:
+   - `task-index.md` (tabel lengkap + diagram Mermaid DAG V1–V4 dengan 0 siklus dan
+     0 mismatch terhadap `.execution/task-status.md`);
+   - `V1-TASKS.md`, `V2-TASKS.md`, `V3-TASKS.md`, `V4-TASKS.md`;
+   - `DELIVERY_PLAN.md`, `DELIVERY_POLICY.md`, `POST_V1_PLAN.md`, `ACCEPTANCE_MATRIX.md`,
+     `DEFINITION_OF_DONE.md`, `README.md`, `MAP.md`, `blueprint.md`, `GLOSSARY.md`.
+   - Buat/perbarui register migrasi komprehensif
+     **`.blueprint/06-project-management/REVISION-4-MIGRATION.md`** yang mencatat
+     10 kategori delta dari Revision 3.0 ke Revision 4.0 tanpa menghapus sejarah.
+3. Di `.execution/task-status.md`, daftarkan baris `PLANNED` untuk task kandidat V4
+   dan task baru yang telah dialokasikan (dengan catatan jelas bahwa `T001` tetap
+   `BLOCKED` dan **0 task berstatus `READY`** sebelum baseline acceptance owner).
 ```
 
-## Sesi 10 — Benchmark dan ukuran keberhasilan
+---
+
+## Sesi 10 — Audit Adversarial Ekstrem Lintas V1–V4 (20 Skenario) & Draft Owner Review Package Revision 4.0
 
 ```text
-Prasyarat wajib: baca laporan Sesi 9 dan exit-reconciliation-nya. Dataset,
-oracle, held-out protocol, runner, budget, provenance, dan analysis owner harus
-terpetakan sebelum benchmark design dilanjutkan.
+Prasyarat wajib: baca hasil Sesi 9. Verifikasi secara mekanis (dengan skrip baca
+sandbox read-only / pemeriksaan teks) bahwa 100% task memiliki 12 elemen lengkap,
+0 siklus DAG, 0 asymmetric `Depends on`/`Blocks`, dan 0 broken relative links di
+seluruh `.blueprint/`.
 
-Rancang ulang benchmark Wolio agar mengukur professional vibe coding,
-bukan hanya kecepatan menghasilkan source code.
-
-Ukur minimal:
-- business requirement coverage;
-- necessary questions;
-- unnecessary questions;
-- repeated questions;
-- policy preservation;
-- obligation preservation;
-- proof success;
-- safe fallback ke runtime enforcement;
-- false positive;
-- false negative;
-- escaped defect;
-- repair safety;
-- evidence completeness;
-- unknown handling;
-- time to accepted result;
-- token/tool cost;
-- human decision count;
-- zero code-review requirement;
-- unsupported capability honesty.
-
-Bandingkan Wolio dengan Go, Rust, TypeScript, Ada/SPARK, dan workflow
-agent coding biasa secara adil.
-
-Jangan mengukur “jumlah diagnostic” sebagai correctness.
-Jangan mengklaim kemenangan sebelum corpus, oracle, held-out set, budget,
-dan evidence provenance dibekukan.
+Tugas Sesi 10:
+1. Jalankan **Audit Adversarial 20 Skenario (`A10V4-01`–`A10V4-20`)** atas blueprint
+   Revision 4.0:
+   - Uji ulang seluruh **14 skenario inti** (`A12R-01`–`A12R-14`: penghapusan
+     requirement, pelemahan oracle, bukti tautologis/domain kosong, perubahan policy
+     tanpa otoritas, bukti basi, false confidence solver, IR drift, klaim
+     `exactly-once` palsu, isolasi DB lemah, restart aktor pasca-efek, fallback
+     pengubah makna, paksaan `pass` oleh manusia, fuzz pass tanpa production
+     enforcer, dan lokal valid tapi salah bisnis—pastikan celah lama `C50-01` &
+     `C50-02` kini tertutup rapat!).
+   - Uji **6 skenario adversarial baru khusus Deductive, Bare-Metal, & Kriptografi**:
+     * `A10V4-15`: Backend optimizer menyisipkan percabangan/akses memori bergantung
+       rahasia (*timing side-channel*) atau menghapus *zeroization* pada kode
+       `ConstantTimeSecret<T>`;
+     * `A10V4-16`: Agent mencoba membuat dua referensi tulis yang saling ber-alias
+       ke buffer DMA, frame tabel halaman, atau register MMIO lewat pelarian region;
+     * `A10V4-17`: Agent menyembunyikan rekursi tak-berujung, ukuran `decreases`
+       palsu, atau melampaui anggaran stack/WCET di modul `freestanding`;
+     * `A10V4-18`: Agent menyelundupkan `lemma` sirkular, aksioma `ghost` tak
+       berdasar, atau implementasi `interface` yang melanggar `law` aljabar untuk
+       memicu *Proof-Driven Guard Erasure* secara ilegal (menghapus bounds check
+       padahal indeks bisa out-of-bounds!);
+     * `A10V4-19`: Potensi arithmetic trap / `RefinementError` tersisa tanpa bukti
+       `A08` di dalam modul `#[profile(freestanding, no_alloc, no_panic)]`;
+     * `A10V4-20`: Ketidakcocokan semantik antara `CheckedWolioIr` dan byte instruksi
+       mesin `riscv64`/`x86_64` (termasuk urutan *volatile MMIO* & *memory fence*).
+   - Untuk ke-20 skenario, buktikan bahwa arsitektur: (a) mendeteksi, (b) menolak/
+     memblokir gate, (c) mengeluarkan diagnostik/receipt presisi, (d) menjaga
+     provenance di `.wolio/cas/` & envelope, dan (e) **0% meminta human code/math/
+     assembly review**.
+2. Jika ditemukan konflik/celah sekecil apa pun, karantina secara jujur di
+   `.execution/blockers/` tanpa klaim palsu.
+3. Rakit dokumen final **`.execution/proposals/OWNER_REVIEW_PACKAGE_REV4.md`**
+   (14 bagian lengkap termasuk arsitektur V4 Bare-Metal/Crypto & ISA Verification,
+   daftar periksa *Pre-Freeze Baseline Acceptance Revision 4.0*, batas TCB yang
+   jujur, dan keputusan owner yang terbuka). Jangan menyatakan blueprint frozen
+   atau memulai `T001`.
 ```
-
-## Sesi 11 — Roadmap, task contract, dan migrasi
-
-```text
-Prasyarat wajib: baca seluruh laporan Sesi 1–10 dan tabel rekonsiliasi terakhir.
-Sesi ini hanya boleh memfinalkan migrasi setelah semua keputusan memiliki owner,
-dependency, acceptance, evidence, prerequisite, dan disposition status yang
-eksplisit.
-
-Migrasikan blueprint lama ke arsitektur baru tanpa menghapus sejarah.
-
-Tentukan:
-- fitur yang dipertahankan;
-- fitur yang harus ditulis ulang;
-- fitur yang harus dipindah milestone;
-- task yang invalid;
-- task baru yang diperlukan;
-- dependency baru;
-- acceptance family baru;
-- diagnostic baru;
-- evidence baru;
-- prerequisite eksternal.
-
-Pastikan setiap task memiliki:
-- objective;
-- implementing owner;
-- excluded owner;
-- authority;
-- semantic scope;
-- diagnostic/response;
-- evidence;
-- positive acceptance;
-- negative acceptance;
-- limitations;
-- external prerequisites;
-- dependency yang tepat.
-
-Jangan mengubah status live task.
-Jangan menyatakan task READY hanya karena kontraknya sudah ditulis.
-Pastikan baseline acceptance tetap terpisah dari dokumentasi preparation.
-```
-
-## Sesi 12 — Adversarial audit dan owner review package
-
-```text
-Prasyarat wajib: baca hasil Sesi 11. Jangan menyatakan owner review package
-lengkap bila masih ada task `UNALLOCATED`, konflik `OPEN`, baseline yang belum
-diterima, atau acceptance/evidence yang belum memiliki owner.
-
-Lakukan audit adversarial terakhir terhadap blueprint hasil rombak.
-
-Simulasikan setidaknya:
-- agent menghapus requirement;
-- agent melemahkan oracle;
-- agent membuat tautological proof;
-- agent mengubah policy tanpa authority;
-- agent menggunakan stale evidence;
-- solver menghasilkan false confidence;
-- proof berlaku untuk IR lama tetapi source sudah berubah;
-- adapter mengklaim exactly-once tanpa durable identity;
-- database tidak menyediakan isolation yang dibutuhkan;
-- actor restart setelah external effect;
-- unsupported target diberi fallback yang mengubah makna;
-- manusia mencoba memaksa pass tanpa keputusan bisnis yang sah;
-- fuzzing pass tetapi invariant production gagal;
-- generated implementation benar secara lokal tetapi salah secara bisnis.
-
-Untuk setiap skenario, pastikan blueprint:
-- mendeteksi;
-- menolak atau memblokir;
-- menghasilkan diagnostic;
-- mempertahankan provenance;
-- tidak meminta human code review sebagai solusi.
-
-Buat owner review package berisi:
-- Product Constitution;
-- Trust Model;
-- Assurance Ladder;
-- Semantic Obligation Model;
-- Proof Architecture;
-- Agent Workflow;
-- Runtime Boundary;
-- Evidence Model;
-- Release Criteria;
-- Roadmap migration;
-- unresolved decisions;
-- known limitations;
-- baseline acceptance checklist.
-
-Jangan menyatakan blueprint frozen atau implementation-ready.
-Status tersebut hanya boleh muncul setelah owner menerima hasilnya.
-```
-
-Urutan ini sengaja dimulai dari prinsip produk dan trust model, baru masuk ke bahasa, compiler, runtime, evidence, benchmark, dan task migration. Dengan urutan itu, Wolio tidak berubah menjadi kumpulan fitur formal yang terpisah-pisah, tetapi menjadi sistem lengkap untuk **business intent → agent implementation → machine assurance → industrial release**.
-
-Saya menyarankan setiap sesi menghasilkan satu laporan `PREP` baru, tanpa mengubah `.execution/task-status.md` sampai seluruh rombakan diterima secara eksplisit.

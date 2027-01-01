@@ -599,3 +599,41 @@ baseline acceptance:
   untouched. Session 12 may execute its adversarial audit and assemble the
   draft owner review package, keeping the package explicitly pending resolution
   of `D12-02`, `C45-03`, owner choices, and owner baseline acceptance.
+
+## 27. Session 12 final adversarial audit and Draft Owner Review Package (PREP-0050, 2026-12-30)
+
+[PREP-0050](../.execution/reports/PREP-0050.md) completes the Session 12
+adversarial audit of the rewritten Revision 3.0 blueprint across fourteen
+mandatory threat scenarios (`A12R-01`–`A12R-14`: deleted requirement, weakened
+oracle, tautological proof, unauthorized policy change, stale evidence, solver
+false confidence, proof-vs-source IR mismatch, `exactly-once` without durable
+identity, weak database isolation, actor restart after external effect,
+meaning-changing target fallback, human forcing `pass` without valid business
+decision, fuzz pass with failed production invariant, and locally valid but
+business-wrong code) and assembles the 13-section
+[Draft Owner Review Package](../.execution/proposals/OWNER_REVIEW_PACKAGE_REV3.md):
+
+- **Verified structural integrity:** Re-verifies `78/78` registered tasks,
+  `88/88` immediate DAG edges, `0` cycles, `0` `Depends on`/`Blocks` mismatches,
+  `0` `UNALLOCATED` toolchain tasks, `78/78` 12-element contract completeness,
+  and `0` broken relative links across all active `.blueprint/` files without
+  adding syntax, wire keys, diagnostic codes, crates, task IDs, or DAG edges.
+- **Newly discovered `OPEN` conflicts quarantined in
+  [PREP-0050-session12-adversarial-audit-conflicts](../.execution/blockers/PREP-0050-session12-adversarial-audit-conflicts.md):**
+  - **`C50-01` (`OPEN` — `T312`):** `property` `where` unsatisfiability
+    (`x > 10 && x < 5` line 80 `WOLIO-CONTRACT-001` vs line 55 `unknown` /
+    `valid == 0`).
+  - **`C50-02` (`OPEN` — `T035`/`T032`/`T076`/`T078`/`T311`):** Closed 20-token
+    `DIAGNOSTIC_SPEC` `WOLIO-ASSURANCE-001..003` `reason` mapping for `S9-01`
+    invalid certificates and `S9-09`/`S9-10` `commit_unknown`/teardown
+    uncertainty, plus explicit quantifier-free restriction on
+    `wolio.verifier-receipt.v1` `non_vacuous_domain: "not_required"`.
+  - **`C50-03` (`OPEN` — Governance):** Normative adoption decision for the
+    12-principle Product Constitution draft (`PREP-0028`) and updating
+    `.execution/baseline-acceptance.md` from Revision 2.1 pending to Revision 3.0.
+- **Honest freeze status:** With **4 technical conflicts (`D12-02`, `C45-03`,
+  `C50-01`, `C50-02`)**, **1 governance item (`C50-03`)**, and open owner
+  product/budget/license/formal-tool/adapter choices unresolved, the Draft Owner
+  Review Package is explicitly **NOT complete, NOT frozen, and NOT
+  implementation-ready**. All 78 live `Tnnn` states (`T001` `BLOCKED`, 77
+  `PLANNED`) and `.execution/baseline-acceptance.md` remain untouched.

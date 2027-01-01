@@ -93,7 +93,13 @@ Evidence: `.execution/reports/T312.md` with `V3-FUZZ` hardcoded-branch defeat fi
 
 ## Dependencies and open items
 - Depends on: T320; blocks: T313.
-- Open: none.
+- Open: [PREP-0050 C50-01](../../.execution/blockers/PREP-0050-session12-adversarial-audit-conflicts.md)
+  records the internal contradiction between Phase 2 line 55 (`4096` sampling
+  attempts yielding `unknown` when required samples cannot be obtained; *"Sampling
+  failure does not prove unsatisfiability"*) and Acceptance line 80 expecting
+  static `WOLIO-CONTRACT-001` on `x > 10 && x < 5`. Stop implementation choices
+  for non-literal unsatisfiable `where` preconditions until a coordinated V3
+  amendment settles Option A vs Option B; neither line is silently altered here.
 
 
 PropertyDecl also stores TestEnv (schema/sandbox or absent). The independent Critic
