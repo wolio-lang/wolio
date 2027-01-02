@@ -157,3 +157,35 @@ or erasing predecessor PREP/blocker history.
 `D12-01`, `C28-01`, `C28-02`, `C28-03`, `C30-01`, `C45-01`, `C45-02`, `C46-01`,
 `C46-02`, `C47-01`, `C47-02`, `C48-01`, `C48-02`, and `C49-01` — remain
 reconciled at candidate-design level with full audit history intact.)*
+
+---
+
+## 3. Revision 4.0 Session 1 governance addendum (`C50-03` closure & conflict schedule, `PREP-0051`, 2027-01-02)
+
+Original Session 12 discovery records above are preserved verbatim as audit
+history. Under owner-initiated Revision 4.0 Session 1
+([PREP-0051.md](../reports/PREP-0051.md)):
+
+1. **`C50-03` — CLOSED at blueprint specification level; owner baseline acceptance
+   intentionally remains `PENDING`:**
+   - Sub-item `C50-03(1)` (Product Constitution normative adoption) is **CLOSED**
+     by promoting and upgrading the historical `PREP-0028` draft into normative
+     [PRODUCT_CONSTITUTION.md](../../.blueprint/00-product/PRODUCT_CONSTITUTION.md)
+     (Product Constitution v2, 14 articles) at the root of
+     [DOCUMENT_AUTHORITY.md](../../.blueprint/DOCUMENT_AUTHORITY.md) §2 & §28,
+     paired with master Revision 4.0 architecture
+     [ADR-026](../../.blueprint/01-architecture/decisions/ADR-026-four-generation-deductive-and-baremetal-architecture.md).
+   - Sub-item `C50-03(2)` (`.execution/baseline-acceptance.md` sign-off) is
+     re-targeted from the superseded unfrozen Revision 3.0 candidate to the
+     **Revision 4.0 candidate** (`V1 -> V2 -> V3 -> V4`). Per Global Rule 2,
+     `.execution/baseline-acceptance.md` remains untouched (`pending`) and `T001`
+     remains `BLOCKED` until owner review of `OWNER_REVIEW_PACKAGE_REV4.md`
+     after Session 10.
+2. **Remaining four technical conflicts stay explicitly `OPEN` in Session 1 for
+   their scheduled technical sessions (zero silent semantic invention):**
+   - **`C50-02` (`OPEN`):** Scheduled for **Session 3** (`ADR-028`,
+     `wolio-kernel` non-vacuity rules & `DIAGNOSTIC_SPEC` closed `reason`
+     mapping).
+   - **`D12-02`, `C45-03`, and `C50-01` (`OPEN`):** Scheduled for **Session 5**
+     (`ADR-030`, `CORE_V3` overhaul & witness/property alignment), followed by
+     mandatory full verification at **Session 5A** before `CORE_V4` begins.

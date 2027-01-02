@@ -98,3 +98,36 @@ This ADR bounds the active interpretation of [ADR-010](ADR-010-vibe-native-zero-
 and is reflected in `EXTENSION_BOUNDARIES`, `SEMANTIC_MODEL`, the three
 implementation specifications, delivery/acceptance rules, and the affected task
 contracts. It does not replace their detailed syntax or execution contracts.
+
+---
+
+## Revision 4.0 Session 1 amendment (`ADR-026`, 2027-01-02)
+
+Historical Revision 2.0–3.0 boundary clauses above are preserved intact as audit
+history and **amended in part** for the four-generation Revision 4.0 continuum
+by [PRODUCT_CONSTITUTION.md](../../00-product/PRODUCT_CONSTITUTION.md) and
+[ADR-026](ADR-026-four-generation-deductive-and-baremetal-architecture.md):
+
+1. **Physical representation & layout (`Decision 4` amended for V4):** Stratified
+   separation of canonical value semantics (`List`, `Map`, `Set`, `Bytes`) from
+   `Region`/`RC-CoW` physical storage remains in force across `V1`–`V3`, while
+   **`V4` (`M16`)** adds explicit deterministic physical layout contracts
+   (`#[layout(C | packed | align(N) | transparent)]`), verified non-overlapping
+   bitfields, explicit endianness, and static prohibition of padding-byte
+   leakage—still with **zero `unsafe` keyword and zero raw pointers**.
+2. **Hardware interop & bounded latency (`Decisions 5 & 7` amended for V4):**
+   `#[profile(managed)]` (`V1`–`V3`) retains WASI/WIT external component
+   sandboxing and non-real-time `RC-CoW`, while **`V4` (`M16`–`M17`)** adds
+   `#[profile(freestanding, no_alloc, no_panic)]` with static stack ceilings
+   (`#[max_stack_bytes = N]`), deterministic WCET/fuel bounds, and zero-unsafe
+   linear hardware/algebraic-effect capabilities (`LinearPageFrame`,
+   `LinearDmaBuffer`, SVD-pinned volatile `Mmio`, typed interrupts/spinlocks).
+3. **Formal Dual-ISA verification beyond LLVM (`Decisions 1 & 3` strengthened):**
+   Language semantics and `CheckedWolioIr` remain strictly independent of LLVM
+   and MLIR, and **`V4` (`M18`–`M19`)** adds `crates/wolio-isa-model` for
+   `riscv64` (`RV64IMAC`/`RV64GC`) and `x86_64` (SysV/Freestanding) to verify
+   emitted ELF machine instructions directly for semantic preservation,
+   volatile MMIO ordering, zeroization retention, and `ConstantTimeSecret<T>`
+   non-interference (`A09`) rather than trusting `clang`/`LLVM -O3`. MLIR and
+   local tensor/GPU compilation (`Decisions 2, 6, 8`) remain outside `V1`–`V4`.
+   See [EXTENSION_BOUNDARIES.md](../../02-specifications/EXTENSION_BOUNDARIES.md).

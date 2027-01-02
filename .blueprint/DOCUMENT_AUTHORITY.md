@@ -1,9 +1,16 @@
 `.blueprint/DOCUMENT_AUTHORITY.md`
-# Document authority — revision 3.0 candidate
+# Document authority — revision 4.0 candidate
 
-This register is the entry point for the entire Wolio blueprint. Revision 3.0 is
-a pre-implementation freeze candidate across the three-generation roadmap
-(`V1 -> V2 -> V3`), not owner acceptance or shipped software.
+This register is the entry point for the entire Wolio blueprint. Revision 4.0
+(in active multi-session preparation starting at Session 1 / `PREP-0051`,
+superseding the unfrozen Revision 3.0 candidate) is a pre-implementation freeze
+candidate across the four-generation roadmap (`V1 -> V2 -> V3 -> V4`), not owner
+acceptance or shipped software. During Sessions 1–9 of the Revision 4.0 overhaul,
+[00-product/PRODUCT_CONSTITUTION.md](00-product/PRODUCT_CONSTITUTION.md) and
+[ADR-026](01-architecture/decisions/ADR-026-four-generation-deductive-and-baremetal-architecture.md)
+govern the target four-generation architecture while downstream language, proof,
+runtime, implementation, and standalone `Tnnn` task contracts are amended in
+staged order (gated by mandatory Session 5A reconciliation before Session 6).
 
 ## 1. Zero-clutter authority rule
 
@@ -17,7 +24,9 @@ Those historical sections do not define executable task requirements.
 
 1. **Authority & Version Baselines:**
    - This register (`DOCUMENT_AUTHORITY.md`)
-   - [ADR-014](01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md): current revision-3.0 candidate changes and compatibility, before retained earlier decisions.
+   - [00-product/PRODUCT_CONSTITUTION.md](00-product/PRODUCT_CONSTITUTION.md): **Wolio Product Constitution (Version 2)** — supreme normative constitutional principles across `V1`–`V4` (Zero-Code-Review Firewall, Bicameral Epistemic Isolation, Formal-to-Business Consequence Witnessing, Machine-Authored Deductive & Binary Assurance, 4-Plane Non-Substitution, and Fail-Closed Execution Profiles; closes `C50-03` constitution adoption).
+   - [ADR-026](01-architecture/decisions/ADR-026-four-generation-deductive-and-baremetal-architecture.md): **Master Revision 4.0 Architecture (`V1 -> V2 -> V3 -> V4`)** — in-workspace minimal proof kernel (`crates/wolio-kernel`) + untrusted SMT certificate replay + Proof-Driven Guard Erasure, unified `linear`/`affine` + `Region` memory across `managed` and `freestanding` profiles, Dual-Projection `.wol` + `.wolio/cas/` Merkle DAG, Typed Algebraic Effects, Secrecy Lattice, and dual verified ISA model (`riscv64` + `x86_64`), amending `ADR-011`, `ADR-013`, `ADR-018`, `ADR-019`, `EXTENSION_BOUNDARIES.md`, and `PROJECT_COVERAGE.md`.
+   - [ADR-014](01-architecture/decisions/ADR-014-assurance-workflow-and-roadmap-migration.md): inherited revision-3.0 candidate workflow changes and compatibility, before retained earlier decisions (where unamended by `ADR-026` and subsequent Revision 4.0 ADRs).
    - [ADR-015](01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md) and [ADR-016](01-architecture/decisions/ADR-016-assurance-ladder-and-formal-claims.md): subsequent candidate trust, assurance-ladder and formal-claim amendments.
    - [ADR-020](01-architecture/decisions/ADR-020-task-amendment-and-session-reconciliation.md): rule for amending existing task contracts versus allocating a genuinely new behavior owner.
    - [ADR-021](01-architecture/decisions/ADR-021-industrial-runtime-financial-external-boundary.md): Session 7 four-plane runtime/adapter/business partition, twenty-one operational domain boundaries, and six-pillar financial anti-overclaim rules.
@@ -29,10 +38,11 @@ Those historical sections do not define executable task requirements.
    - [ADR-012](01-architecture/decisions/ADR-012-financial-semantics-and-failure-boundaries.md): Financial Semantics and Failure Boundaries
    - [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md): Systems and AI Extension Boundaries
    - [ADR-010](01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md): Vibe-Native Zero-Code Inspection Architecture (7 pillars, Context Spine, and anti-pathology mechanics).
-   - [BASELINE-V1.md](BASELINE-V1.md): V1 scope (`M01`–`M07`, core `T001`–`T074` plus optional formal-assurance lane `T075`–`T079`)
-   - [BASELINE-V2.md](BASELINE-V2.md): V2 scope (`M08`–`M11`, `T201`–`T216`)
-   - [BASELINE-V3.md](BASELINE-V3.md): V3 scope (`M12`–`M15`, `T301`–`T320`)
-   - [00-product/PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md): complete V1/V2/V3 capability matrix.
+   - [BASELINE-V1.md](BASELINE-V1.md): V1 scope (`M01`–`M07`; Revision 4.0 promotions scheduled across Sessions 2–4 & 5A/9)
+   - [BASELINE-V2.md](BASELINE-V2.md): V2 scope (`M08`–`M11`; Revision 4.0 recursion/generics/region amendments scheduled Session 4 & 5A/9)
+   - [BASELINE-V3.md](BASELINE-V3.md): V3 scope (`M12`–`M15`; Revision 4.0 algebraic-effect/linearity/secrecy amendments scheduled Session 5 & 5A/9)
+   - Planned V4 baseline (`BASELINE-V4.md`, `M16`–`M19`, freestanding bare-metal, verified kernels/drivers, constant-time cryptography, and `riscv64`/`x86_64` ISA verification: scheduled Session 6 after mandatory Session 5A gate)
+   - [00-product/PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md): complete V1/V2/V3/V4 capability matrix.
 2. **Normative Language, Protocol & Verification Specifications:**
    - V1 Language: [02-specifications/language/CORE_V1.md](02-specifications/language/CORE_V1.md)
    - V2 Language: [02-specifications/language/CORE_V2.md](02-specifications/language/CORE_V2.md)
@@ -637,3 +647,50 @@ business-wrong code) and assembles the 13-section
   Review Package is explicitly **NOT complete, NOT frozen, and NOT
   implementation-ready**. All 78 live `Tnnn` states (`T001` `BLOCKED`, 77
   `PLANNED`) and `.execution/baseline-acceptance.md` remain untouched.
+
+## 28. Revision 4.0 Session 1 — Product Constitution v2, C50-03 governance closure, and four-generation architecture (PREP-0051, 2027-01-02)
+
+[PREP-0051](../.execution/reports/PREP-0051.md),
+[PRODUCT_CONSTITUTION.md](00-product/PRODUCT_CONSTITUTION.md) (Product
+Constitution v2), and
+[ADR-026](01-architecture/decisions/ADR-026-four-generation-deductive-and-baremetal-architecture.md)
+initiate the Revision 4.0 architectural overhaul (`V1 -> V2 -> V3 -> V4`) while
+preserving 100% of Revision 3.0's 13-actor epistemic isolation, protected
+`req_`/`root_`/`obl_`/oracle survival, Context Spine v2+, 4-plane
+non-substitution, 6-pillar financial rules, non-laundering evidence lattice, and
+`G1`–`G5` gate separation:
+
+- **Normative adoption of Product Constitution v2 (`C50-03` constitution item
+  closed):** Promotes and expands the historical `PREP-0028` draft into
+  [00-product/PRODUCT_CONSTITUTION.md](00-product/PRODUCT_CONSTITUTION.md)
+  (14 articles covering the Zero-Code-Review Firewall across code/math/proof/IR/
+  assembly, Plane-4 human domain authority, Bicameral Epistemic Isolation,
+  Formal-to-Business Consequence Witnessing, `wolio-kernel` + untrusted SMT
+  certificate replay, `.wol` + `.wolio/cas/` Dual-Projection Merkle DAG, unified
+  `linear`/`affine` + `Region` memory, Proof-Driven Runtime Guard Erasure across
+  `managed` and `freestanding` profiles, Secrecy Lattice + `riscv64`/`x86_64`
+  ISA binary verification, 4-Plane Non-Substitution, and non-substitutable
+  industrial gates including `G5-FREESTANDING-KERNEL` and `G5-CRYPTO-MODULE`).
+  Formal owner baseline acceptance in `.execution/baseline-acceptance.md` remains
+  strictly separate and `pending` (untouched) until owner review of the completed
+  Revision 4.0 package (`OWNER_REVIEW_PACKAGE_REV4.md` in Session 10).
+- **Master four-generation architecture (`ADR-026`):** Amends
+  [ADR-011](01-architecture/decisions/ADR-011-product-scope-and-assurance-boundaries.md),
+  [ADR-013](01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md),
+  [EXTENSION_BOUNDARIES.md](02-specifications/EXTENSION_BOUNDARIES.md), and
+  [PROJECT_COVERAGE.md](00-product/PROJECT_COVERAGE.md) to revoke the exclusion
+  of bare-metal, OS kernels/drivers, and verified constant-time cryptography,
+  defining clean non-colliding boundaries across **V1 (`M01`–`M07`)**, **V2
+  (`M08`–`M11`, promoting `X9-03` lawful generics & adding `decreases` recursion)**,
+  **V3 (`M12`–`M15`, full `linear`/`affine` + `Region` & Typed Algebraic Effects)**,
+  and **V4 (`M16`–`M19`, `#[profile(freestanding, no_alloc, no_panic)]`,
+  deterministic physical layouts, linear hardware/MMIO/DMA/interrupt capabilities,
+  `ConstantTimeSecret<T>` closing `X9-05`, and `crates/wolio-isa-model` for
+  `riscv64` + `x86_64`)**.
+- **Strict Session 1 staging & honest open gaps:** Per Session 1 rules and
+  `ADR-020`, **zero individual `Tnnn-*.md` task contracts are modified in Session 1**
+  (task allocation is gated at mandatory Session 5A and executed in Session 9).
+  Inherited technical conflicts remain explicitly **`OPEN`** for their assigned
+  technical sessions without silent semantic invention: `C50-02` (Session 3) and
+  `D12-02`, `C45-03`, `C50-01` (Session 5). All 78 live `Tnnn` statuses (`T001`
+  `BLOCKED`, 77 `PLANNED`) and `.execution/baseline-acceptance.md` remain untouched.

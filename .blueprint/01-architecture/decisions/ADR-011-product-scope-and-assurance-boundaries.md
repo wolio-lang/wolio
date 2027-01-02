@@ -81,3 +81,31 @@ The proposed product boundary is reflected in [BASELINE-V1](../../BASELINE-V1.md
 [PROJECT_COVERAGE](../../00-product/PROJECT_COVERAGE.md), and the master
 [blueprint overview](../../blueprint.md). This ADR does not replace the detailed
 language, evidence, interop, or transaction specifications.
+
+---
+
+## Revision 4.0 Session 1 amendment (`ADR-026`, 2027-01-02)
+
+Historical Revision 1.7–3.0 scope statements above are preserved as audit
+history and **amended in part** by
+[PRODUCT_CONSTITUTION.md](../../00-product/PRODUCT_CONSTITUTION.md) (Product
+Constitution v2) and
+[ADR-026](ADR-026-four-generation-deductive-and-baremetal-architecture.md):
+
+1. **Revocation of bare-metal, kernel/driver, and verified-cryptography exclusions:**
+   Decision 3's exclusion of kernel, driver, and bare-metal programming is
+   superseded for **Wolio V4 (`M16`–`M19`, `[language] version = "4"`)**, which
+   normatively targets freestanding bare-metal systems, verified OS
+   microkernels/drivers, and constant-time / post-quantum cryptography under
+   `#[profile(freestanding, no_alloc, no_panic)]` and formal `riscv64` +
+   `x86_64` ISA binary verification (`crates/wolio-isa-model`), while `V1`–`V3`
+   (`#[profile(managed)]`) retain enterprise/fintech and userspace priority.
+2. **Core deductive assurance from V1:** Deductive proof (`crates/wolio-kernel`
+   + untrusted SMT certificate replay + Proof-Driven Runtime Guard Erasure)
+   becomes a core foundation starting in `V1` under 0% human code, math, proof,
+   or assembly review, while preserving strict scoped-obligation claims and
+   4-plane non-substitution (`A08` pure proof never replaces `A03`/`A10`).
+3. **Preserved post-V4 exclusion:** Decision 4's separation of external AI
+   service adapters (`V3`) from local AI tensor/GPU/autodiff compilation
+   (`X9-06`) remains fully in force across `V1`–`V4`. See
+   [EXTENSION_BOUNDARIES.md](../../02-specifications/EXTENSION_BOUNDARIES.md).

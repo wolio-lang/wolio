@@ -643,3 +643,35 @@ frozen, and NOT implementation-ready**. All 78 live `Tnnn` statuses (`T001`
 `BLOCKED`, 77 `PLANNED`), `.execution/baseline-acceptance.md`, and all prior
 PREP/blocker history remain untouched; zero compiler, runtime, verifier, or
 benchmark code was created or executed.
+
+2027-01-02: [PREP-0051](reports/PREP-0051.md) completes Revision 4.0 Session 1
+(`Konstitusi Produk v2, Penutupan C50-03, & Arsitektur Induk Empat Generasi
+V1–V4`) as a documentation-only architectural overhaul amendment. It audits
+Revision 3.0 (`PREP-0050`) against Ada/SPARK, Lean 4, F\*/Low\*/HACL\*,
+Dafny/Verus, `anthropics/rattle` (`AnTT` + `x86-model`), and `jkindrix/blood`
+under strict 0% human code/math/assembly review; closes `C50-03`'s constitution
+governance item by promoting and expanding historical `PREP-0028` into normative
+[PRODUCT_CONSTITUTION.md](../.blueprint/00-product/PRODUCT_CONSTITUTION.md)
+(Product Constitution v2, 14 articles covering Zero-Code-Review Firewall,
+Bicameral Epistemic Isolation, Formal-to-Business Consequence Witnessing,
+`wolio-kernel` + untrusted SMT certificate replay, `.wol` + `.wolio/cas/`
+Merkle DAG, unified `linear`/`affine` + `Region` memory, Proof-Driven Runtime
+Guard Erasure across `managed` and `freestanding` profiles, Secrecy Lattice +
+`riscv64`/`x86_64` ISA binary verification, and 4-Plane Non-Substitution); and
+establishes master Revision 4.0 architecture
+[ADR-026](../.blueprint/01-architecture/decisions/ADR-026-four-generation-deductive-and-baremetal-architecture.md),
+amending `DOCUMENT_AUTHORITY.md`, `PROJECT_COVERAGE.md`,
+`EXTENSION_BOUNDARIES.md`, `ADR-011`, and `ADR-013` across `V1` (`M01`–`M07`),
+`V2` (`M08`–`M11`, promoting `X9-03` lawful generics & adding `decreases`
+recursion), `V3` (`M12`–`M15`, Typed Algebraic Effects & full `linear`/`affine`
++ `Region`), and `V4` (`M16`–`M19`, `#[profile(freestanding, no_alloc,
+no_panic)]`, deterministic layouts, linear hardware/MMIO/DMA/interrupts,
+`ConstantTimeSecret<T>` closing `X9-05`, and `crates/wolio-isa-model` for
+`riscv64` + `x86_64`). Zero individual `Tnnn-*.md` contracts are modified in
+Session 1 (new/amended task ownership is flagged `UNALLOCATED` for mandatory
+Session 5A & Session 9); technical conflicts `C50-02` (Session 3) and
+`D12-02`/`C45-03`/`C50-01` (Session 5) remain explicitly `OPEN`; all 78 live
+`Tnnn` statuses (`T001` `BLOCKED`, 77 `PLANNED`), untouched pending
+`.execution/baseline-acceptance.md`, and all prior `PREP-0001`–`PREP-0050`
+records remain intact. Session 2 (`.wolio/cas/` & Consequence Witnessing) is
+next.

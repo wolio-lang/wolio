@@ -1,111 +1,116 @@
-`.blueprint/02-specifications/EXTENSION_BOUNDARIES.md`
-# Version progression and extension boundaries (V1 -> V2 -> V3)
+# Version progression and extension boundaries (V1 -> V2 -> V3 -> V4)
 
-This document defines the strict boundary rules between V1 ([CORE_V1.md](language/CORE_V1.md)),
-V2 ([CORE_V2.md](language/CORE_V2.md)), and V3 ([CORE_V3.md](language/CORE_V3.md)),
-aligned with [ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md)
-and [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md).
+This document defines the strict non-colliding boundary rules across **V1**
+([CORE_V1.md](language/CORE_V1.md)), **V2** ([CORE_V2.md](language/CORE_V2.md)),
+**V3** ([CORE_V3.md](language/CORE_V3.md)), and **V4** (`CORE_V4.md`, authored
+in Session 6), governed by [PRODUCT_CONSTITUTION.md](../00-product/PRODUCT_CONSTITUTION.md),
+[ADR-026](../01-architecture/decisions/ADR-026-four-generation-deductive-and-baremetal-architecture.md),
+[ADR-010](../01-architecture/decisions/ADR-010-vibe-native-zero-inspection-architecture.md),
+and [ADR-013](../01-architecture/decisions/ADR-013-systems-ai-extension-boundaries.md)
+(as amended by `ADR-026`).
 
-## 0. Product scope boundary
+## 0. Product and constitutional scope boundary (`ADR-026`)
 
-Banking and fintech applications are the immediate product priority. Under
-[ADR-015](../01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md),
-the industrial vibe-coding product acceptance workflow excludes human review of
-generated source, diffs, or implementations (humans supply business policy, risk,
-and authorization only), while guarantees remain limited to named obligations and
-evidence methods. Services running above a supported operating system are a future systems
-direction. Kernel, driver, and bare-metal targets are outside the V1–V3 claim.
-Using an AI service from an application is distinct from compiling tensor/GPU
-workloads; the latter requires a separate target, representation, determinism,
-and interop decision.
+Under [PRODUCT_CONSTITUTION.md](../00-product/PRODUCT_CONSTITUTION.md) (Product
+Constitution v2) and [ADR-015](../01-architecture/decisions/ADR-015-business-authority-and-machine-trust.md),
+AI writes 100% of executable code and 100% of mathematical proofs with **0%
+human code, diff, AST, formula, proof, IR, or assembly review**. Humans decide
+only domain goals, facts, policy, risk appetite, resource/latency/target
+envelopes, concrete domain consequences verified via **Formal-to-Business
+Consequence Witnessing**, and operational release/deployment authorization.
+
+Per [ADR-026](../01-architecture/decisions/ADR-026-four-generation-deductive-and-baremetal-architecture.md),
+the historical Revision 1.7–3.0 exclusion of bare-metal, OS kernels/drivers, and
+high-assurance constant-time cryptography is **revoked**:
+- **`V1`–`V3` (`#[profile(managed)]` default):** Banking, fintech, enterprise
+  workflows, and isolated userspace services backed by core deductive proofs
+  (`crates/wolio-kernel`), Proof-Driven Runtime Guard Erasure, stratified
+  `Region`/`RC-CoW` memory, Typed Algebraic Effects, WASI/WIT sandboxes,
+  6-pillar transactional adapters (`A10`), and supervised actors.
+- **`V4` (`#[profile(freestanding, no_alloc, no_panic)]`):** Bare-metal systems,
+  verified microkernels, device drivers, firmware, and F\*/HACL\*-grade
+  constant-time & post-quantum cryptography verified down to `riscv64` and
+  `x86_64` machine-code binaries (`crates/wolio-isa-model`).
+- **Remains outside `V1`–`V4`:** Calling an external AI service via `V3` effects
+  is supported, whereas compiling local AI tensor/GPU/autodiff kernels (`X9-06`)
+  and multi-node distributed actor consensus (`E04`) remain outside `V1`–`V4`
+  and fail closed (`WOLIO-FEATURE-001` / `unsupported`).
 
 ## 1. Upward compatibility rules
 
-1. **Reserved lexical space:** Every V2 and V3 keyword is reserved in the V1
-   lexer (`CORE_V1.md`). A valid V1 program can never use an identifier that
-   later becomes a keyword in V2 or V3.
-2. **Manifest version gating:** `[language] version = "1" | "2" | "3"` in
-   `wolio.toml` selects the active grammar and semantic profile. Using a V2
-   construct under `version = "1"` or a V3 construct under `version = "1"`/`"2"`
-   fails deterministically with `WOLIO-FEATURE-001`.
-3. **Bug-fix before feature expansion:** Neither V2 (`M09`) nor V3 (`M13`) may
-   begin feature implementation until the preceding version's dedicated Bug-Fix
-   & Regression Gate (`M08` for V1->V2, `M12` for V2->V3) has closed all open
-   P0/P1 defects with permanent conformance regression fixtures.
+1. **Unified V1–V4 reserved lexical space:** Every keyword required across `V1`,
+   `V2`, `V3`, and `V4` (including proof, recursion/generics, linearity/region/
+   effect, layout, freestanding, and hardware/secrecy constructs; finalized in
+   Session 4 `CORE_V1.md`) is forward-reserved in the V1 lexer so valid lower-
+   version source never collides with higher-version keywords.
+2. **Manifest version & profile gating:** `[language] version = "1" | "2" | "3" | "4"`
+   in `wolio.toml` selects the active grammar and semantic generation. Using a
+   higher-generation construct in a lower-version project fails deterministically
+   with `WOLIO-FEATURE-001`. Execution profile attributes (`#[profile(managed)]`
+   vs V4 `#[profile(freestanding, no_alloc, no_panic)]`) enforce fail-closed
+   compile-time rejections whenever an effect (`Alloc`) or unproven
+   `GuardObligation` violates the active profile.
+3. **Mandatory Bug-Fix & Regression Gate before each generation:** Neither `V2`
+   (`M09`), `V3` (`M13`), nor `V4` (`M16` feature slice / `M17`) may advance
+   past its entry gate until the dedicated defect-remediation milestone (`M08`
+   for `V1 -> V2`, `M12` for `V2 -> V3`, `M16` entry gate for `V3 -> V4`) closes
+   all open P0/P1 defects with permanent `BUG-*` conformance fixtures.
 
-## 2. Capability progression matrix
+## 2. Four-generation capability progression matrix (`V1 -> V2 -> V3 -> V4`)
 
-| Capability | V1 (`version = "1"`) | V2 (`version = "2"`) | V3 (`version = "3"`) |
+| Capability | V1 (`version = "1"`, `M01`–`M07`) | V2 (`version = "2"`, `M08`–`M11`) | V3 (`version = "3"`, `M12`–`M15`) | V4 (`version = "4"`, `M16`–`M19`) |
+|---|---|---|---|---|
+| Execution profile & memory model | `#[profile(managed)]`; **0-heap unboxed scalars & fixed `Array<T, const N: UInt>`**, non-recursive `record`/`enum`; `String` managed | + **Stratified memory & `Region` foundations** separating canonical value semantics of `List<T>`, `Map<K,V>`, `Set<T>`, `Bytes` from `Alloc` storage | + **First-class `linear` & `affine` types** + cycle-free lexical `Region` / generational references (`A08` check erasure) + deterministic `RC-CoW` | + **`#[profile(freestanding, no_alloc, no_panic)]`** (zero OS/libc/RC, implicit `Alloc` banned, `#[max_stack_bytes = N]` & WCET/fuel bounds); `#[layout(C \| packed \| align(N) \| transparent)]` & verified bitfields |
+| Control flow, iteration & concurrency | `if`/`else`, exhaustive `match`, acyclic runtime calls | + **Proven structural/well-founded recursion (`decreases <expr>` `A08`)** + ergonomic finite `Stream<T>` combinators (`map`, `filter`, `fold`, `chunk`, `paginate`, `zip`, `take`, `flat_map`) | + Process-isolated `actor`s, sequential bounded mailboxes, `spawn`/`send`/`ask`, `supervise` (`OneForOne`, `AllForOne`, `RestForOne`); zero `async`/`await` coloring | + **Typed non-blocking interrupt/trap contexts**, preemption boundaries, deadlock-free (`A06`+`A08`) linear spinlock tokens, and explicit memory fences |
+| Types, generics & secrecy | `Bool`, `Int8`..`Int128`, `UInt8`..`UInt128`, `Int`/`UInt` (64-bit), `Array<T, const N: UInt>`, `String`, `Unit`, `Option<T>`, `Result<T,E>`, First-Class Nominal Refinements (`where`/`try_from`) | + **Monomorphized Lawful Generics & Const-Generics** (`<T: Interface, const N: UInt>` with proven algebraic `law`s, closing `X9-03`), `Decimal` (128-bit scale 6 + `RoundingMode`), `Bytes`, `List<T>`, `Map<K,V>`, `Set<T>`, `NonEmptyList<T>`, `Page<T>`, `Pair<A,B>` | + **Information-Flow Secrecy Lattice Level 1 (`Public <= Confidential`, `Secret<T>`, `std::secret` closing `C45-03`)**, `UntrustedOrigin`, `linear`/`affine` handles, `ActorRef<Msg>`, `Reply<R>`, `WitError`, `std::*` | + **`ConstantTimeSecret<T>` (Secrecy Lattice Level 2)**, `U256`/`U512`/finite-field/post-quantum NTT rings (closing `X9-05`), `LinearPageFrame<Size, Perms>`, `LinearDmaBuffer<T, N>`, `Mmio<BaseAddr, RegisterSpec>` |
+| Proof & contract surface (100% AI-authored) | Machine-authored `ghost`, `lemma`, `proof`, `forall`, `exists`, `invariant`, `opaque` (100% ghost-erased); dual-mode `requires`/`ensures` (`A08` + `A04`); **Proof-Driven Runtime Guard Erasure** | + Reusable pure `predicate`s, **inductive `lemma`s over `decreases`**, and **interface `law` obligations (`A08`)** | + `modifies`, `old(expr)` snapshots, linear consumption & region-escape proofs, `transaction` rollback contracts, Critic `property` fuzzing + witness non-vacuity (`C50-01`) | + **100% mandatory `A08` `GuardObligation` discharge (`no_panic`)**, bitfield non-overlap, page-table W^X/non-aliasing, DMA ownership, lock-order, linear zeroization, & **ISA binary equivalence (`A09`)** |
+| Effects, architecture & FFI | Static `effects`/`errors`/`dependencies`; `Console::Write`; Nominal Domain Modules (`WOLIO-MODULE-001`/`002`); `.wol` ↔ `.wolio/cas/` Merkle DAG | + `[architecture]` allow/deny module import rules (`WOLIO-ARCH-001`); `Alloc` / `Region` effect parameterization | + **Typed Algebraic Effects (`effect Name { ... }`) lowered via static evidence-passing**; `Clock`/`Fs`/`Net`/`Db`/`Transaction`; Stage 1 Schema Fuzzing & Stage 2 Container Sandboxes; WASI/WIT (`[capabilities.wasi]`) | + **Zero-unsafe hardware algebraic effects**: SVD/device-tree-pinned volatile `Mmio`, `Interrupt`, `Dma`, `PageTable`, `Fence` — zero raw pointers, zero `unsafe`, zero C-glue |
+| Agent workflow & human dialogue | `protocol_version: 1` / profile 4 over `.wolio/cas/`; **Formal-to-Business Consequence Witnessing** (`T046`/`T047` sealing `obl_hash`); CAS-indexed Context Spine v2+; O(1) modular proof-cached MCTS | + Multi-module CAS/module mutations, generics/recursion/lemma payloads (`protocol_version: 2`) | + Algebraic effect handler, `linear`/`affine`, `wit`, `actor`/`supervise`, `property`, `schema`/`sandbox` payloads (`protocol_version: 3`) | + Bare-metal/SVD/board-map fact pinning, stack/WCET/partition Plane-4 Consequence Witnessing, `@kernel_critical` / `@constant_time` binary receipts (`protocol_version: 4`) |
+| Verification kernel, backend & gates | In-workspace `crates/wolio-kernel` + Alethe/Carcara untrusted SMT certificate replay (`A08`, `C50-02` closed S3); textual LLVM `.ll` (`x86_64` Linux); `G1`–`G4` | + `wolio-kernel` structural induction & monomorphized law verification; V2 LLVM parity; `G4-TOOLCHAIN` | + `A06` bounded model checking + `A10` Stage 1/2 & 6-pillar financial dominance; `G5-ADAPTER` & `G5-FINANCIAL` | + **`crates/wolio-isa-model` (`riscv64` `RV64IMAC`/`RV64GC` + `x86_64` SysV/Freestanding)** ELF binary translation & constant-time verification (`A09`); `wolio.evidence-envelope` v4; **`G5-FREESTANDING-KERNEL`** & **`G5-CRYPTO-MODULE`** |
+
+## 3. Semantic, physical representation, and ISA verification boundaries
+
+1. **Compiler & backend independence:** Wolio semantics and `CheckedWolioIr`
+   remain independent of LLVM and MLIR. Backends accept only checked
+   representations, declare supported target capabilities, and fail closed
+   without meaning-changing fallbacks.
+2. **Stratified value vs. physical layout boundary (`ADR-013` amended by `ADR-026`):**
+   - In `V1`–`V3` `#[profile(managed)]`, collection equality, canonical
+     iteration, hashing, and canonical serialization remain independent of
+     arena/`RC-CoW` physical memory addresses.
+   - In `V4` `#[profile(freestanding, no_alloc, no_panic)]`, types annotated
+     with `#[layout(C | packed | align(N) | transparent)]` and verified bitfield
+     records possess exact, deterministic byte/bit layouts, explicit endianness,
+     proven non-overlapping bit ranges, and static prohibition of padding/
+     uninitialized byte leakage across MMIO, DMA, or ABI boundaries.
+3. **Opaque-by-default `.wolio/cas/` & Context Spine boundary:** Context Spine
+   v2+ remains deterministic, rebuildable technical navigation output indexed
+   over `.wolio/cas/` contract hashes (`sig_contract_hash`), excluded from input
+   authority, and never substituting for `T046` policy or `T032` evidence.
+4. **Distrust of optimizing compilers for `@kernel_critical` & `@constant_time`:**
+   Because C/LLVM `-O2`/`-O3` passes can introduce secret-dependent branches,
+   reorder non-modeled accesses, or delete secret zeroization as dead stores, V4
+   never trusts `clang`/LLVM optimizations for `@kernel_critical` or
+   `@constant_time` claims: emitted `riscv64` and `x86_64` ELF machine code must
+   be validated directly against `CheckedWolioIr` by `crates/wolio-isa-model`
+   (`A09`) or the build/gate fails closed (`blocked` / `disproven`).
+
+## 4. Revision 4.0 disposition of the Revision 3.0 expressivity & target register
+
+Per [ADR-026](../01-architecture/decisions/ADR-026-four-generation-deductive-and-baremetal-architecture.md),
+several items previously deferred in Revision 3.0 are promoted into scheduled
+`V2` or `V4` generations, while genuinely out-of-scope workloads remain
+fail-closed post-V4 extensions:
+
+| ID / Workload Item | Revision 3.0 Status | Revision 4.0 Disposition (`ADR-026`) | Owning Generation / Remaining Gate |
 |---|---|---|---|
-| Control flow & concurrency | `if`/`else`, exhaustive `match`, acyclic calls | + Functional Stream Combinators (`Stream::map`, `filter`, `fold`, `chunk`, `paginate`, `zip`, `take`, `flat_map`) with pure `fn` lambdas (termination-by-construction; lowering must preserve ordered semantics) | + Process-isolated `actor`s, sequential bounded mailboxes, `spawn`/`send`/`ask`, and Erlang-style `supervise` trees (`OneForOne`, `AllForOne`, `RestForOne`) |
-| Builtin & refinement types | `Bool`, `Int`, `String`, `Unit`, `Option<T>`, `Result<T,E>`, First-Class Nominal Refinements (`PositiveInt`, `NonNegativeInt`, `NonEmptyString`, `SanitizedString`, `RefinementError`, `type Name = Base where ...;`) | + `NonEmptyList<T>`, `Stream<T>`, `Page<T>`, `Pair<A,B>`, `UInt`, `Decimal` (128-bit fixed scale, explicit `RoundingMode`), checked bitwise ops, `Bytes`, `List<T>`, `Map<K,V>`, `Set<T>` (turbofish `::<...>`) | + `Secret<T>`, linear `resource <Handle>`, fixed-width integers (`UInt8`..`UInt32`, `Int8`..`Int32`), `ActorRef<Msg>`, `Reply<R>`, `ActorError`, `RestartStrategy`, `WitError`, `std::*` types |
-| String formatting | Literal strings only | + Type-checked deterministic `format(template, ...)` | + `std::string` pure manipulation & parsing (`Secret<T>` rejected) |
-| Contract clauses & verification | First-Class Nominal Refinement Types + optional `requires`/`ensures` evaluated via Adversarial Dual-Agent Property Fuzzing (`wolio verify --fuzz`); `errors`, `effects`, `dependencies`, `intent` | + Reusable pure acyclic `predicate` declarations callable in nominal refinements (`type T = Base where Pred;`), `Stream` filters, and optional `requires`/`ensures` | + `modifies [res]`, `old(expr)` snapshots, `transaction` rollback, and Critic-authored `property` fuzzing |
-| Architecture & FFI boundaries | Nominal Domain Module registration (`WOLIO-MODULE-001`), Context Spine (`.wolio/context-spine.json`), Macro-Capabilities (`wolio.toml`) | + `[architecture]` allow/deny module import rules (`WOLIO-ARCH-001`) | + `std::*` & Sandboxed WASI Component Model FFI (`wit` / WIT Canonical ABI, `[capabilities.wasi]`, `Wasi::Call`) |
-| Agent mutations | Single/existing-module AST mutations & canonical `code: string` (`protocol_version: 1`), `AUTO` internal evolution, MCTS rollback, Mechanical Auto-Prune | + `create_module`, `delete_module`, `add_import`, `remove_import`, `Stream`/lambda/`predicate`/`NonEmptyList` AST payloads (`protocol_version: 2`) | + `wit`, `actor`, `supervise`, `property`, `resource`, `transaction`, `schema`/`sandbox` AST payloads (`protocol_version: 3`) |
-| External I/O & tests | `console::print` (`Console::Write`) only; captured in tests | Same as V1 | + `Clock`, `Fs`, `Net`, `Db`, `Secret::Use`, `Wasi::Call`, `Actor::Spawn`, `Actor::Send`; Stage 1 Schema-Driven Fuzzing (`with schema(...)`) & Stage 2 Ephemeral Container Sandboxes (`with sandbox(...)`); manual `with_mock` forbidden (`WOLIO-ANALYZER-006`) |
-| Verification depth | Static nominal/refinement/set checks + Adversarial Property Fuzzing + `WOLIO-ANALYZER-001`..`005` | + Stream termination-by-construction + checked IR structural validation + `[architecture]` check | + Schema-Driven Fuzzing (`WOLIO-FUZZ-001`), Ephemeral Container integration verification (`WOLIO-EFFECT-002`), WASI isolation (`WOLIO-WASI-001`/`002`), Actor supervision (`WOLIO-ACTOR-001`) |
-
-
-## 3. Semantic, representation, and target boundaries
-
-The Wolio semantic model is independent of LLVM and MLIR. `VerifiedWolioIr` is a
-checked interchange boundary; a backend declares target capabilities and rejects
-unsupported features explicitly. It cannot silently reinterpret a program or use
-a meaning-changing fallback. Stream recipes retain element types, order, pure
-callbacks, effects, faults, refinement checks, and short-circuit/first-fault
-behavior until lowering accounts for them. Scalar IR does not claim tensor,
-autodiff, or GPU semantics.
-
-Language-level equality, canonical iteration/hash/serialization, and specified
-determinism are separate from physical layout, allocator, reference counting,
-CoW, locality, and alignment. Runtime/ABI and adapter contracts own ownership,
-lifetime, release/drop, error mapping, target capability, and quota behavior.
-CoW/refcounting is not a hard-real-time guarantee. Current interop is the pinned
-WASI/WIT path; native OS and GPU integrations require separate adapter/target
-decisions. Financial numeric restrictions remain versioned scope; a future numeric
-extension needs explicit workload, conversion, determinism, enforcement, and
-compatibility decisions. MLIR is an evaluation option only when a concrete
-tensor-level workload and measured benefit justify it.
-
-## Context Spine publication boundary (Session 5)
-
-Across V1–V3, Context Spine schema version 2 is a generated root index plus
-per-module detail files with no fixed token budget. The complete generation shares
-one source snapshot, schema version, generation ID, and sorted detail hashes. It is
-rebuildable technical output, excluded from its own snapshot hash, and published
-atomically. An unsupported schema, mixed/partial/tampered generation, or stale
-snapshot is rejected explicitly; generated context never replaces the manifest,
-semantic model, policy/oracle, or evidence record. Language, JSONL protocol, spine
-schema, runtime ABI, and persisted-data schema remain separate compatibility axes.
-
-## Revision 3.0 expressivity and target register
-
-These are explicitly unsupported/deferred additions, not hidden release blockers
-for unrelated supported code. Metadata/owner approval never supplies absent syntax,
-backend or runtime. Current language/task semantics remain. No new implementing
-ID is allocated for these deferred additions.
-
-| ID / workload gap | Minimum alternative / owning layer and compatibility | Reopen trigger and required acceptance |
-|---|---|---|
-| X9-01 data-sized batch I/O | Pure stream may build requests, not run effects. Prefer separately specified bounded trusted batch adapter on supported userspace; core effect traversal alternative needs language/effect/IR amendment. T206 retained. | Selected variable batch; new adapter/task/ABI with order, first fault, partial effects/commit uncertainty, per-item/total quotas, cancellation and cleanup; empty/one/limit/over-limit/partial timeout. No undisclosed host loop. |
-| X9-02 retry count from data | Fixed nested match is finite fixed count; arbitrary n needs explicit bounded adapter or new core primitive. T308/T320 do not own a general retry engine. | Selected retry workload; max attempts/deadline/identity/backoff, n=0/1/max, exhaustion/late reply/unknown commit→reconcile and revocation; no purity change or automatic resend. |
-| X9-03 user generics/interfaces | Builtin generics do not declare Repository<T>. Concrete per-schema operations/closed enum dispatch are expressible; checked pinned codegen alternative is not a package build script. T022 retained. | Second incompatible schema requiring abstraction; new core/type task plus resolution/dispatch/effects/cycles/identity/API compatibility fixtures. |
-| X9-04 actor resource/service lifetime | Lexical per-handler authorized acquire/drop is limited; state/message resource escape forbidden. Host ingress/pool/lifecycle needs a new runtime API/ABI/task. T310/T317/T320 retained. | Service must outlive supervise scope; readiness/lease/drain/drop/crash/reference validity/bounded shutdown evidence; no hidden self-send keepalive or claim of indefinite service support. |
-| X9-05 exact crypto >scale6 / U256 codec | Decimal scale6 unchanged. Eight UInt32 limbs with finite pure zip/fold and UInt carry can express exact addition, but this is not a verified library; Bytes indexing/packing needs explicit primitive/codec or pinned bounded WIT adapter. | Select chain/amount/encoding workload; new library/codec task, vectors zero/one/max/overflow, exact atomic unit scale18, endian/roundtrip and independent oracle. Numeric core alternative requires language/IR/ABI migration. |
-| X9-06 AI local numeric representation | Remote AI uses an adapter, not local tensor/float semantics. Money remains explicit Decimal policy; scientific dtype/precision/NaN/conversion/determinism needs separate core/backend decision. | Select local workload; independent vectors, tolerance/cross-target parity and explicit unsupported conversion; new tasks before consumers. |
-| CPU tensor | New shape/dtype/layout/reduction-order/checked IR and buffer lifetime/allocation quota/errors; core/IR/runtime owner. | Chosen workload/CPU/oracle plus numeric/fault equivalence; MLIR only after measured workload benefit, not dependency by label. |
-| GPU device | New target/driver/memory-space/transfer/synchronization/fault/cancellation/lifetime/quota and versioned ABI; target/runtime/backend owner. | Chosen device/workload, leak/quota/device-fault/numeric parity; no CPU meaning-changing fallback. |
-| Native OS userspace | New OS/CPU/syscall surface, descriptor/buffer/privilege/signal/shutdown ownership/error/budget; runtime/target owner. | Required OS operation outside existing T052/T308/WIT support; real-target denied privilege, cleanup and ABI evidence. |
-| Bare metal | Board/CPU/startup/linker/memory map, allocation model, stack/static/heap budgets, interrupt/atomicity/volatile-MMIO/fault/clock/reset ownership; core/runtime/backend owner. | Hardware/workload selected; boot/link/image, memory worst-case, interrupt/device faults on declared target/emulator. CoW/refcount/Linux/WASI is insufficient; no unsafe source. |
-| Driver/kernel | Kernel/version/ABI/privilege/interrupt/preemption/DMA/pinning/device/concurrency/recovery trust boundary; target/core/runtime owner. | Specific kernel/device, ABI/isolation/fault/lifetime evidence and new tasks. Ordinary package cannot create missing semantics. |
-
-Marketplace order/inventory/pricing/refund/tenant, microservice schema/auth/retry/
-compatibility/persistence/observability, and external AI provider/model/data/cost/
-fallback/secret/output-policy obligations are library/adapter/project contracts
-when the concrete behavior is expressible. Missing transition/guard/oracle remains
-unknown; closed enum/schema/sandbox is not transition legality. Deferred generic
-frameworks/long-lived servers/provider signing do not become supported by examples.
-Crypto chain/network/nonce/fee/custody/confirmation/finality/reorg/replay policy
-requires a selected adapter; no compiler consensus or universal crypto amount is
-introduced. See ACCEPTANCE_MATRIX A10-13–15 and ADR-014 C10-08.
+| **`X9-03` User generics & interfaces** | Deferred post-V3 | **PROMOTED to V2 (`M09`–`M11`)** via Monomorphized Lawful Generics, Const-Generics (`<T: Interface, const N: UInt>`), and `A08`-proven algebraic `law`s (zero vtables/OOP) | **V2** (`CORE_V2.md` overhaul in Session 4; tasks allocated Session 5A/9) |
+| **`X9-05` Exact crypto `> scale 6` / `U256` math & codecs** | Deferred post-V3 | **PROMOTED to V4 (`M18`)** via `ConstantTimeSecret<T>`, multi-limb `U256`/`U512`, elliptic-curve finite fields, and post-quantum NTT rings; external blockchain consensus/custody adapters remain workload-specific `A10` adapters | **V4** (`CORE_V4.md` & `ISA_AND_CONSTANT_TIME_VERIFICATION.md` in Session 7; tasks allocated Session 5A/9) |
+| **`Bare metal` targets** | Excluded / deferred | **PROMOTED to V4 (`M16`–`M19`)** via `#[profile(freestanding, no_alloc, no_panic)]`, static stack/WCET proofs, SVD-pinned volatile `Mmio`, and `riscv64`/`x86_64` `wolio-isa-model` verification | **V4** (`BASELINE-V4.md` & `CORE_V4.md` in Session 6–7; `G5-FREESTANDING-KERNEL` in Session 8) |
+| **`Driver / kernel` targets** | Excluded / deferred | **PROMOTED to V4 (`M17`, `M19`)** via zero-unsafe `LinearPageFrame` (W^X & non-aliasing), `LinearDmaBuffer`, typed interrupts, deadlock-free linear spinlocks (`A06`+`A08`), and dual-ISA ELF verification | **V4** (`CORE_V4.md` in Session 6–7; `G5-FREESTANDING-KERNEL` in Session 8) |
+| `Native OS userspace` (beyond `T052`/`T308`/WIT) | Deferred post-V3 | `V1`–`V3` target Linux `x86_64` + WASI/WIT; `V4` adds freestanding `riscv64` & Linux/freestanding `x86_64` verified binaries; arbitrary unverified POSIX/Win32 host C-FFI remains banned | Partially covered in **V4** (`riscv64`/`x86_64`); arbitrary host syscall wrappers remain adapter-gated |
+| `X9-01` Data-sized effectful batch traversal | Deferred post-V3 | Typed Algebraic Effects (`V3` Session 5) & `decreases` recursion (`V2` Session 4) enable verified bounded effectful folds within quota/transaction rules; unbounded host loops remain forbidden | Re-evaluated under **V3** Typed Algebraic Effects (Session 5) with explicit 6-pillar partial-commit rules |
+| `X9-02` Data-driven retry engine | Deferred post-V3 | Remains an explicit policy/adapter/library pattern bounded by quotas, durable operation identity, and `commit_unknown` reconciliation (`ADR-012`/`ADR-021`); no implicit auto-resend runtime | Explicit library/adapter scope (`V3` 6-pillar rules preserved) |
+| `X9-04` Indefinite daemon/pool resource escape | Deferred post-V3 | Lexical `Region`s & `linear`/`affine` ownership (`V3`) + static freestanding pools (`V4`) expand safe lifetimes without GC; unleased cross-supervisor handle escape remains statically rejected | Bounded by lexical `Region` / supervised actor / freestanding static pool contracts |
+| **`X9-06` Local AI numeric / CPU tensor / GPU device compilation** | Deferred post-V3 | **REMAINS DEFERRED POST-V4** (`WOLIO-FEATURE-001` / `unsupported`): scalar/crypto/ISA IR makes zero tensor, float-autodiff, SIMT/GPU, or MLIR claim | Post-V4 separate target, numeric-determinism, memory-space, and ADR decision required |
+| **Multi-node distributed actors (`E04`) & multi-tenant cloud daemon (`E09`)** | Deferred post-V3 | **REMAINS DEFERRED POST-V4** (`unsupported`): V3 actors are single-node process-isolated; V4 concurrency is intra-kernel/SMP hardware-synchronized | Post-V4 distributed consensus/transport ADR required |
